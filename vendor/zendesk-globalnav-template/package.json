@@ -1,0 +1,53 @@
+{
+  "name": "zendesk-globalnav-template",
+  "version": "0.1.1",
+  "description": "Zendesk GlobalNav page template components",
+  "private": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./chrome": {
+      "types": "./dist/chrome.d.ts",
+      "import": "./dist/chrome.js",
+      "require": "./dist/chrome.cjs"
+    },
+    "./mainContent": {
+      "types": "./dist/mainContent.d.ts",
+      "import": "./dist/mainContent.js",
+      "require": "./dist/mainContent.cjs"
+    },
+    "./icons": {
+      "import": "./dist/icons.js",
+      "require": "./dist/icons.cjs"
+    },
+    "./components": {
+      "import": "./dist/components.js",
+      "require": "./dist/components.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "@zendeskgarden/react-avatars": "^9.0.0",
+    "@zendeskgarden/react-buttons": "^9.0.0",
+    "@zendeskgarden/react-forms": "^9.0.0",
+    "@zendeskgarden/react-tabs": "^9.0.0",
+    "@zendeskgarden/react-theming": "^9.0.0",
+    "@zendeskgarden/react-tooltips": "^9.0.0",
+    "@zendeskgarden/react-typography": "^9.0.0",
+    "@zendeskgarden/svg-icons": "^8.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "styled-components": "^6.0.0"
+  }
+}
