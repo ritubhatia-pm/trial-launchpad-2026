@@ -9,6 +9,13 @@ import PlusIcon from '@zendeskgarden/svg-icons/src/16/plus-stroke.svg?react';
 import CheckCircleIcon from '@zendeskgarden/svg-icons/src/16/check-circle-fill.svg?react';
 import CheckIcon from '@zendeskgarden/svg-icons/src/16/check-lg-stroke.svg?react';
 import NewWindowIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg?react';
+/* Conversation-style persona glyphs — one distinct icon per tone (Figma 787:13513
+   renders these as bot faces with different expressions; mapped to the closest
+   Garden faces + a pencil for the "make your own" Custom row). */
+import FaceNeutralIcon from '@zendeskgarden/svg-icons/src/16/face-neutral-stroke.svg?react';
+import FaceVeryHappyIcon from '@zendeskgarden/svg-icons/src/16/face-very-happy-stroke.svg?react';
+import SmileyIcon from '@zendeskgarden/svg-icons/src/16/smiley-stroke.svg?react';
+import PencilIcon from '@zendeskgarden/svg-icons/src/16/pencil-stroke.svg?react';
 
 const palette = PALETTE;
 
@@ -1153,7 +1160,7 @@ const CustomizePanelInner = styled.div`
   gap: 32px;
   width: ${CUSTOMIZE_PANEL_WIDTH}px;
   height: 100%;
-  padding: 32px;
+  padding: 32px 40px;
   overflow-y: auto;
 `;
 
@@ -1163,10 +1170,18 @@ const CustomizeHeader = styled.div`
   gap: 4px;
 `;
 
+/* Groups the name field + conversation-style block; Figma spaces these two at
+   20px, with 32px separating the whole group from the header above. */
+const CustomizeGroup = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+`;
+
 const CustomizeField = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: ${({ $gap }) => $gap || 8}px;
 `;
 
 const FieldLabel = styled.p`
@@ -1211,32 +1226,22 @@ const PersonaCard = styled.div`
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.04);
 `;
 
-const PersonaBotAvatar = styled.div`
-  position: relative;
+/* Dark rounded-square avatar (matches Figma's 24px bot-face tiles) that houses a
+   distinct white glyph per conversation style. */
+const PersonaIcon = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   width: 24px;
   height: 24px;
-  border-radius: 5px;
+  border-radius: 6px;
   background: ${tokens.agentAvatarBg};
+  color: ${palette.white};
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: ${palette.white};
-    transform: translateY(-50%);
-  }
-
-  &::before {
-    left: 8px;
-  }
-
-  &::after {
-    right: 8px;
+  svg {
+    width: 16px;
+    height: 16px;
   }
 `;
 
@@ -1317,10 +1322,21 @@ const WelcomeChatColumn = styled.div`
 `;
 
 const personas = [
-  { id: 'professional', title: 'Professional', sub: 'Polite and direct', selected: true },
-  { id: 'enthusiastic', title: 'Enthusiastic', sub: 'Upbeat and friendly' },
-  { id: 'informal', title: 'Informal', sub: 'Casual and friendly' },
-  { id: 'custom', title: 'Custom' },
+  {
+    id: 'professional',
+    title: 'Professional',
+    sub: 'Polite and direct',
+    Icon: FaceNeutralIcon,
+    selected: true,
+  },
+  {
+    id: 'enthusiastic',
+    title: 'Enthusiastic',
+    sub: 'Upbeat and friendly',
+    Icon: FaceVeryHappyIcon,
+  },
+  { id: 'informal', title: 'Informal', sub: 'Casual and friendly', Icon: SmileyIcon },
+  { id: 'custom', title: 'Custom', Icon: PencilIcon },
 ];
 
 export function WelcomeAgentModal({ onClose }) {
@@ -1343,38 +1359,40 @@ export function WelcomeAgentModal({ onClose }) {
               <CustomizePanelInner>
                 <CustomizeHeader>
                   <ModalTitle>Give it some personality</ModalTitle>
-                  <ModalSubtext>
-                    Customize your AI agent to sound like it&rsquo;s part of your team.
-                  </ModalSubtext>
+                  <ModalSubtext>You can edit anytime.</ModalSubtext>
                 </CustomizeHeader>
 
-                <CustomizeField>
-                  <FieldLabel>AI agent name</FieldLabel>
-                  <NameInput>AI agent</NameInput>
-                </CustomizeField>
+                <CustomizeGroup>
+                  <CustomizeField>
+                    <FieldLabel>AI agent name</FieldLabel>
+                    <NameInput>AI agent</NameInput>
+                  </CustomizeField>
 
-                <CustomizeField>
-                  <FieldLabel>Conversation style</FieldLabel>
-                  <PersonaList>
-                    {personas.map((persona) => (
-                      <PersonaCard key={persona.id}>
-                        <PersonaBotAvatar aria-hidden="true" />
-                        <PersonaLabel>
-                          <PersonaTitle>{persona.title}</PersonaTitle>
-                          {persona.sub && <PersonaSub>{persona.sub}</PersonaSub>}
-                        </PersonaLabel>
-                        {persona.selected ? (
-                          <PersonaSelectedPill>
-                            <CheckIcon aria-hidden="true" />
-                            Selected
-                          </PersonaSelectedPill>
-                        ) : (
-                          <PersonaSelectPill type="button">Select</PersonaSelectPill>
-                        )}
-                      </PersonaCard>
-                    ))}
-                  </PersonaList>
-                </CustomizeField>
+                  <CustomizeField $gap={12}>
+                    <FieldLabel>Conversation style</FieldLabel>
+                    <PersonaList>
+                      {personas.map((persona) => (
+                        <PersonaCard key={persona.id}>
+                          <PersonaIcon aria-hidden="true">
+                            <persona.Icon />
+                          </PersonaIcon>
+                          <PersonaLabel>
+                            <PersonaTitle>{persona.title}</PersonaTitle>
+                            {persona.sub && <PersonaSub>{persona.sub}</PersonaSub>}
+                          </PersonaLabel>
+                          {persona.selected ? (
+                            <PersonaSelectedPill>
+                              <CheckIcon aria-hidden="true" />
+                              Selected
+                            </PersonaSelectedPill>
+                          ) : (
+                            <PersonaSelectPill type="button">Select</PersonaSelectPill>
+                          )}
+                        </PersonaCard>
+                      ))}
+                    </PersonaList>
+                  </CustomizeField>
+                </CustomizeGroup>
               </CustomizePanelInner>
             </CustomizePanel>
 
