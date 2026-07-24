@@ -153,6 +153,7 @@ const DoneTag = styled(Tag)`
     background-color: #2f3130;
     color: ${palette.white};
     border: none;
+    width: fit-content;
   }
 `;
 
@@ -161,6 +162,7 @@ const NextTag = styled(Tag)`
     background-color: #8d59b1;
     color: ${palette.white};
     border: none;
+    width: fit-content;
   }
 `;
 
@@ -269,28 +271,12 @@ const ActionRow = styled.div`
 
   @media (max-width: 480px) {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
 
     button {
-      width: 100%;
+      width: auto;
     }
   }
-`;
-
-const CollapseToggle = styled.div`
-  position: absolute;
-  top: -13px;
-  right: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: 12px;
-  border: 2px solid ${palette.grey[300]};
-  background: ${palette.grey[100]};
-`;
-
-const ExpandedHeaderWrap = styled.div`
-  position: relative;
-  width: 100%;
 `;
 
 const knowledgeSources = [
@@ -389,10 +375,7 @@ function KnowledgeExpandedCard({ expanded, onToggle }) {
     <CardShell $borderColor={palette.grey[200]} $background="#f7f8fc">
       <CardHeader type="button" onClick={onToggle} aria-expanded={expanded}>
         <CardHeaderContent>
-          <ExpandedHeaderWrap>
-            <StatusTag status="next" />
-            <CollapseToggle aria-hidden="true" />
-          </ExpandedHeaderWrap>
+          <StatusTag status="next" />
           <CardTitleGroup>
             <LG tag="h2" style={{ margin: 0, color: palette.grey[700] }}>
               Keep answers consistent
