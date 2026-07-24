@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import styled, { keyframes, css, createGlobalStyle } from 'styled-components';
 import { Anchor } from '@zendeskgarden/react-buttons';
 import { Tag } from '@zendeskgarden/react-tags';
@@ -148,8 +148,64 @@ const cardSettleIn = keyframes`
   }
 `;
 
+// Staggered fade/slide-in for the AI-agent rows (Figma 766:18295). Runs on mount
+// and re-runs whenever its React key changes (post welcome-flow reveal).
+const agentRowIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+const AgentRow = styled.div`
+  width: 100%;
+
+  ${({ $animate, $index }) =>
+    $animate &&
+    css`
+      animation: ${agentRowIn} 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: ${$index * 110}ms;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    `}
+`;
+
+// Subtle left-to-right wipe that reveals the "done" gradient into place. Sits
+// behind the card content (negative z-index within the CardShell stacking
+// context) so it tints the whole card without covering text/panels. Lands
+// exactly on the final done background, so keeping it mounted = no settle jump.
+const doneGradientWipe = keyframes`
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+`;
+
+const DoneWipeLayer = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: ${doneGradient};
+  pointer-events: none;
+  animation: ${doneGradientWipe} 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    clip-path: inset(0 0 0 0);
+  }
+`;
+
 const CardShell = styled.div`
   position: relative;
+  isolation: isolate;
   border: 1px solid ${({ $borderColor }) => $borderColor || flora.cardBorder};
   border-radius: 16px;
   background: ${({ $background }) => $background};
@@ -904,7 +960,7 @@ function KnowledgeExpandedCard({ expanded, onToggle }) {
   if (!expanded) {
     return (
       <CollapsedCard
-        status={done ? 'done' : 'next'}
+        status={done ? 'done' : 'not-started'}
         title="Keep answers consistent"
         description="Your content powers answers across AI, agents, and self-service."
         expanded={false}
@@ -924,7 +980,7 @@ function KnowledgeExpandedCard({ expanded, onToggle }) {
       <ExpandedCardBody>
         <ExpandedLeft>
           <ExpandedHeader>
-            <StatusTag status={done ? 'done' : 'next'} />
+            <StatusTag status={done ? 'done' : 'not-started'} />
             <LG tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
               Keep answers consistent
             </LG>
@@ -1253,28 +1309,51 @@ const easyOnesContent = {
 };
 
 const easyOnesAgents = [
-  { id: 'email', channel: 'Channel: Email' },
-  { id: 'messaging', channel: 'Channel: Messaging' },
+  { id: 'messaging', title: 'via Chat', channel: 'Channel: Messaging' },
+  { id: 'email', title: 'via Email', channel: 'Channel: Email' },
 ];
 
-function EasyOnesCard({ expanded, onToggle }) {
+// Row entrance: 0.44s duration + 110ms stagger → 2nd row settles at ~550ms.
+// After a short, tasteful hold the section advances to its "done" state.
+const ROWS_SETTLE_MS = 550;
+const DONE_HOLD_MS = 350;
+// Done gradient wipe duration (matches DoneWipeLayer's clip-path animation).
+const DONE_WIPE_MS = 700;
+// After the wipe reads fully, collapse the done section and open "Keep answers
+// consistent". 900ms (done starts) + 700ms (wipe) + 150ms breathing room.
+const OPEN_KNOWLEDGE_MS = ROWS_SETTLE_MS + DONE_HOLD_MS + DONE_WIPE_MS + 150;
+
+function EasyOnesCard({ expanded, onToggle, rowAnimKey = 0 }) {
   const [askOpen, setAskOpen] = useState(false);
+  const [done, setDone] = useState(false);
+
+  // Only the welcome-flow trigger (rowAnimKey > 0) runs the "rows in → hold →
+  // done wipe" sequence. Plain/direct loads (rowAnimKey === 0) stay static in
+  // the open "In progress" state and never auto-advance.
+  useEffect(() => {
+    if (rowAnimKey === 0) return undefined;
+    setDone(false);
+    const timer = window.setTimeout(() => setDone(true), ROWS_SETTLE_MS + DONE_HOLD_MS);
+    return () => window.clearTimeout(timer);
+  }, [rowAnimKey]);
 
   if (!expanded) {
     return (
       <CollapsedCard
-        status="done"
+        status={done ? 'done' : 'next'}
         title={easyOnesContent.title}
         description={easyOnesContent.description}
         expanded={false}
         onToggle={onToggle}
+        animateIn={done}
       />
     );
   }
 
   return (
     <>
-    <CardShell $background={doneGradient} $borderColor={flora.cardBorder} $elevated>
+    <CardShell $background={palette.white} $borderColor={flora.cardBorder} $elevated>
+      {done && <DoneWipeLayer aria-hidden="true" />}
       <CollapseButton type="button" onClick={onToggle} aria-expanded aria-label="Collapse">
         <ChevronUpIcon />
       </CollapseButton>
@@ -1282,7 +1361,7 @@ function EasyOnesCard({ expanded, onToggle }) {
       <ExpandedCardBody>
         <ExpandedLeft>
           <ExpandedHeader>
-            <StatusTag status="done" />
+            <StatusTag status={done ? 'done' : 'next'} />
             <LG tag="h2" style={{ margin: 0, color: flora.emphasis }}>
               {easyOnesContent.title}
             </LG>
@@ -1292,23 +1371,27 @@ function EasyOnesCard({ expanded, onToggle }) {
           <TicketSections>
             <TicketSection>
               <MD isBold style={{ margin: 0, color: palette.grey[900] }}>
-                Your AI agents
+                Where you can test your AI agent
               </MD>
               <TicketPanel>
                 {easyOnesAgents.map((agent, index) => (
-                  <div key={agent.id} style={{ width: '100%' }}>
+                  <AgentRow
+                    key={`${rowAnimKey}-${agent.id}`}
+                    $index={index}
+                    $animate={rowAnimKey > 0}
+                  >
                     {index > 0 && <Divider style={{ margin: '0 0 12px' }} />}
                     <TicketRow>
                       <SourceIconBox>
                         <GlobeIcon />
                       </SourceIconBox>
                       <TicketRowText>
-                        <TicketRowPrimary>AI agent</TicketRowPrimary>
+                        <TicketRowPrimary>{agent.title}</TicketRowPrimary>
                         <TicketRowSecondary>{agent.channel}</TicketRowSecondary>
                       </TicketRowText>
-                      <ShareLink type="button">Edit</ShareLink>
+                      <ShareLink type="button">Share</ShareLink>
                     </TicketRow>
-                  </div>
+                  </AgentRow>
                 ))}
               </TicketPanel>
             </TicketSection>
@@ -1324,7 +1407,7 @@ function EasyOnesCard({ expanded, onToggle }) {
           </ActionRow>
         </ExpandedLeft>
 
-        <ExpandedRight $background="transparent" $plain>
+        <ExpandedRight {...(done ? { $background: 'transparent', $plain: true } : {})}>
           <PreviewPlaceholder $height={254} aria-label="AI agents preview placeholder" />
         </ExpandedRight>
       </ExpandedCardBody>
@@ -1335,8 +1418,34 @@ function EasyOnesCard({ expanded, onToggle }) {
   );
 }
 
-export function LaunchpadMainContent() {
-  const [expandedId, setExpandedId] = useState('knowledge');
+export function LaunchpadMainContent({ animateAgentRowsKey = 0 }) {
+  // First section ("Let AI take the easy ones") is open on load.
+  const [expandedId, setExpandedId] = useState('done');
+  // Bumped to re-run the two agent-row entrance animation. Incrementing this
+  // remounts the rows (via their React key) so the CSS animation replays even
+  // though the card is already open.
+  const [rowAnimKey, setRowAnimKey] = useState(0);
+
+  // Capture animateAgentRowsKey as it was AT MOUNT. The sequence must stay
+  // dormant on any mount (including remounts that happen behind the still-open
+  // welcome modal, or plain nav loads that reuse a stale, already-incremented
+  // key). We only react to a genuine INCREMENT beyond the mount value, which
+  // only App's handleWelcomeDismiss produces — i.e. after the modal is actually
+  // dismissed. This makes the effect a no-op on first render / remount / direct
+  // load, and immune to StrictMode's double-invoke.
+  const mountAnimateKeyRef = useRef(animateAgentRowsKey);
+
+  useEffect(() => {
+    if (animateAgentRowsKey <= mountAnimateKeyRef.current) return undefined;
+    setExpandedId('done');
+    setRowAnimKey((k) => k + 1);
+    // After the first section finishes its done wipe, collapse it into its done
+    // tile and open "Keep answers consistent" (KnowledgeExpandedCard).
+    const openKnowledgeTimer = window.setTimeout(() => {
+      setExpandedId('knowledge');
+    }, OPEN_KNOWLEDGE_MS);
+    return () => window.clearTimeout(openKnowledgeTimer);
+  }, [animateAgentRowsKey]);
 
   const toggle = (id) => {
     setExpandedId((current) => (current === id ? null : id));
@@ -1365,7 +1474,11 @@ export function LaunchpadMainContent() {
       </PageHeaderRow>
 
       <CardsStack>
-        <EasyOnesCard expanded={expandedId === 'done'} onToggle={() => toggle('done')} />
+        <EasyOnesCard
+          expanded={expandedId === 'done'}
+          onToggle={() => toggle('done')}
+          rowAnimKey={rowAnimKey}
+        />
 
         <KnowledgeExpandedCard
           expanded={expandedId === 'knowledge'}

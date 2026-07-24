@@ -80,6 +80,9 @@ function App() {
   const [screen, setScreen] = useState('launchpad');
   const [resetKey, setResetKey] = useState(0);
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
+  // Incremented when the welcome-flow modal is dismissed, which tells the
+  // launchpad to (re)play the two AI-agent rows' entrance animation.
+  const [animateAgentRowsKey, setAnimateAgentRowsKey] = useState(0);
 
   const handleProductChange = (productId) => {
     setCurrentProduct(productId);
@@ -102,6 +105,19 @@ function App() {
     setShowWelcomeModal(true);
   };
 
+  // Welcome modal closed by any path (X, Escape, overlay, or a footer button):
+  // always hide it. No reveal sequence here — that's gated on completion below.
+  const handleWelcomeClose = () => {
+    setShowWelcomeModal(false);
+  };
+
+  // Welcome modal completed intentionally ("Next" / "I'm done for now"): bump
+  // the key so the launchpad plays the first-section reveal sequence. Plain
+  // closes (X/Escape/overlay) never call this, so they leave the section static.
+  const handleWelcomeReveal = () => {
+    setAnimateAgentRowsKey((k) => k + 1);
+  };
+
   const renderScreen = () => {
     switch (screen) {
       case 'welcome':
@@ -110,7 +126,9 @@ function App() {
         return <PostTrialPlaceholder key={resetKey} />;
       case 'launchpad':
       default:
-        return <LaunchpadMainContent key={resetKey} />;
+        return (
+          <LaunchpadMainContent key={resetKey} animateAgentRowsKey={animateAgentRowsKey} />
+        );
     }
   };
 
@@ -144,7 +162,7 @@ function App() {
         <PrototypeNav current={screen} onSelect={handleSelectScreen} />
 
         {showWelcomeModal && (
-          <WelcomeAgentModal onClose={() => setShowWelcomeModal(false)} />
+          <WelcomeAgentModal onClose={handleWelcomeClose} onComplete={handleWelcomeReveal} />
         )}
       </PageContainer>
     </ThemeProvider>

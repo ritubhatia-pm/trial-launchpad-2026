@@ -9,13 +9,13 @@ import PlusIcon from '@zendeskgarden/svg-icons/src/16/plus-stroke.svg?react';
 import CheckCircleIcon from '@zendeskgarden/svg-icons/src/16/check-circle-fill.svg?react';
 import CheckIcon from '@zendeskgarden/svg-icons/src/16/check-lg-stroke.svg?react';
 import NewWindowIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg?react';
-/* Conversation-style persona glyphs — one distinct icon per tone (Figma 787:13513
-   renders these as bot faces with different expressions; mapped to the closest
-   Garden faces + a pencil for the "make your own" Custom row). */
-import FaceNeutralIcon from '@zendeskgarden/svg-icons/src/16/face-neutral-stroke.svg?react';
-import FaceVeryHappyIcon from '@zendeskgarden/svg-icons/src/16/face-very-happy-stroke.svg?react';
-import SmileyIcon from '@zendeskgarden/svg-icons/src/16/smiley-stroke.svg?react';
-import PencilIcon from '@zendeskgarden/svg-icons/src/16/pencil-stroke.svg?react';
+/* Real conversation-style bot tiles exported from Figma 787:13513 (each a dark
+   24px tile with a distinct face). The "Friendly bot" is reused for both the
+   Informal and Custom rows, exactly as the frame does. Saved locally so they
+   don't expire (same pattern as trial-welcome-hero.jpg). */
+import professionalBot from '../assets/persona-professional.png';
+import enthusiasticBot from '../assets/persona-enthusiastic.png';
+import friendlyBot from '../assets/persona-friendly.png';
 
 const palette = PALETTE;
 
@@ -174,13 +174,23 @@ const CloseButton = styled.button`
 
 const CLOSE_ANIMATION_MS = 240;
 
-function ModalShell({ width, onClose, children, labelledBy }) {
+function ModalShell({ width, onClose, onComplete, children, labelledBy }) {
   const [closing, setClosing] = useState(false);
 
-  const requestClose = () => {
+  // requestClose('complete') marks an intentional completion (footer Next /
+  // "I'm done for now"); any other invocation (X, Escape, overlay mousedown —
+  // which passes a DOM event, not the string) is a plain close. All paths run
+  // the same 240ms exit animation before unmounting; onClose always fires, and
+  // onComplete fires additionally only on completion. Backward compatible:
+  // modals that don't pass onComplete simply get a plain close.
+  const requestClose = (reason) => {
+    const complete = reason === 'complete';
     setClosing((prev) => {
       if (prev) return prev;
-      window.setTimeout(onClose, CLOSE_ANIMATION_MS);
+      window.setTimeout(() => {
+        onClose?.();
+        if (complete) onComplete?.();
+      }, CLOSE_ANIMATION_MS);
       return true;
     });
   };
@@ -1119,8 +1129,8 @@ export function AskAgentModal({ onClose }) {
    left-side personality/tone panel (Figma node 787:13513). */
 
 const WELCOME_WIDTH = 544; // collapsed chat-only width
-const CUSTOMIZE_PANEL_WIDTH = 433; // Figma left-container width
-const WELCOME_EXPANDED_WIDTH = WELCOME_WIDTH + CUSTOMIZE_PANEL_WIDTH; // 977
+const CUSTOMIZE_PANEL_WIDTH = 473; // Figma left-container width (787:13515)
+const WELCOME_EXPANDED_WIDTH = WELCOME_WIDTH + CUSTOMIZE_PANEL_WIDTH; // 1017
 const EXPAND_EASING = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
 /* Horizontal row that holds the left customize panel + the chat column. The
@@ -1155,12 +1165,13 @@ const CustomizePanel = styled.div`
 /* Fixed-width inner wrapper: content is laid out at the final 433px width so
    text never reflows while the panel's outer width animates open. */
 const CustomizePanelInner = styled.div`
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 12px;
   width: ${CUSTOMIZE_PANEL_WIDTH}px;
   height: 100%;
-  padding: 32px 40px;
+  padding: 24px 40px;
   overflow-y: auto;
 `;
 
@@ -1168,6 +1179,16 @@ const CustomizeHeader = styled.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
+`;
+
+/* "Give it some personality" — Figma 787:17572: SF Pro Text Regular 18/24. */
+const CustomizeHeading = styled.p`
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: -0.45px;
+  color: ${tokens.titleFg};
 `;
 
 /* Groups the name field + conversation-style block; Figma spaces these two at
@@ -1215,6 +1236,7 @@ const PersonaList = styled.div`
 `;
 
 const PersonaCard = styled.div`
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -1226,23 +1248,23 @@ const PersonaCard = styled.div`
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.04);
 `;
 
-/* Dark rounded-square avatar (matches Figma's 24px bot-face tiles) that houses a
-   distinct white glyph per conversation style. */
-const PersonaIcon = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Real 24px bot tile exported from Figma. Fixed 24×24 box keeps every row's tile
+   aligned; the Professional bow-tie (which extends a few px below the tile in the
+   frame) is allowed to overflow rather than being clipped or squished. */
+const PersonaIconBox = styled.div`
+  position: relative;
   flex-shrink: 0;
   width: 24px;
   height: 24px;
-  border-radius: 6px;
-  background: ${tokens.agentAvatarBg};
-  color: ${palette.white};
+`;
 
-  svg {
-    width: 16px;
-    height: 16px;
-  }
+const PersonaIconImg = styled.img`
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 24px;
+  height: auto;
 `;
 
 const PersonaLabel = styled.div`
@@ -1266,12 +1288,17 @@ const PersonaSub = styled.p`
   font-size: 12px;
   line-height: 16px;
   letter-spacing: -0.0004px;
-  color: ${tokens.bodyFg};
+  color: ${tokens.titleFg};
 `;
 
+/* Selected toggle — Figma I787:15478;...;55419: h32, px12/py8, gap8, radius99,
+   12/16 Semibold on #2f3130, 16px start icon. border-box so the fixed 32px
+   height includes padding (no global border-box reset exists in this app). */
 const PersonaSelectedPill = styled.span`
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   flex-shrink: 0;
   height: 32px;
@@ -1285,15 +1312,18 @@ const PersonaSelectedPill = styled.span`
   letter-spacing: -0.0004px;
 
   svg {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
   }
 `;
 
+/* Unselected "Select" button — same box as above but outline (border #999b97). */
 const PersonaSelectPill = styled.button`
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   flex-shrink: 0;
   height: 32px;
   padding: 8px 12px;
@@ -1326,26 +1356,27 @@ const personas = [
     id: 'professional',
     title: 'Professional',
     sub: 'Polite and direct',
-    Icon: FaceNeutralIcon,
+    img: professionalBot,
     selected: true,
   },
   {
     id: 'enthusiastic',
     title: 'Enthusiastic',
     sub: 'Upbeat and friendly',
-    Icon: FaceVeryHappyIcon,
+    img: enthusiasticBot,
   },
-  { id: 'informal', title: 'Informal', sub: 'Casual and friendly', Icon: SmileyIcon },
-  { id: 'custom', title: 'Custom', Icon: PencilIcon },
+  { id: 'informal', title: 'Informal', sub: 'Casual and friendly', img: friendlyBot },
+  { id: 'custom', title: 'Custom', img: friendlyBot },
 ];
 
-export function WelcomeAgentModal({ onClose }) {
+export function WelcomeAgentModal({ onClose, onComplete }) {
   const [customizeOpen, setCustomizeOpen] = useState(false);
 
   return (
     <ModalShell
       width={customizeOpen ? WELCOME_EXPANDED_WIDTH : WELCOME_WIDTH}
       onClose={onClose}
+      onComplete={onComplete}
       labelledBy="welcome-agent-title"
     >
       {(close) => (
@@ -1358,7 +1389,7 @@ export function WelcomeAgentModal({ onClose }) {
             <CustomizePanel $open={customizeOpen} aria-hidden={!customizeOpen}>
               <CustomizePanelInner>
                 <CustomizeHeader>
-                  <ModalTitle>Give it some personality</ModalTitle>
+                  <CustomizeHeading>Give it some personality</CustomizeHeading>
                   <ModalSubtext>You can edit anytime.</ModalSubtext>
                 </CustomizeHeader>
 
@@ -1373,9 +1404,9 @@ export function WelcomeAgentModal({ onClose }) {
                     <PersonaList>
                       {personas.map((persona) => (
                         <PersonaCard key={persona.id}>
-                          <PersonaIcon aria-hidden="true">
-                            <persona.Icon />
-                          </PersonaIcon>
+                          <PersonaIconBox aria-hidden="true">
+                            <PersonaIconImg src={persona.img} alt="" />
+                          </PersonaIconBox>
                           <PersonaLabel>
                             <PersonaTitle>{persona.title}</PersonaTitle>
                             {persona.sub && <PersonaSub>{persona.sub}</PersonaSub>}
@@ -1445,8 +1476,8 @@ export function WelcomeAgentModal({ onClose }) {
                 Customize tone and voice
               </FooterAnchor>
             )}
-            <PillButtonOutline type="button" onClick={close}>
-              Next
+            <PillButtonOutline type="button" onClick={() => close('complete')}>
+              I&rsquo;m done for now
             </PillButtonOutline>
           </ModalFooter>
         </>
