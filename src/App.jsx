@@ -1,12 +1,29 @@
 import { useState } from 'react';
 import styled from 'styled-components';
-import { ThemeProvider } from '@zendeskgarden/react-theming';
+import { ThemeProvider, DEFAULT_THEME } from '@zendeskgarden/react-theming';
 import { TopBar } from 'zendesk-globalnav-template/chrome';
 import { MainNav } from 'zendesk-globalnav-template/chrome';
 import { KnowledgeSubnav } from 'zendesk-globalnav-template/chrome';
 import { AIAgentsSubnav } from 'zendesk-globalnav-template/chrome';
 import { LaunchpadMainContent } from './components/LaunchpadMainContent';
 import './App.css';
+
+// Flora theme configuration with increased border radius for modern, rounded appearance
+const floraTheme = {
+  ...DEFAULT_THEME,
+  borderRadii: {
+    ...DEFAULT_THEME.borderRadii,
+    sm: '4px',  // Increased from 2px
+    md: '8px',  // Increased from 4px
+    lg: '16px', // Increased from 8px
+  },
+  components: {
+    // Make buttons more rounded with Flora styling
+    'buttons.button': `
+      border-radius: 8px;
+    `,
+  },
+};
 
 const PageContainer = styled.div`
   display: flex;
@@ -70,7 +87,7 @@ function App() {
   const isAIAgents = currentProduct === 'ai-agents';
 
   return (
-    <ThemeProvider mode="flora">
+    <ThemeProvider theme={floraTheme}>
       <PageContainer>
         <TopBar currentProduct={currentProduct} onProductChange={handleProductChange} />
 

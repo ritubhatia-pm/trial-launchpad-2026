@@ -76,7 +76,7 @@ const ProgressTrack = styled.div`
   width: 300px;
   height: 12px;
   background: rgba(100, 104, 100, 0.16);
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
 
   @media (max-width: 768px) {
@@ -89,7 +89,7 @@ const ProgressFill = styled.div`
   height: 100%;
   width: 33.33%;
   background: #4b7d04;
-  border-radius: 6px;
+  border-radius: 8px;
 `;
 
 const CardsStack = styled.div`
@@ -103,6 +103,11 @@ const CardShell = styled.div`
   border-radius: 16px;
   background: ${({ $background }) => $background};
   overflow: hidden;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 2px 8px rgba(10, 13, 14, 0.12);
+  }
 `;
 
 const CardHeader = styled.button`
@@ -210,13 +215,13 @@ const ExpandedRight = styled.div`
 const PreviewPlaceholder = styled.div`
   width: 100%;
   height: 254px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: rgba(76, 103, 211, 0.5);
 `;
 
 const KnowledgePanel = styled.div`
   border: 1px solid ${palette.grey[300]};
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 17px;
   background: ${palette.white};
 `;
@@ -278,7 +283,7 @@ const CollapseToggle = styled.div`
   right: 0;
   width: 24px;
   height: 24px;
-  border-radius: 99px;
+  border-radius: 12px;
   border: 2px solid ${palette.grey[300]};
   background: ${palette.grey[100]};
 `;
