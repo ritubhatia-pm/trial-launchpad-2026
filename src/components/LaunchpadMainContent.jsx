@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import styled from 'styled-components';
-import { Button } from '@zendeskgarden/react-buttons';
-import { Tag } from '@zendeskgarden/react-tags';
 import { Anchor } from '@zendeskgarden/react-buttons';
+import { Tag } from '@zendeskgarden/react-tags';
 import { LG, MD, SM, XL } from '@zendeskgarden/react-typography';
 import { PALETTE } from '@zendeskgarden/react-theming';
 import ChevronDownIcon from '@zendeskgarden/svg-icons/src/16/chevron-down-stroke.svg?react';
@@ -11,6 +10,23 @@ import GlobeIcon from '@zendeskgarden/svg-icons/src/16/globe-stroke.svg?react';
 import FileDocumentIcon from '@zendeskgarden/svg-icons/src/16/file-document-stroke.svg?react';
 
 const palette = PALETTE;
+
+// Flora design tokens (from Figma)
+const flora = {
+  titleFg: '#646864', // fg/🌸 subtle
+  descFg: '#68737d', // fg/subtle
+  subtleFg: '#5c6970', // fg/🟢 subtle (source subtitles)
+  cardBorder: '#eae9e8', // border/🌸 subtle
+  panelBorder: '#dcdcda', // border/🟢 default
+  iconBg: '#f7f7f7', // bg/🌸 subtle
+  linkFg: '#406cc4', // fg/🌸 primary
+  royalBg: '#f4f5fc', // royal/100 (right panel)
+  rightBorder: '#e9ebed', // border/subtle
+  lemonBg: '#ffea97', // tag/bg lemon
+  lemonFg: '#3f2e00', // tag/fg lemon
+  emphasis: '#2f3130', // button emphasis
+  previewFill: 'rgba(76, 103, 211, 0.5)',
+};
 
 const ContentArea = styled.div`
   width: 100%;
@@ -97,16 +113,12 @@ const CardsStack = styled.div`
 `;
 
 const CardShell = styled.div`
-  border: 1.5px solid ${({ $borderColor }) => $borderColor};
+  border: 1px solid ${({ $borderColor }) => $borderColor || flora.cardBorder};
   border-radius: 16px;
   background: ${({ $background }) => $background};
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(10, 13, 14, 0.1);
-  transition: box-shadow 0.2s ease;
-
-  &:hover {
-    box-shadow: 0 2px 8px rgba(10, 13, 14, 0.12);
-  }
+  box-shadow: ${({ $elevated }) =>
+    $elevated ? '0 16px 12px rgba(10, 13, 14, 0.16)' : '0 1px 3px rgba(10, 13, 14, 0.08)'};
 `;
 
 const CardHeader = styled.button`
@@ -128,7 +140,7 @@ const CardHeader = styled.button`
 const CardHeaderContent = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   flex: 1;
 `;
 
@@ -152,6 +164,7 @@ const DoneTag = styled(Tag)`
     background-color: #2f3130;
     color: ${palette.white};
     border: none;
+    align-self: flex-start;
     width: fit-content;
     border-radius: 99px;
   }
@@ -162,15 +175,88 @@ const NextTag = styled(Tag)`
     background-color: #8d59b1;
     color: ${palette.white};
     border: none;
+    align-self: flex-start;
     width: fit-content;
     border-radius: 99px;
   }
 `;
 
+const NotStartedTag = styled(Tag)`
+  && {
+    align-self: flex-start;
+    width: fit-content;
+    border-radius: 99px;
+  }
+`;
+
+const NeedsReviewTag = styled(Tag)`
+  && {
+    background-color: ${flora.lemonBg};
+    color: ${flora.lemonFg};
+    border: none;
+    align-self: center;
+    width: fit-content;
+    border-radius: 99px;
+    font-size: 10px;
+    min-height: 16px;
+    padding: 0 6px;
+  }
+`;
+
+const SourceLink = styled(Anchor)`
+  && {
+    color: ${flora.linkFg};
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    text-decoration: none;
+    flex-shrink: 0;
+
+    &:hover {
+      color: #2f4f8f;
+      text-decoration: underline;
+    }
+  }
+`;
+
+const PillButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+`;
+
+const PrimaryButton = styled(PillButton)`
+  background-color: ${flora.emphasis};
+  color: ${palette.white};
+
+  &:hover {
+    background-color: #1f2120;
+  }
+`;
+
+const BasicButton = styled(PillButton)`
+  background-color: transparent;
+  color: ${flora.emphasis};
+
+  &:hover {
+    background-color: rgba(47, 49, 48, 0.08);
+  }
+`;
+
 const ExpandedCardBody = styled.div`
   display: flex;
-  border-top: 1px solid ${palette.grey[200]};
-  box-shadow: 0 16px 12px rgba(10, 13, 14, 0.16);
+  border-top: 1px solid ${flora.cardBorder};
 
   @media (max-width: 1024px) {
     flex-direction: column;
@@ -196,8 +282,8 @@ const ExpandedLeft = styled.div`
 const ExpandedRight = styled.div`
   width: 472px;
   flex-shrink: 0;
-  background: #d6ddf5;
-  border-left: 1px solid ${palette.grey[200]};
+  background: ${flora.royalBg};
+  border-left: 1px solid ${flora.rightBorder};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -206,7 +292,7 @@ const ExpandedRight = styled.div`
   @media (max-width: 1024px) {
     width: 100%;
     border-left: none;
-    border-top: 1px solid ${palette.grey[200]};
+    border-top: 1px solid ${flora.rightBorder};
     padding: 32px 24px;
   }
 
@@ -218,13 +304,13 @@ const ExpandedRight = styled.div`
 const PreviewPlaceholder = styled.div`
   width: 100%;
   height: 254px;
-  border-radius: 12px;
-  background: #8fa4db;
+  border-radius: 16px;
+  background: ${flora.previewFill};
 `;
 
 const KnowledgePanel = styled.div`
-  border: 1px solid ${palette.grey[300]};
-  border-radius: 12px;
+  border: 1px solid ${flora.panelBorder};
+  border-radius: 16px;
   padding: 17px;
   background: ${palette.white};
 `;
@@ -240,7 +326,7 @@ const SourceIconBox = styled.div`
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: ${palette.grey[100]};
+  background: ${flora.iconBg};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -261,8 +347,9 @@ const SourceTitleRow = styled.div`
 
 const Divider = styled.hr`
   border: none;
-  border-top: 1px solid ${palette.grey[200]};
+  border-top: 1px solid ${flora.cardBorder};
   margin: 12px 0;
+  width: 100%;
 `;
 
 const ActionRow = styled.div`
@@ -331,9 +418,9 @@ function StatusTag({ status }) {
     return <NextTag size="small">Next</NextTag>;
   }
   return (
-    <Tag hue="grey" size="small">
+    <NotStartedTag hue="grey" size="small">
       Not started
-    </Tag>
+    </NotStartedTag>
   );
 }
 
@@ -342,7 +429,7 @@ function CollapsedCard({ status, title, description, expanded, onToggle }) {
 
   return (
     <CardShell
-      $borderColor={isDone ? '#c6e8a1' : palette.grey[200]}
+      $borderColor={isDone ? '#c6e8a1' : flora.cardBorder}
       $background={
         isDone
           ? 'linear-gradient(167deg, rgba(240, 243, 227, 0.2) 32.645%, rgba(230, 250, 171, 0.2) 92.027%), #fff'
@@ -353,16 +440,10 @@ function CollapsedCard({ status, title, description, expanded, onToggle }) {
         <CardHeaderContent>
           <StatusTag status={status} />
           <CardTitleGroup>
-            <LG
-              tag="h2"
-              style={{
-                margin: 0,
-                color: status === 'not-started' ? palette.grey[600] : palette.grey[800],
-              }}
-            >
+            <LG tag="h2" style={{ margin: 0, color: flora.titleFg }}>
               {title}
             </LG>
-            <SM style={{ margin: 0, color: palette.grey[600] }}>{description}</SM>
+            <SM style={{ margin: 0, color: flora.descFg }}>{description}</SM>
           </CardTitleGroup>
         </CardHeaderContent>
         <ChevronWrap>{expanded ? <ChevronUpIcon /> : <ChevronDownIcon />}</ChevronWrap>
@@ -373,15 +454,15 @@ function CollapsedCard({ status, title, description, expanded, onToggle }) {
 
 function KnowledgeExpandedCard({ expanded, onToggle }) {
   return (
-    <CardShell $borderColor={palette.grey[200]} $background="#f7f8fc">
+    <CardShell $background={palette.white} $elevated>
       <CardHeader type="button" onClick={onToggle} aria-expanded={expanded}>
         <CardHeaderContent>
           <StatusTag status="next" />
           <CardTitleGroup>
-            <LG tag="h2" style={{ margin: 0, color: palette.grey[700] }}>
+            <LG tag="h2" style={{ margin: 0, color: flora.titleFg }}>
               Keep answers consistent
             </LG>
-            <SM style={{ margin: 0, color: palette.grey[600] }}>
+            <SM style={{ margin: 0, color: flora.descFg }}>
               Build your knowledge base so AI, your team, and customers all pull from one source.
             </SM>
           </CardTitleGroup>
@@ -392,7 +473,7 @@ function KnowledgeExpandedCard({ expanded, onToggle }) {
       {expanded && (
         <ExpandedCardBody>
           <ExpandedLeft>
-            <MD isBold style={{ margin: 0 }}>
+            <MD isBold style={{ margin: 0, color: palette.grey[900] }}>
               Your knowledge
             </MD>
 
@@ -408,29 +489,31 @@ function KnowledgeExpandedCard({ expanded, onToggle }) {
                       </SourceIconBox>
                       <SourceDetails>
                         <SourceTitleRow>
-                          <MD style={{ margin: 0 }}>{source.title}</MD>
+                          <MD style={{ margin: 0, color: palette.grey[900] }}>{source.title}</MD>
                           {source.tag && (
-                            <Tag hue={source.tag.hue} size="small">
-                              {source.tag.label}
-                            </Tag>
+                            <NeedsReviewTag size="small">{source.tag.label}</NeedsReviewTag>
                           )}
                         </SourceTitleRow>
-                        <SM style={{ margin: 0, color: palette.grey[600] }}>
+                        <SM style={{ margin: 0, color: flora.subtleFg }}>
                           {source.subtitle}
                         </SM>
                       </SourceDetails>
-                      <Anchor>{source.action}</Anchor>
+                      <SourceLink href="#" onClick={(e) => e.preventDefault()}>
+                        {source.action}
+                      </SourceLink>
                     </SourceRow>
                   </div>
                 );
               })}
               <Divider />
-              <Anchor>+ 3 more in Knowledge admin</Anchor>
+              <SourceLink href="#" onClick={(e) => e.preventDefault()}>
+                + 3 more in Knowledge admin
+              </SourceLink>
             </KnowledgePanel>
 
             <ActionRow>
-              <Button isPrimary isPill>Add knowledge</Button>
-              <Button isBasic isPill>Mark as done</Button>
+              <PrimaryButton type="button">Add knowledge</PrimaryButton>
+              <BasicButton type="button">Mark as done</BasicButton>
             </ActionRow>
           </ExpandedLeft>
 

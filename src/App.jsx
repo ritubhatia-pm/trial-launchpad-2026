@@ -17,35 +17,14 @@ const floraTheme = {
     md: '8px',  // Increased from 4px
     lg: '16px', // Increased from 8px
   },
-  colors: {
-    ...DEFAULT_THEME.colors,
-    primaryHue: 'grey', // Use grey hue for black/dark buttons
-  },
-  components: {
-    // Make buttons more rounded with Flora styling
-    'buttons.button': (props) => {
-      if (props.isPrimary) {
-        return `
-          border-radius: 8px;
-          background-color: #2f3130;
-          color: #fff;
-          &:hover {
-            background-color: #1f2120;
-          }
-        `;
-      }
-      return `
-        border-radius: 8px;
-      `;
-    },
-  },
 };
 
 const PageContainer = styled.div`
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100vh;
   width: 100vw;
+  overflow: hidden;
   background-color: #f8f9f9;
   position: relative;
   isolation: isolate;
@@ -54,6 +33,7 @@ const PageContainer = styled.div`
 const MainContainer = styled.div`
   display: flex;
   flex: 1;
+  min-height: 0;
   width: 100%;
   z-index: 1;
 
@@ -79,6 +59,7 @@ const MainContent = styled.main`
   border-radius: 8px 0 0 0;
   flex: 1;
   align-self: stretch;
+  min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
 
