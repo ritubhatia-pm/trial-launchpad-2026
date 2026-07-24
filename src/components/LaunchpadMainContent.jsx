@@ -193,7 +193,7 @@ const ExpandedLeft = styled.div`
 const ExpandedRight = styled.div`
   width: 472px;
   flex-shrink: 0;
-  background: #f4f5fc;
+  background: #e0e4f7;
   border-left: 1px solid ${palette.grey[200]};
   display: flex;
   align-items: center;
@@ -216,7 +216,7 @@ const PreviewPlaceholder = styled.div`
   width: 100%;
   height: 254px;
   border-radius: 12px;
-  background: rgba(76, 103, 211, 0.5);
+  background: #a8b3d8;
 `;
 
 const KnowledgePanel = styled.div`
@@ -386,7 +386,7 @@ function CollapsedCard({ status, title, description, expanded, onToggle }) {
 
 function KnowledgeExpandedCard({ expanded, onToggle }) {
   return (
-    <CardShell $borderColor={palette.grey[200]} $background={palette.white}>
+    <CardShell $borderColor={palette.grey[200]} $background="#f7f8fc">
       <CardHeader type="button" onClick={onToggle} aria-expanded={expanded}>
         <CardHeaderContent>
           <ExpandedHeaderWrap>

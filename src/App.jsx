@@ -17,11 +17,27 @@ const floraTheme = {
     md: '8px',  // Increased from 4px
     lg: '16px', // Increased from 8px
   },
+  colors: {
+    ...DEFAULT_THEME.colors,
+    primaryHue: 'grey', // Use grey hue for black/dark buttons
+  },
   components: {
     // Make buttons more rounded with Flora styling
-    'buttons.button': `
-      border-radius: 8px;
-    `,
+    'buttons.button': (props) => {
+      if (props.isPrimary) {
+        return `
+          border-radius: 8px;
+          background-color: #2f3130;
+          color: #fff;
+          &:hover {
+            background-color: #1f2120;
+          }
+        `;
+      }
+      return `
+        border-radius: 8px;
+      `;
+    },
   },
 };
 
