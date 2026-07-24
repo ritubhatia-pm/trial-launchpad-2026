@@ -15,9 +15,23 @@ const palette = PALETTE;
 const ContentArea = styled.div`
   flex: 1;
   width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
   padding: 40px;
   overflow: auto;
   background: ${palette.white};
+
+  @media (max-width: 1024px) {
+    padding: 32px;
+  }
+
+  @media (max-width: 768px) {
+    padding: 24px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 16px;
+  }
 `;
 
 const PageHeaderRow = styled.div`
@@ -26,6 +40,11 @@ const PageHeaderRow = styled.div`
   justify-content: space-between;
   gap: 24px;
   margin-bottom: 32px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 20px;
+  }
 `;
 
 const HeaderLeft = styled.div`
@@ -33,7 +52,11 @@ const HeaderLeft = styled.div`
   flex-direction: column;
   gap: 8px;
   flex: 1;
-  min-width: 360px;
+  min-width: 0;
+
+  @media (min-width: 769px) {
+    min-width: 360px;
+  }
 `;
 
 const ProgressSection = styled.div`
@@ -42,6 +65,11 @@ const ProgressSection = styled.div`
   align-items: flex-end;
   gap: 8px;
   flex-shrink: 0;
+
+  @media (max-width: 768px) {
+    align-items: flex-start;
+    width: 100%;
+  }
 `;
 
 const ProgressTrack = styled.div`
@@ -50,6 +78,11 @@ const ProgressTrack = styled.div`
   background: rgba(100, 104, 100, 0.16);
   border-radius: 6px;
   overflow: hidden;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    max-width: 300px;
+  }
 `;
 
 const ProgressFill = styled.div`
@@ -82,6 +115,10 @@ const CardHeader = styled.button`
   background: transparent;
   cursor: pointer;
   text-align: left;
+
+  @media (max-width: 480px) {
+    padding: 16px 20px;
+  }
 `;
 
 const CardHeaderContent = styled.div`
@@ -126,6 +163,10 @@ const ExpandedCardBody = styled.div`
   display: flex;
   border-top: 1px solid ${palette.grey[200]};
   box-shadow: 0 16px 12px rgba(10, 13, 14, 0.16);
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+  }
 `;
 
 const ExpandedLeft = styled.div`
@@ -134,6 +175,14 @@ const ExpandedLeft = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
+
+  @media (max-width: 768px) {
+    padding: 24px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 16px;
+  }
 `;
 
 const ExpandedRight = styled.div`
@@ -145,6 +194,17 @@ const ExpandedRight = styled.div`
   align-items: center;
   justify-content: center;
   padding: 39px 74px;
+
+  @media (max-width: 1024px) {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid ${palette.grey[200]};
+    padding: 32px 24px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 24px 16px;
+  }
 `;
 
 const PreviewPlaceholder = styled.div`
@@ -201,6 +261,15 @@ const ActionRow = styled.div`
   display: flex;
   gap: 12px;
   align-items: center;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    align-items: stretch;
+
+    button {
+      width: 100%;
+    }
+  }
 `;
 
 const CollapseToggle = styled.div`

@@ -24,6 +24,10 @@ const MainContainer = styled.div`
   width: 100%;
   z-index: 1;
   overflow: hidden;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
 `;
 
 const NavAndSubnav = styled.div`
@@ -43,6 +47,12 @@ const MainContent = styled.main`
   border-radius: 8px 0 0 0;
   flex: 1;
   align-self: stretch;
+  overflow-x: hidden;
+
+  @media (max-width: 768px) {
+    margin-top: 0;
+    border-radius: 0;
+  }
 `;
 
 function App() {
@@ -60,7 +70,7 @@ function App() {
   const isAIAgents = currentProduct === 'ai-agents';
 
   return (
-    <ThemeProvider>
+    <ThemeProvider mode="flora">
       <PageContainer>
         <TopBar currentProduct={currentProduct} onProductChange={handleProductChange} />
 
