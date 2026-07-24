@@ -81,6 +81,7 @@ const MainContent = styled.main`
   flex: 1;
   align-self: stretch;
   overflow-x: hidden;
+  overflow-y: auto;
 
   @media (max-width: 768px) {
     margin-top: 0;

@@ -103,6 +103,7 @@ const CardShell = styled.div`
   border-radius: 16px;
   background: ${({ $background }) => $background};
   overflow: hidden;
+  box-shadow: 0 1px 3px rgba(10, 13, 14, 0.1);
   transition: box-shadow 0.2s ease;
 
   &:hover {
@@ -154,6 +155,7 @@ const DoneTag = styled(Tag)`
     color: ${palette.white};
     border: none;
     width: fit-content;
+    border-radius: 99px;
   }
 `;
 
@@ -163,6 +165,7 @@ const NextTag = styled(Tag)`
     color: ${palette.white};
     border: none;
     width: fit-content;
+    border-radius: 99px;
   }
 `;
 
@@ -372,7 +375,7 @@ function CollapsedCard({ status, title, description, expanded, onToggle }) {
 
 function KnowledgeExpandedCard({ expanded, onToggle }) {
   return (
-    <CardShell $borderColor={palette.grey[200]} $background="#f7f8fc">
+    <CardShell $borderColor={palette.grey[200]} $background={palette.white}>
       <CardHeader type="button" onClick={onToggle} aria-expanded={expanded}>
         <CardHeaderContent>
           <StatusTag status="next" />
@@ -428,8 +431,8 @@ function KnowledgeExpandedCard({ expanded, onToggle }) {
             </KnowledgePanel>
 
             <ActionRow>
-              <Button isPrimary>Add knowledge</Button>
-              <Button isBasic>Mark as done</Button>
+              <Button isPrimary isPill>Add knowledge</Button>
+              <Button isBasic isPill>Mark as done</Button>
             </ActionRow>
           </ExpandedLeft>
 
