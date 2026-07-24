@@ -27,8 +27,6 @@ jobs:
 
       - run: npm ci --legacy-peer-deps --ignore-scripts
       - run: npm run build
-        env:
-          VITE_BASE_PATH: /launchpad-for-trial/
 
       - uses: actions/upload-pages-artifact@v3
         with:
