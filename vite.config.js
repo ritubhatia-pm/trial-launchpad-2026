@@ -7,7 +7,13 @@ export default defineConfig({
   plugins: [
     react(),
     svgr({
-      include: '**/*.svg',
+      svgrOptions: {
+        exportType: 'default',
+        ref: true,
+        svgo: false,
+        titleProp: true,
+      },
+      include: '**/*.svg?react',
     }),
   ],
 })
