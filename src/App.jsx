@@ -56,7 +56,6 @@ const MainContainer = styled.div`
   flex: 1;
   width: 100%;
   z-index: 1;
-  overflow: hidden;
 
   @media (max-width: 768px) {
     flex-direction: column;

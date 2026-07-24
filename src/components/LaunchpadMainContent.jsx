@@ -13,12 +13,10 @@ import FileDocumentIcon from '@zendeskgarden/svg-icons/src/16/file-document-stro
 const palette = PALETTE;
 
 const ContentArea = styled.div`
-  flex: 1;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px;
-  overflow: auto;
   background: ${palette.white};
 
   @media (max-width: 1024px) {
@@ -198,7 +196,7 @@ const ExpandedLeft = styled.div`
 const ExpandedRight = styled.div`
   width: 472px;
   flex-shrink: 0;
-  background: #e0e4f7;
+  background: #d6ddf5;
   border-left: 1px solid ${palette.grey[200]};
   display: flex;
   align-items: center;
@@ -221,7 +219,7 @@ const PreviewPlaceholder = styled.div`
   width: 100%;
   height: 254px;
   border-radius: 12px;
-  background: #a8b3d8;
+  background: #8fa4db;
 `;
 
 const KnowledgePanel = styled.div`
@@ -375,7 +373,7 @@ function CollapsedCard({ status, title, description, expanded, onToggle }) {
 
 function KnowledgeExpandedCard({ expanded, onToggle }) {
   return (
-    <CardShell $borderColor={palette.grey[200]} $background={palette.white}>
+    <CardShell $borderColor={palette.grey[200]} $background="#f7f8fc">
       <CardHeader type="button" onClick={onToggle} aria-expanded={expanded}>
         <CardHeaderContent>
           <StatusTag status="next" />
