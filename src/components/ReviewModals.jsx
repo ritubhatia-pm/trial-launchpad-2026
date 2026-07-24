@@ -1,0 +1,833 @@
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import styled, { css, keyframes } from 'styled-components';
+import { PALETTE } from '@zendeskgarden/react-theming';
+import GlobeIcon from '@zendeskgarden/svg-icons/src/16/globe-stroke.svg?react';
+import FileDocumentIcon from '@zendeskgarden/svg-icons/src/16/file-document-stroke.svg?react';
+import XIcon from '@zendeskgarden/svg-icons/src/16/x-stroke.svg?react';
+import PlusIcon from '@zendeskgarden/svg-icons/src/16/plus-stroke.svg?react';
+import CheckCircleIcon from '@zendeskgarden/svg-icons/src/16/check-circle-fill.svg?react';
+import NewWindowIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg?react';
+
+const palette = PALETTE;
+
+const tokens = {
+  purpleBg: '#eee7f3', // 🌸 purple/200
+  cardBorder: '#d8dcde', // border/default
+  subtleBorder: '#eae9e8', // border/🌸 subtle
+  headerBg: '#f7f7f7', // 🌸 grey/100
+  azureBg: '#d9ecfc', // azure/200
+  greyIconBg: '#e9ebed', // grey/200
+  titleFg: '#2f3941', // grey/800
+  bodyFg: '#68737d', // fg/subtle
+  primaryFg: '#406cc4', // fg/🌸 primary
+  emphasisFg: '#2f3130', // button emphasis
+  buttonBorder: '#999b97', // button border default
+  dangerFg: '#c63f46', // fg/🌸 danger
+  successBg: '#4b7d04', // bg/🌸 success emphasis
+  accentEmphasis: '#8d59b1', // tag accent emphasis
+  successGreen: '#038153', // check circle green
+  statusFg: '#293239',
+};
+
+/* ---------------------------------- Shell ---------------------------------- */
+
+const overlayFadeIn = keyframes`
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+`;
+
+const overlayFadeOut = keyframes`
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+`;
+
+const dialogPopIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+`;
+
+const dialogPopOut = keyframes`
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+`;
+
+const Overlay = styled.div`
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(23, 26, 28, 0.55);
+  animation: ${({ $closing }) =>
+    $closing
+      ? css`
+          ${overlayFadeOut} 0.24s ease-in both
+        `
+      : css`
+          ${overlayFadeIn} 0.24s ease-out both
+        `};
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const Dialog = styled.div`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: ${({ $width }) => $width}px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 48px);
+  background: ${palette.white};
+  border-radius: 16px;
+  box-shadow: 0 20px 28px rgba(10, 13, 14, 0.16);
+  overflow: hidden;
+  transform-origin: center;
+  animation: ${({ $closing }) =>
+    $closing
+      ? css`
+          ${dialogPopOut} 0.24s cubic-bezier(0.55, 0, 0.85, 0.25) both
+        `
+      : css`
+          ${dialogPopIn} 0.24s cubic-bezier(0.16, 1, 0.3, 1) both
+        `};
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const CloseButton = styled.button`
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: ${palette.grey[600]};
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(100, 104, 100, 0.1);
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+`;
+
+const CLOSE_ANIMATION_MS = 240;
+
+function ModalShell({ width, onClose, children, labelledBy }) {
+  const [closing, setClosing] = useState(false);
+
+  const requestClose = () => {
+    setClosing((prev) => {
+      if (prev) return prev;
+      window.setTimeout(onClose, CLOSE_ANIMATION_MS);
+      return true;
+    });
+  };
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') requestClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return createPortal(
+    <Overlay $closing={closing} onMouseDown={requestClose}>
+      <Dialog
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={labelledBy}
+        $width={width}
+        $closing={closing}
+        onMouseDown={(e) => e.stopPropagation()}
+      >
+        {typeof children === 'function' ? children(requestClose) : children}
+      </Dialog>
+    </Overlay>,
+    document.body,
+  );
+}
+
+/* ------------------------------ Shared pieces ------------------------------ */
+
+const ModalTitle = styled.p`
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0.352px;
+  color: ${tokens.titleFg};
+`;
+
+const ModalSubtext = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  color: ${tokens.titleFg};
+`;
+
+const CardHeaderRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: ${tokens.headerBg};
+  border-bottom: 1px solid ${tokens.cardBorder};
+`;
+
+const IconBadge = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: ${({ $size }) => $size || 32}px;
+  height: ${({ $size }) => $size || 32}px;
+  border-radius: 8px;
+  background: ${({ $bg }) => $bg || tokens.azureBg};
+  color: ${palette.grey[800]};
+
+  svg {
+    width: ${({ $icon }) => $icon || 16}px;
+    height: ${({ $icon }) => $icon || 16}px;
+  }
+`;
+
+const CardHeaderTitle = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  color: ${tokens.titleFg};
+`;
+
+const PillButtonOutline = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 10px 16px;
+  border: 1px solid ${({ $borderColor }) => $borderColor || tokens.buttonBorder};
+  border-radius: 99px;
+  background: transparent;
+  color: ${({ $color }) => $color || tokens.emphasisFg};
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(100, 104, 100, 0.08);
+  }
+`;
+
+const FooterAnchor = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: ${tokens.primaryFg};
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+`;
+
+const ModalFooter = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  background: ${palette.white};
+  border-top: 1px solid ${tokens.subtleBorder};
+`;
+
+/* --------------------------- Review crawlers modal -------------------------- */
+
+const CrawlerPurpleArea = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  background: ${tokens.purpleBg};
+  overflow-y: auto;
+`;
+
+const ArticleCard = styled.div`
+  display: flex;
+  flex-direction: column;
+  background: ${palette.white};
+  border: 1px solid ${tokens.cardBorder};
+  border-radius: 16px;
+  min-height: ${({ $minHeight }) => ($minHeight ? `${$minHeight}px` : 'auto')};
+  overflow: hidden;
+`;
+
+const CrawlerBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 40px;
+
+  @media (max-width: 520px) {
+    padding: 20px;
+  }
+`;
+
+const SectionLabel = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  color: ${palette.grey[900]};
+`;
+
+const UrlRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
+const UrlInput = styled.div`
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid ${tokens.cardBorder};
+  border-radius: 4px;
+  background: ${palette.white};
+`;
+
+const UrlText = styled.span`
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  color: ${tokens.titleFg};
+`;
+
+const ValidCheck = styled(CheckCircleIcon)`
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: ${tokens.successGreen};
+`;
+
+const RemoveButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: ${palette.grey[600]};
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(100, 104, 100, 0.1);
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+`;
+
+const AddUrlButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: ${tokens.primaryFg};
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+`;
+
+const crawlerUrls = [
+  'heyricochet.com/policies/refund-policy',
+  'heyricochet.com/pages/shipping',
+  'heyricochet.com/pages/faq',
+];
+
+export function ReviewCrawlersModal({ onClose }) {
+  return (
+    <ModalShell width={544} onClose={onClose} labelledBy="review-crawlers-title">
+      {(close) => (
+        <>
+      <CloseButton type="button" aria-label="Close" onClick={close}>
+        <XIcon />
+      </CloseButton>
+
+      <CrawlerPurpleArea>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <ModalTitle id="review-crawlers-title">Review crawlers</ModalTitle>
+          <ModalSubtext>
+            We used AI and info from your website to set up web page crawlers.
+          </ModalSubtext>
+        </div>
+
+        <ArticleCard $minHeight={380}>
+          <CardHeaderRow>
+            <IconBadge $bg={tokens.azureBg}>
+              <GlobeIcon />
+            </IconBadge>
+            <CardHeaderTitle>AI agent crawler</CardHeaderTitle>
+          </CardHeaderRow>
+
+          <CrawlerBody>
+            <SectionLabel>Start URLs</SectionLabel>
+            {crawlerUrls.map((url, i) => (
+              <UrlRow key={i}>
+                <UrlInput>
+                  <UrlText>{url}</UrlText>
+                  <ValidCheck aria-label="Valid" />
+                </UrlInput>
+                <RemoveButton type="button" aria-label="Remove URL">
+                  <XIcon />
+                </RemoveButton>
+              </UrlRow>
+            ))}
+            <AddUrlButton type="button">
+              <PlusIcon />
+              Add URL
+            </AddUrlButton>
+          </CrawlerBody>
+        </ArticleCard>
+      </CrawlerPurpleArea>
+
+      <ModalFooter>
+        <FooterAnchor href="#" onClick={(e) => e.preventDefault()}>
+          Manage crawlers
+          <NewWindowIcon />
+        </FooterAnchor>
+        <PillButtonOutline type="button" onClick={close}>
+          Done
+        </PillButtonOutline>
+      </ModalFooter>
+        </>
+      )}
+    </ModalShell>
+  );
+}
+
+/* --------------------------- Review articles modal -------------------------- */
+
+const ArticlesTwoPane = styled.div`
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+  }
+`;
+
+const ArticlesLeft = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  flex-shrink: 0;
+  width: 450px;
+  padding: 40px;
+  overflow-y: auto;
+
+  @media (max-width: 900px) {
+    width: 100%;
+  }
+
+  @media (max-width: 520px) {
+    padding: 24px;
+  }
+`;
+
+const ArticlesRight = styled.div`
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  background: ${tokens.purpleBg};
+
+  @media (max-width: 520px) {
+    padding: 24px;
+  }
+`;
+
+const AccentTag = styled.span`
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  height: 20px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: ${tokens.accentEmphasis};
+  color: ${palette.white};
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+`;
+
+const TileList = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const Tile = styled.button`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 12px 12px 20px;
+  border: ${({ $selected }) =>
+    $selected ? `2px solid ${tokens.primaryFg}` : `1px solid ${tokens.subtleBorder}`};
+  border-radius: 8px;
+  background: ${palette.white};
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 1px 3px rgba(10, 13, 14, 0.1);
+  }
+`;
+
+const TileContent = styled.div`
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+`;
+
+const TileTitle = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  color: ${tokens.emphasisFg};
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+`;
+
+const StatusRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+`;
+
+const StatusDot = styled.span`
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  ${({ $published }) =>
+    $published
+      ? `background: #038153;`
+      : `background: transparent; border: 1.5px solid #949494;`}
+`;
+
+const StatusLabel = styled.span`
+  font-size: 12px;
+  line-height: 16px;
+  color: ${tokens.statusFg};
+`;
+
+const ArticleContentCard = styled.div`
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  flex-direction: column;
+  background: ${palette.white};
+  border: 1px solid ${tokens.cardBorder};
+  border-radius: 16px;
+  overflow: hidden;
+`;
+
+const ArticleScrollBody = styled.div`
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 40px;
+
+  @media (max-width: 520px) {
+    padding: 20px 24px;
+  }
+`;
+
+const ArticleParagraph = styled.p`
+  margin: 0 0 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  color: ${({ $dark }) => ($dark ? tokens.titleFg : tokens.bodyFg)};
+`;
+
+const ArticleSpacer = styled.div`
+  height: 20px;
+`;
+
+const CardFooter = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  background: ${tokens.headerBg};
+  border-top: 1px solid ${tokens.subtleBorder};
+`;
+
+const FooterRightGroup = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
+const SmallPill = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 8px 12px;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: -0.0004px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+`;
+
+const DangerPill = styled(SmallPill)`
+  border: 1px solid ${tokens.dangerFg};
+  background: transparent;
+  color: ${tokens.dangerFg};
+
+  &:hover {
+    background: rgba(198, 63, 70, 0.06);
+  }
+`;
+
+const LinkPill = styled(SmallPill)`
+  border: none;
+  background: transparent;
+  color: ${tokens.primaryFg};
+
+  &:hover {
+    background: rgba(64, 108, 196, 0.08);
+  }
+`;
+
+const SuccessPill = styled(SmallPill)`
+  border: none;
+  background: ${tokens.successBg};
+  color: ${palette.white};
+
+  &:hover {
+    opacity: 0.9;
+  }
+`;
+
+const articleList = [
+  { id: 'a1', title: 'When can I visit in person?', status: 'draft', selected: true },
+  { id: 'a2', title: '{Article title}', status: 'draft' },
+  { id: 'a3', title: '{Article title}', status: 'draft' },
+  { id: 'a4', title: '{Article title}', status: 'draft' },
+  { id: 'a5', title: '{Article title}', status: 'draft' },
+  { id: 'a6', title: '{Article title}', status: 'published' },
+];
+
+export function ReviewArticlesModal({ onClose }) {
+  return (
+    <ModalShell width={1024} onClose={onClose} labelledBy="review-articles-title">
+      {(close) => (
+        <>
+      <CloseButton type="button" aria-label="Close" onClick={close}>
+        <XIcon />
+      </CloseButton>
+
+      <ArticlesTwoPane>
+        <ArticlesLeft>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <ModalTitle id="review-articles-title">Review articles</ModalTitle>
+            <ModalSubtext>
+              We used AI and info from your website to get you started with articles.
+            </ModalSubtext>
+          </div>
+
+          <TileList>
+            {articleList.map((article) => (
+              <Tile key={article.id} type="button" $selected={article.selected}>
+                <IconBadge $bg={tokens.greyIconBg}>
+                  <FileDocumentIcon />
+                </IconBadge>
+                <TileContent>
+                  <TileTitle>{article.title}</TileTitle>
+                  <StatusRow>
+                    <StatusDot $published={article.status === 'published'} />
+                    <StatusLabel>
+                      {article.status === 'published' ? 'Published' : 'Draft'}
+                    </StatusLabel>
+                  </StatusRow>
+                </TileContent>
+              </Tile>
+            ))}
+          </TileList>
+        </ArticlesLeft>
+
+        <ArticlesRight>
+          <AccentTag>Article content</AccentTag>
+
+          <ArticleContentCard>
+            <CardHeaderRow>
+              <IconBadge $bg={tokens.azureBg} $size={40} $icon={16}>
+                <FileDocumentIcon />
+              </IconBadge>
+              <CardHeaderTitle>When can I visit in person?</CardHeaderTitle>
+            </CardHeaderRow>
+
+            <ArticleScrollBody>
+              <ArticleParagraph $dark>Office location and availability</ArticleParagraph>
+              <ArticleSpacer />
+              <ArticleParagraph>
+                Hey Ricochet is based in Buda, Texas and offers in-person support during set office
+                hours. You&rsquo;re welcome to stop by during the times below, or schedule a Friday
+                appointment for a dedicated visit.
+              </ArticleParagraph>
+              <ArticleSpacer />
+              <ArticleParagraph $dark>Office hours</ArticleParagraph>
+              <ArticleParagraph>&bull; Tuesdays: 10:30 am &ndash; 12:30 pm</ArticleParagraph>
+              <ArticleParagraph>&bull; Thursdays: 9:30 am &ndash; 12:30 pm</ArticleParagraph>
+              <ArticleParagraph>
+                &bull; Fridays: By appointment (please book in advance through the company&rsquo;s
+                contact options)
+              </ArticleParagraph>
+              <ArticleSpacer />
+              <ArticleParagraph $dark>Tips for visiting</ArticleParagraph>
+              <ArticleParagraph>
+                &bull; For Friday visits, schedule ahead using the available contact channels.
+              </ArticleParagraph>
+              <ArticleParagraph>
+                &bull; If you&rsquo;re making a special trip, consider reaching out through the
+                contact options first to confirm availability.
+              </ArticleParagraph>
+              <ArticleParagraph>
+                &bull; For business or bulk inquiries, you can also use the wholesale option to
+                connect with the team.
+              </ArticleParagraph>
+            </ArticleScrollBody>
+
+            <CardFooter>
+              <DangerPill type="button">Delete</DangerPill>
+              <FooterRightGroup>
+                <LinkPill type="button">Edit</LinkPill>
+                <SuccessPill type="button">Publish</SuccessPill>
+              </FooterRightGroup>
+            </CardFooter>
+          </ArticleContentCard>
+        </ArticlesRight>
+      </ArticlesTwoPane>
+
+      <ModalFooter>
+        <FooterAnchor href="#" onClick={(e) => e.preventDefault()}>
+          Manage in Knowledge admin
+          <NewWindowIcon />
+        </FooterAnchor>
+        <PillButtonOutline type="button" onClick={close}>
+          Close
+        </PillButtonOutline>
+      </ModalFooter>
+        </>
+      )}
+    </ModalShell>
+  );
+}
