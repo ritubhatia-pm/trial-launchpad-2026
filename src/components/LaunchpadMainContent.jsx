@@ -13,7 +13,7 @@ import HeadsetSparkleFillIcon from '@zendeskgarden/svg-icons/src/16/headset-spar
 import ZendeskIcon from '@zendeskgarden/svg-icons/src/16/zendesk-fill.svg?react';
 import EmailIcon from '@zendeskgarden/svg-icons/src/16/email-stroke.svg?react';
 import UserSoloIcon from '@zendeskgarden/svg-icons/src/16/user-solo-stroke.svg?react';
-import { ReviewCrawlersModal, ReviewArticlesModal } from './ReviewModals';
+import { ReviewCrawlersModal, ReviewArticlesModal, AskAgentModal } from './ReviewModals';
 
 const palette = PALETTE;
 
@@ -1124,8 +1124,8 @@ function TicketExpandedCard({ expanded, onToggle }) {
                     <ZendeskIcon />
                   </SourceIconBox>
                   <TicketRowText>
-                    <TicketRowPrimary>support@joecoffee.zendesk.com</TicketRowPrimary>
-                    <TicketRowSecondary>System email</TicketRowSecondary>
+                    <TicketRowPrimary>Zendesk System Email</TicketRowPrimary>
+                    <TicketRowSecondary>support@joecoffee.zendesk.com</TicketRowSecondary>
                   </TicketRowText>
                   <ShareLink type="button">Share</ShareLink>
                 </TicketRow>
@@ -1134,7 +1134,7 @@ function TicketExpandedCard({ expanded, onToggle }) {
 
             <TicketSection>
               <MD isBold style={{ margin: 0, color: palette.grey[900] }}>
-                Bring in real customers
+                Bring real customers across channels
               </MD>
               <TicketPanel>
                 <TicketRow>
@@ -1151,8 +1151,8 @@ function TicketExpandedCard({ expanded, onToggle }) {
                     <ZendeskIcon />
                   </SourceIconBox>
                   <TicketRowText>
-                    <TicketRowPrimary>Help center webform</TicketRowPrimary>
-                    <TicketRowSecondary>Help center</TicketRowSecondary>
+                    <TicketRowPrimary>Joe's Coffee Help Center</TicketRowPrimary>
+                    <TicketRowSecondary>joescoffee.zendesk.com/hc</TicketRowSecondary>
                   </TicketRowText>
                   <ShareLink type="button">Share</ShareLink>
                 </TicketRow>
@@ -1161,7 +1161,7 @@ function TicketExpandedCard({ expanded, onToggle }) {
           </TicketSections>
 
           <ActionRow style={{ gap: 24 }}>
-            <PrimaryButton type="button">See the ticket UI</PrimaryButton>
+            <PrimaryButton type="button">View all tickets</PrimaryButton>
             <DoneActionButton done={done} setDone={setDone} />
           </ActionRow>
         </ExpandedLeft>
@@ -1248,7 +1248,7 @@ function TeamExpandedCard({ expanded, onToggle }) {
 }
 
 const easyOnesContent = {
-  title: 'Let AI take the easy ones',
+  title: 'Start with AI answering questions',
   description: 'Ask your AI agent a few questions and see how it handles them.',
 };
 
@@ -1258,6 +1258,8 @@ const easyOnesAgents = [
 ];
 
 function EasyOnesCard({ expanded, onToggle }) {
+  const [askOpen, setAskOpen] = useState(false);
+
   if (!expanded) {
     return (
       <CollapsedCard
@@ -1271,6 +1273,7 @@ function EasyOnesCard({ expanded, onToggle }) {
   }
 
   return (
+    <>
     <CardShell $background={doneGradient} $borderColor={flora.cardBorder} $elevated>
       <CollapseButton type="button" onClick={onToggle} aria-expanded aria-label="Collapse">
         <ChevronUpIcon />
@@ -1312,7 +1315,9 @@ function EasyOnesCard({ expanded, onToggle }) {
           </TicketSections>
 
           <ActionRow>
-            <OutlineButton type="button">Ask AI agent a question</OutlineButton>
+            <OutlineButton type="button" onClick={() => setAskOpen(true)}>
+              Ask AI agent a question
+            </OutlineButton>
             <BasicButton type="button" onClick={onToggle}>
               Mark as not done
             </BasicButton>
@@ -1324,6 +1329,9 @@ function EasyOnesCard({ expanded, onToggle }) {
         </ExpandedRight>
       </ExpandedCardBody>
     </CardShell>
+
+      {askOpen && <AskAgentModal onClose={() => setAskOpen(false)} />}
+    </>
   );
 }
 

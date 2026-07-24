@@ -6,6 +6,10 @@ import { MainNav } from 'zendesk-globalnav-template/chrome';
 import { KnowledgeSubnav } from 'zendesk-globalnav-template/chrome';
 import { AIAgentsSubnav } from 'zendesk-globalnav-template/chrome';
 import { LaunchpadMainContent } from './components/LaunchpadMainContent';
+import { PrototypeNav } from './components/PrototypeNav';
+import { TrialWelcome } from './components/TrialWelcome';
+import { PostTrialPlaceholder } from './components/PrototypePlaceholders';
+import { WelcomeAgentModal } from './components/ReviewModals';
 import './App.css';
 
 // Flora theme configuration with increased border radius for modern, rounded appearance
@@ -73,11 +77,41 @@ function App() {
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
+  const [screen, setScreen] = useState('launchpad');
+  const [resetKey, setResetKey] = useState(0);
+  const [showWelcomeModal, setShowWelcomeModal] = useState(false);
 
   const handleProductChange = (productId) => {
     setCurrentProduct(productId);
     setActiveNavItem(0);
     setIsSubnavExpanded(false);
+  };
+
+  // Switch screens and always bump the reset key so re-selecting the current
+  // screen still remounts it back to its onload state (a fresh refresh).
+  const handleSelectScreen = (id) => {
+    setShowWelcomeModal(false);
+    setScreen(id);
+    setResetKey((k) => k + 1);
+  };
+
+  // Trial Welcome loader finished: reveal the real launchpad behind the scrim,
+  // then show the post-load agent modal over it.
+  const handleWelcomeComplete = () => {
+    setScreen('launchpad');
+    setShowWelcomeModal(true);
+  };
+
+  const renderScreen = () => {
+    switch (screen) {
+      case 'welcome':
+        return <TrialWelcome key={resetKey} onComplete={handleWelcomeComplete} />;
+      case 'post-trial':
+        return <PostTrialPlaceholder key={resetKey} />;
+      case 'launchpad':
+      default:
+        return <LaunchpadMainContent key={resetKey} />;
+    }
   };
 
   const isKnowledge = currentProduct === 'knowledge';
@@ -103,9 +137,15 @@ function App() {
           </NavAndSubnav>
 
           <MainContent>
-            <LaunchpadMainContent />
+            {renderScreen()}
           </MainContent>
         </MainContainer>
+
+        <PrototypeNav current={screen} onSelect={handleSelectScreen} />
+
+        {showWelcomeModal && (
+          <WelcomeAgentModal onClose={() => setShowWelcomeModal(false)} />
+        )}
       </PageContainer>
     </ThemeProvider>
   );
