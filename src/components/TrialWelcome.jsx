@@ -89,7 +89,9 @@ const Stage = styled.div`
   justify-content: center;
   box-sizing: border-box;
   padding: 40px;
-  background: rgba(23, 26, 28, 0.55);
+  background: rgba(23, 26, 28, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   overflow-y: auto;
   animation: ${scrimFadeIn} 0.24s ease-out both;
 
