@@ -561,9 +561,6 @@ export function TrialWelcome({ onComplete }) {
       <ModalCard role="dialog" aria-labelledby="trial-welcome-title">
         <LeftPane>
           <LeftBody>
-            <Logo aria-label="Zendesk">
-              <ZendeskIcon />
-            </Logo>
 
             <IntroBlock>
               <Heading id="trial-welcome-title">Let&rsquo;s get your Zendesk ready</Heading>

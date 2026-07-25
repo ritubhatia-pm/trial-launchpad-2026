@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef, useLayoutEffect, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import styled, { keyframes, css, createGlobalStyle } from 'styled-components';
 import { Anchor } from '@zendeskgarden/react-buttons';
 import { Tag } from '@zendeskgarden/react-tags';
@@ -13,7 +14,13 @@ import HeadsetSparkleFillIcon from '@zendeskgarden/svg-icons/src/16/headset-spar
 import ZendeskIcon from '@zendeskgarden/svg-icons/src/16/zendesk-fill.svg?react';
 import EmailIcon from '@zendeskgarden/svg-icons/src/16/email-stroke.svg?react';
 import UserSoloIcon from '@zendeskgarden/svg-icons/src/16/user-solo-stroke.svg?react';
-import { ReviewCrawlersModal, ReviewArticlesModal, AskAgentModal } from './ReviewModals';
+import NewWindowIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg?react';
+import {
+  ReviewCrawlersModal,
+  ReviewArticlesModal,
+  AskAgentModal,
+  AddKnowledgeModal,
+} from './ReviewModals';
 
 const palette = PALETTE;
 
@@ -44,6 +51,7 @@ const ContentArea = styled.div`
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px;
+  box-sizing: border-box;
   background: ${palette.white};
 
   @media (max-width: 1024px) {
@@ -112,9 +120,14 @@ const ProgressTrack = styled.div`
 
 const ProgressFill = styled.div`
   height: 100%;
-  width: 33.33%;
+  width: 0;
   background: #4b7d04;
   border-radius: 8px;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 `;
 
 const CardsStack = styled.div`
@@ -148,60 +161,114 @@ const cardSettleIn = keyframes`
   }
 `;
 
-// Staggered fade/slide-in for the AI-agent rows (Figma 766:18295). Runs on mount
-// and re-runs whenever its React key changes (post welcome-flow reveal).
-const agentRowIn = keyframes`
+// FLIP shared-element flight: after the welcome modal morphs into the "Done"
+// card, the SAME card visually travels + resizes from its centered overlay rect
+// into its final in-page first-slot rect, while the scrim fades — so it reads as
+// the overlay "becoming part of the page". See DropInFlight below.
+const FLIGHT_MS = 620;
+const FLIGHT_EASING = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+const flightScrimFade = keyframes`
   from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
     opacity: 1;
-    transform: translateY(0);
-  }
-`;
-
-const AgentRow = styled.div`
-  width: 100%;
-
-  ${({ $animate, $index }) =>
-    $animate &&
-    css`
-      animation: ${agentRowIn} 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
-      animation-delay: ${$index * 110}ms;
-
-      @media (prefers-reduced-motion: reduce) {
-        animation: none;
-      }
-    `}
-`;
-
-// Subtle left-to-right wipe that reveals the "done" gradient into place. Sits
-// behind the card content (negative z-index within the CardShell stacking
-// context) so it tints the whole card without covering text/panels. Lands
-// exactly on the final done background, so keeping it mounted = no settle jump.
-const doneGradientWipe = keyframes`
-  from {
-    clip-path: inset(0 100% 0 0);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    opacity: 0;
   }
 `;
 
-const DoneWipeLayer = styled.div`
+// Full-viewport layer that hosts the traveling card + fading scrim during the
+// flight. Pointer-events are off so the transient layer never eats clicks.
+const FlightRoot = styled.div`
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+`;
+
+const FlightScrim = styled.div`
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: ${doneGradient};
-  pointer-events: none;
-  animation: ${doneGradientWipe} 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    clip-path: inset(0 0 0 0);
-  }
+  background: rgba(23, 26, 28, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: ${flightScrimFade} ${FLIGHT_MS}ms ${FLIGHT_EASING} both;
 `;
+
+// The traveling card is positioned (fixed) at the TARGET rect; DropInFlight
+// applies an inverse transform to start it at the SOURCE rect, then transitions
+// transform → identity so it glides + resizes into the slot.
+const FlightCard = styled.div`
+  position: fixed;
+  will-change: transform;
+  transform-origin: top left;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 16px 12px rgba(10, 13, 14, 0.16);
+`;
+
+// DropInFlight — the moving clone. Mounts when App has measured both rects. It
+// renders its own TrialTopSection (visually identical to the modal's morphed
+// card and to the in-flow section it lands on), so the source/target handoffs
+// are seamless. Cleans up its listener/timer on unmount.
+export function DropInFlight({ source, target, onDone }) {
+  const cardRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const card = cardRef.current;
+    if (!card) return undefined;
+
+    const dx = source.left - target.left;
+    const dy = source.top - target.top;
+    const sx = source.width / target.width;
+    const sy = source.height / target.height;
+
+    // Invert: place the card at the source rect (over the just-removed modal).
+    card.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+    void card.offsetWidth; // commit the inverted start before transitioning
+    // Play: glide + resize into the target slot.
+    card.style.transition = `transform ${FLIGHT_MS}ms ${FLIGHT_EASING}`;
+    card.style.transform = 'translate(0px, 0px) scale(1, 1)';
+
+    let finished = false;
+    let fallbackId = 0;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      card.removeEventListener('transitionend', onEnd);
+      window.clearTimeout(fallbackId);
+      onDone();
+    };
+    const onEnd = (event) => {
+      if (event.target === card && event.propertyName === 'transform') finish();
+    };
+    card.addEventListener('transitionend', onEnd);
+    fallbackId = window.setTimeout(finish, FLIGHT_MS + 150);
+
+    return () => {
+      card.removeEventListener('transitionend', onEnd);
+      window.clearTimeout(fallbackId);
+    };
+  }, [source, target, onDone]);
+
+  return createPortal(
+    <FlightRoot aria-hidden="true">
+      <FlightScrim />
+      <FlightCard
+        ref={cardRef}
+        style={{
+          top: `${target.top}px`,
+          left: `${target.left}px`,
+          width: `${target.width}px`,
+          height: `${target.height}px`,
+        }}
+      >
+        <TrialTopSection />
+      </FlightCard>
+    </FlightRoot>,
+    document.body,
+  );
+}
 
 const CardShell = styled.div`
   position: relative;
@@ -214,14 +281,16 @@ const CardShell = styled.div`
     $elevated ? '0 16px 12px rgba(10, 13, 14, 0.16)' : '0 1px 3px rgba(10, 13, 14, 0.08)'};
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 
-  ${({ $elevated }) =>
+  ${({ $elevated, $noEntrance }) =>
     $elevated &&
+    !$noEntrance &&
     css`
       animation: ${cardExpandIn} 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
     `}
 
-  ${({ $enter }) =>
+  ${({ $enter, $noEntrance }) =>
     $enter &&
+    !$noEntrance &&
     css`
       animation: ${cardSettleIn} 0.32s cubic-bezier(0.34, 1.4, 0.64, 1) both;
     `}
@@ -319,6 +388,34 @@ const SourceLink = styled(Anchor)`
     font-size: 12px;
     font-weight: 600;
     line-height: 16px;
+    text-decoration: none;
+    flex-shrink: 0;
+
+    &:hover {
+      color: #2f4f8f;
+      text-decoration: underline;
+    }
+  }
+`;
+
+const SectionHeaderRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 8px 12px;
+`;
+
+const ManageLink = styled(Anchor)`
+  && {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: ${flora.linkFg};
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
     text-decoration: none;
     flex-shrink: 0;
 
@@ -458,8 +555,10 @@ const ExpandedRight = styled.div`
     padding: 32px 24px;
   }
 
-  @media (max-width: 480px) {
-    padding: 24px 16px;
+  /* On phones the right pane holds only a decorative preview placeholder; hide
+     it so cards stay compact and there's no tall empty color block. */
+  @media (max-width: 640px) {
+    display: none;
   }
 `;
 
@@ -818,7 +917,7 @@ const TeamPanel = styled.div`
   align-items: center;
   gap: 10px;
   width: 100%;
-  height: 70px;
+  min-height: 70px;
   padding: 25px 17px;
   box-sizing: border-box;
   border: 1px solid ${flora.panelBorder};
@@ -948,9 +1047,8 @@ const sourceModalMap = {
   'help-center': 'articles',
 };
 
-function KnowledgeExpandedCard({ expanded, onToggle }) {
+function KnowledgeExpandedCard({ expanded, onToggle, done, setDone }) {
   const [activeModal, setActiveModal] = useState(null);
-  const [done, setDone] = useState(false);
 
   const handleSourceAction = (source) => {
     const modal = sourceModalMap[source.id];
@@ -1032,7 +1130,9 @@ function KnowledgeExpandedCard({ expanded, onToggle }) {
           </KnowledgeSection>
 
           <ActionRow>
-            <PrimaryButton type="button">Add knowledge</PrimaryButton>
+            <PrimaryButton type="button" onClick={() => setActiveModal('add')}>
+              Add knowledge
+            </PrimaryButton>
             <DoneActionButton done={done} setDone={setDone} />
           </ActionRow>
         </ExpandedLeft>
@@ -1049,6 +1149,9 @@ function KnowledgeExpandedCard({ expanded, onToggle }) {
       {activeModal === 'articles' && (
         <ReviewArticlesModal onClose={() => setActiveModal(null)} />
       )}
+      {activeModal === 'add' && (
+        <AddKnowledgeModal onClose={() => setActiveModal(null)} />
+      )}
     </>
   );
 }
@@ -1058,8 +1161,7 @@ const copilotContent = {
   description: "Your team's got a copilot in their corner.",
 };
 
-function CopilotExpandedCard({ expanded, onToggle }) {
-  const [done, setDone] = useState(false);
+function CopilotExpandedCard({ expanded, onToggle, done, setDone }) {
 
   if (!expanded) {
     return (
@@ -1137,8 +1239,7 @@ const ticketContent = {
   description: 'Bring in a customer email and see how it works in Zendesk.',
 };
 
-function TicketExpandedCard({ expanded, onToggle }) {
-  const [done, setDone] = useState(false);
+function TicketExpandedCard({ expanded, onToggle, done, setDone }) {
 
   if (!expanded) {
     return (
@@ -1235,8 +1336,7 @@ const teamContent = {
   description: 'Invite your teammates to jump in and try it for themselves.',
 };
 
-function TeamExpandedCard({ expanded, onToggle }) {
-  const [done, setDone] = useState(false);
+function TeamExpandedCard({ expanded, onToggle, done, setDone }) {
 
   if (!expanded) {
     return (
@@ -1313,39 +1413,21 @@ const easyOnesAgents = [
   { id: 'email', title: 'via Email', channel: 'Channel: Email' },
 ];
 
-// Row entrance: 0.44s duration + 110ms stagger → 2nd row settles at ~550ms.
-// After a short, tasteful hold the section advances to its "done" state.
-const ROWS_SETTLE_MS = 550;
-const DONE_HOLD_MS = 350;
-// Done gradient wipe duration (matches DoneWipeLayer's clip-path animation).
-const DONE_WIPE_MS = 700;
-// After the wipe reads fully, collapse the done section and open "Keep answers
-// consistent". 900ms (done starts) + 700ms (wipe) + 150ms breathing room.
-const OPEN_KNOWLEDGE_MS = ROWS_SETTLE_MS + DONE_HOLD_MS + DONE_WIPE_MS + 150;
-
-function EasyOnesCard({ expanded, onToggle, rowAnimKey = 0 }) {
+// First section ("Let AI take the easy ones"). On a plain/direct load this
+// renders open with an "In progress" status and stays static — no animation,
+// no auto-advance. The welcome-flow completion drives the separate top-section
+// drop-in (TrialTopSection) instead of transforming this card.
+function EasyOnesCard({ expanded, onToggle }) {
   const [askOpen, setAskOpen] = useState(false);
-  const [done, setDone] = useState(false);
-
-  // Only the welcome-flow trigger (rowAnimKey > 0) runs the "rows in → hold →
-  // done wipe" sequence. Plain/direct loads (rowAnimKey === 0) stay static in
-  // the open "In progress" state and never auto-advance.
-  useEffect(() => {
-    if (rowAnimKey === 0) return undefined;
-    setDone(false);
-    const timer = window.setTimeout(() => setDone(true), ROWS_SETTLE_MS + DONE_HOLD_MS);
-    return () => window.clearTimeout(timer);
-  }, [rowAnimKey]);
 
   if (!expanded) {
     return (
       <CollapsedCard
-        status={done ? 'done' : 'next'}
+        status="next"
         title={easyOnesContent.title}
         description={easyOnesContent.description}
         expanded={false}
         onToggle={onToggle}
-        animateIn={done}
       />
     );
   }
@@ -1353,7 +1435,6 @@ function EasyOnesCard({ expanded, onToggle, rowAnimKey = 0 }) {
   return (
     <>
     <CardShell $background={palette.white} $borderColor={flora.cardBorder} $elevated>
-      {done && <DoneWipeLayer aria-hidden="true" />}
       <CollapseButton type="button" onClick={onToggle} aria-expanded aria-label="Collapse">
         <ChevronUpIcon />
       </CollapseButton>
@@ -1361,7 +1442,7 @@ function EasyOnesCard({ expanded, onToggle, rowAnimKey = 0 }) {
       <ExpandedCardBody>
         <ExpandedLeft>
           <ExpandedHeader>
-            <StatusTag status={done ? 'done' : 'next'} />
+            <StatusTag status="next" />
             <LG tag="h2" style={{ margin: 0, color: flora.emphasis }}>
               {easyOnesContent.title}
             </LG>
@@ -1375,11 +1456,7 @@ function EasyOnesCard({ expanded, onToggle, rowAnimKey = 0 }) {
               </MD>
               <TicketPanel>
                 {easyOnesAgents.map((agent, index) => (
-                  <AgentRow
-                    key={`${rowAnimKey}-${agent.id}`}
-                    $index={index}
-                    $animate={rowAnimKey > 0}
-                  >
+                  <div key={agent.id} style={{ width: '100%' }}>
                     {index > 0 && <Divider style={{ margin: '0 0 12px' }} />}
                     <TicketRow>
                       <SourceIconBox>
@@ -1391,7 +1468,7 @@ function EasyOnesCard({ expanded, onToggle, rowAnimKey = 0 }) {
                       </TicketRowText>
                       <ShareLink type="button">Share</ShareLink>
                     </TicketRow>
-                  </AgentRow>
+                  </div>
                 ))}
               </TicketPanel>
             </TicketSection>
@@ -1401,13 +1478,10 @@ function EasyOnesCard({ expanded, onToggle, rowAnimKey = 0 }) {
             <OutlineButton type="button" onClick={() => setAskOpen(true)}>
               Ask AI agent a question
             </OutlineButton>
-            <BasicButton type="button" onClick={onToggle}>
-              Mark as not done
-            </BasicButton>
           </ActionRow>
         </ExpandedLeft>
 
-        <ExpandedRight {...(done ? { $background: 'transparent', $plain: true } : {})}>
+        <ExpandedRight>
           <PreviewPlaceholder $height={254} aria-label="AI agents preview placeholder" />
         </ExpandedRight>
       </ExpandedCardBody>
@@ -1418,34 +1492,170 @@ function EasyOnesCard({ expanded, onToggle, rowAnimKey = 0 }) {
   );
 }
 
-export function LaunchpadMainContent({ animateAgentRowsKey = 0 }) {
+// Data for the welcome-flow top section (Figma 801:27494) "Your AI agents" panel.
+const trialTopAgents = [
+  { id: 'email', primary: 'AI agent', channel: 'Channel: Email' },
+  { id: 'messaging', primary: 'AI agent', channel: 'Channel: Messaging' },
+];
+
+// TrialTopSection — the celebratory "done" card (Figma 801:27494) that drops in
+// as the launchpad's TOP section after the user completes the welcome flow. It
+// mirrors an expanded launchpad section card (done gradient, status "Done",
+// "Your AI agents" panel, action buttons, preview pane) and is fully
+// self-contained: it manages its own collapse state and "Ask agent" modal.
+export function TrialTopSection({ expanded: expandedProp, onToggle: onToggleProp }) {
+  // Controlled when the launchpad passes expanded/onToggle (so the post-drop-in
+  // timer can collapse it and open Knowledge); uncontrolled + expanded when used
+  // by the FLIP flight clone and the modal morph (which always show it open).
+  const isControlled = expandedProp !== undefined;
+  const [internalExpanded, setInternalExpanded] = useState(true);
+  const expanded = isControlled ? expandedProp : internalExpanded;
+  const [askOpen, setAskOpen] = useState(false);
+  const toggle = isControlled
+    ? onToggleProp
+    : () => setInternalExpanded((value) => !value);
+
+  if (!expanded) {
+    return (
+      <CollapsedCard
+        status="done"
+        title="Look at that, you have an AI agent!"
+        description="Ask your AI agent a few questions and see how it handles them."
+        expanded={false}
+        onToggle={toggle}
+        animateIn
+      />
+    );
+  }
+
+  return (
+    <>
+      <CardShell $background={doneGradient} $borderColor={flora.cardBorder} $elevated $noEntrance>
+        <CollapseButton type="button" onClick={toggle} aria-expanded aria-label="Collapse">
+          <ChevronUpIcon />
+        </CollapseButton>
+
+        <ExpandedCardBody>
+          <ExpandedLeft>
+            <ExpandedHeader>
+              <StatusTag status="done" />
+              <LG tag="h2" style={{ margin: 0, color: flora.emphasis }}>
+                Look at that, you have an AI agent!
+              </LG>
+              <SM style={{ margin: 0, color: flora.descFg }}>
+                Ask your AI agent a few questions and see how it handles them.
+              </SM>
+            </ExpandedHeader>
+
+            <TicketSections>
+              <TicketSection>
+                <SectionHeaderRow>
+                  <MD isBold style={{ margin: 0, color: '#000' }}>
+                    Your AI agents
+                  </MD>
+                  <ManageLink href="#" onClick={(event) => event.preventDefault()}>
+                    Manage AI agents
+                    <NewWindowIcon style={{ width: 14, height: 14 }} />
+                  </ManageLink>
+                </SectionHeaderRow>
+                <TicketPanel>
+                  {trialTopAgents.map((agent, index) => (
+                    <div key={agent.id} style={{ width: '100%' }}>
+                      {index > 0 && <Divider style={{ margin: '0 0 12px' }} />}
+                      <TicketRow>
+                        <SourceIconBox>
+                          <GlobeIcon />
+                        </SourceIconBox>
+                        <TicketRowText>
+                          <TicketRowPrimary>{agent.primary}</TicketRowPrimary>
+                          <TicketRowSecondary>{agent.channel}</TicketRowSecondary>
+                        </TicketRowText>
+                        <ShareLink type="button">Edit</ShareLink>
+                      </TicketRow>
+                    </div>
+                  ))}
+                </TicketPanel>
+              </TicketSection>
+            </TicketSections>
+
+            <ActionRow>
+              <OutlineButton type="button" onClick={() => setAskOpen(true)}>
+                Ask AI agent a question
+              </OutlineButton>
+            </ActionRow>
+          </ExpandedLeft>
+
+          <ExpandedRight $plain $background="transparent">
+            <PreviewPlaceholder $height={254} aria-label="AI agents preview placeholder" />
+          </ExpandedRight>
+        </ExpandedCardBody>
+      </CardShell>
+
+      {askOpen && <AskAgentModal onClose={() => setAskOpen(false)} />}
+    </>
+  );
+}
+
+// Total launchpad sections the progress tracker counts against (one section —
+// "Watch your AI agent" — is currently commented out, but the denominator
+// stays 6 per the intended launchpad).
+const TOTAL_SECTIONS = 6;
+// Section ids (besides the first section) that own a done state and count toward
+// progress. The first section's done is driven by the welcome-flow drop-in.
+const DONE_SECTION_IDS = ['knowledge', 'copilot', 'try-ticket', 'bring-team'];
+// Hold after the top section lands before it collapses and Knowledge opens.
+const POST_DROPIN_HOLD_MS = 2000;
+
+export function LaunchpadMainContent({
+  dropInKey = 0,
+  topSectionReady = true,
+  firstSlotRef,
+  welcomeActive = false,
+}) {
   // First section ("Let AI take the easy ones") is open on load.
   const [expandedId, setExpandedId] = useState('done');
-  // Bumped to re-run the two agent-row entrance animation. Incrementing this
-  // remounts the rows (via their React key) so the CSS animation replays even
-  // though the card is already open.
-  const [rowAnimKey, setRowAnimKey] = useState(0);
 
-  // Capture animateAgentRowsKey as it was AT MOUNT. The sequence must stay
-  // dormant on any mount (including remounts that happen behind the still-open
-  // welcome modal, or plain nav loads that reuse a stale, already-incremented
-  // key). We only react to a genuine INCREMENT beyond the mount value, which
-  // only App's handleWelcomeDismiss produces — i.e. after the modal is actually
-  // dismissed. This makes the effect a no-op on first render / remount / direct
-  // load, and immune to StrictMode's double-invoke.
-  const mountAnimateKeyRef = useRef(animateAgentRowsKey);
+  // Per-section done state, centralized here so the header progress tracker can
+  // count how many sections are done and update live. Keyed by section id.
+  const [doneMap, setDoneMap] = useState({});
+  const setSectionDone = useCallback((id, value) => {
+    setDoneMap((prev) => {
+      const next = typeof value === 'function' ? value(prev[id]) : value;
+      if (Boolean(prev[id]) === Boolean(next)) return prev;
+      return { ...prev, [id]: next };
+    });
+  }, []);
 
+  // Capture dropInKey as it was AT MOUNT and derive the swap DURING render (no
+  // effect), so the in-flow TrialTopSection is present in the SAME commit App
+  // bumps dropInKey — App can then measure its rect for the FLIP flight. We only
+  // treat a genuine INCREMENT beyond the mount value as a completion, so this is
+  // false on first render / remount / plain load (which may reuse a stale,
+  // already-incremented key) and immune to StrictMode's double-invoke — plain
+  // loads never show the top section or trigger the flight.
+  const mountDropKeyRef = useRef(dropInKey);
+  const showTopSection = dropInKey > mountDropKeyRef.current;
+
+  // Progress: the first section counts as done once the drop-in has landed; the
+  // rest come from doneMap. Denominator is fixed at TOTAL_SECTIONS.
+  const doneCount =
+    (showTopSection ? 1 : 0) +
+    DONE_SECTION_IDS.reduce((sum, id) => sum + (doneMap[id] ? 1 : 0), 0);
+  const progressPct = Math.min(100, (doneCount / TOTAL_SECTIONS) * 100);
+
+  // After the top section morphs in and lands (showTopSection && topSectionReady,
+  // true for both the FLIP path once the flight completes and the reduced-motion
+  // in-place path), hold 2s, then collapse the top section to its "Done" tile and
+  // auto-open "Keep answers consistent". Deps only flip true once per genuine
+  // drop-in, so this never fires on plain loads and runs a single time; the
+  // timeout is cleared on unmount / re-trigger.
   useEffect(() => {
-    if (animateAgentRowsKey <= mountAnimateKeyRef.current) return undefined;
-    setExpandedId('done');
-    setRowAnimKey((k) => k + 1);
-    // After the first section finishes its done wipe, collapse it into its done
-    // tile and open "Keep answers consistent" (KnowledgeExpandedCard).
-    const openKnowledgeTimer = window.setTimeout(() => {
+    if (!showTopSection || !topSectionReady) return undefined;
+    const timer = window.setTimeout(() => {
       setExpandedId('knowledge');
-    }, OPEN_KNOWLEDGE_MS);
-    return () => window.clearTimeout(openKnowledgeTimer);
-  }, [animateAgentRowsKey]);
+    }, POST_DROPIN_HOLD_MS);
+    return () => window.clearTimeout(timer);
+  }, [showTopSection, topSectionReady]);
 
   const toggle = (id) => {
     setExpandedId((current) => (current === id ? null : id));
@@ -1465,24 +1675,46 @@ export function LaunchpadMainContent({ animateAgentRowsKey = 0 }) {
 
         <ProgressSection>
           <MD isBold style={{ margin: 0, color: palette.grey[800] }}>
-            2 of 6 completed
+            {doneCount} of {TOTAL_SECTIONS} completed
           </MD>
           <ProgressTrack>
-            <ProgressFill />
+            <ProgressFill style={{ width: `${progressPct}%` }} />
           </ProgressTrack>
         </ProgressSection>
       </PageHeaderRow>
 
       <CardsStack>
-        <EasyOnesCard
-          expanded={expandedId === 'done'}
-          onToggle={() => toggle('done')}
-          rowAnimKey={rowAnimKey}
-        />
+        {/* First-section slot: after the welcome flow completes, the "Done" top
+            section (TrialTopSection, Figma 801:27494) REPLACES EasyOnesCard in
+            place. During the FLIP flight it's rendered but hidden (opacity 0) so
+            it reserves the exact final layout for App to measure, then revealed
+            (topSectionReady) at the landing frame — no duplicate, no separate
+            entrance. On a plain load it's the static open "In progress"
+            EasyOnesCard. */}
+        {showTopSection ? (
+          <div ref={firstSlotRef} style={{ opacity: topSectionReady ? 1 : 0 }}>
+            <TrialTopSection
+              expanded={expandedId === 'done'}
+              onToggle={() => toggle('done')}
+            />
+          </div>
+        ) : welcomeActive ? (
+          // Welcome flow is up over the launchpad (pre-completion): keep the
+          // first slot empty until the morph lands the "Done" section into it.
+          // The old "In progress" EasyOnesCard must not show behind the scrim.
+          null
+        ) : (
+          <EasyOnesCard
+            expanded={expandedId === 'done'}
+            onToggle={() => toggle('done')}
+          />
+        )}
 
         <KnowledgeExpandedCard
           expanded={expandedId === 'knowledge'}
           onToggle={() => toggle('knowledge')}
+          done={!!doneMap.knowledge}
+          setDone={(value) => setSectionDone('knowledge', value)}
         />
 
         {/* <CollapsedCard
@@ -1496,16 +1728,22 @@ export function LaunchpadMainContent({ animateAgentRowsKey = 0 }) {
         <CopilotExpandedCard
           expanded={expandedId === 'copilot'}
           onToggle={() => toggle('copilot')}
+          done={!!doneMap.copilot}
+          setDone={(value) => setSectionDone('copilot', value)}
         />
 
         <TicketExpandedCard
           expanded={expandedId === 'try-ticket'}
           onToggle={() => toggle('try-ticket')}
+          done={!!doneMap['try-ticket']}
+          setDone={(value) => setSectionDone('try-ticket', value)}
         />
 
         <TeamExpandedCard
           expanded={expandedId === 'bring-team'}
           onToggle={() => toggle('bring-team')}
+          done={!!doneMap['bring-team']}
+          setDone={(value) => setSectionDone('bring-team', value)}
         />
       </CardsStack>
     </ContentArea>

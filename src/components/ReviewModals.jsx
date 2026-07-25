@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styled, { css, keyframes } from 'styled-components';
 import { PALETTE } from '@zendeskgarden/react-theming';
@@ -16,6 +16,19 @@ import NewWindowIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg
 import professionalBot from '../assets/persona-professional.png';
 import enthusiasticBot from '../assets/persona-enthusiastic.png';
 import friendlyBot from '../assets/persona-friendly.png';
+/* Brand/source icons for the "Add knowledge" modal (Figma 621:42347), exported
+   as flattened PNGs (3x) so the multi-color logos render faithfully and don't
+   rely on expiring Figma URLs. */
+import webCrawlerIcon from '../assets/knowledge-web-crawler.png';
+import googleDriveIcon from '../assets/knowledge-google-drive.png';
+import confluenceIcon from '../assets/knowledge-confluence.png';
+import sharepointIcon from '../assets/knowledge-sharepoint.png';
+import boxIcon from '../assets/knowledge-box.png';
+/* The welcome-flow "done" card (Figma 801:27494). On completion the modal morphs
+   its content into this exact component, then it "drops" into the launchpad as
+   the top section — so both places render the identical card. Imported at
+   render-time only; the module cycle with LaunchpadMainContent is safe. */
+import { TrialTopSection } from './LaunchpadMainContent';
 
 const palette = PALETTE;
 
@@ -107,6 +120,10 @@ const Overlay = styled.div`
           ${overlayFadeIn} 0.24s ease-out both
         `};
 
+  @media (max-width: 480px) {
+    padding: 16px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
@@ -132,11 +149,24 @@ const Dialog = styled.div`
   animation: ${({ $closing }) =>
     $closing
       ? css`
-          ${dialogPopOut} 0.24s cubic-bezier(0.55, 0, 0.85, 0.25) both
+          ${dialogPopOut} 0.24s cubic-bezier(0.4, 0, 1, 1) both
         `
       : css`
           ${dialogPopIn} 0.24s cubic-bezier(0.16, 1, 0.3, 1) both
         `};
+
+  /* On small screens tall modals (stacked customize panel, card grid, chat)
+     can exceed the viewport — let the whole dialog scroll vertically rather
+     than clip. Inner scroll areas still work; this is the safety net. Matches
+     the 1024px point where WelcomeBody stacks its two columns. */
+  @media (max-width: 1024px) {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (max-width: 480px) {
+    max-width: calc(100vw - 32px);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -325,6 +355,7 @@ const ModalFooter = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   padding: 20px;
   background: ${palette.white};
@@ -874,6 +905,10 @@ const AskHeader = styled.div`
   padding: 20px 32px;
   background: ${tokens.blueBg};
   border-bottom: 1px solid ${tokens.cardBorder};
+
+  @media (max-width: 520px) {
+    padding: 20px;
+  }
 `;
 
 const ChatArea = styled.div`
@@ -885,6 +920,11 @@ const ChatArea = styled.div`
   background: ${tokens.blueBg};
   min-height: 380px;
   overflow-y: auto;
+
+  @media (max-width: 520px) {
+    padding: 20px;
+    min-height: 280px;
+  }
 `;
 
 /* Bubble lands first — starts right after the dialog settles. */
@@ -920,7 +960,7 @@ const AgentMessageRow = styled.div`
   align-items: flex-end;
   gap: 8px;
   align-self: flex-start;
-  max-width: 320px;
+  max-width: min(320px, 100%);
   animation: ${bubbleIn} 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: ${BUBBLE_DELAY_MS}ms;
 
@@ -995,6 +1035,7 @@ const SuggestionPill = styled.button`
   align-items: center;
   justify-content: center;
   height: 32px;
+  max-width: 100%;
   padding: 6px 16px;
   border: 1px solid ${tokens.questionBorder};
   border-radius: 99px;
@@ -1013,6 +1054,13 @@ const SuggestionPill = styled.button`
 
   &:hover {
     background: rgba(47, 49, 48, 0.05);
+  }
+
+  @media (max-width: 520px) {
+    height: auto;
+    min-height: 32px;
+    white-space: normal;
+    text-align: right;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1122,6 +1170,286 @@ export function AskAgentModal({ onClose }) {
   );
 }
 
+/* ----------------------------- Add knowledge modal ----------------------------- */
+/* Source picker shown from the "Add knowledge" button in KnowledgeExpandedCard
+   (Figma node 621:42347). A plain modal: opens/closes normally with no reveal
+   side effects. */
+
+const knowledgeCardText = {
+  primary: '#191919', // Text_Primary_onLight_gray900
+  desc: '#797979', // Text_Tertiary_onLight_gray_400
+};
+
+const AddKnowledgeBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px;
+  overflow-y: auto;
+
+  @media (max-width: 520px) {
+    gap: 24px;
+    padding: 24px;
+  }
+`;
+
+const AddKnowledgeHeader = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 32px;
+`;
+
+const AddKnowledgeTitle = styled.p`
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0.352px;
+  color: ${tokens.titleFg};
+`;
+
+const KnowledgeCardGrid = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 24px;
+  width: 100%;
+`;
+
+const KnowledgeCard = styled.button`
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 220px;
+  min-width: 220px;
+  max-width: 264px;
+  padding: 20px;
+  border: 1px solid ${tokens.cardBorder};
+  border-radius: 8px;
+  background: ${palette.white};
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: #b7bcc0;
+    box-shadow: 0 2px 6px rgba(10, 13, 14, 0.1);
+    background: #fcfcfc;
+  }
+
+  /* The 220px min-width would overflow a phone-width dialog; let cards go
+     full-width single-column below the two-up tablet range. */
+  @media (max-width: 520px) {
+    flex-basis: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+`;
+
+const KnowledgeCardIcon = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 40px;
+
+  img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  svg {
+    width: 34px;
+    height: 34px;
+    color: ${tokens.titleFg};
+  }
+`;
+
+const KnowledgeCardTextBlock = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+`;
+
+const KnowledgeCardTitle = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: ${knowledgeCardText.primary};
+`;
+
+const KnowledgeCardDesc = styled.p`
+  margin: 0;
+  height: 32px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.0004px;
+  color: ${knowledgeCardText.desc};
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+`;
+
+const AddKnowledgeFooter = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 10px 40px;
+  min-height: 61px;
+  box-sizing: border-box;
+  background: ${palette.white};
+  border-top: 1px solid #e8eaec;
+
+  @media (max-width: 520px) {
+    padding: 10px 20px;
+  }
+`;
+
+const AddKnowledgeFooterRight = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 20px;
+`;
+
+const KnowledgePillBase = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+`;
+
+const KnowledgeBasicPill = styled(KnowledgePillBase)`
+  border: none;
+  background: transparent;
+  color: ${tokens.emphasisFg};
+
+  &:hover {
+    background: rgba(100, 104, 100, 0.08);
+  }
+`;
+
+const KnowledgePrimaryPill = styled(KnowledgePillBase)`
+  border: none;
+  background: ${tokens.emphasisFg};
+  color: ${palette.white};
+
+  &:hover {
+    opacity: 0.9;
+  }
+`;
+
+const knowledgeSourceCards = [
+  {
+    id: 'help-center',
+    title: 'Help center article',
+    desc: 'Search forms, contacts, files, folders, images, videos, audios',
+    icon: 'file',
+  },
+  {
+    id: 'web-crawler',
+    title: 'Web crawler',
+    desc: 'Search content from websites.',
+    img: webCrawlerIcon,
+  },
+  {
+    id: 'google-drive',
+    title: 'Google Drive',
+    desc: 'Search forms, contacts, files, folders, images, videos, audios',
+    img: googleDriveIcon,
+  },
+  {
+    id: 'confluence',
+    title: 'Confluence',
+    desc: 'Search pages, spaces, blogs',
+    img: confluenceIcon,
+  },
+  {
+    id: 'sharepoint',
+    title: 'Sharepoint',
+    desc: 'Search sites, pages, files, libraries',
+    img: sharepointIcon,
+  },
+  {
+    id: 'box',
+    title: 'Box',
+    desc: 'Search notes, files, folders, images, videos, audios',
+    img: boxIcon,
+  },
+];
+
+export function AddKnowledgeModal({ onClose }) {
+  return (
+    <ModalShell width={934} onClose={onClose} labelledBy="add-knowledge-title">
+      {(close) => (
+        <>
+          <CloseButton type="button" aria-label="Close" onClick={close}>
+            <XIcon />
+          </CloseButton>
+
+          <AddKnowledgeBody>
+            <AddKnowledgeHeader>
+              <AddKnowledgeTitle id="add-knowledge-title">Add knowledge</AddKnowledgeTitle>
+              <ModalSubtext>
+                The more knowledge, the smarter your AI agent and team.
+              </ModalSubtext>
+            </AddKnowledgeHeader>
+
+            <KnowledgeCardGrid>
+              {knowledgeSourceCards.map((card) => (
+                <KnowledgeCard key={card.id} type="button">
+                  <KnowledgeCardIcon>
+                    {card.icon === 'file' ? (
+                      <FileDocumentIcon aria-hidden="true" />
+                    ) : (
+                      <img src={card.img} alt="" />
+                    )}
+                  </KnowledgeCardIcon>
+                  <KnowledgeCardTextBlock>
+                    <KnowledgeCardTitle>{card.title}</KnowledgeCardTitle>
+                    <KnowledgeCardDesc>{card.desc}</KnowledgeCardDesc>
+                  </KnowledgeCardTextBlock>
+                </KnowledgeCard>
+              ))}
+            </KnowledgeCardGrid>
+          </AddKnowledgeBody>
+
+          <AddKnowledgeFooter>
+            <KnowledgeBasicPill type="button" onClick={close}>
+              Cancel
+            </KnowledgeBasicPill>
+            <AddKnowledgeFooterRight>
+              <FooterAnchor href="#" onClick={(e) => e.preventDefault()}>
+                See all knowledge options
+                <NewWindowIcon />
+              </FooterAnchor>
+              <KnowledgePrimaryPill type="button" onClick={close}>
+                Next
+              </KnowledgePrimaryPill>
+            </AddKnowledgeFooterRight>
+          </AddKnowledgeFooter>
+        </>
+      )}
+    </ModalShell>
+  );
+}
+
 /* ------------------------- Welcome agent (post-load) ------------------------ */
 /* Shown after the Trial Welcome loader finishes (Figma node 784:18467). Same
    chat surface as AskAgentModal, with a setup-focused header and footer.
@@ -1132,6 +1460,33 @@ const WELCOME_WIDTH = 544; // collapsed chat-only width
 const CUSTOMIZE_PANEL_WIDTH = 473; // Figma left-container width (787:13515)
 const WELCOME_EXPANDED_WIDTH = WELCOME_WIDTH + CUSTOMIZE_PANEL_WIDTH; // 1017
 const EXPAND_EASING = 'cubic-bezier(0.16, 1, 0.3, 1)';
+// On completion the dialog widens to a launchpad-card size and shows the "done"
+// card (801:27494); after this hold it "drops" into the launchpad as the top
+// section (ModalShell's exit fade hands off to the section's drop-in).
+const WELCOME_DONE_WIDTH = 1000;
+const WELCOME_MORPH_MS = 620;
+
+/* Crossfades the completed "done" card in as the modal morphs (paired with the
+   dialog's width transition). No motion under reduced-motion preference. */
+const morphFadeIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+const MorphFade = styled.div`
+  width: 100%;
+  animation: ${morphFadeIn} 0.32s ${EXPAND_EASING} both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
 
 /* Horizontal row that holds the left customize panel + the chat column. The
    chat column is a stable subtree so its bubble/question animations only run
@@ -1140,6 +1495,12 @@ const WelcomeBody = styled.div`
   display: flex;
   flex: 1 1 auto;
   min-height: 0;
+
+  /* The customize panel (473) + chat (544) can't fit a capped dialog below
+     ~1065px, so stack the panel above the chat as a single column. */
+  @media (max-width: 1024px) {
+    flex-direction: column;
+  }
 `;
 
 /* Left personality panel. Its width animates 0 -> 433 in lockstep with the
@@ -1155,6 +1516,17 @@ const CustomizePanel = styled.div`
   border-right: 1px solid ${tokens.subtleBorder};
   transition: width 0.44s ${EXPAND_EASING}, opacity 0.32s ${EXPAND_EASING},
     transform 0.44s ${EXPAND_EASING};
+
+  /* Stacked layout: the panel spans full width above the chat and simply
+     shows/hides (the width animation is a desktop side-by-side affordance). */
+  @media (max-width: 1024px) {
+    width: 100%;
+    transform: none;
+    border-right: none;
+    border-bottom: ${({ $open }) =>
+      $open ? `1px solid ${tokens.subtleBorder}` : 'none'};
+    display: ${({ $open }) => ($open ? 'block' : 'none')};
+  }
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
@@ -1173,6 +1545,16 @@ const CustomizePanelInner = styled.div`
   height: 100%;
   padding: 24px 40px;
   overflow-y: auto;
+
+  @media (max-width: 1024px) {
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
+  }
+
+  @media (max-width: 480px) {
+    padding: 20px 24px;
+  }
 `;
 
 const CustomizeHeader = styled.div`
@@ -1240,7 +1622,7 @@ const PersonaCard = styled.div`
   display: flex;
   align-items: center;
   gap: 20px;
-  height: 64px;
+  min-height: 64px;
   padding: 16px 20px;
   border: 1px solid ${tokens.subtleBorder};
   border-radius: 12px;
@@ -1369,17 +1751,54 @@ const personas = [
   { id: 'custom', title: 'Custom', img: friendlyBot },
 ];
 
-export function WelcomeAgentModal({ onClose, onComplete }) {
+export function WelcomeAgentModal({ onClose, onComplete, cardRef }) {
   const [customizeOpen, setCustomizeOpen] = useState(false);
+  // Once true, the modal content morphs into the "done" card (801:27494). After
+  // a short hold we hand off to App's FLIP flight (onComplete): the same card
+  // travels from this overlay into the launchpad's first slot. We do NOT run
+  // ModalShell's close here — App unmounts the modal at the flight's start frame
+  // so the moving clone takes over seamlessly.
+  const [completed, setCompleted] = useState(false);
+  const completeTimerRef = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(completeTimerRef.current), []);
+
+  const dialogWidth = completed
+    ? WELCOME_DONE_WIDTH
+    : customizeOpen
+      ? WELCOME_EXPANDED_WIDTH
+      : WELCOME_WIDTH;
 
   return (
     <ModalShell
-      width={customizeOpen ? WELCOME_EXPANDED_WIDTH : WELCOME_WIDTH}
+      width={dialogWidth}
       onClose={onClose}
-      onComplete={onComplete}
       labelledBy="welcome-agent-title"
     >
-      {(close) => (
+      {(close) => {
+        // "I'm done for now": morph to the done card, hold, then hand off to the
+        // shared-element flight (onComplete). cardRef lets App measure this
+        // card's rect as the flight's SOURCE.
+        const handleComplete = () => {
+          setCompleted((prev) => {
+            if (prev) return prev;
+            completeTimerRef.current = window.setTimeout(
+              () => onComplete?.(),
+              WELCOME_MORPH_MS,
+            );
+            return true;
+          });
+        };
+
+        if (completed) {
+          return (
+            <MorphFade ref={cardRef}>
+              <TrialTopSection />
+            </MorphFade>
+          );
+        }
+
+        return (
         <>
           <CloseButton type="button" aria-label="Close" onClick={close}>
             <XIcon />
@@ -1476,12 +1895,13 @@ export function WelcomeAgentModal({ onClose, onComplete }) {
                 Customize tone and voice
               </FooterAnchor>
             )}
-            <PillButtonOutline type="button" onClick={() => close('complete')}>
+            <PillButtonOutline type="button" onClick={handleComplete}>
               I&rsquo;m done for now
             </PillButtonOutline>
           </ModalFooter>
         </>
-      )}
+        );
+      }}
     </ModalShell>
   );
 }
