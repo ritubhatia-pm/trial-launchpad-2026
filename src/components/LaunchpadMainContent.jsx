@@ -27,6 +27,9 @@ import {
    state (Figma 766:18295) — exported as a single flattened PNG since each is a
    product-tray robot glyph on a distinct token background. */
 import noAiAgentsAvatars from '../assets/no-ai-agents-avatars.png';
+/* Post-trial "Team performance" empty-state illustration (Figma 813:23074) —
+   the stacked-documents-with-charts glyph, exported as a self-contained SVG. */
+import TeamPerformanceEmptyIllustration from '../assets/team-performance-empty.svg?react';
 
 const palette = PALETTE;
 
@@ -252,6 +255,413 @@ function LaunchpadSkeleton() {
           </SkeletonCard>
         ))}
       </CardsStack>
+    </ContentArea>
+  );
+}
+
+/* --------------------------- Post-trial launchpad --------------------------- */
+/* After the user dismisses the plan comparison ("Not now") the launchpad shells
+   out into the skeleton for a short beat, then reloads as the POST-TRIAL
+   launchpad (Figma 813:22813): an admin-copilot prompt row, a "Team performance"
+   empty state, a "Keep exploring" recommendation list, and a plan CTA banner.
+   Each section rises + fades in, staggered one after the previous. */
+
+const POST_TRIAL_HOLD_MS = 1800;
+const SECTION_STAGGER_MS = 110;
+const SECTION_EASING = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+const sectionRiseIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+// Each post-trial section fades + rises into place; the delay grows per index so
+// the page assembles top-to-bottom. Motion is dropped for reduced-motion users.
+const RevealSection = styled.section`
+  animation: ${sectionRiseIn} 0.55s ${SECTION_EASING} both;
+  animation-delay: ${({ $index = 0 }) => $index * SECTION_STAGGER_MS}ms;
+  will-change: transform, opacity;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const PostTrialHeader = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+`;
+
+const PostTrialStack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+`;
+
+const CopilotPromptHeading = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+`;
+
+const CopilotSparkle = styled(SparkleFillIcon)`
+  width: 18px;
+  height: 18px;
+  color: #8158b3;
+  flex-shrink: 0;
+`;
+
+const QuickPromptRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+`;
+
+const QuickPromptChip = styled.button`
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 99px;
+  background: ${palette.grey[100]};
+  color: ${palette.grey[800]};
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: ${palette.grey[200]};
+  }
+`;
+
+const SectionTitleBlock = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+`;
+
+const EmptyStateCard = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 40px;
+  border: 1px solid ${flora.cardBorder};
+  border-radius: 16px;
+  background: ${palette.white};
+  box-shadow: 0 1px 3px rgba(10, 13, 14, 0.08);
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+  }
+`;
+
+const EmptyStateIllustration = styled.div`
+  flex-shrink: 0;
+  width: 130px;
+  height: 111px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+`;
+
+const EmptyStateText = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+`;
+
+const TabsRow = styled.div`
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid ${flora.panelBorder};
+  margin-bottom: 20px;
+`;
+
+const ExploreTab = styled.button`
+  position: relative;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: ${({ $active }) => ($active ? flora.defaultFg : palette.grey[600])};
+  cursor: pointer;
+  border-bottom: 2px solid
+    ${({ $active }) => ($active ? flora.linkFg : 'transparent')};
+  margin-bottom: -1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    color: ${flora.defaultFg};
+  }
+`;
+
+const ExploreList = styled.div`
+  border: 1px solid ${flora.cardBorder};
+  border-radius: 16px;
+  background: ${palette.white};
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(10, 13, 14, 0.08);
+`;
+
+const ExploreRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 24px;
+
+  & + & {
+    border-top: 1px solid ${flora.cardBorder};
+  }
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+`;
+
+const ExploreRowText = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+`;
+
+const ExploreRowTitle = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+`;
+
+const PlanCtaBanner = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 24px;
+  border: 1px solid ${flora.cardBorder};
+  border-radius: 16px;
+  background: ${flora.royalBg};
+  text-align: center;
+`;
+
+const PlanCtaActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    gap: 12px;
+  }
+`;
+
+const CtaAnchor = styled(Anchor)`
+  && {
+    color: ${flora.linkFg};
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-decoration: none;
+
+    &:hover {
+      color: #2f4f8f;
+      text-decoration: underline;
+    }
+  }
+`;
+
+const copilotPrompts = [
+  'Routing tickets to specific agents',
+  'Reduce repeat tickets with AI',
+  'Collaborate with side conversations',
+];
+
+const exploreTabs = ['Basics', 'More AI', 'Recommendations'];
+
+const exploreCards = [
+  {
+    id: 'test-ai-agent',
+    title: 'Test AI agent',
+    description:
+      'Empower your team with AI-driven tools that help deliver fast, accurate, and personal service to customers.',
+    action: 'Ask AI agent a question',
+  },
+  {
+    id: 'expand-knowledge',
+    title: 'Expand knowledge',
+    description:
+      'Empower your team with AI-driven tools that help deliver fast, accurate, and personal service to customers.',
+    action: 'Add source',
+  },
+  {
+    id: 'get-more-tickets',
+    title: 'Get more tickets',
+    description:
+      'Empower your team with AI-driven tools that help deliver fast, accurate, and personal service to customers.',
+    action: 'Manage channels',
+  },
+  {
+    id: 'business-rules',
+    title: 'Business rules',
+    description:
+      'Empower your team with AI-driven tools that help deliver fast, accurate, and personal service to customers.',
+    action: 'Start',
+    tag: 'Needs review',
+  },
+];
+
+// The post-trial launchpad page. Sections are wrapped in RevealSection so they
+// stagger in after the skeleton reloads.
+// Post-trial launchpad reached via the prototype nav: show the skeleton loader
+// first, then swap in the post-trial launchpad (same hand-off as the completion
+// "Not now" path), so each section animates in on arrival.
+export function PostTrialLaunchpadScreen() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), POST_TRIAL_HOLD_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return ready ? <PostTrialLaunchpad /> : <LaunchpadSkeleton />;
+}
+
+function PostTrialLaunchpad() {
+  const [activeTab, setActiveTab] = useState(exploreTabs[0]);
+
+  return (
+    <ContentArea aria-label="Launchpad">
+      <RevealSection $index={0}>
+        <PostTrialHeader>
+          <SM style={{ margin: 0, color: palette.grey[600] }}>Launchpad</SM>
+          <XL tag="h1" style={{ margin: 0, fontSize: '26px', lineHeight: '32px' }}>
+            Unlock the full potential of Zendesk
+          </XL>
+        </PostTrialHeader>
+      </RevealSection>
+
+      <PostTrialStack>
+        <RevealSection $index={1}>
+          <CopilotPromptHeading>
+            <MD isBold style={{ margin: 0, color: flora.defaultFg }}>
+              Get help from admin copilot
+            </MD>
+            <CopilotSparkle aria-hidden="true" />
+          </CopilotPromptHeading>
+          <QuickPromptRow>
+            {copilotPrompts.map((prompt) => (
+              <QuickPromptChip type="button" key={prompt}>
+                {prompt}
+              </QuickPromptChip>
+            ))}
+          </QuickPromptRow>
+        </RevealSection>
+
+        <RevealSection $index={2}>
+          <SectionTitleBlock>
+            <LG tag="h2" style={{ margin: 0, fontWeight: 600, color: flora.defaultFg }}>
+              Team performance
+            </LG>
+          </SectionTitleBlock>
+          <EmptyStateCard>
+            <EmptyStateIllustration>
+              <TeamPerformanceEmptyIllustration aria-hidden="true" />
+            </EmptyStateIllustration>
+            <EmptyStateText>
+              <MD isBold style={{ margin: 0, color: flora.defaultFg }}>
+                When you start solving tickets, you&rsquo;ll see performance metrics here
+              </MD>
+              <MD style={{ margin: 0, color: flora.descFg }}>
+                Track first-reply time, resolution speed, and one-touch rates to identify
+                bottlenecks and improve team performance.
+              </MD>
+            </EmptyStateText>
+          </EmptyStateCard>
+        </RevealSection>
+
+        <RevealSection $index={3}>
+          <SectionTitleBlock>
+            <LG tag="h2" style={{ margin: 0, fontWeight: 600, color: flora.defaultFg }}>
+              Keep exploring
+            </LG>
+            <SM style={{ margin: 0, color: palette.grey[600] }}>
+              Get the most out of your Suite Professional plan
+            </SM>
+          </SectionTitleBlock>
+          <TabsRow role="tablist">
+            {exploreTabs.map((tab) => (
+              <ExploreTab
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab}
+                $active={activeTab === tab}
+                onClick={() => setActiveTab(tab)}
+              >
+                {tab}
+              </ExploreTab>
+            ))}
+          </TabsRow>
+          <ExploreList>
+            {exploreCards.map((card) => (
+              <ExploreRow key={card.id}>
+                <ExploreRowText>
+                  <ExploreRowTitle>
+                    <MD isBold style={{ margin: 0, color: flora.defaultFg }}>
+                      {card.title}
+                    </MD>
+                    {card.tag && (
+                      <NeedsReviewTag size="small">{card.tag}</NeedsReviewTag>
+                    )}
+                  </ExploreRowTitle>
+                  <MD style={{ margin: 0, color: flora.descFg }}>{card.description}</MD>
+                </ExploreRowText>
+                <SmallOutlineButton type="button">{card.action}</SmallOutlineButton>
+              </ExploreRow>
+            ))}
+          </ExploreList>
+        </RevealSection>
+
+        <RevealSection $index={4}>
+          <PlanCtaBanner>
+            <LG tag="h2" style={{ margin: 0, fontWeight: 600, color: flora.defaultFg }}>
+              If you like what you see, you can choose a plan now
+            </LG>
+            <PlanCtaActions>
+              <CtaAnchor href="#" onClick={(e) => e.preventDefault()}>
+                Find out more
+              </CtaAnchor>
+              <PrimaryButton type="button">Compare plans</PrimaryButton>
+            </PlanCtaActions>
+          </PlanCtaBanner>
+        </RevealSection>
+      </PostTrialStack>
     </ContentArea>
   );
 }
@@ -1196,15 +1606,36 @@ const sourceModalMap = {
   'help-center': 'articles',
 };
 
+// Build the source hint text from the final article review outcome.
+function formatArticlesSubtitle(summary) {
+  if (!summary) return null;
+  const parts = [`${summary.published} published`];
+  if (summary.deleted > 0) parts.push(`${summary.deleted} removed`);
+  return parts.join(' · ');
+}
+
 function KnowledgeExpandedCard({ expanded, onToggle, done, setDone }) {
   const [activeModal, setActiveModal] = useState(null);
   // Sources whose review has been completed (Done): their "Needs review" tag is
   // cleared. Keyed by source id.
   const [reviewedIds, setReviewedIds] = useState({});
+  // Per-source hint text overrides (e.g. updated article statuses). Keyed by id.
+  const [sourceSubtitles, setSourceSubtitles] = useState({});
 
   const handleSourceAction = (source) => {
     const modal = sourceModalMap[source.id];
     if (modal) setActiveModal(modal);
+  };
+
+  // Mark a source reviewed: clear its "Needs review" tag, optionally refresh its
+  // hint text, and — if no source still needs review — mark the whole section
+  // done (which auto-opens the next section a beat later).
+  const markSourceReviewed = (id, subtitle) => {
+    const nextReviewed = { ...reviewedIds, [id]: true };
+    setReviewedIds(nextReviewed);
+    if (subtitle) setSourceSubtitles((prev) => ({ ...prev, [id]: subtitle }));
+    const allReviewed = knowledgeSources.every((s) => !s.tag || nextReviewed[s.id]);
+    if (allReviewed && !done) setDone(true);
   };
 
   if (!expanded) {
@@ -1262,7 +1693,7 @@ function KnowledgeExpandedCard({ expanded, onToggle, done, setDone }) {
                           )}
                         </SourceTitleRow>
                         <SM style={{ margin: 0, color: flora.subtleFg }}>
-                          {source.subtitle}
+                          {sourceSubtitles[source.id] || source.subtitle}
                         </SM>
                       </SourceDetails>
                       <SourceLink
@@ -1298,11 +1729,16 @@ function KnowledgeExpandedCard({ expanded, onToggle, done, setDone }) {
       {activeModal === 'crawler' && (
         <ReviewCrawlersModal
           onClose={() => setActiveModal(null)}
-          onComplete={() => setReviewedIds((prev) => ({ ...prev, 'crawler-1': true }))}
+          onComplete={() => markSourceReviewed('crawler-1')}
         />
       )}
       {activeModal === 'articles' && (
-        <ReviewArticlesModal onClose={() => setActiveModal(null)} />
+        <ReviewArticlesModal
+          onClose={() => setActiveModal(null)}
+          onResolved={(summary) =>
+            markSourceReviewed('help-center', formatArticlesSubtitle(summary))
+          }
+        />
       )}
       {activeModal === 'add' && (
         <AddKnowledgeModal onClose={() => setActiveModal(null)} />
@@ -1805,6 +2241,8 @@ const TOTAL_SECTIONS = 6;
 const DONE_SECTION_IDS = ['knowledge', 'copilot', 'try-ticket', 'bring-team'];
 // Hold after the top section lands before it collapses and Knowledge opens.
 const POST_DROPIN_HOLD_MS = 2000;
+// Delay after "Mark as done" before auto-opening the next incomplete section.
+const MARK_DONE_ADVANCE_MS = 1000;
 
 export function LaunchpadMainContent({
   dropInKey = 0,
@@ -1826,6 +2264,38 @@ export function LaunchpadMainContent({
       return { ...prev, [id]: next };
     });
   }, []);
+
+  // Mirror doneMap in a ref so the delayed advance can read the latest done
+  // state when its timer fires (1s after the click).
+  const doneMapRef = useRef(doneMap);
+  useEffect(() => {
+    doneMapRef.current = doneMap;
+  }, [doneMap]);
+
+  // When a section is marked done, wait MARK_DONE_ADVANCE_MS then open the next
+  // section (in list order, wrapping) that isn't done yet. Un-marking does not
+  // advance. Timer is stored so a fresh click / unmount cancels a pending one.
+  const advanceTimerRef = useRef(0);
+  const handleSectionDone = useCallback(
+    (id, value) => {
+      setSectionDone(id, value);
+      if (!value) return;
+      window.clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = window.setTimeout(() => {
+        const done = { ...doneMapRef.current, [id]: true };
+        const startIdx = DONE_SECTION_IDS.indexOf(id);
+        const rotated = [
+          ...DONE_SECTION_IDS.slice(startIdx + 1),
+          ...DONE_SECTION_IDS.slice(0, Math.max(startIdx, 0)),
+        ];
+        const next = rotated.find((sid) => sid !== id && !done[sid]);
+        if (next) setExpandedId(next);
+      }, MARK_DONE_ADVANCE_MS);
+    },
+    [setSectionDone],
+  );
+
+  useEffect(() => () => window.clearTimeout(advanceTimerRef.current), []);
 
   // Capture dropInKey as it was AT MOUNT and derive the swap DURING render (no
   // effect), so the in-flow TrialTopSection is present in the SAME commit App
@@ -1850,6 +2320,8 @@ export function LaunchpadMainContent({
   const allDone = showTopSection && DONE_SECTION_IDS.every((id) => doneMap[id]);
   const [completionStage, setCompletionStage] = useState(null); // null | 'nice-work' | 'plans'
   const [showSkeleton, setShowSkeleton] = useState(false);
+  // Once the skeleton shows, hold briefly then swap in the post-trial launchpad.
+  const [postTrialReady, setPostTrialReady] = useState(false);
   const completionShownRef = useRef(false);
 
   useEffect(() => {
@@ -1873,13 +2345,24 @@ export function LaunchpadMainContent({
     return () => window.clearTimeout(timer);
   }, [showTopSection, topSectionReady]);
 
+  // Skeleton hand-off: after the skeleton appears, hold ~POST_TRIAL_HOLD_MS then
+  // reveal the post-trial launchpad. Cleared if the component unmounts first.
+  useEffect(() => {
+    if (!showSkeleton) return undefined;
+    const timer = window.setTimeout(() => {
+      setPostTrialReady(true);
+    }, POST_TRIAL_HOLD_MS);
+    return () => window.clearTimeout(timer);
+  }, [showSkeleton]);
+
   const toggle = (id) => {
     setExpandedId((current) => (current === id ? null : id));
   };
 
-  // "Not now" from the plan comparison reloads the launchpad into a skeleton.
+  // "Not now" from the plan comparison reloads the launchpad: show the skeleton
+  // briefly, then swap in the post-trial launchpad (Figma 813:22813).
   if (showSkeleton) {
-    return <LaunchpadSkeleton />;
+    return postTrialReady ? <PostTrialLaunchpad /> : <LaunchpadSkeleton />;
   }
 
   return (
@@ -1936,7 +2419,7 @@ export function LaunchpadMainContent({
           expanded={expandedId === 'knowledge'}
           onToggle={() => toggle('knowledge')}
           done={!!doneMap.knowledge}
-          setDone={(value) => setSectionDone('knowledge', value)}
+          setDone={(value) => handleSectionDone('knowledge', value)}
         />
 
         {/* <CollapsedCard
@@ -1951,21 +2434,21 @@ export function LaunchpadMainContent({
           expanded={expandedId === 'copilot'}
           onToggle={() => toggle('copilot')}
           done={!!doneMap.copilot}
-          setDone={(value) => setSectionDone('copilot', value)}
+          setDone={(value) => handleSectionDone('copilot', value)}
         />
 
         <TicketExpandedCard
           expanded={expandedId === 'try-ticket'}
           onToggle={() => toggle('try-ticket')}
           done={!!doneMap['try-ticket']}
-          setDone={(value) => setSectionDone('try-ticket', value)}
+          setDone={(value) => handleSectionDone('try-ticket', value)}
         />
 
         <TeamExpandedCard
           expanded={expandedId === 'bring-team'}
           onToggle={() => toggle('bring-team')}
           done={!!doneMap['bring-team']}
-          setDone={(value) => setSectionDone('bring-team', value)}
+          setDone={(value) => handleSectionDone('bring-team', value)}
         />
       </CardsStack>
 

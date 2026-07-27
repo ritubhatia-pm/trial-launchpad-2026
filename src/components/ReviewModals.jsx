@@ -990,25 +990,209 @@ Tips for visiting
 • If you're making a special trip, consider reaching out through the contact options first to confirm availability.
 • For business or bulk inquiries, you can also use the wholesale option to connect with the team.`;
 
-const articleList = [
-  { id: 'a1', title: 'When can I visit in person?', status: 'draft', selected: true },
-  { id: 'a2', title: '{Article title}', status: 'draft' },
-  { id: 'a3', title: '{Article title}', status: 'draft' },
-  { id: 'a4', title: '{Article title}', status: 'draft' },
-  { id: 'a5', title: '{Article title}', status: 'draft' },
-  { id: 'a6', title: '{Article title}', status: 'published' },
+/* Preview slide motion when moving across the article list. */
+const previewSlideFromRight = keyframes`
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+`;
+
+const previewSlideFromLeft = keyframes`
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+`;
+
+const PreviewSlide = styled.div`
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  flex-direction: column;
+  animation: ${({ $direction }) =>
+    $direction === 'prev'
+      ? css`
+          ${previewSlideFromLeft} 0.32s cubic-bezier(0.16, 1, 0.3, 1) both
+        `
+      : css`
+          ${previewSlideFromRight} 0.32s cubic-bezier(0.16, 1, 0.3, 1) both
+        `};
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const EmptyPreview = styled.div`
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  font-size: 14px;
+  line-height: 20px;
+  color: ${tokens.bodyFg};
+  text-align: center;
+`;
+
+const SHIPPING_BODY = `Shipping methods and delivery times
+
+Hey Ricochet ships within the US and offers a few delivery speeds so you can pick what works best for your order.
+
+Available options
+• Standard: 3–5 business days
+• Expedited: 2 business days
+• Overnight: next business day when ordered before 12:00 pm CT
+
+Tracking
+• A tracking link is emailed as soon as your order ships.
+• Reach out through the contact options if tracking hasn't updated after 48 hours.`;
+
+const TRACK_BODY = `Tracking your order
+
+Once your order ships, you'll get a confirmation email with a tracking link.
+
+Steps
+• Open the confirmation email and select "Track order".
+• Enter your order number if prompted.
+• Tracking updates can take up to 24 hours to appear.
+
+Need help?
+• If your tracking hasn't moved in a few days, contact support and we'll look into it.`;
+
+const RETURNS_BODY = `Returns and refunds
+
+We want you to love your order. If something isn't right, most items can be returned within 30 days of delivery.
+
+What's eligible
+• Unused items in original packaging
+• Proof of purchase or order number
+
+How to start a return
+• Contact support with your order number to receive a prepaid label.
+• Refunds are issued to the original payment method within 5–7 business days.`;
+
+const WHOLESALE_BODY = `Wholesale and bulk orders
+
+Yes — Hey Ricochet offers wholesale pricing for larger and recurring orders.
+
+Getting started
+• Reach out through the wholesale option with your business details.
+• A team member will follow up with pricing tiers and minimums.
+
+Good to know
+• Wholesale orders may have separate lead times.
+• Dedicated support is available for ongoing accounts.`;
+
+const CONTACT_BODY = `Contacting support
+
+There are a few ways to get in touch with the Hey Ricochet team.
+
+Options
+• Live chat during office hours
+• Email for non-urgent questions
+• Schedule a Friday appointment for in-person help
+
+Response times
+• Chat: typically within a few minutes
+• Email: within one business day`;
+
+const INITIAL_ARTICLES = [
+  { id: 'a1', title: 'When can I visit in person?', body: ARTICLE_BODY_TEXT, published: false },
+  { id: 'a2', title: 'What are your shipping options?', body: SHIPPING_BODY, published: false },
+  { id: 'a3', title: 'How do I track my order?', body: TRACK_BODY, published: false },
+  { id: 'a4', title: 'What is your return policy?', body: RETURNS_BODY, published: false },
+  { id: 'a5', title: 'Do you offer wholesale pricing?', body: WHOLESALE_BODY, published: false },
+  { id: 'a6', title: 'How do I contact support?', body: CONTACT_BODY, published: true },
 ];
 
-export function ReviewArticlesModal({ onClose }) {
+export function ReviewArticlesModal({ onClose, onResolved }) {
+  const [articles, setArticles] = useState(INITIAL_ARTICLES);
+  const [selectedId, setSelectedId] = useState('a1');
+  const [direction, setDirection] = useState('next');
   const [toast, setToast] = useState(null); // 'published' | 'deleted' | null
   const [editing, setEditing] = useState(false);
-  const [title, setTitle] = useState('When can I visit in person?');
-  const [body, setBody] = useState(ARTICLE_BODY_TEXT);
   const dismissToast = useCallback(() => setToast(null), []);
 
+  // Once every article is resolved (published, or deleted/removed from the
+  // list), briefly show the final toast, then close the modal via the shell's
+  // "complete" path so onResolved fires AFTER the exit animation finishes.
+  const resolvedRef = useRef(false);
+  const summaryRef = useRef(null);
+  const closeRef = useRef(null);
+  useEffect(() => {
+    if (resolvedRef.current) return undefined;
+    const allResolved = articles.length === 0 || articles.every((a) => a.published);
+    if (!allResolved) return undefined;
+    resolvedRef.current = true;
+    summaryRef.current = {
+      published: articles.filter((a) => a.published).length,
+      deleted: INITIAL_ARTICLES.length - articles.length,
+    };
+    const t = window.setTimeout(() => closeRef.current?.('complete'), 900);
+    return () => window.clearTimeout(t);
+  }, [articles]);
+
+  const selectedIndex = articles.findIndex((a) => a.id === selectedId);
+  const selected = articles[selectedIndex] || articles[0];
+
+  const goToArticle = (id) => {
+    const nextIndex = articles.findIndex((a) => a.id === id);
+    if (nextIndex === -1 || id === selectedId) return;
+    setDirection(nextIndex > selectedIndex ? 'next' : 'prev');
+    setEditing(false);
+    setSelectedId(id);
+  };
+
+  const updateSelected = (patch) =>
+    setArticles((prev) => prev.map((a) => (a.id === selectedId ? { ...a, ...patch } : a)));
+
+  const handlePublish = () => {
+    setArticles((prev) =>
+      prev.map((a) => (a.id === selectedId ? { ...a, published: true } : a)),
+    );
+    setToast('published');
+    // Advance to the next article that isn't published yet, wrapping around.
+    const ordered = [...articles.slice(selectedIndex + 1), ...articles.slice(0, selectedIndex)];
+    const next = ordered.find((a) => a.id !== selectedId && !a.published);
+    if (next) {
+      const nextIndex = articles.findIndex((a) => a.id === next.id);
+      setDirection(nextIndex > selectedIndex ? 'next' : 'prev');
+      setEditing(false);
+      setSelectedId(next.id);
+    }
+  };
+
+  const handleDelete = () => {
+    setToast('deleted');
+    setEditing(false);
+    // Move selection to the next article (or the previous one if we deleted the
+    // last), then drop the deleted article from the list.
+    const nextArticle = articles[selectedIndex + 1] || articles[selectedIndex - 1] || null;
+    setDirection(articles[selectedIndex + 1] ? 'next' : 'prev');
+    setArticles((prev) => prev.filter((a) => a.id !== selectedId));
+    if (nextArticle) setSelectedId(nextArticle.id);
+  };
+
   return (
-    <ModalShell width={1024} onClose={onClose} labelledBy="review-articles-title">
-      {(close) => (
+    <ModalShell
+      width={1024}
+      onClose={onClose}
+      onComplete={() => onResolved?.(summaryRef.current)}
+      labelledBy="review-articles-title"
+    >
+      {(close) => {
+        closeRef.current = close;
+        return (
         <>
       <CloseButton type="button" aria-label="Close" onClick={close}>
         <XIcon />
@@ -1024,18 +1208,21 @@ export function ReviewArticlesModal({ onClose }) {
           </div>
 
           <TileList>
-            {articleList.map((article) => (
-              <Tile key={article.id} type="button" $selected={article.selected}>
+            {articles.map((article) => (
+              <Tile
+                key={article.id}
+                type="button"
+                $selected={article.id === selectedId}
+                onClick={() => goToArticle(article.id)}
+              >
                 <IconBadge $bg={tokens.greyIconBg}>
                   <FileDocumentIcon />
                 </IconBadge>
                 <TileContent>
                   <TileTitle>{article.title}</TileTitle>
                   <StatusRow>
-                    <StatusDot $published={article.status === 'published'} />
-                    <StatusLabel>
-                      {article.status === 'published' ? 'Published' : 'Draft'}
-                    </StatusLabel>
+                    <StatusDot $published={article.published} />
+                    <StatusLabel>{article.published ? 'Published' : 'Draft'}</StatusLabel>
                   </StatusRow>
                 </TileContent>
               </Tile>
@@ -1047,49 +1234,61 @@ export function ReviewArticlesModal({ onClose }) {
           <AccentTag>Article content</AccentTag>
 
           <ArticleContentCard>
-            <CardHeaderRow>
-              <IconBadge $bg={tokens.azureBg} $size={40} $icon={16}>
-                <FileDocumentIcon />
-              </IconBadge>
-              {editing ? (
-                <TitleInput
-                  aria-label="Article title"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                />
-              ) : (
-                <CardHeaderTitle>{title}</CardHeaderTitle>
-              )}
-            </CardHeaderRow>
+            {!selected ? (
+              <EmptyPreview>All articles reviewed.</EmptyPreview>
+            ) : (
+            <PreviewSlide key={selectedId} $direction={direction}>
+              <CardHeaderRow>
+                <IconBadge $bg={tokens.azureBg} $size={40} $icon={16}>
+                  <FileDocumentIcon />
+                </IconBadge>
+                {editing ? (
+                  <TitleInput
+                    aria-label="Article title"
+                    value={selected.title}
+                    onChange={(e) => updateSelected({ title: e.target.value })}
+                  />
+                ) : (
+                  <CardHeaderTitle>{selected.title}</CardHeaderTitle>
+                )}
+              </CardHeaderRow>
 
-            <ArticleScrollBody>
-              {editing ? (
-                <BodyTextarea
-                  aria-label="Article body"
-                  value={body}
-                  onChange={(e) => setBody(e.target.value)}
-                />
-              ) : (
-                <ArticleParagraph style={{ whiteSpace: 'pre-wrap' }}>{body}</ArticleParagraph>
-              )}
-            </ArticleScrollBody>
+              <ArticleScrollBody>
+                {editing ? (
+                  <BodyTextarea
+                    aria-label="Article body"
+                    value={selected.body}
+                    onChange={(e) => updateSelected({ body: e.target.value })}
+                  />
+                ) : (
+                  <ArticleParagraph style={{ whiteSpace: 'pre-wrap' }}>
+                    {selected.body}
+                  </ArticleParagraph>
+                )}
+              </ArticleScrollBody>
 
-            <CardFooter>
-              <DangerPill type="button" onClick={() => setToast('deleted')}>
-                Delete
-              </DangerPill>
-              <FooterRightGroup>
-                <LinkPill type="button" onClick={() => setEditing((v) => !v)}>
-                  {editing ? 'Done' : 'Edit'}
-                </LinkPill>
-                <SuccessPill type="button" onClick={() => setToast('published')}>
-                  Publish
-                </SuccessPill>
-              </FooterRightGroup>
-            </CardFooter>
+              <CardFooter>
+                <DangerPill type="button" onClick={handleDelete}>
+                  Delete
+                </DangerPill>
+                <FooterRightGroup>
+                  <LinkPill type="button" onClick={() => setEditing((v) => !v)}>
+                    {editing ? 'Done' : 'Edit'}
+                  </LinkPill>
+                  <SuccessPill type="button" onClick={handlePublish}>
+                    Publish
+                  </SuccessPill>
+                </FooterRightGroup>
+              </CardFooter>
+            </PreviewSlide>
+            )}
 
             {toast && (
-              <ToastNotice key={toast} variant={toast} onDismiss={dismissToast} />
+              <ToastNotice
+                key={`${toast}-${selectedId}`}
+                variant={toast}
+                onDismiss={dismissToast}
+              />
             )}
           </ArticleContentCard>
         </ArticlesRight>
@@ -1105,7 +1304,8 @@ export function ReviewArticlesModal({ onClose }) {
         </PillButtonOutline>
       </ModalFooter>
         </>
-      )}
+        );
+      }}
     </ModalShell>
   );
 }
