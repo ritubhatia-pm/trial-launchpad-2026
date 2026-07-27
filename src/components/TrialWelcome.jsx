@@ -539,7 +539,7 @@ function TrialWelcomeLoading({ domain, onComplete }) {
   );
 }
 
-export function TrialWelcome({ onComplete }) {
+export function TrialWelcome({ onComplete, onSkip }) {
   const [url, setUrl] = useState('');
   const [phase, setPhase] = useState('welcome');
 
@@ -591,7 +591,7 @@ export function TrialWelcome({ onComplete }) {
           </LeftBody>
 
           <Footer>
-            <SkipButton type="button">Skip</SkipButton>
+            <SkipButton type="button" onClick={onSkip}>Skip</SkipButton>
             <NextButton type="button" onClick={proceed}>
               Next
             </NextButton>

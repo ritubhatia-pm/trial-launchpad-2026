@@ -89,6 +89,9 @@ function App() {
   const [screen, setScreen] = useState('launchpad');
   const [resetKey, setResetKey] = useState(0);
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
+  // Status of the launchpad's first section on load. Default 'next' (In progress);
+  // Skipping the Trial Welcome opens the launchpad with it 'not-started'.
+  const [firstSectionStatus, setFirstSectionStatus] = useState('next');
   // Incremented when the welcome modal is completed intentionally. A genuine
   // increment tells the launchpad to render the new top section (TrialTopSection,
   // Figma 801:27494) in its first slot (replacing EasyOnesCard).
@@ -113,7 +116,17 @@ function App() {
   // screen still remounts it back to its onload state (a fresh refresh).
   const handleSelectScreen = (id) => {
     setShowWelcomeModal(false);
+    setFirstSectionStatus('next');
     setScreen(id);
+    setResetKey((k) => k + 1);
+  };
+
+  // Skip on the Trial Welcome screen: go straight to the launchpad with the
+  // first section open but "Not started" (Figma 766:18295), no welcome flow.
+  const handleWelcomeSkip = () => {
+    setShowWelcomeModal(false);
+    setFirstSectionStatus('not-started');
+    setScreen('launchpad');
     setResetKey((k) => k + 1);
   };
 
@@ -175,7 +188,13 @@ function App() {
   const renderScreen = () => {
     switch (screen) {
       case 'welcome':
-        return <TrialWelcome key={resetKey} onComplete={handleWelcomeComplete} />;
+        return (
+          <TrialWelcome
+            key={resetKey}
+            onComplete={handleWelcomeComplete}
+            onSkip={handleWelcomeSkip}
+          />
+        );
       case 'post-trial':
         return <PostTrialPlaceholder key={resetKey} />;
       case 'launchpad':
@@ -187,6 +206,7 @@ function App() {
             topSectionReady={topSectionReady}
             firstSlotRef={firstSlotRef}
             welcomeActive={showWelcomeModal}
+            firstSectionStatus={firstSectionStatus}
           />
         );
     }

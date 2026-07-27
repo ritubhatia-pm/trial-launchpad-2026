@@ -20,7 +20,13 @@ import {
   ReviewArticlesModal,
   AskAgentModal,
   AddKnowledgeModal,
+  CompletionModal,
+  RecommendationModal,
 } from './ReviewModals';
+/* The three overlapping "AI agents" avatars for the first section's Not started
+   state (Figma 766:18295) — exported as a single flattened PNG since each is a
+   product-tray robot glyph on a distinct token background. */
+import noAiAgentsAvatars from '../assets/no-ai-agents-avatars.png';
 
 const palette = PALETTE;
 
@@ -135,6 +141,120 @@ const CardsStack = styled.div`
   flex-direction: column;
   gap: 24px;
 `;
+
+/* ------------------------------ Skeleton loader ----------------------------- */
+/* Shown after the user dismisses the plan comparison ("Not now"): the launchpad
+   page shells out into shimmering placeholders while it "reloads". */
+
+const shimmer = keyframes`
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+`;
+
+const SkeletonBlock = styled.div`
+  width: ${({ $w }) => $w || '100%'};
+  height: ${({ $h }) => $h || 16}px;
+  border-radius: ${({ $r }) => ($r != null ? $r : 6)}px;
+  background: linear-gradient(
+    90deg,
+    rgba(100, 104, 100, 0.08) 25%,
+    rgba(100, 104, 100, 0.16) 37%,
+    rgba(100, 104, 100, 0.08) 63%
+  );
+  background-size: 200% 100%;
+  animation: ${shimmer} 1.4s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const SkeletonHeaderRow = styled.div`
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 20px;
+  }
+`;
+
+const SkeletonHeaderLeft = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+`;
+
+const SkeletonProgress = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+
+  @media (max-width: 768px) {
+    align-items: flex-start;
+    width: 100%;
+  }
+`;
+
+const SkeletonCard = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid ${flora.cardBorder};
+  border-radius: 16px;
+  background: ${palette.white};
+`;
+
+const SkeletonCardText = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+`;
+
+function LaunchpadSkeleton() {
+  return (
+    <ContentArea aria-busy="true" aria-label="Loading launchpad">
+      <SkeletonHeaderRow>
+        <SkeletonHeaderLeft>
+          <SkeletonBlock $w="80px" $h={14} />
+          <SkeletonBlock $w="340px" $h={26} $r={8} />
+          <SkeletonBlock $w="220px" $h={16} />
+        </SkeletonHeaderLeft>
+        <SkeletonProgress>
+          <SkeletonBlock $w="120px" $h={16} />
+          <SkeletonBlock $w="300px" $h={12} $r={8} />
+        </SkeletonProgress>
+      </SkeletonHeaderRow>
+
+      <CardsStack>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <SkeletonCard key={i}>
+            <SkeletonBlock $w="40px" $h={40} $r={8} style={{ flexShrink: 0 }} />
+            <SkeletonCardText>
+              <SkeletonBlock $w={`${60 - i * 6}%`} $h={16} />
+              <SkeletonBlock $w={`${85 - i * 4}%`} $h={14} />
+            </SkeletonCardText>
+            <SkeletonBlock $w="88px" $h={20} $r={99} style={{ flexShrink: 0 }} />
+          </SkeletonCard>
+        ))}
+      </CardsStack>
+    </ContentArea>
+  );
+}
 
 const cardExpandIn = keyframes`
   from {
@@ -838,6 +958,35 @@ const TicketPanel = styled.div`
   background: ${palette.white};
 `;
 
+// "No AI agents yet" panel for the first section's Not started state (766:18295):
+// overlapping avatar cluster + muted label in a single-row bordered container.
+const NoAgentsPanel = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 70px;
+  padding: 12px 17px;
+  border: 1px solid ${flora.panelBorder};
+  border-radius: 16px;
+  background: ${palette.white};
+`;
+
+const NoAgentsAvatars = styled.img`
+  display: block;
+  flex-shrink: 0;
+  height: 28px;
+  width: auto;
+`;
+
+const NoAgentsText = styled.span`
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.304px;
+  color: ${flora.subtleFg};
+`;
+
 const TicketRow = styled.div`
   display: flex;
   align-items: center;
@@ -1049,6 +1198,9 @@ const sourceModalMap = {
 
 function KnowledgeExpandedCard({ expanded, onToggle, done, setDone }) {
   const [activeModal, setActiveModal] = useState(null);
+  // Sources whose review has been completed (Done): their "Needs review" tag is
+  // cleared. Keyed by source id.
+  const [reviewedIds, setReviewedIds] = useState({});
 
   const handleSourceAction = (source) => {
     const modal = sourceModalMap[source.id];
@@ -1105,7 +1257,7 @@ function KnowledgeExpandedCard({ expanded, onToggle, done, setDone }) {
                       <SourceDetails>
                         <SourceTitleRow>
                           <MD style={{ margin: 0, color: palette.grey[900] }}>{source.title}</MD>
-                          {source.tag && (
+                          {source.tag && !reviewedIds[source.id] && (
                             <NeedsReviewTag size="small">{source.tag.label}</NeedsReviewTag>
                           )}
                         </SourceTitleRow>
@@ -1144,7 +1296,10 @@ function KnowledgeExpandedCard({ expanded, onToggle, done, setDone }) {
     </CardShell>
 
       {activeModal === 'crawler' && (
-        <ReviewCrawlersModal onClose={() => setActiveModal(null)} />
+        <ReviewCrawlersModal
+          onClose={() => setActiveModal(null)}
+          onComplete={() => setReviewedIds((prev) => ({ ...prev, 'crawler-1': true }))}
+        />
       )}
       {activeModal === 'articles' && (
         <ReviewArticlesModal onClose={() => setActiveModal(null)} />
@@ -1417,18 +1572,63 @@ const easyOnesAgents = [
 // renders open with an "In progress" status and stays static — no animation,
 // no auto-advance. The welcome-flow completion drives the separate top-section
 // drop-in (TrialTopSection) instead of transforming this card.
-function EasyOnesCard({ expanded, onToggle }) {
+function EasyOnesCard({ expanded, onToggle, status = 'next' }) {
   const [askOpen, setAskOpen] = useState(false);
 
   if (!expanded) {
     return (
       <CollapsedCard
-        status="next"
+        status={status}
         title={easyOnesContent.title}
         description={easyOnesContent.description}
         expanded={false}
         onToggle={onToggle}
       />
+    );
+  }
+
+  // Not started state (Figma 766:18295): a "No AI agents yet" panel with the
+  // overlapping agent avatars and "Create an AI agent" / "Mark as not done".
+  if (status === 'not-started') {
+    return (
+      <CardShell $background={palette.white} $borderColor={flora.cardBorder} $elevated>
+        <CollapseButton type="button" onClick={onToggle} aria-expanded aria-label="Collapse">
+          <ChevronUpIcon />
+        </CollapseButton>
+
+        <ExpandedCardBody>
+          <ExpandedLeft>
+            <ExpandedHeader>
+              <StatusTag status="not-started" />
+              <LG tag="h2" style={{ margin: 0, color: flora.emphasis }}>
+                {easyOnesContent.title}
+              </LG>
+              <SM style={{ margin: 0, color: flora.descFg }}>{easyOnesContent.description}</SM>
+            </ExpandedHeader>
+
+            <TicketSections>
+              <TicketSection>
+                <MD isBold style={{ margin: 0, color: palette.grey[900] }}>
+                  Where you can test your AI agent
+                </MD>
+                <NoAgentsPanel>
+                  <NoAgentsAvatars src={noAiAgentsAvatars} alt="" />
+                  <NoAgentsText>No AI agents yet</NoAgentsText>
+                </NoAgentsPanel>
+              </TicketSection>
+            </TicketSections>
+
+            <ActionRow>
+              <PrimaryButton type="button">Create an AI agent</PrimaryButton>
+              <BasicButton type="button">Mark as not done</BasicButton>
+            </ActionRow>
+          </ExpandedLeft>
+
+          <ExpandedRight>
+            <PreviewPlaceholder $height={254} aria-label="AI agents preview placeholder" />
+          </ExpandedRight>
+        </ExpandedCardBody>
+      </CardShell>
     );
   }
 
@@ -1442,7 +1642,7 @@ function EasyOnesCard({ expanded, onToggle }) {
       <ExpandedCardBody>
         <ExpandedLeft>
           <ExpandedHeader>
-            <StatusTag status="next" />
+            <StatusTag status={status} />
             <LG tag="h2" style={{ margin: 0, color: flora.emphasis }}>
               {easyOnesContent.title}
             </LG>
@@ -1611,6 +1811,7 @@ export function LaunchpadMainContent({
   topSectionReady = true,
   firstSlotRef,
   welcomeActive = false,
+  firstSectionStatus = 'next',
 }) {
   // First section ("Let AI take the easy ones") is open on load.
   const [expandedId, setExpandedId] = useState('done');
@@ -1643,6 +1844,21 @@ export function LaunchpadMainContent({
     DONE_SECTION_IDS.reduce((sum, id) => sum + (doneMap[id] ? 1 : 0), 0);
   const progressPct = Math.min(100, (doneCount / TOTAL_SECTIONS) * 100);
 
+  // Completion flow: once the first section is done (drop-in landed) AND every
+  // markable section is done, celebrate (Figma 812:28027) → "Keep going" opens
+  // the plan comparison (664:68580) → "Not now" reloads the page skeleton.
+  const allDone = showTopSection && DONE_SECTION_IDS.every((id) => doneMap[id]);
+  const [completionStage, setCompletionStage] = useState(null); // null | 'nice-work' | 'plans'
+  const [showSkeleton, setShowSkeleton] = useState(false);
+  const completionShownRef = useRef(false);
+
+  useEffect(() => {
+    if (allDone && !completionShownRef.current) {
+      completionShownRef.current = true;
+      setCompletionStage('nice-work');
+    }
+  }, [allDone]);
+
   // After the top section morphs in and lands (showTopSection && topSectionReady,
   // true for both the FLIP path once the flight completes and the reduced-motion
   // in-place path), hold 2s, then collapse the top section to its "Done" tile and
@@ -1660,6 +1876,11 @@ export function LaunchpadMainContent({
   const toggle = (id) => {
     setExpandedId((current) => (current === id ? null : id));
   };
+
+  // "Not now" from the plan comparison reloads the launchpad into a skeleton.
+  if (showSkeleton) {
+    return <LaunchpadSkeleton />;
+  }
 
   return (
     <ContentArea>
@@ -1707,6 +1928,7 @@ export function LaunchpadMainContent({
           <EasyOnesCard
             expanded={expandedId === 'done'}
             onToggle={() => toggle('done')}
+            status={firstSectionStatus}
           />
         )}
 
@@ -1746,6 +1968,20 @@ export function LaunchpadMainContent({
           setDone={(value) => setSectionDone('bring-team', value)}
         />
       </CardsStack>
+
+      {completionStage === 'nice-work' && (
+        <CompletionModal
+          onKeepGoing={() => setCompletionStage('plans')}
+          onClose={() => setCompletionStage(null)}
+        />
+      )}
+
+      {completionStage === 'plans' && (
+        <RecommendationModal
+          onNotNow={() => setShowSkeleton(true)}
+          onClose={() => setCompletionStage(null)}
+        />
+      )}
     </ContentArea>
   );
 }

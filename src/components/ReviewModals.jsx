@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styled, { css, keyframes } from 'styled-components';
 import { PALETTE } from '@zendeskgarden/react-theming';
@@ -7,6 +7,8 @@ import FileDocumentIcon from '@zendeskgarden/svg-icons/src/16/file-document-stro
 import XIcon from '@zendeskgarden/svg-icons/src/16/x-stroke.svg?react';
 import PlusIcon from '@zendeskgarden/svg-icons/src/16/plus-stroke.svg?react';
 import CheckCircleIcon from '@zendeskgarden/svg-icons/src/16/check-circle-fill.svg?react';
+import CheckCircleStrokeIcon from '@zendeskgarden/svg-icons/src/16/check-circle-stroke.svg?react';
+import InfoStrokeIcon from '@zendeskgarden/svg-icons/src/16/info-stroke.svg?react';
 import CheckIcon from '@zendeskgarden/svg-icons/src/16/check-lg-stroke.svg?react';
 import NewWindowIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg?react';
 /* Real conversation-style bot tiles exported from Figma 787:13513 (each a dark
@@ -24,6 +26,12 @@ import googleDriveIcon from '../assets/knowledge-google-drive.png';
 import confluenceIcon from '../assets/knowledge-confluence.png';
 import sharepointIcon from '../assets/knowledge-sharepoint.png';
 import boxIcon from '../assets/knowledge-box.png';
+/* Completion flow (Figma 812:28027 + 664:68580). The "Nice work" celebration
+   modal's right-side product illustration is exported as a single flattened PNG
+   (dozens of masked vectors otherwise); the "AI" sticker glyph in the plan
+   comparison modal is the exported Figma vector. */
+import completionIllustration from '../assets/completion-illustration.png';
+import AiStickerIcon from '../assets/ai-sticker.svg?react';
 /* The welcome-flow "done" card (Figma 801:27494). On completion the modal morphs
    its content into this exact component, then it "drops" into the launchpad as
    the top section — so both places render the identical card. Imported at
@@ -111,14 +119,16 @@ const Overlay = styled.div`
   background: rgba(23, 26, 28, 0.45);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  animation: ${({ $closing }) =>
+  animation: ${({ $closing, $instant }) =>
     $closing
       ? css`
           ${overlayFadeOut} 0.24s ease-in both
         `
-      : css`
-          ${overlayFadeIn} 0.24s ease-out both
-        `};
+      : $instant
+        ? 'none'
+        : css`
+            ${overlayFadeIn} 0.24s ease-out both
+          `};
 
   @media (max-width: 480px) {
     padding: 16px;
@@ -204,7 +214,7 @@ const CloseButton = styled.button`
 
 const CLOSE_ANIMATION_MS = 240;
 
-function ModalShell({ width, onClose, onComplete, children, labelledBy }) {
+function ModalShell({ width, onClose, onComplete, children, labelledBy, instantOverlay = false }) {
   const [closing, setClosing] = useState(false);
 
   // requestClose('complete') marks an intentional completion (footer Next /
@@ -235,7 +245,7 @@ function ModalShell({ width, onClose, onComplete, children, labelledBy }) {
   }, []);
 
   return createPortal(
-    <Overlay $closing={closing} onMouseDown={requestClose}>
+    <Overlay $closing={closing} $instant={instantOverlay} onMouseDown={requestClose}>
       <Dialog
         role="dialog"
         aria-modal="true"
@@ -498,9 +508,14 @@ const crawlerUrls = [
   'heyricochet.com/pages/faq',
 ];
 
-export function ReviewCrawlersModal({ onClose }) {
+export function ReviewCrawlersModal({ onClose, onComplete }) {
   return (
-    <ModalShell width={544} onClose={onClose} labelledBy="review-crawlers-title">
+    <ModalShell
+      width={544}
+      onClose={onClose}
+      onComplete={onComplete}
+      labelledBy="review-crawlers-title"
+    >
       {(close) => (
         <>
       <CloseButton type="button" aria-label="Close" onClick={close}>
@@ -549,7 +564,7 @@ export function ReviewCrawlersModal({ onClose }) {
           Manage crawlers
           <NewWindowIcon />
         </FooterAnchor>
-        <PillButtonOutline type="button" onClick={close}>
+        <PillButtonOutline type="button" onClick={() => close('complete')}>
           Done
         </PillButtonOutline>
       </ModalFooter>
@@ -686,6 +701,7 @@ const StatusLabel = styled.span`
 `;
 
 const ArticleContentCard = styled.div`
+  position: relative;
   display: flex;
   flex: 1 1 0;
   min-height: 0;
@@ -781,6 +797,199 @@ const SuccessPill = styled(SmallPill)`
   }
 `;
 
+/* Editable title/body fields for the Edit state. */
+const TitleInput = styled.input`
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid ${tokens.inputFocusBorder};
+  border-radius: 8px;
+  background: ${palette.white};
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  color: ${tokens.titleFg};
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(31, 115, 183, 0.25);
+  }
+`;
+
+const BodyTextarea = styled.textarea`
+  width: 100%;
+  min-height: 320px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid ${tokens.inputFocusBorder};
+  border-radius: 8px;
+  background: ${palette.white};
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  color: ${tokens.titleFg};
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(31, 115, 183, 0.25);
+  }
+`;
+
+/* Toast (Figma 767:31403 / 767:31404): a Garden notification that slides up
+   from the article footer, horizontally centered over the article card. */
+const toastSlideIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translate(-50%, 28px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+`;
+
+const toastSlideOut = keyframes`
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, 28px);
+  }
+`;
+
+const ArticleToast = styled.div`
+  position: absolute;
+  left: 50%;
+  bottom: 76px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 260px;
+  max-width: calc(100% - 48px);
+  padding: 16px 40px 16px 12px;
+  border: 1px solid ${tokens.cardBorder};
+  border-radius: 16px;
+  background: ${palette.white};
+  box-shadow: 0 16px 12px rgba(12, 12, 13, 0.16);
+  animation: ${({ $closing }) =>
+    $closing
+      ? css`
+          ${toastSlideOut} 0.22s ease-in both
+        `
+      : css`
+          ${toastSlideIn} 0.3s cubic-bezier(0.16, 1, 0.3, 1) both
+        `};
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const ToastIconWrap = styled.span`
+  display: inline-flex;
+  flex-shrink: 0;
+  color: ${({ $published }) => ($published ? tokens.successBg : palette.grey[700])};
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+`;
+
+const ToastText = styled.p`
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  color: ${({ $published }) => ($published ? tokens.successBg : tokens.emphasisFg)};
+`;
+
+const ToastDismiss = styled.button`
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: ${palette.grey[600]};
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(100, 104, 100, 0.1);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+`;
+
+const TOAST_HOLD_MS = 3200;
+const TOAST_EXIT_MS = 220;
+
+function ToastNotice({ variant, onDismiss }) {
+  const [closing, setClosing] = useState(false);
+  const published = variant === 'published';
+
+  // Auto-dismiss after a hold, running the slide-out first.
+  useEffect(() => {
+    const t = window.setTimeout(() => setClosing(true), TOAST_HOLD_MS);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (!closing) return undefined;
+    const t = window.setTimeout(onDismiss, TOAST_EXIT_MS);
+    return () => window.clearTimeout(t);
+  }, [closing, onDismiss]);
+
+  return (
+    <ArticleToast $closing={closing} role="status" aria-live="polite">
+      <ToastIconWrap $published={published}>
+        {published ? <CheckCircleStrokeIcon /> : <InfoStrokeIcon />}
+      </ToastIconWrap>
+      <ToastText $published={published}>
+        {published ? 'Article published' : 'Article deleted'}
+      </ToastText>
+      <ToastDismiss type="button" aria-label="Dismiss" onClick={() => setClosing(true)}>
+        <XIcon />
+      </ToastDismiss>
+    </ArticleToast>
+  );
+}
+
+const ARTICLE_BODY_TEXT = `Office location and availability
+
+Hey Ricochet is based in Buda, Texas and offers in-person support during set office hours. You're welcome to stop by during the times below, or schedule a Friday appointment for a dedicated visit.
+
+Office hours
+• Tuesdays: 10:30 am – 12:30 pm
+• Thursdays: 9:30 am – 12:30 pm
+• Fridays: By appointment (please book in advance through the company's contact options)
+
+Tips for visiting
+• For Friday visits, schedule ahead using the available contact channels.
+• If you're making a special trip, consider reaching out through the contact options first to confirm availability.
+• For business or bulk inquiries, you can also use the wholesale option to connect with the team.`;
+
 const articleList = [
   { id: 'a1', title: 'When can I visit in person?', status: 'draft', selected: true },
   { id: 'a2', title: '{Article title}', status: 'draft' },
@@ -791,6 +1000,12 @@ const articleList = [
 ];
 
 export function ReviewArticlesModal({ onClose }) {
+  const [toast, setToast] = useState(null); // 'published' | 'deleted' | null
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState('When can I visit in person?');
+  const [body, setBody] = useState(ARTICLE_BODY_TEXT);
+  const dismissToast = useCallback(() => setToast(null), []);
+
   return (
     <ModalShell width={1024} onClose={onClose} labelledBy="review-articles-title">
       {(close) => (
@@ -836,47 +1051,46 @@ export function ReviewArticlesModal({ onClose }) {
               <IconBadge $bg={tokens.azureBg} $size={40} $icon={16}>
                 <FileDocumentIcon />
               </IconBadge>
-              <CardHeaderTitle>When can I visit in person?</CardHeaderTitle>
+              {editing ? (
+                <TitleInput
+                  aria-label="Article title"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                />
+              ) : (
+                <CardHeaderTitle>{title}</CardHeaderTitle>
+              )}
             </CardHeaderRow>
 
             <ArticleScrollBody>
-              <ArticleParagraph $dark>Office location and availability</ArticleParagraph>
-              <ArticleSpacer />
-              <ArticleParagraph>
-                Hey Ricochet is based in Buda, Texas and offers in-person support during set office
-                hours. You&rsquo;re welcome to stop by during the times below, or schedule a Friday
-                appointment for a dedicated visit.
-              </ArticleParagraph>
-              <ArticleSpacer />
-              <ArticleParagraph $dark>Office hours</ArticleParagraph>
-              <ArticleParagraph>&bull; Tuesdays: 10:30 am &ndash; 12:30 pm</ArticleParagraph>
-              <ArticleParagraph>&bull; Thursdays: 9:30 am &ndash; 12:30 pm</ArticleParagraph>
-              <ArticleParagraph>
-                &bull; Fridays: By appointment (please book in advance through the company&rsquo;s
-                contact options)
-              </ArticleParagraph>
-              <ArticleSpacer />
-              <ArticleParagraph $dark>Tips for visiting</ArticleParagraph>
-              <ArticleParagraph>
-                &bull; For Friday visits, schedule ahead using the available contact channels.
-              </ArticleParagraph>
-              <ArticleParagraph>
-                &bull; If you&rsquo;re making a special trip, consider reaching out through the
-                contact options first to confirm availability.
-              </ArticleParagraph>
-              <ArticleParagraph>
-                &bull; For business or bulk inquiries, you can also use the wholesale option to
-                connect with the team.
-              </ArticleParagraph>
+              {editing ? (
+                <BodyTextarea
+                  aria-label="Article body"
+                  value={body}
+                  onChange={(e) => setBody(e.target.value)}
+                />
+              ) : (
+                <ArticleParagraph style={{ whiteSpace: 'pre-wrap' }}>{body}</ArticleParagraph>
+              )}
             </ArticleScrollBody>
 
             <CardFooter>
-              <DangerPill type="button">Delete</DangerPill>
+              <DangerPill type="button" onClick={() => setToast('deleted')}>
+                Delete
+              </DangerPill>
               <FooterRightGroup>
-                <LinkPill type="button">Edit</LinkPill>
-                <SuccessPill type="button">Publish</SuccessPill>
+                <LinkPill type="button" onClick={() => setEditing((v) => !v)}>
+                  {editing ? 'Done' : 'Edit'}
+                </LinkPill>
+                <SuccessPill type="button" onClick={() => setToast('published')}>
+                  Publish
+                </SuccessPill>
               </FooterRightGroup>
             </CardFooter>
+
+            {toast && (
+              <ToastNotice key={toast} variant={toast} onDismiss={dismissToast} />
+            )}
           </ArticleContentCard>
         </ArticlesRight>
       </ArticlesTwoPane>
@@ -1902,6 +2116,503 @@ export function WelcomeAgentModal({ onClose, onComplete, cardRef }) {
         </>
         );
       }}
+    </ModalShell>
+  );
+}
+
+/* -------------------------- Completion "Nice work" -------------------------- */
+/* Figma 812:28027 — the celebration modal shown once every launchpad section is
+   done. Left: heading + subtitle + a green check list of the completed areas.
+   Right: the exported product illustration (bleeds off the right edge). Footer:
+   a single "Keep going" pill that advances to the plan comparison modal. */
+
+const CompletionGreen = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 460px;
+  background: #eff9e6;
+  overflow: hidden;
+
+  @media (max-width: 900px) {
+    min-height: 0;
+  }
+`;
+
+const CompletionLeft = styled.div`
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  flex-shrink: 0;
+  width: 410px;
+  max-width: 100%;
+  padding: 48px 40px;
+
+  @media (max-width: 900px) {
+    width: 100%;
+    padding: 40px 32px;
+  }
+`;
+
+const CompletionArt = styled.div`
+  position: absolute;
+  top: 52px;
+  left: 424px;
+  right: 0;
+  bottom: 0;
+
+  @media (max-width: 900px) {
+    display: none;
+  }
+`;
+
+const CompletionArtCard = styled.div`
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: -48px;
+  bottom: -40px;
+  background: rgba(109, 171, 44, 0.1);
+  border-radius: 28px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+`;
+
+const CompletionArtImg = styled.img`
+  position: absolute;
+  top: 14px;
+  left: 8px;
+  width: 620px;
+  height: auto;
+  display: block;
+`;
+
+const CompletionChecklist = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const CompletionItem = styled.div`
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+`;
+
+const CompletionCheck = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 100px;
+  background: ${tokens.successBg};
+  color: ${palette.white};
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+`;
+
+const CompletionItemLabel = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  color: ${tokens.emphasisFg};
+`;
+
+const PrimaryPillButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 99px;
+  background: ${tokens.emphasisFg};
+  color: ${palette.white};
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: #1f2120;
+  }
+`;
+
+const completionItems = ['AI agent', 'Knowledge', 'Copilot', 'Customers', 'Added team'];
+
+export function CompletionModal({ onKeepGoing, onClose }) {
+  return (
+    <ModalShell width={940} onClose={onClose} labelledBy="completion-title">
+      {() => (
+        <>
+          <CompletionGreen>
+            <CompletionLeft>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <ModalTitle id="completion-title">
+                  Nice work! This is just the beginning
+                </ModalTitle>
+                <ModalSubtext>Keep exploring what Zendesk can do for you.</ModalSubtext>
+              </div>
+              <CompletionChecklist>
+                {completionItems.map((label) => (
+                  <CompletionItem key={label}>
+                    <CompletionCheck>
+                      <CheckIcon />
+                    </CompletionCheck>
+                    <CompletionItemLabel>{label}</CompletionItemLabel>
+                  </CompletionItem>
+                ))}
+              </CompletionChecklist>
+            </CompletionLeft>
+
+            <CompletionArt aria-hidden="true">
+              <CompletionArtCard />
+              <CompletionArtImg src={completionIllustration} alt="" />
+            </CompletionArt>
+          </CompletionGreen>
+
+          <ModalFooter style={{ justifyContent: 'flex-end' }}>
+            <PrimaryPillButton type="button" onClick={onKeepGoing}>
+              Keep going
+            </PrimaryPillButton>
+          </ModalFooter>
+        </>
+      )}
+    </ModalShell>
+  );
+}
+
+/* ----------------------- Plan comparison / recommendation ----------------------- */
+/* Figma 664:68580 — reached from the completion modal's "Keep going". Three plan
+   cards (the recommended one gets a blue border + "Popular" tag). "Not now"
+   dismisses the flow and hands control back to show the launchpad skeleton. */
+
+const RecoTop = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 32px 20px;
+  text-align: center;
+`;
+
+const RecoTitle = styled.p`
+  margin: 0;
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0.354px;
+  color: ${tokens.emphasisFg};
+`;
+
+const RecoSub = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  color: ${tokens.emphasisFg};
+`;
+
+const RecoPlans = styled.div`
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 32px 24px;
+
+  @media (max-width: 760px) {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 24px 24px;
+  }
+`;
+
+const PlanCard = styled.div`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  background: ${({ $recommended }) => ($recommended ? palette.white : '#f7f7f7')};
+  border: ${({ $recommended }) =>
+    $recommended ? '2px solid #406cc4' : '2px solid transparent'};
+  box-shadow: ${({ $recommended }) =>
+    $recommended ? '0 16px 12px rgba(10, 13, 14, 0.16)' : 'none'};
+`;
+
+const PlanTag = styled.div`
+  position: absolute;
+  top: -12px;
+  left: 34px;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #e4eaf6;
+  color: #1f335a;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+`;
+
+const PlanName = styled.p`
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0.352px;
+  color: ${tokens.emphasisFg};
+`;
+
+const PlanCostRow = styled.div`
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+`;
+
+const PlanPrice = styled.span`
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: 0.354px;
+  color: ${tokens.emphasisFg};
+`;
+
+const PlanPriceMeta = styled.div`
+  font-size: 12px;
+  line-height: 16px;
+  color: ${tokens.emphasisFg};
+`;
+
+const PlanSelectButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 40px;
+  margin-bottom: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: ${tokens.emphasisFg};
+  color: ${palette.white};
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: #1f2120;
+  }
+`;
+
+const PlanDesc = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  color: ${tokens.emphasisFg};
+`;
+
+const PlanDivider = styled.div`
+  height: 1px;
+  width: 100%;
+  background: #dcdcda;
+`;
+
+const PlanFeaturesTitle = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  color: ${tokens.emphasisFg};
+`;
+
+const PlanFeatures = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const PlanFeature = styled.div`
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  color: ${tokens.emphasisFg};
+`;
+
+const AiSticker = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  height: 20px;
+  padding: 2px 4px;
+  border: 1px solid ${tokens.emphasisFg};
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: ${tokens.emphasisFg};
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+`;
+
+const RecoBottom = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 0 32px 32px;
+`;
+
+const RecoNotNow = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 99px;
+  background: transparent;
+  color: ${tokens.emphasisFg};
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(100, 104, 100, 0.08);
+  }
+`;
+
+const recoPlans = [
+  {
+    name: 'Support Team',
+    price: '$19',
+    recommended: true,
+    tag: 'Popular with similar businesses',
+    desc: 'Get up and running fast with streamlined email support',
+    featuresTitle: 'E-mail first support, plus:',
+    features: [
+      { text: 'Facebook and X' },
+      { text: 'Customer details and conversation history' },
+      { text: 'Contact form and Web Widget' },
+    ],
+  },
+  {
+    name: 'Suite Team',
+    price: '$55',
+    desc: 'Automate with AI across email, messaging and live chat, phone and social media',
+    featuresTitle: 'Multi-channel support, plus:',
+    features: [
+      { text: 'AI agents', ai: true },
+      { text: 'Customer and internal knowledge base' },
+      { text: 'Google Analytics for help center' },
+    ],
+  },
+  {
+    name: 'Suite Growth',
+    price: '$89',
+    desc: 'Improve your support experience with customer feedback',
+    featuresTitle: 'Multi-channel support, plus:',
+    features: [
+      { text: 'Service level agreements (SLA)' },
+      { text: 'Customer satisfaction ratings (CSAT)' },
+      { text: 'Light agents with limited access' },
+    ],
+  },
+];
+
+export function RecommendationModal({ onNotNow, onClose }) {
+  return (
+    <ModalShell
+      width={920}
+      onClose={onClose}
+      onComplete={onNotNow}
+      instantOverlay
+      labelledBy="reco-title"
+    >
+      {(close) => (
+        <>
+          <RecoTop>
+            <RecoTitle id="reco-title">Compare plans for Joe&rsquo;s Coffee</RecoTitle>
+            <RecoSub>
+              We recommend Support Team based on your company size and trial usage.
+            </RecoSub>
+          </RecoTop>
+
+          <RecoPlans>
+            {recoPlans.map((plan) => (
+              <PlanCard key={plan.name} $recommended={plan.recommended}>
+                {plan.tag && <PlanTag>{plan.tag}</PlanTag>}
+                <PlanName>{plan.name}</PlanName>
+                <PlanCostRow>
+                  <PlanPrice>{plan.price}</PlanPrice>
+                  <PlanPriceMeta>
+                    per agent / month
+                    <br />
+                    billed annually
+                  </PlanPriceMeta>
+                </PlanCostRow>
+                <PlanSelectButton type="button">Select plan</PlanSelectButton>
+                <PlanDesc>{plan.desc}</PlanDesc>
+                <PlanDivider />
+                <PlanFeaturesTitle>{plan.featuresTitle}</PlanFeaturesTitle>
+                <PlanFeatures>
+                  {plan.features.map((feature) => (
+                    <PlanFeature key={feature.text}>
+                      {feature.ai && (
+                        <AiSticker>
+                          <AiStickerIcon />
+                          AI
+                        </AiSticker>
+                      )}
+                      <span style={{ flex: '1 1 0', minWidth: 0 }}>{feature.text}</span>
+                    </PlanFeature>
+                  ))}
+                </PlanFeatures>
+              </PlanCard>
+            ))}
+          </RecoPlans>
+
+          <RecoBottom>
+            <FooterAnchor href="#" onClick={(e) => e.preventDefault()}>
+              See all plans
+            </FooterAnchor>
+            <RecoNotNow type="button" onClick={() => close('complete')}>
+              Not now
+            </RecoNotNow>
+          </RecoBottom>
+        </>
+      )}
     </ModalShell>
   );
 }
