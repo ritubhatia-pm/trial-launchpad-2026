@@ -22,7 +22,10 @@ import {
   AskAgentModal,
   ConnectExternalEmailModal,
   InviteTeamModal,
+  CompletionModal,
+  RecommendationModal,
 } from '../components/ReviewModals';
+import { PostTrialLaunchpadScreen } from '../components/LaunchpadMainContent';
 
 const palette = PALETTE;
 
@@ -1040,6 +1043,18 @@ export function V2Launchpad({
     return sum + (completedMap[task.id] ? 1 : 0);
   }, 0);
 
+  const allDone = completedCount === TOTAL_TASKS;
+  const [completionStage, setCompletionStage] = useState(null); // null | 'nice-work' | 'plans'
+  const [showSkeleton, setShowSkeleton] = useState(false);
+  const completionShownRef = useRef(false);
+
+  useEffect(() => {
+    if (allDone && !completionShownRef.current) {
+      completionShownRef.current = true;
+      setCompletionStage('nice-work');
+    }
+  }, [allDone]);
+
   const getTaskActions = (task) =>
     task.actions.map((action) => {
       if (task.id === 'ai-agent' && action.label === 'Ask AI agent questions') {
@@ -1114,6 +1129,10 @@ export function V2Launchpad({
       />
     );
   };
+
+  if (showSkeleton) {
+    return <PostTrialLaunchpadScreen />;
+  }
 
   return (
     <ContentArea aria-label="Launchpad">
@@ -1191,6 +1210,20 @@ export function V2Launchpad({
 
       {activeModal === 'invite-team' && (
         <InviteTeamModal onClose={() => setActiveModal(null)} />
+      )}
+
+      {completionStage === 'nice-work' && (
+        <CompletionModal
+          onKeepGoing={() => setCompletionStage('plans')}
+          onClose={() => setCompletionStage(null)}
+        />
+      )}
+
+      {completionStage === 'plans' && (
+        <RecommendationModal
+          onNotNow={() => setShowSkeleton(true)}
+          onClose={() => setCompletionStage(null)}
+        />
       )}
     </ContentArea>
   );
