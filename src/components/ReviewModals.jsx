@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styled, { css, keyframes } from 'styled-components';
+import { Field, Label, Radio, Checkbox, Hint } from '@zendeskgarden/react-forms';
 import { PALETTE } from '@zendeskgarden/react-theming';
 import GlobeIcon from '@zendeskgarden/svg-icons/src/16/globe-stroke.svg?react';
 import FileDocumentIcon from '@zendeskgarden/svg-icons/src/16/file-document-stroke.svg?react';
@@ -26,6 +27,8 @@ import googleDriveIcon from '../assets/knowledge-google-drive.png';
 import confluenceIcon from '../assets/knowledge-confluence.png';
 import sharepointIcon from '../assets/knowledge-sharepoint.png';
 import boxIcon from '../assets/knowledge-box.png';
+import gmailProviderIcon from '../assets/email-provider-gmail.png';
+import microsoftProviderIcon from '../assets/email-provider-microsoft.png';
 /* Completion flow (Figma 812:28027 + 664:68580). The "Nice work" celebration
    modal's right-side product illustration is exported as a single flattened PNG
    (dozens of masked vectors otherwise); the "AI" sticker glyph in the plan
@@ -372,6 +375,43 @@ const ModalFooter = styled.div`
   border-top: 1px solid ${tokens.subtleBorder};
 `;
 
+const ModalPillBase = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+`;
+
+const ModalBasicPill = styled(ModalPillBase)`
+  border: none;
+  background: transparent;
+  color: ${tokens.emphasisFg};
+
+  &:hover {
+    background: rgba(100, 104, 100, 0.08);
+  }
+`;
+
+const ModalPrimaryPill = styled(ModalPillBase)`
+  border: none;
+  background: ${tokens.emphasisFg};
+  color: ${palette.white};
+
+  &:hover {
+    opacity: 0.9;
+  }
+`;
+
 /* --------------------------- Review crawlers modal -------------------------- */
 
 const CrawlerPurpleArea = styled.div`
@@ -508,6 +548,29 @@ const crawlerUrls = [
   'heyricochet.com/pages/faq',
 ];
 
+function CrawlerStartUrls() {
+  return (
+    <>
+      <SectionLabel>Start URLs</SectionLabel>
+      {crawlerUrls.map((url, i) => (
+        <UrlRow key={i}>
+          <UrlInput>
+            <UrlText>{url}</UrlText>
+            <ValidCheck aria-label="Valid" />
+          </UrlInput>
+          <RemoveButton type="button" aria-label="Remove URL">
+            <XIcon />
+          </RemoveButton>
+        </UrlRow>
+      ))}
+      <AddUrlButton type="button">
+        <PlusIcon />
+        Add URL
+      </AddUrlButton>
+    </>
+  );
+}
+
 export function ReviewCrawlersModal({ onClose, onComplete }) {
   return (
     <ModalShell
@@ -539,22 +602,7 @@ export function ReviewCrawlersModal({ onClose, onComplete }) {
           </CardHeaderRow>
 
           <CrawlerBody>
-            <SectionLabel>Start URLs</SectionLabel>
-            {crawlerUrls.map((url, i) => (
-              <UrlRow key={i}>
-                <UrlInput>
-                  <UrlText>{url}</UrlText>
-                  <ValidCheck aria-label="Valid" />
-                </UrlInput>
-                <RemoveButton type="button" aria-label="Remove URL">
-                  <XIcon />
-                </RemoveButton>
-              </UrlRow>
-            ))}
-            <AddUrlButton type="button">
-              <PlusIcon />
-              Add URL
-            </AddUrlButton>
+            <CrawlerStartUrls />
           </CrawlerBody>
         </ArticleCard>
       </CrawlerPurpleArea>
@@ -1115,9 +1163,24 @@ const INITIAL_ARTICLES = [
   { id: 'a6', title: 'How do I contact support?', body: CONTACT_BODY, published: true },
 ];
 
-export function ReviewArticlesModal({ onClose, onResolved }) {
-  const [articles, setArticles] = useState(INITIAL_ARTICLES);
-  const [selectedId, setSelectedId] = useState('a1');
+const CRAWLER_ARTICLE = {
+  id: 'crawler-1',
+  type: 'crawler',
+  title: 'AI agent crawler',
+  published: false,
+};
+
+function buildInitialArticles(includeCrawlerFirst) {
+  const articles = INITIAL_ARTICLES.map((article) => ({ ...article, type: 'article' }));
+  return includeCrawlerFirst ? [CRAWLER_ARTICLE, ...articles] : articles;
+}
+
+export function ReviewArticlesModal({ onClose, onResolved, includeCrawlerFirst = false }) {
+  const initialArticlesRef = useRef(buildInitialArticles(includeCrawlerFirst));
+  const [articles, setArticles] = useState(initialArticlesRef.current);
+  const [selectedId, setSelectedId] = useState(
+    includeCrawlerFirst ? CRAWLER_ARTICLE.id : 'a1',
+  );
   const [direction, setDirection] = useState('next');
   const [toast, setToast] = useState(null); // 'published' | 'deleted' | null
   const [editing, setEditing] = useState(false);
@@ -1136,7 +1199,7 @@ export function ReviewArticlesModal({ onClose, onResolved }) {
     resolvedRef.current = true;
     summaryRef.current = {
       published: articles.filter((a) => a.published).length,
-      deleted: INITIAL_ARTICLES.length - articles.length,
+      deleted: initialArticlesRef.current.length - articles.length,
     };
     const t = window.setTimeout(() => closeRef.current?.('complete'), 900);
     return () => window.clearTimeout(t);
@@ -1173,6 +1236,7 @@ export function ReviewArticlesModal({ onClose, onResolved }) {
   };
 
   const handleDelete = () => {
+    if (selected?.type === 'crawler') return;
     setToast('deleted');
     setEditing(false);
     // Move selection to the next article (or the previous one if we deleted the
@@ -1215,8 +1279,10 @@ export function ReviewArticlesModal({ onClose, onResolved }) {
                 $selected={article.id === selectedId}
                 onClick={() => goToArticle(article.id)}
               >
-                <IconBadge $bg={tokens.greyIconBg}>
-                  <FileDocumentIcon />
+                <IconBadge
+                  $bg={article.type === 'crawler' ? tokens.azureBg : tokens.greyIconBg}
+                >
+                  {article.type === 'crawler' ? <GlobeIcon /> : <FileDocumentIcon />}
                 </IconBadge>
                 <TileContent>
                   <TileTitle>{article.title}</TileTitle>
@@ -1231,13 +1297,38 @@ export function ReviewArticlesModal({ onClose, onResolved }) {
         </ArticlesLeft>
 
         <ArticlesRight>
-          <AccentTag>Article content</AccentTag>
+          <AccentTag>
+            {selected?.type === 'crawler' ? 'Crawler content' : 'Article content'}
+          </AccentTag>
 
           <ArticleContentCard>
             {!selected ? (
               <EmptyPreview>All articles reviewed.</EmptyPreview>
             ) : (
             <PreviewSlide key={selectedId} $direction={direction}>
+              {selected.type === 'crawler' ? (
+                <>
+                  <CardHeaderRow>
+                    <IconBadge $bg={tokens.azureBg} $size={40} $icon={16}>
+                      <GlobeIcon />
+                    </IconBadge>
+                    <CardHeaderTitle>{selected.title}</CardHeaderTitle>
+                  </CardHeaderRow>
+
+                  <ArticleScrollBody>
+                    <CrawlerStartUrls />
+                  </ArticleScrollBody>
+
+                  <CardFooter>
+                    <FooterRightGroup style={{ marginLeft: 'auto' }}>
+                      <SuccessPill type="button" onClick={handlePublish}>
+                        Done
+                      </SuccessPill>
+                    </FooterRightGroup>
+                  </CardFooter>
+                </>
+              ) : (
+                <>
               <CardHeaderRow>
                 <IconBadge $bg={tokens.azureBg} $size={40} $icon={16}>
                   <FileDocumentIcon />
@@ -1280,6 +1371,8 @@ export function ReviewArticlesModal({ onClose, onResolved }) {
                   </SuccessPill>
                 </FooterRightGroup>
               </CardFooter>
+                </>
+              )}
             </PreviewSlide>
             )}
 
@@ -1577,6 +1670,344 @@ export function AskAgentModal({ onClose }) {
             <PillButtonOutline type="button" onClick={close}>
               Done
             </PillButtonOutline>
+          </ModalFooter>
+        </>
+      )}
+    </ModalShell>
+  );
+}
+
+/* ---------------------- Connect external email modal ---------------------- */
+/* Figma 767:31210 — provider picker for linking a support inbox. */
+
+const ConnectEmailBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px 40px 0;
+`;
+
+const ConnectEmailIntro = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`;
+
+const ProviderSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 32px;
+`;
+
+const ProviderLegend = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  color: ${tokens.titleFg};
+`;
+
+const ProviderCard = styled.div`
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 20px;
+  background: ${palette.grey[100]};
+  border-radius: 4px;
+`;
+
+const ProviderCardMain = styled.div`
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+`;
+
+const ProviderLogo = styled.div`
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+`;
+
+const GmailCheckboxWrap = styled.div`
+  padding-left: 28px;
+`;
+
+export function ConnectExternalEmailModal({ onClose }) {
+  const [provider, setProvider] = useState('gmail');
+  const [importRecent, setImportRecent] = useState(true);
+
+  return (
+    <ModalShell width={640} onClose={onClose} labelledBy="connect-email-title">
+      {(close) => (
+        <>
+          <CloseButton type="button" aria-label="Close" onClick={close}>
+            <XIcon />
+          </CloseButton>
+
+          <ConnectEmailBody>
+            <ConnectEmailIntro>
+              <ModalTitle id="connect-email-title">
+                Connect your support email to see what Zendesk is really like
+              </ModalTitle>
+              <ModalSubtext>
+                This won&rsquo;t disrupt your existing systems or workflows. And if you
+                decide Zendesk isn&rsquo;t for you, your data will be securely deleted.
+              </ModalSubtext>
+            </ConnectEmailIntro>
+
+            <ProviderSection>
+              <ProviderLegend>Choose your support email provider</ProviderLegend>
+
+              <ProviderCard>
+                <ProviderCardMain>
+                  <Field>
+                    <Radio
+                      name="email-provider"
+                      checked={provider === 'gmail'}
+                      onChange={() => setProvider('gmail')}
+                    >
+                      <Label>Gmail</Label>
+                    </Radio>
+                  </Field>
+                  {provider === 'gmail' && (
+                    <GmailCheckboxWrap>
+                      <Field>
+                        <Checkbox
+                          checked={importRecent}
+                          onChange={(event) => setImportRecent(event.target.checked)}
+                        >
+                          <Label>Create tickets from last 50 emails</Label>
+                        </Checkbox>
+                      </Field>
+                    </GmailCheckboxWrap>
+                  )}
+                </ProviderCardMain>
+                <ProviderLogo>
+                  <img src={gmailProviderIcon} alt="" />
+                </ProviderLogo>
+              </ProviderCard>
+
+              <ProviderCard>
+                <ProviderCardMain>
+                  <Field>
+                    <Radio
+                      name="email-provider"
+                      checked={provider === 'exchange'}
+                      onChange={() => setProvider('exchange')}
+                    >
+                      <Label>Microsoft Exchange</Label>
+                    </Radio>
+                  </Field>
+                </ProviderCardMain>
+                <ProviderLogo>
+                  <img src={microsoftProviderIcon} alt="" />
+                </ProviderLogo>
+              </ProviderCard>
+
+              <ProviderCard>
+                <ProviderCardMain>
+                  <Field>
+                    <Radio
+                      name="email-provider"
+                      checked={provider === 'other'}
+                      onChange={() => setProvider('other')}
+                    >
+                      <Label>Another email</Label>
+                      <Hint>
+                        Other email providers connect in a different way. You&rsquo;ll see
+                        those steps later.
+                      </Hint>
+                    </Radio>
+                  </Field>
+                </ProviderCardMain>
+              </ProviderCard>
+            </ProviderSection>
+          </ConnectEmailBody>
+
+          <ModalFooter>
+            <ModalBasicPill type="button" onClick={close}>
+              Close
+            </ModalBasicPill>
+            <ModalPrimaryPill type="button" onClick={close}>
+              Next
+            </ModalPrimaryPill>
+          </ModalFooter>
+        </>
+      )}
+    </ModalShell>
+  );
+}
+
+/* ----------------------------- Invite team modal ----------------------------- */
+/* Figma 767:31243 — email invite with role picker. */
+
+const InviteTeamBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px;
+`;
+
+const InviteFormGrid = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 166px;
+  gap: 28px 16px;
+  align-items: start;
+  width: 100%;
+  max-width: 516px;
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const InviteFieldCol = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+`;
+
+const RoleLabelRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+`;
+
+const InviteInput = styled.input`
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  padding: 6px 12px;
+  border: 1px solid #d8dcde;
+  border-radius: 4px;
+  background: ${palette.white};
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  color: ${tokens.titleFg};
+
+  &:focus {
+    outline: 2px solid rgba(31, 115, 183, 0.4);
+    outline-offset: 1px;
+  }
+`;
+
+const RoleSelect = styled.select`
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  padding: 6px 28px 6px 12px;
+  border: 1px solid #d8dcde;
+  border-radius: 4px;
+  background: ${palette.white};
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  color: ${tokens.titleFg};
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%2368737d' d='M4.5 6.5 8 10l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+
+  &:focus {
+    outline: 2px solid rgba(31, 115, 183, 0.4);
+    outline-offset: 1px;
+  }
+`;
+
+const AddInviteLink = styled.button`
+  grid-column: 1;
+  justify-self: start;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #1f73b7;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
+const InviteFieldLabel = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  color: ${tokens.titleFg};
+`;
+
+export function InviteTeamModal({ onClose }) {
+  return (
+    <ModalShell width={640} onClose={onClose} labelledBy="invite-team-title">
+      {(close) => (
+        <>
+          <CloseButton type="button" aria-label="Close" onClick={close}>
+            <XIcon />
+          </CloseButton>
+
+          <InviteTeamBody>
+            <ConnectEmailIntro>
+              <ModalTitle id="invite-team-title">
+                Invite people to join the AI experience
+              </ModalTitle>
+              <ModalSubtext>
+                Your team works hand-in-hand with AI to deliver fast, accurate, and
+                personal service to customers. Invite them now.
+              </ModalSubtext>
+            </ConnectEmailIntro>
+
+            <InviteFormGrid>
+              <InviteFieldCol>
+                <InviteFieldLabel>Send an email invite</InviteFieldLabel>
+                <InviteInput type="email" aria-label="Send an email invite" />
+              </InviteFieldCol>
+
+              <InviteFieldCol>
+                <RoleLabelRow>
+                  <InviteFieldLabel>Give them a role</InviteFieldLabel>
+                  <InfoStrokeIcon aria-hidden="true" width={16} height={16} />
+                </RoleLabelRow>
+                <RoleSelect defaultValue="admin" aria-label="Give them a role">
+                  <option value="admin">Admin</option>
+                  <option value="agent">Agent</option>
+                </RoleSelect>
+              </InviteFieldCol>
+
+              <AddInviteLink type="button">+ Add</AddInviteLink>
+            </InviteFormGrid>
+          </InviteTeamBody>
+
+          <ModalFooter>
+            <ModalBasicPill type="button" onClick={close}>
+              Close
+            </ModalBasicPill>
+            <ModalPrimaryPill type="button" onClick={close}>
+              Invite
+            </ModalPrimaryPill>
           </ModalFooter>
         </>
       )}
@@ -2165,7 +2596,7 @@ const personas = [
   { id: 'custom', title: 'Custom', img: friendlyBot },
 ];
 
-export function WelcomeAgentModal({ onClose, onComplete, cardRef }) {
+export function WelcomeAgentModal({ onClose, onComplete, cardRef, doneCard: DoneCard, doneWidth }) {
   const [customizeOpen, setCustomizeOpen] = useState(false);
   // Once true, the modal content morphs into the "done" card (801:27494). After
   // a short hold we hand off to App's FLIP flight (onComplete): the same card
@@ -2178,7 +2609,7 @@ export function WelcomeAgentModal({ onClose, onComplete, cardRef }) {
   useEffect(() => () => window.clearTimeout(completeTimerRef.current), []);
 
   const dialogWidth = completed
-    ? WELCOME_DONE_WIDTH
+    ? (doneWidth ?? WELCOME_DONE_WIDTH)
     : customizeOpen
       ? WELCOME_EXPANDED_WIDTH
       : WELCOME_WIDTH;
@@ -2207,7 +2638,7 @@ export function WelcomeAgentModal({ onClose, onComplete, cardRef }) {
         if (completed) {
           return (
             <MorphFade ref={cardRef}>
-              <TrialTopSection />
+              {DoneCard ? <DoneCard /> : <TrialTopSection />}
             </MorphFade>
           );
         }

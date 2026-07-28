@@ -89,7 +89,7 @@ function App() {
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
-  const [screen, setScreen] = useState('launchpad');
+  const [screen, setScreen] = useState('welcome');
   const [resetKey, setResetKey] = useState(0);
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
   // Status of the launchpad's first section on load. Default 'next' (In progress);

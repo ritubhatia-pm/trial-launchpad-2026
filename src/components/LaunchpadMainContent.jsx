@@ -741,7 +741,7 @@ const FlightCard = styled.div`
 // renders its own TrialTopSection (visually identical to the modal's morphed
 // card and to the in-flow section it lands on), so the source/target handoffs
 // are seamless. Cleans up its listener/timer on unmount.
-export function DropInFlight({ source, target, onDone }) {
+export function DropInFlight({ source, target, onDone, children }) {
   const cardRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -793,7 +793,7 @@ export function DropInFlight({ source, target, onDone }) {
           height: `${target.height}px`,
         }}
       >
-        <TrialTopSection />
+        {children ?? <TrialTopSection />}
       </FlightCard>
     </FlightRoot>,
     document.body,
