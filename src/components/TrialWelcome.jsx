@@ -146,6 +146,7 @@ const LeftBody = styled.div`
   display: flex;
   flex-direction: column;
   flex: 1;
+  justify-content: center;
   gap: 24px;
   padding: 48px 40px 32px;
 
@@ -540,7 +541,7 @@ function TrialWelcomeLoading({ domain, onComplete }) {
 }
 
 export function TrialWelcome({ onComplete, onSkip }) {
-  const [url, setUrl] = useState('');
+  const [url, setUrl] = useState('joescoffee.com');
   const [phase, setPhase] = useState('welcome');
 
   const proceed = () => {

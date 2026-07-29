@@ -1546,7 +1546,7 @@ const SuggestionPill = styled.button`
   padding: 6px 16px;
   border: 1px solid ${tokens.questionBorder};
   border-radius: 99px;
-  background: ${palette.white};
+  background: transparent;
   color: ${tokens.titleFg};
   font-family: inherit;
   font-size: 14px;
@@ -2571,12 +2571,119 @@ const PersonaSelectPill = styled.button`
   }
 `;
 
+const WelcomeAskHeader = styled(AskHeader)`
+  gap: 4px;
+`;
+
+const welcomeBubbleIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+const welcomeComposerIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+const WelcomeAgentMessageRow = styled(AgentMessageRow)`
+  animation: ${welcomeBubbleIn} 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: ${BUBBLE_DELAY_MS}ms;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const WelcomeComposerBlock = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: ${welcomeComposerIn} 0.4s ${EXPAND_EASING} both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
 const WelcomeChatColumn = styled.div`
   display: flex;
   flex: 1 1 0;
   min-width: 0;
   flex-direction: column;
 `;
+
+const WelcomeChatArea = styled(ChatArea)`
+  padding: 32px 72px;
+  min-height: ${({ $compact }) => ($compact ? 200 : 380)}px;
+  transition: min-height 0.44s ${EXPAND_EASING};
+
+  @media (max-width: 520px) {
+    min-height: ${({ $compact }) => ($compact ? 160 : 280)}px;
+    padding: 20px 60px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+`;
+
+const WelcomeSubtext = styled(ModalSubtext)`
+  opacity: ${({ $visible }) => ($visible ? 1 : 0)};
+  transform: translateY(${({ $visible }) => ($visible ? '0' : '6px')});
+  transition: opacity 0.32s ${EXPAND_EASING}, transform 0.32s ${EXPAND_EASING};
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    transform: none;
+  }
+`;
+
+const ChatRevealExpand = styled.div`
+  display: grid;
+  grid-template-rows: ${({ $open }) => ($open ? '1fr' : '0fr')};
+  transition: grid-template-rows 0.36s ${EXPAND_EASING};
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+`;
+
+const ChatRevealInner = styled.div`
+  overflow: hidden;
+  min-height: 0;
+`;
+
+const WelcomeChatSpacer = styled.div`
+  flex: 1 1 auto;
+  min-height: 12px;
+`;
+
+const WelcomeSuggestionsWrap = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 8px;
+`;
+
+const WelcomeSuggestionPill = styled(SuggestionPill)`
+  animation-delay: ${({ $index }) => $index * QUESTION_STAGGER_MS}ms;
+`;
+
+const WELCOME_SUBTEXT_DELAY_MS = 200;
+const WELCOME_COMPOSER_DELAY_MS = BUBBLE_DELAY_MS + 480 + 80;
 
 const personas = [
   {
@@ -2598,6 +2705,8 @@ const personas = [
 
 export function WelcomeAgentModal({ onClose, onComplete, cardRef, doneCard: DoneCard, doneWidth }) {
   const [customizeOpen, setCustomizeOpen] = useState(false);
+  const [showSubtext, setShowSubtext] = useState(false);
+  const [showComposer, setShowComposer] = useState(false);
   // Once true, the modal content morphs into the "done" card (801:27494). After
   // a short hold we hand off to App's FLIP flight (onComplete): the same card
   // travels from this overlay into the launchpad's first slot. We do NOT run
@@ -2607,6 +2716,30 @@ export function WelcomeAgentModal({ onClose, onComplete, cardRef, doneCard: Done
   const completeTimerRef = useRef(0);
 
   useEffect(() => () => window.clearTimeout(completeTimerRef.current), []);
+
+  useEffect(() => {
+    if (completed) return undefined;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      setShowSubtext(true);
+      setShowComposer(true);
+      return undefined;
+    }
+
+    setShowSubtext(false);
+    setShowComposer(false);
+
+    const timers = [
+      window.setTimeout(() => setShowSubtext(true), WELCOME_SUBTEXT_DELAY_MS),
+      window.setTimeout(() => setShowComposer(true), WELCOME_COMPOSER_DELAY_MS),
+    ];
+
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [completed]);
 
   const dialogWidth = completed
     ? (doneWidth ?? WELCOME_DONE_WIDTH)
@@ -2692,44 +2825,51 @@ export function WelcomeAgentModal({ onClose, onComplete, cardRef, doneCard: Done
             </CustomizePanel>
 
             <WelcomeChatColumn>
-              <AskHeader>
+              <WelcomeAskHeader>
                 <ModalTitle id="welcome-agent-title">
                   Let&rsquo;s start with AI answering questions
                 </ModalTitle>
-                <ModalSubtext>
+                <WelcomeSubtext $visible={showSubtext} aria-hidden={!showSubtext}>
                   We gave it starting info from your website. Ask it a question!
-                </ModalSubtext>
-              </AskHeader>
+                </WelcomeSubtext>
+              </WelcomeAskHeader>
 
-              <ChatArea>
-                <AgentMessageRow>
+              <WelcomeChatArea $compact={!showComposer}>
+                <WelcomeAgentMessageRow>
                   <AgentAvatar aria-hidden="true" />
                   <AgentMessageContent>
                     <AgentLabel>AI agent</AgentLabel>
                     <AgentBubble>Hi there. Got a question? I&rsquo;m here to help.</AgentBubble>
                   </AgentMessageContent>
-                </AgentMessageRow>
+                </WelcomeAgentMessageRow>
 
-                <SuggestionColumn>
-                  {suggestedQuestions.map((question, i) => (
-                    <SuggestionPill key={question} type="button" $index={i}>
-                      {question}
-                    </SuggestionPill>
-                  ))}
-                </SuggestionColumn>
+                <WelcomeChatSpacer aria-hidden="true" />
 
-                <ChatInputRow>
-                  <ChatInputField>Ask AI agent a question</ChatInputField>
-                  <SendButton type="button">Send</SendButton>
-                </ChatInputRow>
-              </ChatArea>
+                <ChatRevealExpand $open={showComposer}>
+                  <ChatRevealInner>
+                    <WelcomeComposerBlock>
+                      <WelcomeSuggestionsWrap>
+                        {suggestedQuestions.map((question, i) => (
+                          <WelcomeSuggestionPill key={question} type="button" $index={i}>
+                            {question}
+                          </WelcomeSuggestionPill>
+                        ))}
+                      </WelcomeSuggestionsWrap>
+                      <ChatInputRow>
+                        <ChatInputField>Ask AI agent a question</ChatInputField>
+                        <SendButton type="button">Send</SendButton>
+                      </ChatInputRow>
+                    </WelcomeComposerBlock>
+                  </ChatRevealInner>
+                </ChatRevealExpand>
+              </WelcomeChatArea>
             </WelcomeChatColumn>
           </WelcomeBody>
 
           <ModalFooter
             style={{ justifyContent: customizeOpen ? 'flex-end' : 'space-between' }}
           >
-            {!customizeOpen && (
+            {!customizeOpen && showComposer && (
               <FooterAnchor
                 href="#"
                 onClick={(e) => {

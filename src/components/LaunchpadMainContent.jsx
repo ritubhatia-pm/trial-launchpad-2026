@@ -561,7 +561,7 @@ function PostTrialLaunchpad() {
         <PostTrialHeader>
           <SM style={{ margin: 0, color: palette.grey[600] }}>Launchpad</SM>
           <XL tag="h1" style={{ margin: 0, fontSize: '26px', lineHeight: '32px' }}>
-            Unlock the full potential of Zendesk
+            Get to know Zendesk
           </XL>
         </PostTrialHeader>
       </RevealSection>

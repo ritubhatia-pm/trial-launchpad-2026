@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
-import styled, { css, keyframes } from 'styled-components';
+import styled, { createGlobalStyle, css, keyframes } from 'styled-components';
 import { LG, MD, SM, XL } from '@zendeskgarden/react-typography';
 import { PALETTE } from '@zendeskgarden/react-theming';
 import SparkleFillIcon from '@zendeskgarden/svg-icons/src/16/sparkle-fill.svg?react';
@@ -41,8 +41,11 @@ const flora = {
   kaleBg: '#ecf9f9', // kale/100 (illustration pane)
   accent: '#8d59b1', // fg/🟡 accent (copilot sparkle)
   subtleBg: '#f8f9f9', // bg/subtle
-  rowHover: 'rgba(100, 104, 100, 0.04)',
 };
+
+// Open row — blue tint on the left fades to white on the right (pairs with inset accent).
+const openRowBg =
+  'linear-gradient(to right, #f4f5fc 0%, rgba(244, 245, 252, 0.72) 32%, rgba(255, 255, 255, 0.94) 62%, #ffffff 100%)';
 
 // Done task background — green tint bleeds from the right; left stays white/transparent.
 const doneRowBg =
@@ -56,6 +59,36 @@ const ACCORDION_MS = 360;
 const DONE_WIPE_MS = 720;
 const MARK_DONE_ADVANCE_MS = 1000;
 
+/* Accordion row shell — no row hover; header controls + action CTAs keep hover. */
+const AccordionInteractionStyles = createGlobalStyle`
+  [data-v2-accordion] [data-accordion-chrome]:not([data-accordion-control]),
+  [data-v2-accordion] [data-accordion-chrome]:not([data-accordion-control]):hover,
+  [data-v2-accordion] [data-accordion-chrome]:not([data-accordion-control]):focus,
+  [data-v2-accordion] [data-accordion-chrome]:not([data-accordion-control]):focus-visible,
+  [data-v2-accordion] [data-accordion-chrome]:not([data-accordion-control]):active {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  [data-v2-accordion] [data-accordion-action][data-variant='primary']:hover {
+    background: #1f2120 !important;
+  }
+
+  [data-v2-accordion] [data-accordion-action][data-variant='basic']:hover {
+    background: rgba(47, 49, 48, 0.08) !important;
+  }
+
+  [data-v2-accordion] [data-accordion-action][data-variant='share-email']:hover {
+    background: rgba(47, 49, 48, 0.04) !important;
+  }
+
+  [data-v2-accordion] [data-accordion-action][data-variant='purple-glow']:hover::before {
+    opacity: 1 !important;
+  }
+`;
+
 /* Wipe from the right edge — soft opacity ramp keeps it from feeling abrupt. */
 const doneGradientWipe = keyframes`
   from {
@@ -64,6 +97,18 @@ const doneGradientWipe = keyframes`
   }
   to {
     clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+`;
+
+/* Open-row blue exits toward the left as the green done wipe replaces it. */
+const openBlueWipeOut = keyframes`
+  from {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 100% 0 0);
     opacity: 1;
   }
 `;
@@ -263,10 +308,6 @@ const PurpleGlowButton = styled.button`
     pointer-events: none;
   }
 
-  &:hover::before {
-    opacity: 1;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     transition: none;
 
@@ -276,7 +317,7 @@ const PurpleGlowButton = styled.button`
   }
 `;
 
-function GlowPurpleButton({ children, icon: Icon }) {
+function GlowPurpleButton({ children, icon: Icon, ...props }) {
   const handleMouseMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
@@ -286,7 +327,7 @@ function GlowPurpleButton({ children, icon: Icon }) {
   };
 
   return (
-    <PurpleGlowButton type="button" onMouseMove={handleMouseMove}>
+    <PurpleGlowButton type="button" onMouseMove={handleMouseMove} {...props}>
       {Icon && <Icon aria-hidden="true" />}
       {children}
     </PurpleGlowButton>
@@ -397,11 +438,12 @@ const AccordionItem = styled.div`
   padding: 20px;
   background: transparent;
 
+  /* Done — green gradient (wipes in over the open blue layer). */
   &::before {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: 1;
     background: ${({ $open }) => ($open ? doneRowBgOpen : doneRowBg)};
     clip-path: inset(0 0 0 100%);
     opacity: ${({ $done, $wiping }) => ($done && !$wiping ? 1 : 0)};
@@ -426,24 +468,57 @@ const AccordionItem = styled.div`
       }
     `}
 
+  /* Open — blue gradient + left accent (wipes out when marked done). */
   &::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: ${flora.rowHover};
+    background: ${openRowBg};
+    box-shadow:
+      inset 3px 0 0 rgba(64, 108, 196, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -1px 0 rgba(64, 108, 196, 0.1);
+    clip-path: inset(0 0 0 0);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.18s ease;
   }
 
-  &:hover::after {
-    opacity: ${({ $done }) => ($done ? 0 : 1)};
-  }
+  ${({ $open, $done, $wiping }) =>
+    $open &&
+    !$done &&
+    !$wiping &&
+    css`
+      &::after {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+      }
+    `}
+
+  ${({ $open, $wiping }) =>
+    $open &&
+    $wiping &&
+    css`
+      &::after {
+        opacity: 1;
+        animation: ${openBlueWipeOut} ${DONE_WIPE_MS}ms ${DONE_WIPE_EASING} forwards;
+      }
+    `}
+
+  ${({ $open, $done, $wiping }) =>
+    $open &&
+    $done &&
+    !$wiping &&
+    css`
+      &::after {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+      }
+    `}
 
   & > * {
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
 
   opacity: ${({ $hidden }) => ($hidden ? 0 : 1)};
@@ -452,18 +527,29 @@ const AccordionItem = styled.div`
     border-top: 1px solid ${flora.cardBorder};
   }
 
+  ${({ $open }) =>
+    $open &&
+    css`
+      z-index: 1;
+    `}
+
   @media (max-width: 480px) {
     padding: 16px;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    &::before {
+    &::before,
+    &::after {
       animation: none !important;
+    }
+
+    &::before {
       clip-path: inset(0 0 0 0);
     }
 
     &::after {
-      transition: none;
+      clip-path: inset(0 100% 0 0);
+      opacity: 0;
     }
   }
 `;
@@ -512,18 +598,13 @@ const AccordionHeaderRow = styled.div`
   align-items: center;
   gap: 12px;
   width: 100%;
-`;
 
-const CollapsedTrigger = styled.button`
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 0;
-  border: none;
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
+  ${({ $interactive }) =>
+    $interactive &&
+    css`
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    `}
 `;
 
 const AccordionHeaderText = styled.div`
@@ -533,6 +614,7 @@ const AccordionHeaderText = styled.div`
   gap: 2px;
   min-width: 0;
   max-width: 690px;
+  pointer-events: none;
 `;
 
 const HeaderControls = styled.div`
@@ -542,7 +624,7 @@ const HeaderControls = styled.div`
   flex-shrink: 0;
 `;
 
-const MarkDoneButton = styled.button`
+const MarkDoneControl = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -558,6 +640,7 @@ const MarkDoneButton = styled.button`
   line-height: 16px;
   letter-spacing: -0.0004px;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.15s ease;
 
   svg {
@@ -596,7 +679,7 @@ const DoneIndicator = styled.span`
   }
 `;
 
-const ChevronButton = styled.button`
+const ChevronControl = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -608,6 +691,7 @@ const ChevronButton = styled.button`
   background: transparent;
   color: ${palette.grey[600]};
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.15s ease;
 
   svg {
@@ -655,20 +739,12 @@ const PillButton = styled.button`
 const PrimaryButton = styled(PillButton)`
   background: ${flora.emphasis};
   color: ${palette.white};
-
-  &:hover {
-    background: #1f2120;
-  }
 `;
 
 // Plain/basic secondary action with optional trailing icon.
 const BasicButton = styled(PillButton)`
   background: transparent;
   color: ${flora.emphasis};
-
-  &:hover {
-    background: rgba(47, 49, 48, 0.08);
-  }
 `;
 
 /* Outlined two-line share button (Figma 887:4199). */
@@ -690,10 +766,6 @@ const ShareEmailButton = styled.button`
     height: 16px;
     flex-shrink: 0;
     color: ${flora.emphasis};
-  }
-
-  &:hover {
-    background: rgba(47, 49, 48, 0.04);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -732,9 +804,14 @@ const actionButtonByVariant = {
 };
 
 function renderAccordionAction(action) {
+  const actionProps = {
+    'data-accordion-action': true,
+    'data-variant': action.variant,
+  };
+
   if (action.variant === 'purple-glow') {
     return (
-      <GlowPurpleButton key={action.label} icon={action.icon}>
+      <GlowPurpleButton key={action.label} icon={action.icon} {...actionProps}>
         {action.label}
       </GlowPurpleButton>
     );
@@ -742,7 +819,7 @@ function renderAccordionAction(action) {
 
   if (action.variant === 'share-email') {
     return (
-      <ShareEmailButton key={action.label} type="button" onClick={action.onClick}>
+      <ShareEmailButton key={action.label} type="button" onClick={action.onClick} {...actionProps}>
         <CopyStrokeIcon aria-hidden="true" />
         <ShareEmailText>
           <ShareEmailLabel>{action.label}</ShareEmailLabel>
@@ -759,7 +836,7 @@ function renderAccordionAction(action) {
   const EndIcon = action.iconEnd;
 
   return (
-    <Btn key={action.label} type="button" onClick={action.onClick}>
+    <Btn key={action.label} type="button" onClick={action.onClick} {...actionProps}>
       {StartIcon && <StartIcon aria-hidden="true" />}
       {action.label}
       {EndIcon && <EndIcon aria-hidden="true" />}
@@ -781,8 +858,22 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
   },
   ref,
 ) {
+  const handleHeaderKeyDown = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onToggle();
+    }
+  };
+
+  const handleControlKeyDown = (event, handler) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      handler(event);
+    }
+  };
+
   const headerText = (
-    <AccordionHeaderText>
+    <AccordionHeaderText data-accordion-chrome>
       <MD isBold style={{ margin: 0, color: flora.defaultFg }}>
         {title}
       </MD>
@@ -791,38 +882,44 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
   );
 
   const chevronControl = (
-    <ChevronButton
-      type="button"
+    <ChevronControl
+      data-accordion-control
+      role="button"
+      tabIndex={0}
       onClick={(e) => {
         e.stopPropagation();
         onToggle();
       }}
+      onKeyDown={(e) => handleControlKeyDown(e, () => onToggle())}
       aria-expanded={open}
       aria-label={open ? 'Collapse' : 'Expand'}
     >
       <ChevronWrap $open={open} aria-hidden="true">
         <ChevronDownIcon />
       </ChevronWrap>
-    </ChevronButton>
+    </ChevronControl>
   );
 
   const headerControls = (
-    <HeaderControls $done={done}>
+    <HeaderControls $done={done} data-accordion-chrome>
       {open && !done && (
-        <MarkDoneButton
-          type="button"
+        <MarkDoneControl
+          data-accordion-control
+          role="button"
+          tabIndex={0}
           onClick={(e) => {
             e.stopPropagation();
             onToggleDone(e);
           }}
+          onKeyDown={(e) => handleControlKeyDown(e, (event) => onToggleDone(event))}
           aria-label="Mark as done"
         >
           <CircleStrokeIcon aria-hidden="true" />
           Mark as done
-        </MarkDoneButton>
+        </MarkDoneControl>
       )}
       {done && (
-        <DoneIndicator aria-label="Done">
+        <DoneIndicator data-accordion-chrome aria-label="Done">
           <CheckCircleFillIcon aria-hidden="true" />
         </DoneIndicator>
       )}
@@ -831,18 +928,26 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
   );
 
   return (
-    <AccordionItem ref={ref} $open={open} $done={done} $wiping={wiping} $hidden={hidden}>
-      {open ? (
-        <AccordionHeaderRow>
-          {headerText}
-          {headerControls}
-        </AccordionHeaderRow>
-      ) : (
-        <CollapsedTrigger type="button" onClick={onToggle} aria-expanded={false}>
-          {headerText}
-          {headerControls}
-        </CollapsedTrigger>
-      )}
+    <AccordionItem
+      ref={ref}
+      data-v2-accordion-item
+      $open={open}
+      $done={done}
+      $wiping={wiping}
+      $hidden={hidden}
+    >
+      <AccordionHeaderRow
+        data-accordion-chrome
+        $interactive={!open}
+        role={open ? undefined : 'button'}
+        tabIndex={open ? undefined : 0}
+        onClick={open ? undefined : onToggle}
+        onKeyDown={open ? undefined : handleHeaderKeyDown}
+        aria-expanded={open ? undefined : false}
+      >
+        {headerText}
+        {headerControls}
+      </AccordionHeaderRow>
 
       <AccordionExpand $open={open}>
         <AccordionExpandInner>
@@ -942,7 +1047,7 @@ const tasks = [
   {
     id: 'team',
     title: 'Bring in your team',
-    description: 'Your team is in and trying it out.',
+    description: 'Invite your teammates to jump in and try it for themselves.',
     actions: [
       { label: 'Invite team', icon: UserGroupFillIcon, variant: 'primary' },
     ],
@@ -1136,10 +1241,11 @@ export function V2Launchpad({
 
   return (
     <ContentArea aria-label="Launchpad">
+      <AccordionInteractionStyles />
       <PageHeader>
         <SM style={{ margin: 0, color: flora.eyebrowFg }}>Launchpad</SM>
         <XL tag="h1" style={{ margin: 0, fontSize: '26px', lineHeight: '32px', color: flora.defaultFg }}>
-          Unlock the full potential of Zendesk
+          Get to know Zendesk
         </XL>
       </PageHeader>
 
@@ -1178,7 +1284,7 @@ export function V2Launchpad({
         </SectionHeaderRow>
 
         <GroupedCard>
-          <TaskList>
+          <TaskList data-v2-accordion>
             {tasks.map((task) => renderTask(task))}
           </TaskList>
 
