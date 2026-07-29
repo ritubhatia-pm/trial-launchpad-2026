@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bubbles → Knowledge Motion</title>
+  <style>
+    :root {
+      --scale: 2;
+      --w: 228px;
+      --h: 353px;
+      --fg: #2f3130;
+      --green-500: #6dab2c;
+      --green-200: #ddf0c9;
+      --grey-200: #eae9e8;
+      --purple: #a47ebf;
+      --shadow: 0 16px 24px rgba(12, 12, 13, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .stage {
+      position: relative;
+      width: calc(var(--w) * var(--scale));
+      height: calc(var(--h) * var(--scale));
+      overflow: visible;
+      background: transparent;
+    }
+
+    .frame {
+      position: absolute;
+      inset: 0;
+      transform: scale(var(--scale));
+      transform-origin: top left;
+      width: var(--w);
+      height: var(--h);
+    }
+
+    .knowledge-card {
+      position: absolute;
+      left: 0;
+      top: 124px;
+      width: 228px;
+      height: 229px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+    }
+
+    .card-bg,
+    .card-header,
+    .card-divider {
+      position: absolute;
+      left: 0;
+      width: 228px;
+    }
+
+    .card-bg {
+      top: 0;
+      height: 229px;
+    }
+
+    .card-header {
+      top: 0;
+      height: 48px;
+    }
+
+    .card-title {
+      position: absolute;
+      left: 20px;
+      top: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      letter-spacing: -0.154px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .card-divider {
+      top: 48px;
+      height: 36px;
+    }
+
+    .knowledge-row {
+      position: absolute;
+      left: 0;
+      width: 228px;
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+
+    .row-book {
+      top: 67px;
+      height: 28px;
+    }
+
+    .row-globe {
+      top: 124px;
+      height: 28px;
+    }
+
+    .row-drive {
+      top: 182px;
+      height: 28px;
+    }
+
+    .row-icon {
+      position: absolute;
+      left: 26px;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .text-bar {
+      position: absolute;
+      left: 65px;
+      height: 8px;
+      border-radius: 20px;
+      background: var(--grey-200);
+    }
+
+    .row-book .text-bar:nth-of-type(1) { top: 7px; width: 89px; }
+    .row-book .text-bar:nth-of-type(2) { top: 20px; width: 62px; }
+
+    .row-globe .text-bar:nth-of-type(1) { top: 1px; width: 89px; }
+    .row-globe .text-bar:nth-of-type(2) { top: 14px; width: 62px; }
+
+    .row-drive .text-bar:nth-of-type(1) { top: 1px; width: 89px; }
+    .row-drive .text-bar:nth-of-type(2) { top: 14px; width: 62px; }
+
+    .connector {
+      position: absolute;
+      left: 108px;
+      top: 66px;
+      width: 3px;
+      height: 58px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .connector path {
+      fill: none;
+      stroke: var(--purple);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .bubble {
+      position: absolute;
+      top: 0;
+      width: 57px;
+      height: 57px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-22px);
+      flex-shrink: 0;
+    }
+
+    .bubble-1 { left: 37px; z-index: 1; }
+    .bubble-2 { left: 85px; z-index: 2; }
+    .bubble-3 { left: 133px; z-index: 3; }
+
+    .bubble-mask {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .bubble img {
+      display: block;
+      max-width: none;
+    }
+
+    .bubble-1 img {
+      width: 57px;
+      height: 57px;
+      object-fit: cover;
+    }
+
+    .bubble-photo .photo-agent,
+    .bubble-photo .photo-customer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="frame" id="frame">
+      <div class="bubble bubble-1" id="bubble1">
+        <img src="assets/avatar-ai.svg" alt="" />
+      </div>
+
+      <div class="bubble bubble-2 bubble-photo" id="bubble2">
+        <div class="bubble-mask">
+          <img class="photo-agent" src="assets/avatar-agent-photo.png" alt="" />
+        </div>
+      </div>
+
+      <div class="bubble bubble-3 bubble-photo" id="bubble3">
+        <div class="bubble-mask">
+          <img class="photo-customer" src="assets/avatar-customer-photo.png" alt="" />
+        </div>
+      </div>
+
+      <svg class="connector" viewBox="0 0 3 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path id="connectorPath" d="M1.5 1.5V56.5" />
+      </svg>
+
+      <div class="knowledge-card" id="knowledgeCard">
+        <img class="card-bg" src="assets/card-bg.svg" alt="" />
+        <img class="card-header" src="assets/card-header.svg" alt="" />
+        <span class="card-title">Knowledge</span>
+        <img class="card-divider" src="assets/card-divider.svg" alt="" />
+
+        <div class="knowledge-row row-book" id="rowBook">
+          <img class="row-icon" src="assets/icon-book.png" alt="" />
+          <div class="text-bar"></div>
+          <div class="text-bar"></div>
+        </div>
+
+        <div class="knowledge-row row-globe" id="rowGlobe">
+          <img class="row-icon" src="assets/icon-globe.png" alt="" />
+          <div class="text-bar"></div>
+          <div class="text-bar"></div>
+        </div>
+
+        <div class="knowledge-row row-drive" id="rowDrive">
+          <img class="row-icon" src="assets/icon-drive.png" alt="" />
+          <div class="text-bar"></div>
+          <div class="text-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TIMING = {
+      bubble1Start: 0,
+      bubble2Start: 220,
+      bubble3Start: 440,
+      bubbleDuration: 320,
+      lineStart: 950,
+      lineDuration: 650,
+      cardStart: 1200,
+      cardDuration: 250,
+      row1Start: 1550,
+      row2Start: 1950,
+      row3Start: 2350,
+      rowDuration: 350,
+      holdEnd: 3200,
+    };
+
+    const path = document.getElementById('connectorPath');
+    const pathLength = path.getTotalLength();
+    path.style.strokeDasharray = `${pathLength}`;
+    path.style.strokeDashoffset = `${pathLength}`;
+
+    const bubble1 = document.getElementById('bubble1');
+    const bubble2 = document.getElementById('bubble2');
+    const bubble3 = document.getElementById('bubble3');
+    const knowledgeCard = document.getElementById('knowledgeCard');
+    const rowBook = document.getElementById('rowBook');
+    const rowGlobe = document.getElementById('rowGlobe');
+    const rowDrive = document.getElementById('rowDrive');
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function progress(timeMs, start, duration) {
+      return easeOutCubic(clamp((timeMs - start) / duration, 0, 1));
+    }
+
+    function setBubble(el, timeMs, start) {
+      const p = progress(timeMs, start, TIMING.bubbleDuration);
+      el.style.opacity = String(p);
+      el.style.transform = `translateY(${-22 * (1 - p)}px)`;
+    }
+
+    function setRow(rowEl, timeMs, start) {
+      const p = progress(timeMs, start, TIMING.rowDuration);
+      rowEl.style.opacity = String(p);
+      rowEl.style.transform = `translateX(${-16 * (1 - p)}px)`;
+    }
+
+    function seekTo(timeMs) {
+      setBubble(bubble1, timeMs, TIMING.bubble1Start);
+      setBubble(bubble2, timeMs, TIMING.bubble2Start);
+      setBubble(bubble3, timeMs, TIMING.bubble3Start);
+
+      const line = progress(timeMs, TIMING.lineStart, TIMING.lineDuration);
+      if (line >= 1) {
+        path.style.strokeDasharray = '6 6';
+        path.style.strokeDashoffset = '0';
+      } else {
+        path.style.strokeDasharray = `${pathLength}`;
+        path.style.strokeDashoffset = `${pathLength * (1 - line)}`;
+      }
+
+      const card = progress(timeMs, TIMING.cardStart, TIMING.cardDuration);
+      knowledgeCard.style.opacity = String(card);
+
+      setRow(rowBook, timeMs, TIMING.row1Start);
+      setRow(rowGlobe, timeMs, TIMING.row2Start);
+      setRow(rowDrive, timeMs, TIMING.row3Start);
+    }
+
+    window.seekTo = seekTo;
+    window.TIMING = TIMING;
+
+    if (!window.__CAPTURE_MODE__) {
+      let start = performance.now();
+      function tick(now) {
+        const elapsed = (now - start) % TIMING.holdEnd;
+        seekTo(elapsed);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    } else {
+      seekTo(0);
+    }
+  </script>
+</body>
+</html>

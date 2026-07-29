@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import styled, { createGlobalStyle, css, keyframes } from 'styled-components';
 import { LG, MD, SM, XL } from '@zendeskgarden/react-typography';
 import { PALETTE } from '@zendeskgarden/react-theming';
@@ -16,6 +16,12 @@ import ChevronDownIcon from '@zendeskgarden/svg-icons/src/16/chevron-down-stroke
    flattened PNG of the product illustration that sits in the grouped card's
    kale-tinted preview pane. */
 import launchpadIllustration from '../assets/v2-launchpad-illustration.png';
+import {
+  ANIMATION_ALT,
+  ANIMATION_SRC,
+  BUBBLES_KNOWLEDGE_ALT,
+  BUBBLES_KNOWLEDGE_SRC,
+} from '../components/FeatureVisualSlot';
 import {
   ReviewArticlesModal,
   AddKnowledgeModal,
@@ -36,6 +42,7 @@ const flora = {
   eyebrowFg: '#646864', // fg subtle eyebrow
   cardBorder: '#eae9e8', // border/🌸 subtle
   linkFg: '#406cc4', // fg/🌸 primary
+  blue600: '#698cd3', // blue/600 (open accordion left accent — Figma 945:80086)
   emphasis: '#2f3130', // button emphasis
   successFg: '#4b7d04', // bg/🌸 successEmphasis (check + progress)
   kaleBg: '#ecf9f9', // kale/100 (illustration pane)
@@ -43,21 +50,30 @@ const flora = {
   subtleBg: '#f8f9f9', // bg/subtle
 };
 
-// Open row — blue tint on the left fades to white on the right (pairs with inset accent).
+// Open row — card-level blue tint spans full width to the visual edge (Figma 945:80047).
 const openRowBg =
-  'linear-gradient(to right, #f4f5fc 0%, rgba(244, 245, 252, 0.72) 32%, rgba(255, 255, 255, 0.94) 62%, #ffffff 100%)';
+  'linear-gradient(-62.48deg, rgba(105, 140, 211, 0.16) 11.138%, rgba(255, 255, 255, 0.2) 69.862%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)';
 
-// Done task background — green tint bleeds from the right; left stays white/transparent.
+// Open done row — green tint on the left fades to white on the right (Figma open-done).
+const openDoneRowBg =
+  'linear-gradient(to right, rgba(240, 243, 227, 0.55) 0%, rgba(240, 243, 227, 0.28) 45%, rgba(255, 255, 255, 0.92) 82%, #ffffff 100%)';
+
+// Done task background — green tint (Figma 945:80049 closed-done row).
 const doneRowBg =
-  'linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 28%, rgba(240, 243, 227, 0.18) 58%, rgba(175, 214, 133, 0.22) 100%)';
+  'linear-gradient(168.38deg, rgba(240, 243, 227, 0.2) 32.645%, rgba(175, 214, 133, 0.2) 92.027%)';
 const doneRowBgOpen =
-  'linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 22%, rgba(240, 243, 227, 0.18) 52%, rgba(175, 214, 133, 0.22) 100%)';
+  'linear-gradient(168.38deg, rgba(240, 243, 227, 0.2) 32.645%, rgba(175, 214, 133, 0.2) 92.027%)';
 
 const SECTION_EASING = 'cubic-bezier(0.16, 1, 0.3, 1)';
 const DONE_WIPE_EASING = 'cubic-bezier(0.33, 0, 0.2, 1)';
 const ACCORDION_MS = 360;
 const DONE_WIPE_MS = 720;
 const MARK_DONE_ADVANCE_MS = 1000;
+
+// Task list / visual split — open gradient spans the full grouped card width.
+const TASK_LIST_SHARE = 62;
+const VISUAL_SHARE = 38;
+const OPEN_GRADIENT_WIDTH = '100%';
 
 /* Accordion row shell — no row hover; header controls + action CTAs keep hover. */
 const AccordionInteractionStyles = createGlobalStyle`
@@ -408,45 +424,105 @@ const ProgressLabel = styled(SM)`
 /* ------------------------------- Grouped card ----------------------------- */
 
 const GroupedCard = styled.div`
+  position: relative;
   display: flex;
-  align-items: stretch;
+  /* Accordion list sets card height; visual pane is absolutely positioned to match. */
+  align-items: flex-start;
   border: 1px solid ${flora.cardBorder};
-  border-radius: 16px;
-  background: ${palette.white};
+  border-radius: 8px;
+  /* Figma 945:80047 — blue tint lives on the card; open row + visual pane stay transparent. */
+  background: ${({ $cardBg }) => $cardBg ?? palette.white};
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(10, 13, 14, 0.08);
 
   @media (max-width: 1024px) {
     flex-direction: column;
+    align-items: stretch;
   }
 `;
 
 const TaskList = styled.div`
   display: flex;
   flex-direction: column;
-  flex: 1 1 62%;
+  /* Fixed share — IllustrationPane is out of flow, so flex-grow must not expand this column. */
+  flex: 0 0 ${TASK_LIST_SHARE}%;
+  width: ${TASK_LIST_SHARE}%;
   min-width: 0;
+  position: relative;
+  z-index: 1;
+
+  @media (max-width: 1024px) {
+    flex: 1 1 auto;
+    width: 100%;
+  }
 `;
 
-/* Accordion item — four states from Figma 881:3402:
+/* Wipe-only overlay — card carries the open gradient; this animates blue out on mark-done. */
+const OpenRowGradient = styled.div`
+  position: absolute;
+  left: 0;
+  width: ${OPEN_GRADIENT_WIDTH};
+  top: ${({ $top }) => $top}px;
+  height: ${({ $height }) => $height}px;
+  background: ${({ $done, $wiping }) => ($done && !$wiping ? openDoneRowBg : openRowBg)};
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    top ${ACCORDION_MS}ms ${SECTION_EASING},
+    height ${ACCORDION_MS}ms ${SECTION_EASING};
+
+  ${({ $wiping }) =>
+    $wiping &&
+    css`
+      animation: ${openBlueWipeOut} ${DONE_WIPE_MS}ms ${DONE_WIPE_EASING} forwards;
+    `}
+
+  @media (max-width: 1024px) {
+    width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    animation: none !important;
+  }
+`;
+
+const OpenAccentBar = styled.div`
+  position: absolute;
+  left: 2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: ${({ $done }) => ($done ? flora.successFg : flora.blue600)};
+  z-index: 3;
+  pointer-events: none;
+`;
+
+/* Accordion item — four states from Figma 881:3402 / 945:80047:
    closed-not done | closed-done | open-not done | open-done */
 const AccordionItem = styled.div`
   display: flex;
   flex-direction: column;
+  gap: ${({ $open }) => ($open ? '12px' : '0')};
   position: relative;
   overflow: hidden;
   padding: 20px;
-  background: transparent;
+  /* Closed-not-done rows mask the card gradient with solid white (Figma 945:80087). */
+  background: ${({ $open, $done }) => ($open || $done ? 'transparent' : palette.white)};
 
-  /* Done — green gradient (wipes in over the open blue layer). */
+  /* Done — green gradient (closed-done + wipe-in animation). */
   &::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: ${({ $open }) => ($open ? doneRowBgOpen : doneRowBg)};
+    background: ${({ $open, $wiping }) => ($open || $wiping ? doneRowBgOpen : doneRowBg)};
     clip-path: inset(0 0 0 100%);
-    opacity: ${({ $done, $wiping }) => ($done && !$wiping ? 1 : 0)};
+    opacity: ${({ $done, $wiping, $open }) => {
+      if ($wiping) return 1;
+      if ($done && !$open) return 1;
+      return 0;
+    }};
     pointer-events: none;
   }
 
@@ -454,65 +530,17 @@ const AccordionItem = styled.div`
     $wiping &&
     css`
       &::before {
-        opacity: 1;
         animation: ${doneGradientWipe} ${DONE_WIPE_MS}ms ${DONE_WIPE_EASING} forwards;
       }
     `}
 
-  ${({ $done, $wiping }) =>
+  ${({ $done, $wiping, $open }) =>
     $done &&
     !$wiping &&
+    !$open &&
     css`
       &::before {
         clip-path: inset(0 0 0 0);
-      }
-    `}
-
-  /* Open — blue gradient + left accent (wipes out when marked done). */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: ${openRowBg};
-    box-shadow:
-      inset 3px 0 0 rgba(64, 108, 196, 0.42),
-      inset 0 1px 0 rgba(255, 255, 255, 0.85),
-      inset 0 -1px 0 rgba(64, 108, 196, 0.1);
-    clip-path: inset(0 0 0 0);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  ${({ $open, $done, $wiping }) =>
-    $open &&
-    !$done &&
-    !$wiping &&
-    css`
-      &::after {
-        opacity: 1;
-        clip-path: inset(0 0 0 0);
-      }
-    `}
-
-  ${({ $open, $wiping }) =>
-    $open &&
-    $wiping &&
-    css`
-      &::after {
-        opacity: 1;
-        animation: ${openBlueWipeOut} ${DONE_WIPE_MS}ms ${DONE_WIPE_EASING} forwards;
-      }
-    `}
-
-  ${({ $open, $done, $wiping }) =>
-    $open &&
-    $done &&
-    !$wiping &&
-    css`
-      &::after {
-        opacity: 0;
-        clip-path: inset(0 100% 0 0);
       }
     `}
 
@@ -527,29 +555,34 @@ const AccordionItem = styled.div`
     border-top: 1px solid ${flora.cardBorder};
   }
 
+  /* Closed rows — divider between the task list and visual pane. */
+  ${({ $open }) =>
+    !$open &&
+    css`
+      border-right: 1px solid ${flora.cardBorder};
+    `}
+
   ${({ $open }) =>
     $open &&
     css`
       z-index: 1;
     `}
 
+  @media (max-width: 1024px) {
+    border-right: none;
+  }
+
   @media (max-width: 480px) {
     padding: 16px;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    &::before,
-    &::after {
+    &::before {
       animation: none !important;
     }
 
     &::before {
       clip-path: inset(0 0 0 0);
-    }
-
-    &::after {
-      clip-path: inset(0 100% 0 0);
-      opacity: 0;
     }
   }
 `;
@@ -575,7 +608,6 @@ const AccordionActionsAnimated = styled.div`
   flex-wrap: wrap;
   gap: 12px;
   width: 100%;
-  padding-top: 20px;
   animation: ${actionsReveal} ${ACCORDION_MS}ms ${SECTION_EASING} both;
 
   @media (prefers-reduced-motion: reduce) {
@@ -737,6 +769,8 @@ const PillButton = styled.button`
 `;
 
 const PrimaryButton = styled(PillButton)`
+  height: 40px;
+  padding: 10px 16px;
   background: ${flora.emphasis};
   color: ${palette.white};
 `;
@@ -846,6 +880,7 @@ function renderAccordionAction(action) {
 
 const TrialAccordionItem = forwardRef(function TrialAccordionItem(
   {
+    taskId,
     open,
     done,
     wiping,
@@ -874,10 +909,25 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
 
   const headerText = (
     <AccordionHeaderText data-accordion-chrome>
-      <MD isBold style={{ margin: 0, color: flora.defaultFg }}>
+      <MD
+        isBold={open}
+        style={{ margin: 0, color: flora.defaultFg, ...(open ? {} : { fontWeight: 400 }) }}
+      >
         {title}
       </MD>
-      <SM style={{ margin: 0, color: flora.descFg }}>{description}</SM>
+      {open && (
+        <SM
+          style={{
+            margin: 0,
+            color: flora.descFg,
+            fontSize: '12px',
+            lineHeight: '16px',
+            letterSpacing: '-0.0004px',
+          }}
+        >
+          {description}
+        </SM>
+      )}
     </AccordionHeaderText>
   );
 
@@ -931,11 +981,13 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
     <AccordionItem
       ref={ref}
       data-v2-accordion-item
+      data-task-id={taskId}
       $open={open}
       $done={done}
       $wiping={wiping}
       $hidden={hidden}
     >
+      {open && <OpenAccentBar $done={done} aria-hidden="true" />}
       <AccordionHeaderRow
         data-accordion-chrome
         $interactive={!open}
@@ -963,28 +1015,44 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
 });
 
 const IllustrationPane = styled.div`
-  flex: 0 0 38%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: ${VISUAL_SHARE}%;
   min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
-  background: ${flora.subtleBg};
+  padding: 32px 24px;
+  z-index: 1;
+  pointer-events: none;
+  background: transparent;
+  border-top: 1px solid #e9ebed;
+  border-right: 1px solid #e9ebed;
+  border-bottom: 1px solid #e9ebed;
+  border-radius: 0 8px 8px 0;
+  box-sizing: border-box;
+  overflow: hidden;
 
   img {
     display: block;
-    width: 100%;
-    max-width: 360px;
+    max-height: 100%;
+    max-width: min(409px, 100%);
+    width: auto;
     height: auto;
+    object-fit: contain;
+    pointer-events: none;
   }
 
   @media (max-width: 1024px) {
-    flex: 1 1 auto;
+    position: static;
     width: 100%;
     padding: 24px;
+    pointer-events: auto;
 
     img {
-      max-width: 420px;
+      max-width: min(420px, 100%);
     }
   }
 
@@ -998,6 +1066,17 @@ const copilotPrompts = [
   'help me get started',
   'show me examples',
 ];
+
+const taskVisuals = {
+  'ai-agent': ANIMATION_SRC,
+  knowledge: BUBBLES_KNOWLEDGE_SRC,
+  default: launchpadIllustration,
+};
+
+const taskVisualAlts = {
+  'ai-agent': ANIMATION_ALT,
+  knowledge: BUBBLES_KNOWLEDGE_ALT,
+};
 
 const tasks = [
   {
@@ -1019,19 +1098,6 @@ const tasks = [
     ],
   },
   {
-    id: 'copilot',
-    title: 'Give everyone a copilot',
-    description: 'Copilot guides agents through tickets and helps admins optimize.',
-    actions: [
-      { label: 'Chat with Admin copilot', icon: SparkleFillIcon, variant: 'purple-glow' },
-      {
-        label: 'See Agent copilot on a ticket',
-        iconEnd: NewWindowStrokeIcon,
-        variant: 'basic',
-      },
-    ],
-  },
-  {
     id: 'ticket',
     title: 'Try a real ticket',
     description: 'Bring in a customer email and see how it works in Zendesk.',
@@ -1041,6 +1107,19 @@ const tasks = [
         label: 'Share support email',
         sublabel: 'support@joescoffee.zendesk.com',
         variant: 'share-email',
+      },
+    ],
+  },
+  {
+    id: 'copilot',
+    title: 'Give everyone a copilot',
+    description: 'Copilot guides agents through tickets and helps admins optimize.',
+    actions: [
+      { label: 'Chat with Admin copilot', icon: SparkleFillIcon, variant: 'purple-glow' },
+      {
+        label: 'See Agent copilot on a ticket',
+        iconEnd: NewWindowStrokeIcon,
+        variant: 'basic',
       },
     ],
   },
@@ -1064,6 +1143,7 @@ export function V2FirstTaskDoneCard() {
 
   return (
     <TrialAccordionItem
+      taskId={task.id}
       open={false}
       done
       wiping={false}
@@ -1091,6 +1171,39 @@ export function V2Launchpad({
   const [activeModal, setActiveModal] = useState(null);
   const completedMapRef = useRef(completedMap);
   const advanceTimerRef = useRef(0);
+  const groupedCardRef = useRef(null);
+  const [openRowGradient, setOpenRowGradient] = useState(null);
+
+  const isTaskDone = useCallback(
+    (id) => {
+      if (id === 'ai-agent') return showFirstTaskDone || !!completedMap['ai-agent'];
+      return !!completedMap[id];
+    },
+    [showFirstTaskDone, completedMap],
+  );
+
+  const measureOpenRowGradient = useCallback(() => {
+    const card = groupedCardRef.current;
+    if (!card || !selectedId) {
+      setOpenRowGradient(null);
+      return;
+    }
+
+    const item = card.querySelector(
+      `[data-v2-accordion-item][data-task-id="${selectedId}"]`,
+    );
+    if (!item) {
+      setOpenRowGradient(null);
+      return;
+    }
+
+    const cardRect = card.getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    setOpenRowGradient({
+      top: itemRect.top - cardRect.top,
+      height: itemRect.height,
+    });
+  }, [selectedId]);
 
   useEffect(() => {
     completedMapRef.current = completedMap;
@@ -1160,6 +1273,30 @@ export function V2Launchpad({
     }
   }, [allDone]);
 
+  useEffect(() => {
+    measureOpenRowGradient();
+
+    const card = groupedCardRef.current;
+    if (!card) return undefined;
+
+    const item = selectedId
+      ? card.querySelector(`[data-v2-accordion-item][data-task-id="${selectedId}"]`)
+      : null;
+
+    const ro = new ResizeObserver(measureOpenRowGradient);
+    ro.observe(card);
+    if (item) ro.observe(item);
+
+    window.addEventListener('resize', measureOpenRowGradient);
+    const timer = window.setTimeout(measureOpenRowGradient, ACCORDION_MS + 16);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measureOpenRowGradient);
+      window.clearTimeout(timer);
+    };
+  }, [selectedId, measureOpenRowGradient, showFirstTaskDone, topSectionReady, wipingId]);
+
   const getTaskActions = (task) =>
     task.actions.map((action) => {
       if (task.id === 'ai-agent' && action.label === 'Ask AI agent questions') {
@@ -1187,6 +1324,7 @@ export function V2Launchpad({
       return (
         <TrialAccordionItem
           key={task.id}
+          taskId={task.id}
           open={selectedId === task.id}
           done={false}
           wiping={false}
@@ -1203,6 +1341,7 @@ export function V2Launchpad({
       return (
         <TrialAccordionItem
           key={task.id}
+          taskId={task.id}
           ref={firstSlotRef}
           hidden={!topSectionReady}
           open={false}
@@ -1223,6 +1362,7 @@ export function V2Launchpad({
     return (
       <TrialAccordionItem
         key={task.id}
+        taskId={task.id}
         open={isOpen}
         done={isDone}
         wiping={wipingId === task.id}
@@ -1283,13 +1423,41 @@ export function V2Launchpad({
           </ProgressWrap>
         </SectionHeaderRow>
 
-        <GroupedCard>
+        <GroupedCard
+          ref={groupedCardRef}
+          $cardBg={
+            selectedId
+              ? isTaskDone(selectedId) && wipingId !== selectedId
+                ? openDoneRowBg
+                : openRowBg
+              : palette.white
+          }
+        >
+          {openRowGradient && wipingId === selectedId && (
+            <OpenRowGradient
+              $top={openRowGradient.top}
+              $height={openRowGradient.height}
+              $done={false}
+              $wiping
+              aria-hidden="true"
+            />
+          )}
           <TaskList data-v2-accordion>
             {tasks.map((task) => renderTask(task))}
           </TaskList>
 
           <IllustrationPane>
-            <img src={launchpadIllustration} alt="" />
+            <img
+              key={
+                selectedId === 'ai-agent'
+                  ? 'ai-agent-animation'
+                  : selectedId === 'knowledge'
+                    ? 'knowledge-bubbles-animation'
+                    : selectedId ?? 'default'
+              }
+              src={taskVisuals[selectedId] || taskVisuals.default}
+              alt={taskVisualAlts[selectedId] ?? ''}
+            />
           </IllustrationPane>
         </GroupedCard>
       </section>

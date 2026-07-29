@@ -23,6 +23,7 @@ import {
   CompletionModal,
   RecommendationModal,
 } from './ReviewModals';
+import { FeatureVisualSlot } from './FeatureVisualSlot';
 /* The three overlapping "AI agents" avatars for the first section's Not started
    state (Figma 766:18295) — exported as a single flattened PNG since each is a
    product-tray robot glyph on a distinct token background. */
@@ -50,6 +51,10 @@ const flora = {
   defaultFg: '#2f3941', // fg/default (active card title)
   previewFill: 'rgba(76, 103, 211, 0.5)',
 };
+
+// Open row — blue tint spans the full card (copy + visual pane), fading to white at the right edge.
+const openRowBg =
+  'linear-gradient(to right, #f4f5fc 0%, rgba(244, 245, 252, 0.65) 45%, rgba(244, 245, 252, 0.35) 72%, rgba(255, 255, 255, 0.92) 90%, #ffffff 100%)';
 
 // "Open but done" gradient — a single continuous green tint across the whole card.
 const doneGradient =
@@ -1070,7 +1075,7 @@ const ExpandedRight = styled.div`
   flex: 0 0 42%;
   min-width: 0;
   align-self: stretch;
-  background: ${({ $background }) => $background || flora.royalBg};
+  background: ${({ $background }) => $background || 'transparent'};
   border-left: ${({ $plain }) => ($plain ? 'none' : `1px solid ${flora.rightBorder}`)};
   display: flex;
   align-items: center;
@@ -1557,11 +1562,11 @@ function doneShellProps(done, baseBorder) {
   if (done) {
     return { $background: doneGradient, $borderColor: flora.cardBorder };
   }
-  return { $background: palette.white, ...(baseBorder ? { $borderColor: baseBorder } : {}) };
+  return { $background: openRowBg, ...(baseBorder ? { $borderColor: baseBorder } : {}) };
 }
 
 function doneRightProps(done) {
-  return done ? { $plain: true, $background: 'transparent' } : {};
+  return { $plain: true, $background: 'transparent' };
 }
 
 function DoneActionButton({ done, setDone }) {
@@ -2027,7 +2032,7 @@ function EasyOnesCard({ expanded, onToggle, status = 'next' }) {
   // overlapping agent avatars and "Create an AI agent" / "Mark as not done".
   if (status === 'not-started') {
     return (
-      <CardShell $background={palette.white} $borderColor={flora.cardBorder} $elevated>
+      <CardShell $background={openRowBg} $borderColor={flora.cardBorder} $elevated>
         <CollapseButton type="button" onClick={onToggle} aria-expanded aria-label="Collapse">
           <ChevronUpIcon />
         </CollapseButton>
@@ -2061,7 +2066,7 @@ function EasyOnesCard({ expanded, onToggle, status = 'next' }) {
           </ExpandedLeft>
 
           <ExpandedRight>
-            <PreviewPlaceholder $height={254} aria-label="AI agents preview placeholder" />
+            <FeatureVisualSlot height={254} />
           </ExpandedRight>
         </ExpandedCardBody>
       </CardShell>
@@ -2070,7 +2075,7 @@ function EasyOnesCard({ expanded, onToggle, status = 'next' }) {
 
   return (
     <>
-    <CardShell $background={palette.white} $borderColor={flora.cardBorder} $elevated>
+    <CardShell $background={openRowBg} $borderColor={flora.cardBorder} $elevated>
       <CollapseButton type="button" onClick={onToggle} aria-expanded aria-label="Collapse">
         <ChevronUpIcon />
       </CollapseButton>
@@ -2118,7 +2123,7 @@ function EasyOnesCard({ expanded, onToggle, status = 'next' }) {
         </ExpandedLeft>
 
         <ExpandedRight>
-          <PreviewPlaceholder $height={254} aria-label="AI agents preview placeholder" />
+          <FeatureVisualSlot height={254} />
         </ExpandedRight>
       </ExpandedCardBody>
     </CardShell>
@@ -2222,7 +2227,7 @@ export function TrialTopSection({ expanded: expandedProp, onToggle: onToggleProp
           </ExpandedLeft>
 
           <ExpandedRight $plain $background="transparent">
-            <PreviewPlaceholder $height={254} aria-label="AI agents preview placeholder" />
+            <FeatureVisualSlot height={254} />
           </ExpandedRight>
         </ExpandedCardBody>
       </CardShell>
@@ -2238,7 +2243,7 @@ export function TrialTopSection({ expanded: expandedProp, onToggle: onToggleProp
 const TOTAL_SECTIONS = 6;
 // Section ids (besides the first section) that own a done state and count toward
 // progress. The first section's done is driven by the welcome-flow drop-in.
-const DONE_SECTION_IDS = ['knowledge', 'copilot', 'try-ticket', 'bring-team'];
+const DONE_SECTION_IDS = ['knowledge', 'try-ticket', 'copilot', 'bring-team'];
 // Hold after the top section lands before it collapses and Knowledge opens.
 const POST_DROPIN_HOLD_MS = 2000;
 // Delay after "Mark as done" before auto-opening the next incomplete section.
@@ -2430,18 +2435,18 @@ export function LaunchpadMainContent({
           onToggle={() => toggle('watch-ai')}
         /> */}
 
-        <CopilotExpandedCard
-          expanded={expandedId === 'copilot'}
-          onToggle={() => toggle('copilot')}
-          done={!!doneMap.copilot}
-          setDone={(value) => handleSectionDone('copilot', value)}
-        />
-
         <TicketExpandedCard
           expanded={expandedId === 'try-ticket'}
           onToggle={() => toggle('try-ticket')}
           done={!!doneMap['try-ticket']}
           setDone={(value) => handleSectionDone('try-ticket', value)}
+        />
+
+        <CopilotExpandedCard
+          expanded={expandedId === 'copilot'}
+          onToggle={() => toggle('copilot')}
+          done={!!doneMap.copilot}
+          setDone={(value) => handleSectionDone('copilot', value)}
         />
 
         <TeamExpandedCard
