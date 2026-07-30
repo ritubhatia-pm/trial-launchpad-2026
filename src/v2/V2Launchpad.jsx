@@ -9,7 +9,7 @@ import BookOpenFillIcon from '@zendeskgarden/svg-icons/src/16/book-open-fill.svg
 import EmailFillIcon from '@zendeskgarden/svg-icons/src/16/email-fill.svg?react';
 import UserGroupFillIcon from '@zendeskgarden/svg-icons/src/16/user-group-fill.svg?react';
 import CheckCircleFillIcon from '@zendeskgarden/svg-icons/src/16/check-circle-fill.svg?react';
-import CircleStrokeIcon from '@zendeskgarden/svg-icons/src/16/circle-stroke.svg?react';
+import CircleFullStrokeIcon from '@zendeskgarden/svg-icons/src/16/circle-full-stroke.svg?react';
 import CopyStrokeIcon from '@zendeskgarden/svg-icons/src/16/copy-stroke.svg?react';
 import ChevronDownIcon from '@zendeskgarden/svg-icons/src/16/chevron-down-stroke.svg?react';
 /* Right-hand "AI answers" lofi mockup (Figma 871:43026) — a self-contained
@@ -101,6 +101,10 @@ const AccordionInteractionStyles = createGlobalStyle`
   }
 
   [data-v2-accordion] [data-accordion-action][data-variant='purple-glow']:hover::before {
+    opacity: 1 !important;
+  }
+
+  [data-v2-accordion] [data-accordion-action][data-variant='copilot-prompt']:hover::before {
     opacity: 1 !important;
   }
 `;
@@ -211,6 +215,7 @@ const QuickPromptChip = styled.button`
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   height: 40px;
   padding: 0 16px;
   border: none;
@@ -262,17 +267,51 @@ const QuickPromptChip = styled.button`
   }
 `;
 
-function GlowChip({ children }) {
-  const handleMouseMove = (event) => {
+function useGlowMouseMove() {
+  return (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = ((event.clientY - rect.top) / rect.height) * 100;
     event.currentTarget.style.setProperty('--glow-x', `${x}%`);
     event.currentTarget.style.setProperty('--glow-y', `${y}%`);
   };
+}
+
+function GlowChip({ children }) {
+  const handleMouseMove = useGlowMouseMove();
 
   return (
     <QuickPromptChip type="button" onMouseMove={handleMouseMove}>
+      {children}
+    </QuickPromptChip>
+  );
+}
+
+const CopilotPromptIconWrap = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: ${flora.accent};
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+`;
+
+function GlowCopilotPromptButton({ children, icon: Icon, ...props }) {
+  const handleMouseMove = useGlowMouseMove();
+
+  return (
+    <QuickPromptChip type="button" onMouseMove={handleMouseMove} {...props}>
+      {Icon && (
+        <CopilotPromptIconWrap>
+          <Icon aria-hidden="true" />
+        </CopilotPromptIconWrap>
+      )}
       {children}
     </QuickPromptChip>
   );
@@ -851,6 +890,14 @@ function renderAccordionAction(action) {
     );
   }
 
+  if (action.variant === 'copilot-prompt') {
+    return (
+      <GlowCopilotPromptButton key={action.label} icon={action.icon} {...actionProps}>
+        {action.label}
+      </GlowCopilotPromptButton>
+    );
+  }
+
   if (action.variant === 'share-email') {
     return (
       <ShareEmailButton key={action.label} type="button" onClick={action.onClick} {...actionProps}>
@@ -964,7 +1011,7 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
           onKeyDown={(e) => handleControlKeyDown(e, (event) => onToggleDone(event))}
           aria-label="Mark as done"
         >
-          <CircleStrokeIcon aria-hidden="true" />
+          <CircleFullStrokeIcon aria-hidden="true" />
           Mark as done
         </MarkDoneControl>
       )}
@@ -1038,7 +1085,7 @@ const IllustrationPane = styled.div`
   img {
     display: block;
     max-height: 100%;
-    max-width: min(409px, 100%);
+    max-width: ${({ $knowledgeVisual }) => ($knowledgeVisual ? '200px' : '250px')};
     width: auto;
     height: auto;
     object-fit: contain;
@@ -1062,9 +1109,9 @@ const IllustrationPane = styled.div`
 `;
 
 const copilotPrompts = [
-  'what can admin copilot do',
-  'help me get started',
-  'show me examples',
+  'What can admin copilot do?',
+  'Help me get started',
+  'Show me examples',
 ];
 
 const taskVisuals = {
@@ -1089,9 +1136,9 @@ const tasks = [
   },
   {
     id: 'knowledge',
-    title: 'Keep answers consistent',
+    title: 'Power your AI agent',
     description:
-      'Build your knowledge base so AI, your team, and customers all pull from one source.',
+      'The more content you add, the more your AI agent can answer.',
     actions: [
       { label: 'Add knowledge', icon: BookOpenFillIcon, variant: 'primary' },
       { label: 'Review knowledge', variant: 'basic' },
@@ -1115,7 +1162,11 @@ const tasks = [
     title: 'Give everyone a copilot',
     description: 'Copilot guides agents through tickets and helps admins optimize.',
     actions: [
-      { label: 'Chat with Admin copilot', icon: SparkleFillIcon, variant: 'purple-glow' },
+      {
+        label: 'What can admin copilot do?',
+        icon: SparkleFillIcon,
+        variant: 'copilot-prompt',
+      },
       {
         label: 'See Agent copilot on a ticket',
         iconEnd: NewWindowStrokeIcon,
@@ -1391,14 +1442,16 @@ export function V2Launchpad({
 
       <CopilotBlock>
         <CopilotHeading>
-          <MD isBold style={{ margin: 0, color: flora.defaultFg }}>
+          <LG style={{ margin: 0, color: flora.defaultFg }}>
             Get help from admin copilot
-          </MD>
+          </LG>
           <CopilotSparkle aria-hidden="true" />
         </CopilotHeading>
         <QuickPromptRow>
-          {copilotPrompts.map((prompt) => (
-            <GlowChip key={prompt}>{prompt}</GlowChip>
+          {copilotPrompts.map((label) => (
+            <GlowChip key={label}>
+              {label}
+            </GlowChip>
           ))}
         </QuickPromptRow>
       </CopilotBlock>
@@ -1406,12 +1459,11 @@ export function V2Launchpad({
       <section>
         <SectionHeaderRow>
           <SectionHeaderLeft>
-            <LG tag="h2" style={{ margin: 0, fontWeight: 600, color: flora.defaultFg }}>
+            <LG tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
               Set up your trial essentials
             </LG>
             <MD style={{ margin: 0, color: flora.descFg }}>
-              These essentials help you get the most out of your trial from day one.
-            </MD>
+            Your trial is taking shape with content pulled from your website. Keep going to see what Zendesk can do.            </MD>
           </SectionHeaderLeft>
           <ProgressWrap>
             <ProgressLabel>
@@ -1446,7 +1498,7 @@ export function V2Launchpad({
             {tasks.map((task) => renderTask(task))}
           </TaskList>
 
-          <IllustrationPane>
+          <IllustrationPane $knowledgeVisual={selectedId === 'knowledge'}>
             <img
               key={
                 selectedId === 'ai-agent'
@@ -1464,6 +1516,7 @@ export function V2Launchpad({
 
       {activeModal === 'articles' && (
         <ReviewArticlesModal
+          variant="knowledge"
           includeCrawlerFirst
           onClose={() => setActiveModal(null)}
           onResolved={() => setActiveModal(null)}

@@ -686,6 +686,41 @@ const TileList = styled.div`
   gap: 8px;
 `;
 
+const TileSections = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+`;
+
+const TileSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const SectionHeading = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+`;
+
+const SectionTitle = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  color: ${tokens.titleFg};
+`;
+
+const SectionDescription = styled.p`
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.0004px;
+  color: ${tokens.titleFg};
+`;
+
 const Tile = styled.button`
   display: flex;
   align-items: center;
@@ -1170,16 +1205,41 @@ const CRAWLER_ARTICLE = {
   published: false,
 };
 
-function buildInitialArticles(includeCrawlerFirst) {
+function buildInitialArticles(includeCrawlerFirst, variant) {
   const articles = INITIAL_ARTICLES.map((article) => ({ ...article, type: 'article' }));
-  return includeCrawlerFirst ? [CRAWLER_ARTICLE, ...articles] : articles;
+  if (!includeCrawlerFirst) return articles;
+  const crawler =
+    variant === 'knowledge'
+      ? { ...CRAWLER_ARTICLE, published: true }
+      : { ...CRAWLER_ARTICLE };
+  return [crawler, ...articles];
 }
 
-export function ReviewArticlesModal({ onClose, onResolved, includeCrawlerFirst = false }) {
-  const initialArticlesRef = useRef(buildInitialArticles(includeCrawlerFirst));
+function getDefaultSelectedId(includeCrawlerFirst, variant) {
+  if (variant === 'knowledge') return 'a1';
+  return includeCrawlerFirst ? CRAWLER_ARTICLE.id : 'a1';
+}
+
+function getArticleStatusLabel(article, variant) {
+  if (article.type === 'crawler' && variant === 'knowledge') return 'Crawl completed';
+  return article.published ? 'Published' : 'Draft';
+}
+
+function isArticleStatusComplete(article, variant) {
+  if (article.type === 'crawler' && variant === 'knowledge') return true;
+  return article.published;
+}
+
+export function ReviewArticlesModal({
+  onClose,
+  onResolved,
+  includeCrawlerFirst = false,
+  variant = 'articles',
+}) {
+  const initialArticlesRef = useRef(buildInitialArticles(includeCrawlerFirst, variant));
   const [articles, setArticles] = useState(initialArticlesRef.current);
   const [selectedId, setSelectedId] = useState(
-    includeCrawlerFirst ? CRAWLER_ARTICLE.id : 'a1',
+    getDefaultSelectedId(includeCrawlerFirst, variant),
   );
   const [direction, setDirection] = useState('next');
   const [toast, setToast] = useState(null); // 'published' | 'deleted' | null
@@ -1247,6 +1307,32 @@ export function ReviewArticlesModal({ onClose, onResolved, includeCrawlerFirst =
     if (nextArticle) setSelectedId(nextArticle.id);
   };
 
+  const isKnowledgeVariant = variant === 'knowledge';
+  const publishedArticles = isKnowledgeVariant
+    ? articles.filter((a) => a.type === 'crawler' || a.published)
+    : [];
+  const draftArticles = isKnowledgeVariant ? articles.filter((a) => !a.published) : articles;
+
+  const renderArticleTile = (article) => (
+    <Tile
+      key={article.id}
+      type="button"
+      $selected={article.id === selectedId}
+      onClick={() => goToArticle(article.id)}
+    >
+      <IconBadge $bg={article.type === 'crawler' ? tokens.azureBg : tokens.greyIconBg}>
+        {article.type === 'crawler' ? <GlobeIcon /> : <FileDocumentIcon />}
+      </IconBadge>
+      <TileContent>
+        <TileTitle>{article.title}</TileTitle>
+        <StatusRow>
+          <StatusDot $published={isArticleStatusComplete(article, variant)} />
+          <StatusLabel>{getArticleStatusLabel(article, variant)}</StatusLabel>
+        </StatusRow>
+      </TileContent>
+    </Tile>
+  );
+
   return (
     <ModalShell
       width={1024}
@@ -1265,40 +1351,52 @@ export function ReviewArticlesModal({ onClose, onResolved, includeCrawlerFirst =
       <ArticlesTwoPane>
         <ArticlesLeft>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <ModalTitle id="review-articles-title">Review articles</ModalTitle>
+            <ModalTitle id="review-articles-title">
+              {isKnowledgeVariant ? 'Review knowledge' : 'Review articles'}
+            </ModalTitle>
             <ModalSubtext>
-              We used AI and info from your website to get you started with articles.
+              {isKnowledgeVariant
+                ? 'Review the content AI generated from your website, and publish drafts to help your AI agent answer more.'
+                : 'We used AI and info from your website to get you started with articles.'}
             </ModalSubtext>
           </div>
 
-          <TileList>
-            {articles.map((article) => (
-              <Tile
-                key={article.id}
-                type="button"
-                $selected={article.id === selectedId}
-                onClick={() => goToArticle(article.id)}
-              >
-                <IconBadge
-                  $bg={article.type === 'crawler' ? tokens.azureBg : tokens.greyIconBg}
-                >
-                  {article.type === 'crawler' ? <GlobeIcon /> : <FileDocumentIcon />}
-                </IconBadge>
-                <TileContent>
-                  <TileTitle>{article.title}</TileTitle>
-                  <StatusRow>
-                    <StatusDot $published={article.published} />
-                    <StatusLabel>{article.published ? 'Published' : 'Draft'}</StatusLabel>
-                  </StatusRow>
-                </TileContent>
-              </Tile>
-            ))}
-          </TileList>
+          {isKnowledgeVariant ? (
+            <TileSections>
+              <TileSection>
+                <SectionHeading>
+                  <SectionTitle>Published knowledge</SectionTitle>
+                  <SectionDescription>
+                    These are live now, giving your AI agent, team, and customers one source to
+                    answer from consistently.
+                  </SectionDescription>
+                </SectionHeading>
+                <TileList>{publishedArticles.map(renderArticleTile)}</TileList>
+              </TileSection>
+              {draftArticles.length > 0 && (
+                <TileSection>
+                  <SectionHeading>
+                    <SectionTitle>Add more knowledge</SectionTitle>
+                    <SectionDescription>
+                      Publish more articles to cover additional topics.
+                    </SectionDescription>
+                  </SectionHeading>
+                  <TileList>{draftArticles.map(renderArticleTile)}</TileList>
+                </TileSection>
+              )}
+            </TileSections>
+          ) : (
+            <TileList>{articles.map(renderArticleTile)}</TileList>
+          )}
         </ArticlesLeft>
 
         <ArticlesRight>
           <AccentTag>
-            {selected?.type === 'crawler' ? 'Crawler content' : 'Article content'}
+            {selected?.type === 'crawler'
+              ? 'Crawler content'
+              : isKnowledgeVariant
+                ? 'Article preview'
+                : 'Article content'}
           </AccentTag>
 
           <ArticleContentCard>
@@ -1393,7 +1491,7 @@ export function ReviewArticlesModal({ onClose, onResolved, includeCrawlerFirst =
           <NewWindowIcon />
         </FooterAnchor>
         <PillButtonOutline type="button" onClick={close}>
-          Close
+          {isKnowledgeVariant ? 'Test your AI agent again' : 'Close'}
         </PillButtonOutline>
       </ModalFooter>
         </>

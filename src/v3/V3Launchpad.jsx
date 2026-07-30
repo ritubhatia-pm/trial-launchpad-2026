@@ -9,7 +9,7 @@ import BookOpenFillIcon from '@zendeskgarden/svg-icons/src/16/book-open-fill.svg
 import EmailFillIcon from '@zendeskgarden/svg-icons/src/16/email-fill.svg?react';
 import UserGroupFillIcon from '@zendeskgarden/svg-icons/src/16/user-group-fill.svg?react';
 import CheckCircleFillIcon from '@zendeskgarden/svg-icons/src/16/check-circle-fill.svg?react';
-import CircleStrokeIcon from '@zendeskgarden/svg-icons/src/16/circle-stroke.svg?react';
+import CircleFullStrokeIcon from '@zendeskgarden/svg-icons/src/16/circle-full-stroke.svg?react';
 import CopyStrokeIcon from '@zendeskgarden/svg-icons/src/16/copy-stroke.svg?react';
 import ChevronDownIcon from '@zendeskgarden/svg-icons/src/16/chevron-down-stroke.svg?react';
 import {
@@ -401,7 +401,7 @@ const VisualPanel = styled.div`
   img {
     display: block;
     max-height: 100%;
-    max-width: 100%;
+    max-width: ${({ $knowledgeVisual }) => ($knowledgeVisual ? '200px' : '100%')};
     width: auto;
     height: auto;
     object-fit: contain;
@@ -730,14 +730,14 @@ const V3AccordionItem = forwardRef(function V3AccordionItem(
                 </OpenContentInner>
               )}
             </OpenContent>
-            <VisualPanel $open={open} $done={done}>
+            <VisualPanel $open={open} $done={done} $knowledgeVisual={task.id === 'knowledge'}>
               <img src={visual} alt="" />
             </VisualPanel>
             <FloatingControls $open={open}>
               {!done && (
                 <FrostedControlGroup>
                   <MarkDoneControl type="button" onClick={onToggleDone} aria-label="Mark as done">
-                    <CircleStrokeIcon aria-hidden="true" />
+                    <CircleFullStrokeIcon aria-hidden="true" />
                     Mark as done
                   </MarkDoneControl>
                 </FrostedControlGroup>
