@@ -19,6 +19,7 @@ import ChevronDownIcon from '@zendeskgarden/svg-icons/src/16/chevron-down-stroke
    flattened PNG of the product illustration that sits in the grouped card's
    kale-tinted preview pane. */
 import launchpadIllustration from '../assets/v2-launchpad-illustration.png';
+import v4IdleVisual from '../assets/v4-idle-visual.png';
 import {
   ANIMATION_ALT,
   ANIMATION_SRC,
@@ -45,7 +46,8 @@ const flora = {
   eyebrowFg: '#646864', // fg subtle eyebrow
   cardBorder: '#dcdcda', // border/🌸 default (Figma 981:70631)
   cardBorderSubtle: '#eae9e8', // border/🟢 subtle
-  blue100: '#f3f6fb', // blue/100 visual pane (open / not done)
+  blue100: '#f3f6fb', // blue/100
+  blue200: '#e4eaf6', // blue/200 visual pane (not done + idle)
   green100: '#f0f3e3', // green/100 visual pane (open / done)
   linkFg: '#406cc4', // fg/🌸 primary
   blue600: '#698cd3', // blue/600 (open accordion left accent — Figma 945:80086)
@@ -1260,10 +1262,22 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
           tabIndex={0}
           onClick={(e) => {
             e.stopPropagation();
-            onToggleDone(e);
+            if (open) {
+              onToggleDone(e);
+            } else {
+              onToggle();
+            }
           }}
-          onKeyDown={(e) => handleControlKeyDown(e, (event) => onToggleDone(event))}
-          aria-label="Mark as not done"
+          onKeyDown={(e) =>
+            handleControlKeyDown(e, (event) => {
+              if (open) {
+                onToggleDone(event);
+              } else {
+                onToggle();
+              }
+            })
+          }
+          aria-label={open ? 'Mark as not done' : 'Expand'}
         >
           <CheckCircleFillIcon aria-hidden="true" />
         </DoneIndicator>
@@ -1384,7 +1398,11 @@ const VisualAsset = styled.img`
   position: ${({ $layered }) => ($layered ? 'absolute' : 'relative')};
   display: block;
   max-height: 100%;
-  max-width: ${({ $knowledgeVisual }) => ($knowledgeVisual ? '200px' : '250px')};
+  max-width: ${({ $idleVisual, $knowledgeVisual }) => {
+    if ($idleVisual) return 'min(100%, 420px)';
+    if ($knowledgeVisual) return '200px';
+    return '250px';
+  }};
   width: auto;
   height: auto;
   object-fit: contain;
@@ -1404,8 +1422,7 @@ const VisualAsset = styled.img`
 `;
 
 function getPaneBackground(active, done) {
-  if (!active) return palette.white;
-  return done ? flora.green100 : flora.blue100;
+  return active && done ? flora.green100 : flora.blue200;
 }
 
 const copilotPrompts = [
@@ -1435,7 +1452,7 @@ const tasks = [
     title: 'Let AI take the easy ones',
     description: 'Ask your AI agent a few questions and see how it handles them.',
     actions: [
-      { label: 'Ask AI agent questions', icon: BotSparkleFillIcon, variant: 'primary' },
+      { label: 'Ask AI agent customer questions', icon: BotSparkleFillIcon, variant: 'primary' },
     ],
   },
   {
@@ -1502,13 +1519,25 @@ function isKnowledgeVisualTask(taskId) {
   return taskId === 'knowledge' || taskId === 'copilot';
 }
 
+const IDLE_VISUAL_KEY = 'idle';
+
+function getVisualKey(active, taskId) {
+  return active && taskId ? taskId : IDLE_VISUAL_KEY;
+}
+
+function getVisualSrc(visualKey) {
+  if (visualKey === IDLE_VISUAL_KEY) return v4IdleVisual;
+  return taskVisuals[visualKey] || taskVisuals.default;
+}
+
 function V4IllustrationPane({ taskId, active, done }) {
-  const settledTaskRef = useRef(taskId);
+  const visualKey = getVisualKey(active, taskId);
+  const settledVisualRef = useRef(visualKey);
   const isFirstRender = useRef(true);
   const [colorTransitionReady, setColorTransitionReady] = useState(false);
   const [visualLayers, setVisualLayers] = useState({
-    outgoingTaskId: null,
-    incomingTaskId: taskId,
+    outgoingVisualKey: null,
+    incomingVisualKey: visualKey,
     direction: 1,
     animateEnter: false,
   });
@@ -1520,15 +1549,15 @@ function V4IllustrationPane({ taskId, active, done }) {
   useLayoutEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
-      settledTaskRef.current = taskId;
+      settledVisualRef.current = visualKey;
       return;
     }
 
-    const prevTaskId = settledTaskRef.current;
-    if (prevTaskId === taskId) return;
+    const prevVisualKey = settledVisualRef.current;
+    if (prevVisualKey === visualKey) return;
 
-    const prevIdx = getTaskVisualIndex(prevTaskId);
-    const nextIdx = getTaskVisualIndex(taskId);
+    const prevIdx = getTaskVisualIndex(prevVisualKey === IDLE_VISUAL_KEY ? null : prevVisualKey);
+    const nextIdx = getTaskVisualIndex(visualKey === IDLE_VISUAL_KEY ? null : visualKey);
 
     let direction = 1;
     if (prevIdx < 0 && nextIdx >= 0) direction = 1;
@@ -1537,55 +1566,58 @@ function V4IllustrationPane({ taskId, active, done }) {
     else if (nextIdx < prevIdx) direction = -1;
 
     setVisualLayers({
-      outgoingTaskId: prevTaskId || null,
-      incomingTaskId: taskId,
+      outgoingVisualKey: prevVisualKey || null,
+      incomingVisualKey: visualKey,
       direction,
-      animateEnter: !prevTaskId,
+      animateEnter: prevVisualKey === IDLE_VISUAL_KEY,
     });
 
     const timer = window.setTimeout(() => {
       setVisualLayers({
-        outgoingTaskId: null,
-        incomingTaskId: taskId,
+        outgoingVisualKey: null,
+        incomingVisualKey: visualKey,
         direction: 1,
         animateEnter: false,
       });
-      settledTaskRef.current = taskId;
+      settledVisualRef.current = visualKey;
     }, ACCORDION_MS);
 
     return () => window.clearTimeout(timer);
-  }, [taskId]);
+  }, [visualKey]);
 
   const paneColor = getPaneBackground(active, done);
-  const displayTaskId = visualLayers.incomingTaskId ?? taskId;
-  const knowledgeVisual = isKnowledgeVisualTask(displayTaskId);
+  const displayVisualKey = visualLayers.incomingVisualKey ?? visualKey;
+  const isIdleVisual = displayVisualKey === IDLE_VISUAL_KEY;
+  const knowledgeVisual = isKnowledgeVisualTask(displayVisualKey);
   const enterAnimation =
     visualLayers.direction > 0 ? visualEnterFromRight : visualEnterFromLeft;
   const exitAnimation =
     visualLayers.direction > 0 ? visualExitToLeft : visualExitToRight;
 
   return (
-    <IllustrationPaneShell aria-hidden={!active}>
+    <IllustrationPaneShell aria-hidden="true">
       <PaneColorBase $color={paneColor} $animate={colorTransitionReady} />
       <VisualStage>
-        {visualLayers.outgoingTaskId && (
+        {visualLayers.outgoingVisualKey && (
           <VisualAsset
             $layered
-            $knowledgeVisual={isKnowledgeVisualTask(visualLayers.outgoingTaskId)}
+            $idleVisual={visualLayers.outgoingVisualKey === IDLE_VISUAL_KEY}
+            $knowledgeVisual={isKnowledgeVisualTask(visualLayers.outgoingVisualKey)}
             $animation={exitAnimation}
-            src={taskVisuals[visualLayers.outgoingTaskId] || taskVisuals.default}
+            src={getVisualSrc(visualLayers.outgoingVisualKey)}
             alt=""
           />
         )}
-        {displayTaskId && active && (
+        {displayVisualKey && (
           <VisualAsset
-            $layered={!!visualLayers.outgoingTaskId}
+            $layered={!!visualLayers.outgoingVisualKey}
+            $idleVisual={isIdleVisual}
             $knowledgeVisual={knowledgeVisual}
             $animation={
-              visualLayers.outgoingTaskId || visualLayers.animateEnter ? enterAnimation : undefined
+              visualLayers.outgoingVisualKey || visualLayers.animateEnter ? enterAnimation : undefined
             }
-            src={taskVisuals[displayTaskId] || taskVisuals.default}
-            alt={taskVisualAlts[displayTaskId] ?? ''}
+            src={getVisualSrc(displayVisualKey)}
+            alt={isIdleVisual ? '' : (taskVisualAlts[displayVisualKey] ?? '')}
           />
         )}
       </VisualStage>
@@ -1696,6 +1728,7 @@ export function V4Launchpad({
       window.clearTimeout(advanceTimerRef.current);
       setWipingId(null);
       setCompletedMap((prev) => ({ ...prev, [id]: false }));
+      setSelectedId(id);
       return;
     }
 
@@ -1799,7 +1832,7 @@ export function V4Launchpad({
 
   const getTaskActions = (task) =>
     task.actions.map((action) => {
-      if (task.id === 'ai-agent' && action.label === 'Ask AI agent questions') {
+      if (task.id === 'ai-agent' && action.label === 'Ask AI agent customer questions') {
         return { ...action, onClick: () => setActiveModal('ask-agent') };
       }
       if (task.id === 'knowledge' && action.label === 'Add knowledge') {
@@ -2087,6 +2120,7 @@ export function V4TrialEssentialsAccordion() {
     if (completedMap[id]) {
       setWipingId(null);
       setCompletedMap((prev) => ({ ...prev, [id]: false }));
+      setSelectedId(id);
       return;
     }
 
@@ -2115,7 +2149,7 @@ export function V4TrialEssentialsAccordion() {
 
   const getTaskActions = (task) =>
     task.actions.map((action) => {
-      if (task.id === 'ai-agent' && action.label === 'Ask AI agent questions') {
+      if (task.id === 'ai-agent' && action.label === 'Ask AI agent customer questions') {
         return { ...action, onClick: () => setActiveModal('ask-agent') };
       }
       if (task.id === 'knowledge' && action.label === 'Add knowledge') {

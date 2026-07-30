@@ -159,7 +159,7 @@ const VersionLink = styled.a`
 const OPTIONS = [
   { id: 'welcome', label: 'Trial Welcome' },
   { id: 'launchpad', label: 'Trial launchpad' },
-  { id: 'post-trial', label: 'Post-trial launchpad' },
+  { id: 'post-trial', label: 'Post-onboarding launchpad' },
 ];
 
 const VERSIONS = [
@@ -167,11 +167,13 @@ const VERSIONS = [
   { id: 'v2', label: 'V2', href: '/v2/' },
   { id: 'v3', label: 'V3', href: '/v3/' },
   { id: 'v4', label: 'V4', href: '/v4/' },
+  { id: 'v5', label: 'V5', href: '/v5/' },
 ];
 
 function getCurrentVersion() {
   if (typeof window === 'undefined') return 'main';
   const path = window.location.pathname;
+  if (path.startsWith('/v5')) return 'v5';
   if (path.startsWith('/v4')) return 'v4';
   if (path.startsWith('/v3')) return 'v3';
   if (path.startsWith('/v2')) return 'v2';

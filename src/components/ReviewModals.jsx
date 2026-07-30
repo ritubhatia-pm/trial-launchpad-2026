@@ -2968,7 +2968,7 @@ export function WelcomeAgentModal({ onClose, onComplete, cardRef, doneCard: Done
           <ModalFooter
             style={{ justifyContent: customizeOpen ? 'flex-end' : 'space-between' }}
           >
-            {!customizeOpen && showComposer && (
+            {!customizeOpen && (
               <FooterAnchor
                 href="#"
                 onClick={(e) => {
