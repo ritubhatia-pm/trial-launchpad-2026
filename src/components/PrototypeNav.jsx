@@ -128,14 +128,59 @@ const OptionLabel = styled.span`
   min-width: 0;
 `;
 
+const Divider = styled.div`
+  height: 1px;
+  margin: 6px 4px;
+  background: ${tokens.border};
+`;
+
+const VersionLink = styled.a`
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: ${({ $active }) => ($active ? tokens.hoverBg : 'transparent')};
+  color: ${tokens.itemFg};
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: ${tokens.hoverBg};
+  }
+`;
+
 const OPTIONS = [
   { id: 'welcome', label: 'Trial Welcome' },
   { id: 'launchpad', label: 'Trial launchpad' },
   { id: 'post-trial', label: 'Post-trial launchpad' },
 ];
 
+const VERSIONS = [
+  { id: 'main', label: 'V1', href: '/' },
+  { id: 'v2', label: 'V2', href: '/v2/' },
+  { id: 'v3', label: 'V3', href: '/v3/' },
+  { id: 'v4', label: 'V4', href: '/v4/' },
+];
+
+function getCurrentVersion() {
+  if (typeof window === 'undefined') return 'main';
+  const path = window.location.pathname;
+  if (path.startsWith('/v4')) return 'v4';
+  if (path.startsWith('/v3')) return 'v3';
+  if (path.startsWith('/v2')) return 'v2';
+  return 'main';
+}
+
 export function PrototypeNav({ current, onSelect }) {
   const [expanded, setExpanded] = useState(true);
+  const currentVersion = getCurrentVersion();
 
   return createPortal(
     <Panel role="navigation" aria-label="Prototype navigation">
@@ -166,6 +211,22 @@ export function PrototypeNav({ current, onSelect }) {
                 <OptionLabel>{option.label}</OptionLabel>
                 <RefreshIcon aria-hidden="true" />
               </OptionButton>
+            );
+          })}
+
+          <Divider aria-hidden="true" />
+
+          {VERSIONS.map((version) => {
+            const isActive = currentVersion === version.id;
+            return (
+              <VersionLink
+                key={version.id}
+                href={version.href}
+                $active={isActive}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {version.label}
+              </VersionLink>
             );
           })}
         </OptionList>
