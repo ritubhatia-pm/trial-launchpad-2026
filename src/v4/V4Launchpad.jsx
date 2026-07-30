@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styled, { createGlobalStyle, css, keyframes } from 'styled-components';
 import { LG, MD, SM, XL } from '@zendeskgarden/react-typography';
@@ -139,6 +139,52 @@ const actionsReveal = keyframes`
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+`;
+
+const PANE_COLOR_MS = 560;
+
+const visualEnterFromRight = keyframes`
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+`;
+
+const visualEnterFromLeft = keyframes`
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+`;
+
+const visualExitToLeft = keyframes`
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+`;
+
+const visualExitToRight = keyframes`
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(28px);
   }
 `;
 
@@ -1287,47 +1333,80 @@ const CopilotColumnLabel = styled.span`
   color: ${flora.emphasis};
 `;
 
-const IllustrationPane = styled.div`
+const IllustrationPaneShell = styled.div`
+  position: relative;
   flex: 0 0 calc((100% - ${GROUPED_CARD_GAP}px) * ${VISUAL_SHARE / 100});
   width: calc((100% - ${GROUPED_CARD_GAP}px) * ${VISUAL_SHARE / 100});
   min-width: 0;
   align-self: stretch;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 32px 24px;
   box-sizing: border-box;
-  background: ${({ $done, $active }) =>
-    !$active ? palette.white : $done ? flora.green100 : flora.blue100};
   border: 1px solid #e8eaec;
   border-radius: 16px;
   overflow: hidden;
-
-  img {
-    display: block;
-    max-height: 100%;
-    max-width: ${({ $knowledgeVisual }) => ($knowledgeVisual ? '200px' : '250px')};
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    pointer-events: none;
-  }
 
   @media (max-width: 1024px) {
     flex: none;
     width: 100%;
     min-height: 280px;
     padding: 24px;
-
-    img {
-      max-width: min(420px, 100%);
-    }
   }
 
   @media (max-width: 640px) {
     display: none;
   }
 `;
+
+const PaneColorBase = styled.div`
+  position: absolute;
+  inset: 0;
+  background: ${({ $color }) => $color};
+  transition: ${({ $animate }) =>
+    $animate ? `background-color ${PANE_COLOR_MS}ms ${SECTION_EASING}` : 'none'};
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+`;
+
+const VisualStage = styled.div`
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+`;
+
+const VisualAsset = styled.img`
+  position: ${({ $layered }) => ($layered ? 'absolute' : 'relative')};
+  display: block;
+  max-height: 100%;
+  max-width: ${({ $knowledgeVisual }) => ($knowledgeVisual ? '200px' : '250px')};
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  animation: ${({ $animation }) =>
+    $animation
+      ? css`${$animation} ${ACCORDION_MS}ms ${SECTION_EASING} both`
+      : 'none'};
+
+  @media (max-width: 1024px) {
+    max-width: min(420px, 100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+function getPaneBackground(active, done) {
+  if (!active) return palette.white;
+  return done ? flora.green100 : flora.blue100;
+}
 
 const copilotPrompts = [
   'What can admin copilot do?',
@@ -1414,6 +1493,106 @@ const tasks = [
 
 const TOTAL_TASKS = tasks.length;
 
+function getTaskVisualIndex(taskId) {
+  if (!taskId) return -1;
+  return tasks.findIndex((task) => task.id === taskId);
+}
+
+function isKnowledgeVisualTask(taskId) {
+  return taskId === 'knowledge' || taskId === 'copilot';
+}
+
+function V4IllustrationPane({ taskId, active, done }) {
+  const settledTaskRef = useRef(taskId);
+  const isFirstRender = useRef(true);
+  const [colorTransitionReady, setColorTransitionReady] = useState(false);
+  const [visualLayers, setVisualLayers] = useState({
+    outgoingTaskId: null,
+    incomingTaskId: taskId,
+    direction: 1,
+    animateEnter: false,
+  });
+
+  useEffect(() => {
+    setColorTransitionReady(true);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      settledTaskRef.current = taskId;
+      return;
+    }
+
+    const prevTaskId = settledTaskRef.current;
+    if (prevTaskId === taskId) return;
+
+    const prevIdx = getTaskVisualIndex(prevTaskId);
+    const nextIdx = getTaskVisualIndex(taskId);
+
+    let direction = 1;
+    if (prevIdx < 0 && nextIdx >= 0) direction = 1;
+    else if (nextIdx < 0 && prevIdx >= 0) direction = -1;
+    else if (nextIdx > prevIdx) direction = 1;
+    else if (nextIdx < prevIdx) direction = -1;
+
+    setVisualLayers({
+      outgoingTaskId: prevTaskId || null,
+      incomingTaskId: taskId,
+      direction,
+      animateEnter: !prevTaskId,
+    });
+
+    const timer = window.setTimeout(() => {
+      setVisualLayers({
+        outgoingTaskId: null,
+        incomingTaskId: taskId,
+        direction: 1,
+        animateEnter: false,
+      });
+      settledTaskRef.current = taskId;
+    }, ACCORDION_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [taskId]);
+
+  const paneColor = getPaneBackground(active, done);
+  const displayTaskId = visualLayers.incomingTaskId ?? taskId;
+  const knowledgeVisual = isKnowledgeVisualTask(displayTaskId);
+  const enterAnimation =
+    visualLayers.direction > 0 ? visualEnterFromRight : visualEnterFromLeft;
+  const exitAnimation =
+    visualLayers.direction > 0 ? visualExitToLeft : visualExitToRight;
+
+  return (
+    <IllustrationPaneShell aria-hidden={!active}>
+      <PaneColorBase $color={paneColor} $animate={colorTransitionReady} />
+      <VisualStage>
+        {visualLayers.outgoingTaskId && (
+          <VisualAsset
+            $layered
+            $knowledgeVisual={isKnowledgeVisualTask(visualLayers.outgoingTaskId)}
+            $animation={exitAnimation}
+            src={taskVisuals[visualLayers.outgoingTaskId] || taskVisuals.default}
+            alt=""
+          />
+        )}
+        {displayTaskId && active && (
+          <VisualAsset
+            $layered={!!visualLayers.outgoingTaskId}
+            $knowledgeVisual={knowledgeVisual}
+            $animation={
+              visualLayers.outgoingTaskId || visualLayers.animateEnter ? enterAnimation : undefined
+            }
+            src={taskVisuals[displayTaskId] || taskVisuals.default}
+            alt={taskVisualAlts[displayTaskId] ?? ''}
+          />
+        )}
+      </VisualStage>
+    </IllustrationPaneShell>
+  );
+}
+
 // Closed-done preview of task 1 — used by the welcome modal morph and FLIP flight.
 export const V4_WELCOME_DONE_WIDTH = 732;
 
@@ -1445,7 +1624,7 @@ export function V4Launchpad({
   const showFirstTaskDone = dropInKey > mountDropKeyRef.current;
   const welcomePreview = welcomeActive && !showFirstTaskDone;
 
-  const [selectedId, setSelectedId] = useState(tasks[0].id);
+  const [selectedId, setSelectedId] = useState(() => (welcomeActive ? null : tasks[0].id));
   const [completedMap, setCompletedMap] = useState({});
   const [wipingId, setWipingId] = useState(null);
   const [activeModal, setActiveModal] = useState(null);
@@ -1649,7 +1828,7 @@ export function V4Launchpad({
         <TrialAccordionItem
           key={task.id}
           taskId={task.id}
-          open={!welcomePreview && selectedId === task.id}
+          open={selectedId === task.id}
           done={false}
           wiping={false}
           title={task.title}
@@ -1669,7 +1848,7 @@ export function V4Launchpad({
           taskId={task.id}
           ref={firstSlotRef}
           hidden={!topSectionReady}
-          open={false}
+          open={selectedId === task.id}
           done
           wiping={false}
           title={task.title}
@@ -1701,6 +1880,15 @@ export function V4Launchpad({
       />
     );
   };
+
+  const welcomeAiAgentOpen = welcomePreview && selectedId === 'ai-agent';
+  const illustrationTaskId = welcomeAiAgentOpen ? 'ai-agent' : selectedId;
+  const illustrationActive = welcomeAiAgentOpen || (!welcomePreview && !!selectedId);
+  const illustrationDone = welcomeAiAgentOpen
+    ? false
+    : illustrationTaskId
+      ? isTaskDone(illustrationTaskId)
+      : false;
 
   if (showSkeleton) {
     return <V4PostTrialLaunchpadScreen />;
@@ -1767,23 +1955,11 @@ export function V4Launchpad({
             </TaskList>
           </CardListShell>
 
-          <IllustrationPane
-            $active={!welcomePreview && !!selectedId}
-            $done={selectedId ? isTaskDone(selectedId) : false}
-            $knowledgeVisual={selectedId === 'knowledge' || selectedId === 'copilot'}
-          >
-            <img
-              key={
-                selectedId === 'ai-agent'
-                  ? 'ai-agent-animation'
-                  : selectedId === 'knowledge' || selectedId === 'copilot'
-                    ? 'knowledge-bubbles-animation'
-                    : selectedId ?? 'default'
-              }
-              src={taskVisuals[selectedId] || taskVisuals.default}
-              alt={taskVisualAlts[selectedId] ?? ''}
-            />
-          </IllustrationPane>
+          <V4IllustrationPane
+            taskId={illustrationTaskId}
+            active={illustrationActive}
+            done={illustrationDone}
+          />
         </GroupedCardRow>
       </section>
 
@@ -1993,23 +2169,11 @@ export function V4TrialEssentialsAccordion() {
           </TaskList>
         </CardListShell>
 
-        <IllustrationPane
-          $active={!!selectedId}
-          $done={selectedId ? !!completedMap[selectedId] : false}
-          $knowledgeVisual={selectedId === 'knowledge' || selectedId === 'copilot'}
-        >
-          <img
-            key={
-              selectedId === 'ai-agent'
-                ? 'ai-agent-animation'
-                : selectedId === 'knowledge' || selectedId === 'copilot'
-                  ? 'knowledge-bubbles-animation'
-                  : selectedId ?? 'default'
-            }
-            src={taskVisuals[selectedId] || taskVisuals.default}
-            alt={taskVisualAlts[selectedId] ?? ''}
-          />
-        </IllustrationPane>
+        <V4IllustrationPane
+          taskId={selectedId}
+          active={!!selectedId}
+          done={selectedId ? !!completedMap[selectedId] : false}
+        />
       </GroupedCardRow>
 
       {activeModal === 'articles' && (
