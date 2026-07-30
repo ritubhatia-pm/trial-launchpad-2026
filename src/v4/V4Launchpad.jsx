@@ -31,10 +31,10 @@ import {
   AskAgentModal,
   ConnectExternalEmailModal,
   InviteTeamModal,
-  CompletionModal,
+  V4CompletionModal,
   RecommendationModal,
 } from '../components/ReviewModals';
-import { PostTrialLaunchpadScreen } from '../components/LaunchpadMainContent';
+import { V4PostTrialLaunchpadScreen } from './V4PostTrialLaunchpad';
 
 const palette = PALETTE;
 
@@ -1543,16 +1543,37 @@ export function V4Launchpad({
   }, 0);
 
   const allDone = completedCount === TOTAL_TASKS;
-  const [completionStage, setCompletionStage] = useState(null); // null | 'nice-work' | 'plans'
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [showComparePlans, setShowComparePlans] = useState(false);
   const [showSkeleton, setShowSkeleton] = useState(false);
   const completionShownRef = useRef(false);
 
   useEffect(() => {
     if (allDone && !completionShownRef.current) {
       completionShownRef.current = true;
-      setCompletionStage('nice-work');
+      setShowSuccessModal(true);
     }
   }, [allDone]);
+
+  const handleSeePlanOptions = useCallback(() => {
+    setShowSuccessModal(false);
+    setShowComparePlans(true);
+  }, []);
+
+  const handleKeepExploring = useCallback(() => {
+    setShowSuccessModal(false);
+    setShowSkeleton(true);
+  }, []);
+
+  const handleComparePlansClose = useCallback(() => {
+    setShowComparePlans(false);
+    setShowSuccessModal(true);
+  }, []);
+
+  const handleComparePlansNotNow = useCallback(() => {
+    setShowComparePlans(false);
+    setShowSkeleton(true);
+  }, []);
 
   useEffect(() => {
     measureOpenRowGradient();
@@ -1682,7 +1703,7 @@ export function V4Launchpad({
   };
 
   if (showSkeleton) {
-    return <PostTrialLaunchpadScreen />;
+    return <V4PostTrialLaunchpadScreen />;
   }
 
   return (
@@ -1791,17 +1812,18 @@ export function V4Launchpad({
         <InviteTeamModal onClose={() => setActiveModal(null)} />
       )}
 
-      {completionStage === 'nice-work' && (
-        <CompletionModal
-          onKeepGoing={() => setCompletionStage('plans')}
-          onClose={() => setCompletionStage(null)}
+      {showSuccessModal && !showComparePlans && (
+        <V4CompletionModal
+          onSeePlans={handleSeePlanOptions}
+          onKeepExploring={handleKeepExploring}
+          onClose={() => setShowSuccessModal(false)}
         />
       )}
 
-      {completionStage === 'plans' && (
+      {showComparePlans && (
         <RecommendationModal
-          onNotNow={() => setShowSkeleton(true)}
-          onClose={() => setCompletionStage(null)}
+          onNotNow={handleComparePlansNotNow}
+          onClose={handleComparePlansClose}
         />
       )}
 
@@ -1811,6 +1833,214 @@ export function V4Launchpad({
           document.body,
         )}
     </ContentArea>
+  );
+}
+
+const initialEssentialsDoneMap = () =>
+  Object.fromEntries(tasks.map((task) => [task.id, true]));
+
+export function V4TrialEssentialsAccordion() {
+  const [selectedId, setSelectedId] = useState(null);
+  const [completedMap, setCompletedMap] = useState(initialEssentialsDoneMap);
+  const [wipingId, setWipingId] = useState(null);
+  const [activeModal, setActiveModal] = useState(null);
+  const [showShareEmailToast, setShowShareEmailToast] = useState(false);
+  const groupedCardRef = useRef(null);
+  const [openRowGradient, setOpenRowGradient] = useState(null);
+
+  const measureOpenRowGradient = useCallback(() => {
+    const card = groupedCardRef.current;
+    if (!card || !selectedId) {
+      setOpenRowGradient(null);
+      return;
+    }
+
+    const item = card.querySelector(
+      `[data-v4-accordion-item][data-task-id="${selectedId}"]`,
+    );
+    if (!item) {
+      setOpenRowGradient(null);
+      return;
+    }
+
+    const cardRect = card.getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    setOpenRowGradient({
+      top: itemRect.top - cardRect.top,
+      height: itemRect.height,
+    });
+  }, [selectedId]);
+
+  useEffect(() => {
+    if (!wipingId) return undefined;
+    const timer = window.setTimeout(() => setWipingId(null), DONE_WIPE_MS);
+    return () => window.clearTimeout(timer);
+  }, [wipingId]);
+
+  useEffect(() => {
+    measureOpenRowGradient();
+
+    const card = groupedCardRef.current;
+    if (!card) return undefined;
+
+    const item = selectedId
+      ? card.querySelector(`[data-v4-accordion-item][data-task-id="${selectedId}"]`)
+      : null;
+
+    const ro = new ResizeObserver(measureOpenRowGradient);
+    ro.observe(card);
+    if (item) ro.observe(item);
+
+    window.addEventListener('resize', measureOpenRowGradient);
+    const timer = window.setTimeout(measureOpenRowGradient, ACCORDION_MS + 16);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measureOpenRowGradient);
+      window.clearTimeout(timer);
+    };
+  }, [selectedId, measureOpenRowGradient, wipingId]);
+
+  const toggle = (id) => {
+    setSelectedId((current) => (current === id ? null : id));
+  };
+
+  const handleMarkDone = (id, event) => {
+    event.stopPropagation();
+
+    if (completedMap[id]) {
+      setWipingId(null);
+      setCompletedMap((prev) => ({ ...prev, [id]: false }));
+      return;
+    }
+
+    setWipingId(id);
+    setCompletedMap((prev) => ({ ...prev, [id]: true }));
+  };
+
+  const handleShareSupportEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(SUPPORT_EMAIL);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = SUPPORT_EMAIL;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setShowShareEmailToast(true);
+  }, []);
+
+  const dismissShareEmailToast = useCallback(() => setShowShareEmailToast(false), []);
+
+  const getTaskActions = (task) =>
+    task.actions.map((action) => {
+      if (task.id === 'ai-agent' && action.label === 'Ask AI agent questions') {
+        return { ...action, onClick: () => setActiveModal('ask-agent') };
+      }
+      if (task.id === 'knowledge' && action.label === 'Add knowledge') {
+        return { ...action, onClick: () => setActiveModal('add') };
+      }
+      if (task.id === 'knowledge' && action.label === 'Review knowledge') {
+        return { ...action, onClick: () => setActiveModal('articles') };
+      }
+      if (task.id === 'ticket' && action.label === 'Connect external email') {
+        return { ...action, onClick: () => setActiveModal('connect-email') };
+      }
+      if (task.id === 'ticket' && action.variant === 'share-email') {
+        return { ...action, onClick: handleShareSupportEmail };
+      }
+      if (task.id === 'team' && action.label === 'Invite team') {
+        return { ...action, onClick: () => setActiveModal('invite-team') };
+      }
+      return action;
+    });
+
+  return (
+    <>
+      <AccordionInteractionStyles />
+      <GroupedCardRow>
+        <CardListShell ref={groupedCardRef}>
+          {openRowGradient && wipingId === selectedId && (
+            <OpenRowGradient
+              $top={openRowGradient.top}
+              $height={openRowGradient.height}
+              $done={false}
+              $wiping
+              aria-hidden="true"
+            />
+          )}
+          <TaskList data-v4-accordion>
+            {tasks.map((task) => (
+              <TrialAccordionItem
+                key={task.id}
+                taskId={task.id}
+                open={selectedId === task.id}
+                done={!!completedMap[task.id]}
+                wiping={wipingId === task.id}
+                title={task.title}
+                description={task.description}
+                actions={getTaskActions(task)}
+                actionsLayout={task.layout}
+                onToggle={() => toggle(task.id)}
+                onToggleDone={(e) => handleMarkDone(task.id, e)}
+              />
+            ))}
+          </TaskList>
+        </CardListShell>
+
+        <IllustrationPane
+          $active={!!selectedId}
+          $done={selectedId ? !!completedMap[selectedId] : false}
+          $knowledgeVisual={selectedId === 'knowledge' || selectedId === 'copilot'}
+        >
+          <img
+            key={
+              selectedId === 'ai-agent'
+                ? 'ai-agent-animation'
+                : selectedId === 'knowledge' || selectedId === 'copilot'
+                  ? 'knowledge-bubbles-animation'
+                  : selectedId ?? 'default'
+            }
+            src={taskVisuals[selectedId] || taskVisuals.default}
+            alt={taskVisualAlts[selectedId] ?? ''}
+          />
+        </IllustrationPane>
+      </GroupedCardRow>
+
+      {activeModal === 'articles' && (
+        <ReviewArticlesModal
+          variant="knowledge"
+          includeCrawlerFirst
+          onClose={() => setActiveModal(null)}
+          onResolved={() => setActiveModal(null)}
+        />
+      )}
+
+      {activeModal === 'add' && <AddKnowledgeModal onClose={() => setActiveModal(null)} />}
+
+      {activeModal === 'ask-agent' && (
+        <AskAgentModal onClose={() => setActiveModal(null)} />
+      )}
+
+      {activeModal === 'connect-email' && (
+        <ConnectExternalEmailModal onClose={() => setActiveModal(null)} />
+      )}
+
+      {activeModal === 'invite-team' && (
+        <InviteTeamModal onClose={() => setActiveModal(null)} />
+      )}
+
+      {showShareEmailToast &&
+        createPortal(
+          <ShareEmailToastNotice onDismiss={dismissShareEmailToast} />,
+          document.body,
+        )}
+    </>
   );
 }
 

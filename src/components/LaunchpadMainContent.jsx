@@ -233,7 +233,7 @@ const SkeletonCardText = styled.div`
   min-width: 0;
 `;
 
-function LaunchpadSkeleton() {
+export function LaunchpadSkeleton() {
   return (
     <ContentArea aria-busy="true" aria-label="Loading launchpad">
       <SkeletonHeaderRow>

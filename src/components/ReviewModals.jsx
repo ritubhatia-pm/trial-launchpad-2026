@@ -34,6 +34,7 @@ import microsoftProviderIcon from '../assets/email-provider-microsoft.png';
    (dozens of masked vectors otherwise); the "AI" sticker glyph in the plan
    comparison modal is the exported Figma vector. */
 import completionIllustration from '../assets/completion-illustration.png';
+import v4CompletionIllustration from '../assets/v4-completion-illustration.png';
 import AiStickerIcon from '../assets/ai-sticker.svg?react';
 /* The welcome-flow "done" card (Figma 801:27494). On completion the modal morphs
    its content into this exact component, then it "drops" into the launchpad as
@@ -3163,10 +3164,91 @@ export function CompletionModal({ onKeepGoing, onClose }) {
   );
 }
 
+/* ----------------------- V4 completion success modal ------------------------ */
+/* Figma 991:77680 — shown when all V4 trial tasks are done. Heading + product
+   illustration on green; footer offers plan comparison or post-trial explore. */
+
+const V4CompletionLeft = styled.div`
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 370px;
+  max-width: 100%;
+  padding: 48px 40px;
+
+  @media (max-width: 900px) {
+    width: 100%;
+    padding: 40px 32px;
+  }
+`;
+
+const V4CompletionArtImg = styled.img`
+  position: absolute;
+  top: 20px;
+  left: 10px;
+  width: 596px;
+  height: auto;
+  display: block;
+
+  @media (max-width: 900px) {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 480px;
+  }
+`;
+
+export function V4CompletionModal({ onSeePlans, onKeepExploring, onClose }) {
+  return (
+    <ModalShell width={1020} onClose={onClose} labelledBy="v4-completion-title">
+      {() => (
+        <>
+          <CompletionGreen>
+            <V4CompletionLeft>
+              <ModalTitle id="v4-completion-title">
+                You&apos;ve seen what Zendesk can do
+              </ModalTitle>
+              <ModalSubtext>
+                Now that you&apos;ve got the essentials down, see your plan options or keep
+                exploring Zendesk.
+              </ModalSubtext>
+            </V4CompletionLeft>
+
+            <CompletionArt aria-hidden="true">
+              <CompletionArtCard />
+              <V4CompletionArtImg src={v4CompletionIllustration} alt="" />
+            </CompletionArt>
+          </CompletionGreen>
+
+          <ModalFooter
+            style={{
+              justifyContent: 'flex-end',
+              gap: 12,
+              padding: '24px 48px 24px 40px',
+            }}
+          >
+            <PillButtonOutline type="button" onClick={onSeePlans}>
+              See plan options
+            </PillButtonOutline>
+            <PrimaryPillButton type="button" onClick={onKeepExploring}>
+              Keep exploring Zendesk
+            </PrimaryPillButton>
+          </ModalFooter>
+        </>
+      )}
+    </ModalShell>
+  );
+}
+
 /* ----------------------- Plan comparison / recommendation ----------------------- */
-/* Figma 664:68580 — reached from the completion modal's "Keep going". Three plan
-   cards (the recommended one gets a blue border + "Popular" tag). "Not now"
-   dismisses the flow and hands control back to show the launchpad skeleton. */
+/* Figma 664:68580 — V2/V3 reach this from CompletionModal "Keep going". V4 opens
+   it only via V4CompletionModal "See plan options". Three plan cards (the
+   recommended one gets a blue border + "Popular" tag). "Not now" dismisses the
+   flow and hands control back to show the launchpad skeleton. */
 
 const RecoTop = styled.div`
   display: flex;
