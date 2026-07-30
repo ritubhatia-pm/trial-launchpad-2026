@@ -1,4 +1,5 @@
 import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import styled, { createGlobalStyle, css, keyframes } from 'styled-components';
 import { LG, MD, SM, XL } from '@zendeskgarden/react-typography';
 import { PALETTE } from '@zendeskgarden/react-theming';
@@ -11,6 +12,8 @@ import UserGroupFillIcon from '@zendeskgarden/svg-icons/src/16/user-group-fill.s
 import CheckCircleFillIcon from '@zendeskgarden/svg-icons/src/16/check-circle-fill.svg?react';
 import CircleFullStrokeIcon from '@zendeskgarden/svg-icons/src/16/circle-full-stroke.svg?react';
 import CopyStrokeIcon from '@zendeskgarden/svg-icons/src/16/copy-stroke.svg?react';
+import CheckCircleStrokeIcon from '@zendeskgarden/svg-icons/src/16/check-circle-stroke.svg?react';
+import XIcon from '@zendeskgarden/svg-icons/src/16/x-stroke.svg?react';
 import ChevronDownIcon from '@zendeskgarden/svg-icons/src/16/chevron-down-stroke.svg?react';
 /* Right-hand "AI answers" lofi mockup (Figma 871:43026) — a self-contained
    flattened PNG of the product illustration that sits in the grouped card's
@@ -871,6 +874,157 @@ const ShareEmailSublabel = styled.span`
   white-space: nowrap;
 `;
 
+/* Toast (Figma 970:9051): upper-right notification after copying support email. */
+const shareEmailToastIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+`;
+
+const shareEmailToastOut = keyframes`
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+`;
+
+const ShareEmailToast = styled.div`
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 10000;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: min(360px, calc(100vw - 48px));
+  padding: 16px 40px 16px 12px;
+  border: 1px solid #dcdcda;
+  border-radius: 16px;
+  background: ${palette.white};
+  box-shadow: 0 16px 12px rgba(12, 12, 13, 0.16);
+  animation: ${({ $closing }) =>
+    $closing
+      ? css`
+          ${shareEmailToastOut} 0.22s ease-in both
+        `
+      : css`
+          ${shareEmailToastIn} 0.3s cubic-bezier(0.16, 1, 0.3, 1) both
+        `};
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const ShareEmailToastIcon = styled.span`
+  display: inline-flex;
+  flex-shrink: 0;
+  color: ${flora.successFg};
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+`;
+
+const ShareEmailToastCopy = styled.div`
+  flex: 1 1 0;
+  min-width: 0;
+`;
+
+const ShareEmailToastTitle = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  color: ${flora.successFg};
+`;
+
+const ShareEmailToastBody = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: -0.154px;
+  color: ${flora.emphasis};
+`;
+
+const ShareEmailToastDismiss = styled.button`
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: ${palette.grey[600]};
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(100, 104, 100, 0.1);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+`;
+
+const SHARE_EMAIL_TOAST_HOLD_MS = 3200;
+const SHARE_EMAIL_TOAST_EXIT_MS = 220;
+
+function ShareEmailToastNotice({ onDismiss }) {
+  const [closing, setClosing] = useState(false);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setClosing(true), SHARE_EMAIL_TOAST_HOLD_MS);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (!closing) return undefined;
+    const t = window.setTimeout(onDismiss, SHARE_EMAIL_TOAST_EXIT_MS);
+    return () => window.clearTimeout(t);
+  }, [closing, onDismiss]);
+
+  return (
+    <ShareEmailToast $closing={closing} role="status" aria-live="polite">
+      <ShareEmailToastIcon aria-hidden="true">
+        <CheckCircleStrokeIcon />
+      </ShareEmailToastIcon>
+      <ShareEmailToastCopy>
+        <ShareEmailToastTitle>Copied email to clipboard</ShareEmailToastTitle>
+        <ShareEmailToastBody>
+          Send an email to see how your support is shaping up
+        </ShareEmailToastBody>
+      </ShareEmailToastCopy>
+      <ShareEmailToastDismiss
+        type="button"
+        aria-label="Dismiss"
+        onClick={() => setClosing(true)}
+      >
+        <XIcon />
+      </ShareEmailToastDismiss>
+    </ShareEmailToast>
+  );
+}
+
 const actionButtonByVariant = {
   primary: PrimaryButton,
   basic: BasicButton,
@@ -1125,6 +1279,8 @@ const taskVisualAlts = {
   knowledge: BUBBLES_KNOWLEDGE_ALT,
 };
 
+const SUPPORT_EMAIL = 'support@joescoffee.zendesk.com';
+
 const tasks = [
   {
     id: 'ai-agent',
@@ -1152,7 +1308,7 @@ const tasks = [
       { label: 'Connect external email', icon: EmailFillIcon, variant: 'primary' },
       {
         label: 'Share support email',
-        sublabel: 'support@joescoffee.zendesk.com',
+        sublabel: SUPPORT_EMAIL,
         variant: 'share-email',
       },
     ],
@@ -1220,6 +1376,7 @@ export function V2Launchpad({
   const [completedMap, setCompletedMap] = useState({});
   const [wipingId, setWipingId] = useState(null);
   const [activeModal, setActiveModal] = useState(null);
+  const [showShareEmailToast, setShowShareEmailToast] = useState(false);
   const completedMapRef = useRef(completedMap);
   const advanceTimerRef = useRef(0);
   const groupedCardRef = useRef(null);
@@ -1348,6 +1505,25 @@ export function V2Launchpad({
     };
   }, [selectedId, measureOpenRowGradient, showFirstTaskDone, topSectionReady, wipingId]);
 
+  const handleShareSupportEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(SUPPORT_EMAIL);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = SUPPORT_EMAIL;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setShowShareEmailToast(true);
+  }, []);
+
+  const dismissShareEmailToast = useCallback(() => setShowShareEmailToast(false), []);
+
   const getTaskActions = (task) =>
     task.actions.map((action) => {
       if (task.id === 'ai-agent' && action.label === 'Ask AI agent questions') {
@@ -1361,6 +1537,9 @@ export function V2Launchpad({
       }
       if (task.id === 'ticket' && action.label === 'Connect external email') {
         return { ...action, onClick: () => setActiveModal('connect-email') };
+      }
+      if (task.id === 'ticket' && action.variant === 'share-email') {
+        return { ...action, onClick: handleShareSupportEmail };
       }
       if (task.id === 'team' && action.label === 'Invite team') {
         return { ...action, onClick: () => setActiveModal('invite-team') };
@@ -1552,6 +1731,12 @@ export function V2Launchpad({
           onClose={() => setCompletionStage(null)}
         />
       )}
+
+      {showShareEmailToast &&
+        createPortal(
+          <ShareEmailToastNotice onDismiss={dismissShareEmailToast} />,
+          document.body,
+        )}
     </ContentArea>
   );
 }
