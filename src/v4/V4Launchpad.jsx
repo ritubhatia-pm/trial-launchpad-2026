@@ -533,7 +533,7 @@ const AccordionItem = styled.div`
   gap: ${({ $open }) => ($open ? '32px' : '0')};
   position: relative;
   overflow: hidden;
-  padding: ${({ $open }) => ($open ? '40px 20px 40px 40px' : '20px')};
+  padding: ${({ $open }) => ($open ? '32px 20px 40px 40px' : '20px')};
   min-height: ${({ $open }) => ($open ? 'auto' : '80px')};
   box-sizing: border-box;
   justify-content: ${({ $open }) => ($open ? 'flex-start' : 'center')};
