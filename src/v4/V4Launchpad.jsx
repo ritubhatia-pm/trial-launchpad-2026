@@ -525,17 +525,6 @@ const OpenRowGradient = styled.div`
   }
 `;
 
-const OpenAccentBar = styled.div`
-  position: absolute;
-  left: 2px;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: ${({ $done }) => ($done ? flora.successFg : flora.blue600)};
-  z-index: 3;
-  pointer-events: none;
-`;
-
 /* Accordion item — four states from Figma 881:3402 / 945:80047:
    closed-not done | closed-done | open-not done | open-done */
 const AccordionItem = styled.div`
@@ -547,10 +536,9 @@ const AccordionItem = styled.div`
   padding: ${({ $open }) => ($open ? '40px 20px 40px 40px' : '20px')};
   min-height: ${({ $open }) => ($open ? 'auto' : '80px')};
   box-sizing: border-box;
-  justify-content: center;
+  justify-content: ${({ $open }) => ($open ? 'flex-start' : 'center')};
   border-bottom: 1px solid
     ${({ $open }) => ($open ? flora.cardBorderSubtle : flora.cardBorder)};
-  /* All row states use solid white; left accent bar carries open/done state. */
   background: ${palette.white};
 
   /* Done — solid green tint (closed-done + wipe-in animation). */
@@ -728,9 +716,17 @@ const DoneIndicator = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  padding: 8px 12px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
   border-radius: 99px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease;
   animation: ${checkPopIn} 0.32s ${SECTION_EASING} both;
 
   svg {
@@ -739,8 +735,13 @@ const DoneIndicator = styled.span`
     color: ${flora.successFg};
   }
 
+  &:hover {
+    background: rgba(47, 49, 48, 0.08);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     animation: none;
+    transition: none;
   }
 `;
 
@@ -748,8 +749,10 @@ const ChevronControl = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border: none;
   border-radius: 99px;
@@ -1205,7 +1208,17 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
         </MarkDoneControl>
       )}
       {done && (
-        <DoneIndicator data-accordion-chrome aria-label="Done">
+        <DoneIndicator
+          data-accordion-control
+          role="button"
+          tabIndex={0}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleDone(e);
+          }}
+          onKeyDown={(e) => handleControlKeyDown(e, (event) => onToggleDone(event))}
+          aria-label="Mark as not done"
+        >
           <CheckCircleFillIcon aria-hidden="true" />
         </DoneIndicator>
       )}
@@ -1223,7 +1236,6 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
       $wiping={wiping}
       $hidden={hidden}
     >
-      {open && <OpenAccentBar $done={done} aria-hidden="true" />}
       <AccordionHeaderRow
         data-accordion-chrome
         $interactive={!open}
@@ -1431,6 +1443,7 @@ export function V4Launchpad({
 }) {
   const mountDropKeyRef = useRef(dropInKey);
   const showFirstTaskDone = dropInKey > mountDropKeyRef.current;
+  const welcomePreview = welcomeActive && !showFirstTaskDone;
 
   const [selectedId, setSelectedId] = useState(tasks[0].id);
   const [completedMap, setCompletedMap] = useState({});
@@ -1490,7 +1503,7 @@ export function V4Launchpad({
   useEffect(() => {
     if (!showFirstTaskDone || !topSectionReady) return;
     setCompletedMap((prev) => ({ ...prev, 'ai-agent': true }));
-    setSelectedId('copilot');
+    setSelectedId('knowledge');
   }, [showFirstTaskDone, topSectionReady]);
 
   const toggle = (id) => {
@@ -1615,7 +1628,7 @@ export function V4Launchpad({
         <TrialAccordionItem
           key={task.id}
           taskId={task.id}
-          open={selectedId === task.id}
+          open={!welcomePreview && selectedId === task.id}
           done={false}
           wiping={false}
           title={task.title}
@@ -1648,7 +1661,7 @@ export function V4Launchpad({
       );
     }
 
-    const isOpen = selectedId === task.id;
+    const isOpen = !welcomePreview && selectedId === task.id;
     const isDone = !!completedMap[task.id];
 
     return (
@@ -1734,7 +1747,7 @@ export function V4Launchpad({
           </CardListShell>
 
           <IllustrationPane
-            $active={!!selectedId}
+            $active={!welcomePreview && !!selectedId}
             $done={selectedId ? isTaskDone(selectedId) : false}
             $knowledgeVisual={selectedId === 'knowledge' || selectedId === 'copilot'}
           >

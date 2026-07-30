@@ -276,8 +276,10 @@ const ChevronControl = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 99px;
   color: ${palette.grey[600]};
 
@@ -289,17 +291,28 @@ const ChevronControl = styled.span`
   }
 `;
 
-const DoneIndicator = styled.span`
+const DoneIndicator = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  padding: 8px 12px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 99px;
+  background: transparent;
+  cursor: pointer;
 
   svg {
     width: 16px;
     height: 16px;
     color: ${flora.successFg};
+  }
+
+  &:hover {
+    background: rgba(47, 49, 48, 0.08);
   }
 `;
 
@@ -484,8 +497,10 @@ const ChevronButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border: none;
   border-radius: 99px;
   background: transparent;
@@ -701,8 +716,15 @@ const V3AccordionItem = forwardRef(function V3AccordionItem(
             </RowHeaderText>
             <RowControls $done={done}>
               {done && (
-                <DoneIndicator aria-hidden="true">
-                  <CheckCircleFillIcon />
+                <DoneIndicator
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onToggleDone(event);
+                  }}
+                  aria-label="Mark as not done"
+                >
+                  <CheckCircleFillIcon aria-hidden="true" />
                 </DoneIndicator>
               )}
               <ChevronControl $open={open} aria-hidden="true">
@@ -744,7 +766,7 @@ const V3AccordionItem = forwardRef(function V3AccordionItem(
               )}
               {done && (
                 <FrostedControlGroup>
-                  <DoneIndicator aria-label="Done">
+                  <DoneIndicator type="button" onClick={onToggleDone} aria-label="Mark as not done">
                     <CheckCircleFillIcon aria-hidden="true" />
                   </DoneIndicator>
                 </FrostedControlGroup>
@@ -788,6 +810,7 @@ export function V3Launchpad({
 }) {
   const mountDropKeyRef = useRef(dropInKey);
   const showFirstTaskDone = dropInKey > mountDropKeyRef.current;
+  const welcomePreview = welcomeActive && !showFirstTaskDone;
 
   const [selectedId, setSelectedId] = useState(tasks[0].id);
   const [completedMap, setCompletedMap] = useState({});
@@ -821,7 +844,12 @@ export function V3Launchpad({
 
   const handleMarkDone = (id, event) => {
     event.stopPropagation();
-    if (completedMap[id]) return;
+
+    if (completedMap[id]) {
+      window.clearTimeout(advanceTimerRef.current);
+      setCompletedMap((prev) => ({ ...prev, [id]: false }));
+      return;
+    }
 
     setCompletedMap((prev) => ({ ...prev, [id]: true }));
 
@@ -881,9 +909,9 @@ export function V3Launchpad({
         <V3AccordionItem
           key={task.id}
           task={task}
-          open={selectedId === task.id}
+          open={!welcomePreview && selectedId === task.id}
           done={false}
-          actions={selectedId === task.id ? getTaskActions(task) : []}
+          actions={!welcomePreview && selectedId === task.id ? getTaskActions(task) : []}
           onToggle={() => toggle(task.id)}
           onToggleDone={(event) => handleMarkDone(task.id, event)}
         />
@@ -906,7 +934,7 @@ export function V3Launchpad({
       );
     }
 
-    const isOpen = selectedId === task.id;
+    const isOpen = !welcomePreview && selectedId === task.id;
     const isDone = isTaskDone(task.id);
 
     return (

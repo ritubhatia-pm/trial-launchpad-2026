@@ -2311,6 +2311,7 @@ export function LaunchpadMainContent({
   // loads never show the top section or trigger the flight.
   const mountDropKeyRef = useRef(dropInKey);
   const showTopSection = dropInKey > mountDropKeyRef.current;
+  const welcomePreview = welcomeActive && !showTopSection;
 
   // Progress: the first section counts as done once the drop-in has landed; the
   // rest come from doneMap. Denominator is fixed at TOTAL_SECTIONS.
@@ -2403,7 +2404,7 @@ export function LaunchpadMainContent({
         {showTopSection ? (
           <div ref={firstSlotRef} style={{ opacity: topSectionReady ? 1 : 0 }}>
             <TrialTopSection
-              expanded={expandedId === 'done'}
+              expanded={!welcomePreview && expandedId === 'done'}
               onToggle={() => toggle('done')}
             />
           </div>
@@ -2414,14 +2415,14 @@ export function LaunchpadMainContent({
           null
         ) : (
           <EasyOnesCard
-            expanded={expandedId === 'done'}
+            expanded={!welcomePreview && expandedId === 'done'}
             onToggle={() => toggle('done')}
             status={firstSectionStatus}
           />
         )}
 
         <KnowledgeExpandedCard
-          expanded={expandedId === 'knowledge'}
+          expanded={!welcomePreview && expandedId === 'knowledge'}
           onToggle={() => toggle('knowledge')}
           done={!!doneMap.knowledge}
           setDone={(value) => handleSectionDone('knowledge', value)}
@@ -2436,21 +2437,21 @@ export function LaunchpadMainContent({
         /> */}
 
         <TicketExpandedCard
-          expanded={expandedId === 'try-ticket'}
+          expanded={!welcomePreview && expandedId === 'try-ticket'}
           onToggle={() => toggle('try-ticket')}
           done={!!doneMap['try-ticket']}
           setDone={(value) => handleSectionDone('try-ticket', value)}
         />
 
         <CopilotExpandedCard
-          expanded={expandedId === 'copilot'}
+          expanded={!welcomePreview && expandedId === 'copilot'}
           onToggle={() => toggle('copilot')}
           done={!!doneMap.copilot}
           setDone={(value) => handleSectionDone('copilot', value)}
         />
 
         <TeamExpandedCard
-          expanded={expandedId === 'bring-team'}
+          expanded={!welcomePreview && expandedId === 'bring-team'}
           onToggle={() => toggle('bring-team')}
           done={!!doneMap['bring-team']}
           setDone={(value) => handleSectionDone('bring-team', value)}
