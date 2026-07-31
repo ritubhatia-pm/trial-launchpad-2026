@@ -36,7 +36,7 @@ import {
   V4CompletionModal,
   RecommendationModal,
 } from '../components/ReviewModals';
-import { V4PostTrialLaunchpadScreen } from '../v4/V4PostTrialLaunchpad';
+import { V5PostTrialLaunchpadScreen } from './V5PostTrialLaunchpad';
 
 const palette = PALETTE;
 
@@ -1428,6 +1428,22 @@ const taskVisualAlts = {
 
 const SUPPORT_EMAIL = 'support@joescoffee.zendesk.com';
 
+function getAiAgentActionsForState(done) {
+  return done
+    ? [{ label: 'Ask AI agent customer questions', icon: BotSparkleFillIcon, variant: 'primary' }]
+    : [{ label: 'Create an AI agent', icon: BotSparkleFillIcon, variant: 'primary' }];
+}
+
+function getAiAgentDescriptionForState(done) {
+  return done
+    ? 'Ask your AI agent a few questions and see how it handles them.'
+    : 'Deliver instant, 24/7 answers to common requests. Get started in a few clicks—no training or scripting needed.';
+}
+
+function getTaskDescription(task, done = false) {
+  return task.id === 'ai-agent' ? getAiAgentDescriptionForState(done) : task.description;
+}
+
 const tasks = [
   {
     id: 'ai-agent',
@@ -1628,7 +1644,7 @@ export function V5FirstTaskDoneCard() {
       done
       wiping={false}
       title={task.title}
-      description={task.description}
+      description={getTaskDescription(task, true)}
       actions={[]}
       onToggle={() => {}}
       onToggleDone={() => {}}
@@ -1820,9 +1836,16 @@ export function V5Launchpad({
 
   const dismissShareEmailToast = useCallback(() => setShowShareEmailToast(false), []);
 
-  const getTaskActions = (task) =>
-    task.actions.map((action) => {
-      if (task.id === 'ai-agent' && action.label === 'Create an AI agent') {
+  const getTaskActions = (task, done = false) => {
+    const actions =
+      task.id === 'ai-agent' ? getAiAgentActionsForState(done) : task.actions;
+
+    return actions.map((action) => {
+      if (
+        task.id === 'ai-agent' &&
+        (action.label === 'Create an AI agent' ||
+          action.label === 'Ask AI agent customer questions')
+      ) {
         return { ...action, onClick: () => setActiveModal('ask-agent') };
       }
       if (task.id === 'knowledge' && action.label === 'Add knowledge') {
@@ -1842,6 +1865,7 @@ export function V5Launchpad({
       }
       return action;
     });
+  };
 
   const renderTask = (task) => {
     const isFirst = task.id === 'ai-agent';
@@ -1855,8 +1879,8 @@ export function V5Launchpad({
           done={false}
           wiping={false}
           title={task.title}
-          description={task.description}
-          actions={getTaskActions(task)}
+          description={getTaskDescription(task, false)}
+          actions={getTaskActions(task, false)}
           actionsLayout={task.layout}
           onToggle={() => toggle(task.id)}
           onToggleDone={(e) => handleMarkDone(task.id, e)}
@@ -1875,8 +1899,8 @@ export function V5Launchpad({
           done
           wiping={false}
           title={task.title}
-          description={task.description}
-          actions={getTaskActions(task)}
+          description={getTaskDescription(task, true)}
+          actions={getTaskActions(task, true)}
           actionsLayout={task.layout}
           onToggle={() => toggle(task.id)}
           onToggleDone={(e) => handleMarkDone(task.id, e)}
@@ -1885,7 +1909,7 @@ export function V5Launchpad({
     }
 
     const isOpen = !welcomePreview && selectedId === task.id;
-    const isDone = !!completedMap[task.id];
+    const isDone = task.id === 'ai-agent' ? isTaskDone('ai-agent') : !!completedMap[task.id];
 
     return (
       <TrialAccordionItem
@@ -1895,8 +1919,8 @@ export function V5Launchpad({
         done={isDone}
         wiping={wipingId === task.id}
         title={task.title}
-        description={task.description}
-        actions={getTaskActions(task)}
+        description={getTaskDescription(task, isDone)}
+        actions={getTaskActions(task, isDone)}
         actionsLayout={task.layout}
         onToggle={() => toggle(task.id)}
         onToggleDone={(e) => handleMarkDone(task.id, e)}
@@ -1914,34 +1938,14 @@ export function V5Launchpad({
       : false;
 
   if (showSkeleton) {
-    return <V4PostTrialLaunchpadScreen />;
+    return <V5PostTrialLaunchpadScreen />;
   }
 
   return (
     <ContentArea aria-label="Launchpad">
       <AccordionInteractionStyles />
-      <PageHeader>
-        <SM style={{ margin: 0, color: flora.eyebrowFg }}>Launchpad</SM>
-        <XL tag="h1" style={{ margin: 0, fontSize: '26px', lineHeight: '32px', color: flora.defaultFg }}>
-          Unlock the full potential of Zendesk
-        </XL>
-      </PageHeader>
-
-      <CopilotBlock>
-        <CopilotHeading>
-          <LG style={{ margin: 0, color: flora.defaultFg }}>
-            Get help from admin copilot
-          </LG>
-          <CopilotSparkle aria-hidden="true" />
-        </CopilotHeading>
-        <QuickPromptRow>
-          {copilotPrompts.map((label) => (
-            <GlowChip key={label}>
-              {label}
-            </GlowChip>
-          ))}
-        </QuickPromptRow>
-      </CopilotBlock>
+      <V5LaunchpadPageHeader />
+      <V5CopilotSection />
 
       <section>
         <SectionHeaderRow>
@@ -2137,9 +2141,16 @@ export function V5TrialEssentialsAccordion() {
 
   const dismissShareEmailToast = useCallback(() => setShowShareEmailToast(false), []);
 
-  const getTaskActions = (task) =>
-    task.actions.map((action) => {
-      if (task.id === 'ai-agent' && action.label === 'Create an AI agent') {
+  const getTaskActions = (task, done = false) => {
+    const actions =
+      task.id === 'ai-agent' ? getAiAgentActionsForState(done) : task.actions;
+
+    return actions.map((action) => {
+      if (
+        task.id === 'ai-agent' &&
+        (action.label === 'Create an AI agent' ||
+          action.label === 'Ask AI agent customer questions')
+      ) {
         return { ...action, onClick: () => setActiveModal('ask-agent') };
       }
       if (task.id === 'knowledge' && action.label === 'Add knowledge') {
@@ -2159,6 +2170,7 @@ export function V5TrialEssentialsAccordion() {
       }
       return action;
     });
+  };
 
   return (
     <>
@@ -2175,21 +2187,25 @@ export function V5TrialEssentialsAccordion() {
             />
           )}
           <TaskList data-v5-accordion>
-            {tasks.map((task) => (
+            {tasks.map((task) => {
+              const isDone = !!completedMap[task.id];
+
+              return (
               <TrialAccordionItem
                 key={task.id}
                 taskId={task.id}
                 open={selectedId === task.id}
-                done={!!completedMap[task.id]}
+                done={isDone}
                 wiping={wipingId === task.id}
                 title={task.title}
-                description={task.description}
-                actions={getTaskActions(task)}
+                description={getTaskDescription(task, isDone)}
+                actions={getTaskActions(task, isDone)}
                 actionsLayout={task.layout}
                 onToggle={() => toggle(task.id)}
                 onToggleDone={(e) => handleMarkDone(task.id, e)}
               />
-            ))}
+              );
+            })}
           </TaskList>
         </CardListShell>
 
@@ -2229,6 +2245,39 @@ export function V5TrialEssentialsAccordion() {
           document.body,
         )}
     </>
+  );
+}
+
+export const V5ContentArea = ContentArea;
+
+export function V5LaunchpadPageHeader() {
+  return (
+    <PageHeader>
+      <SM style={{ margin: 0, color: flora.eyebrowFg }}>Launchpad</SM>
+      <XL tag="h1" style={{ margin: 0, fontSize: '26px', lineHeight: '32px', color: flora.defaultFg }}>
+        Unlock the full potential of Zendesk
+      </XL>
+    </PageHeader>
+  );
+}
+
+export function V5CopilotSection() {
+  return (
+    <CopilotBlock>
+      <CopilotHeading>
+        <LG style={{ margin: 0, color: flora.defaultFg }}>
+          Get help from admin copilot
+        </LG>
+        <CopilotSparkle aria-hidden="true" />
+      </CopilotHeading>
+      <QuickPromptRow>
+        {copilotPrompts.map((label) => (
+          <GlowChip key={label}>
+            {label}
+          </GlowChip>
+        ))}
+      </QuickPromptRow>
+    </CopilotBlock>
   );
 }
 

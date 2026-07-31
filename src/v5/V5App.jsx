@@ -6,7 +6,7 @@ import { MainNav } from 'zendesk-globalnav-template/chrome';
 import { KnowledgeSubnav } from 'zendesk-globalnav-template/chrome';
 import { AIAgentsSubnav } from 'zendesk-globalnav-template/chrome';
 import { DropInFlight } from '../components/LaunchpadMainContent';
-import { V4PostTrialLaunchpadScreen } from '../v4/V4PostTrialLaunchpad';
+import { V5PostTrialLaunchpadScreen } from './V5PostTrialLaunchpad';
 import { PrototypeNav } from '../components/PrototypeNav';
 import { TrialWelcome } from '../components/TrialWelcome';
 import { WelcomeAgentModal } from '../components/ReviewModals';
@@ -179,7 +179,7 @@ function V5App() {
           />
         );
       case 'post-trial':
-        return <V4PostTrialLaunchpadScreen key={resetKey} />;
+        return <V5PostTrialLaunchpadScreen key={resetKey} />;
       case 'launchpad':
       default:
         return (

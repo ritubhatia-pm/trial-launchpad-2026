@@ -168,11 +168,13 @@ const VERSIONS = [
   { id: 'v3', label: 'V3', href: '/v3/' },
   { id: 'v4', label: 'V4', href: '/v4/' },
   { id: 'v5', label: 'V5', href: '/v5/' },
+  { id: 'v6', label: 'V6', href: '/v6/' },
 ];
 
 function getCurrentVersion() {
   if (typeof window === 'undefined') return 'main';
   const path = window.location.pathname;
+  if (path.startsWith('/v6')) return 'v6';
   if (path.startsWith('/v5')) return 'v5';
   if (path.startsWith('/v4')) return 'v4';
   if (path.startsWith('/v3')) return 'v3';

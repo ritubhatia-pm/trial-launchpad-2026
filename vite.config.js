@@ -16,6 +16,7 @@ export default defineConfig({
         v3: resolve(__dirname, 'v3/index.html'),
         v4: resolve(__dirname, 'v4/index.html'),
         v5: resolve(__dirname, 'v5/index.html'),
+        v6: resolve(__dirname, 'v6/index.html'),
       },
     },
   },
