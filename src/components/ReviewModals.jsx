@@ -13,10 +13,8 @@ import CheckCircleStrokeIcon from '@zendeskgarden/svg-icons/src/16/check-circle-
 import InfoStrokeIcon from '@zendeskgarden/svg-icons/src/16/info-stroke.svg?react';
 import CheckIcon from '@zendeskgarden/svg-icons/src/16/check-lg-stroke.svg?react';
 import NewWindowIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg?react';
-/* Real conversation-style bot tiles exported from Figma 787:13513 (each a dark
-   24px tile with a distinct face). The "Friendly bot" is reused for both the
-   Informal and Custom rows, exactly as the frame does. Saved locally so they
-   don't expire (same pattern as trial-welcome-hero.jpg). */
+/* Real conversation-style bot tiles exported from Figma 1072:138265 (each a dark
+   24px tile with a distinct face). Saved locally so they don't expire. */
 import professionalBot from '../assets/persona-professional.png';
 import enthusiasticBot from '../assets/persona-enthusiastic.png';
 import friendlyBot from '../assets/persona-friendly.png';
@@ -2385,11 +2383,12 @@ export function AddKnowledgeModal({ onClose }) {
 /* Shown after the Trial Welcome loader finishes (Figma node 784:18467). Same
    chat surface as AskAgentModal, with a setup-focused header and footer.
    Clicking "Customize tone and voice" expands the dialog and slides in a
-   left-side personality/tone panel (Figma node 787:13513). */
+   left-side personality/tone panel (Figma node 1072:138265). */
 
 const WELCOME_WIDTH = 544; // collapsed chat-only width
-const CUSTOMIZE_PANEL_WIDTH = 473; // Figma left-container width (787:13515)
-const WELCOME_EXPANDED_WIDTH = WELCOME_WIDTH + CUSTOMIZE_PANEL_WIDTH; // 1017
+const CUSTOMIZE_PANEL_WIDTH = 433; // Figma left-container width (1072:138267)
+const WELCOME_PREVIEW_WIDTH = 433; // Figma right preview pane (1072:138397)
+const WELCOME_EXPANDED_WIDTH = CUSTOMIZE_PANEL_WIDTH + WELCOME_PREVIEW_WIDTH; // 866
 const EXPAND_EASING = 'cubic-bezier(0.16, 1, 0.3, 1)';
 // On completion the dialog widens to a launchpad-card size and shows the "done"
 // card (801:27494); after this hold it "drops" into the launchpad as the top
@@ -2438,6 +2437,8 @@ const WelcomeBody = styled.div`
    dialog width (which also grows by 433), so the chat column keeps a constant
    544px and never reflows during the transition. */
 const CustomizePanel = styled.div`
+  display: flex;
+  flex-direction: column;
   flex-shrink: 0;
   overflow: hidden;
   width: ${({ $open }) => ($open ? CUSTOMIZE_PANEL_WIDTH : 0)}px;
@@ -2456,7 +2457,7 @@ const CustomizePanel = styled.div`
     border-right: none;
     border-bottom: ${({ $open }) =>
       $open ? `1px solid ${tokens.subtleBorder}` : 'none'};
-    display: ${({ $open }) => ($open ? 'block' : 'none')};
+    display: ${({ $open }) => ($open ? 'flex' : 'none')};
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -2467,19 +2468,19 @@ const CustomizePanel = styled.div`
 
 /* Fixed-width inner wrapper: content is laid out at the final 433px width so
    text never reflows while the panel's outer width animates open. */
-const CustomizePanelInner = styled.div`
+const CustomizePanelScroll = styled.div`
   box-sizing: border-box;
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  gap: 12px;
+  gap: 40px;
+  min-height: 0;
   width: ${CUSTOMIZE_PANEL_WIDTH}px;
-  height: 100%;
-  padding: 24px 40px;
+  padding: 40px;
   overflow-y: auto;
 
   @media (max-width: 1024px) {
     width: 100%;
-    height: auto;
     overflow-y: visible;
   }
 
@@ -2494,22 +2495,36 @@ const CustomizeHeader = styled.div`
   gap: 4px;
 `;
 
-/* "Give it some personality" — Figma 787:17572: SF Pro Text Regular 18/24. */
-const CustomizeHeading = styled.p`
+const CustomizeSection = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+`;
+
+const CustomizeSectionTitle = styled.p`
   margin: 0;
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: 400;
-  letter-spacing: -0.45px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
   color: ${tokens.titleFg};
 `;
 
-/* Groups the name field + conversation-style block; Figma spaces these two at
-   20px, with 32px separating the whole group from the header above. */
+/* Groups the name field + conversation-style block; Figma spaces these at 20px. */
 const CustomizeGroup = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
+`;
+
+const CustomizePanelFooter = styled.div`
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px;
+  border-top: 1px solid ${tokens.subtleBorder};
+  background: ${palette.white};
 `;
 
 const CustomizeField = styled.div`
@@ -2708,6 +2723,59 @@ const WelcomeChatColumn = styled.div`
   flex: 1 1 0;
   min-width: 0;
   flex-direction: column;
+  width: ${({ $expanded }) => ($expanded ? WELCOME_PREVIEW_WIDTH : WELCOME_WIDTH)}px;
+  transition: width 0.44s ${EXPAND_EASING};
+
+  @media (max-width: 1024px) {
+    width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+`;
+
+const PreviewColumn = styled.div`
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  background: ${tokens.blueBg};
+  min-height: 560px;
+`;
+
+const PreviewTagWrap = styled.div`
+  padding: 40px 24px 0;
+`;
+
+const PreviewTag = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #4c67d3;
+  color: ${palette.white};
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: -0.0004px;
+  box-shadow: 0 4px 4px rgba(10, 13, 14, 0.16);
+`;
+
+const PreviewChatArea = styled.div`
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px 72px;
+  min-height: 0;
+  overflow-y: auto;
+
+  @media (max-width: 520px) {
+    padding: 20px 24px;
+  }
 `;
 
 const WelcomeChatArea = styled(ChatArea)`
@@ -2777,7 +2845,6 @@ const personas = [
     title: 'Professional',
     sub: 'Polite and direct',
     img: professionalBot,
-    selected: true,
   },
   {
     id: 'enthusiastic',
@@ -2786,11 +2853,11 @@ const personas = [
     img: enthusiasticBot,
   },
   { id: 'informal', title: 'Informal', sub: 'Casual and friendly', img: friendlyBot },
-  { id: 'custom', title: 'Custom', img: friendlyBot },
 ];
 
 export function WelcomeAgentModal({ onClose, onComplete, cardRef, doneCard: DoneCard, doneWidth }) {
   const [customizeOpen, setCustomizeOpen] = useState(false);
+  const [selectedPersona, setSelectedPersona] = useState('professional');
   const [showSubtext, setShowSubtext] = useState(false);
   const [showComposer, setShowComposer] = useState(false);
   // Once true, the modal content morphs into the "done" card (801:27494). After
@@ -2833,11 +2900,13 @@ export function WelcomeAgentModal({ onClose, onComplete, cardRef, doneCard: Done
       ? WELCOME_EXPANDED_WIDTH
       : WELCOME_WIDTH;
 
+  const titleId = customizeOpen ? 'welcome-agent-customize-title' : 'welcome-agent-title';
+
   return (
     <ModalShell
       width={dialogWidth}
       onClose={onClose}
-      labelledBy="welcome-agent-title"
+      labelledBy={titleId}
     >
       {(close) => {
         // "I'm done for now": morph to the done card, hold, then hand off to the
@@ -2870,92 +2939,154 @@ export function WelcomeAgentModal({ onClose, onComplete, cardRef, doneCard: Done
 
           <WelcomeBody>
             <CustomizePanel $open={customizeOpen} aria-hidden={!customizeOpen}>
-              <CustomizePanelInner>
+              <CustomizePanelScroll>
                 <CustomizeHeader>
-                  <CustomizeHeading>Give it some personality</CustomizeHeading>
-                  <ModalSubtext>You can edit anytime.</ModalSubtext>
+                  <ModalTitle id="welcome-agent-customize-title">
+                    Start with AI taking the easy questions
+                  </ModalTitle>
+                  <ModalSubtext>
+                    We gave it starting info from your website. Ask it a question! You
+                    can edit anytime.
+                  </ModalSubtext>
                 </CustomizeHeader>
 
-                <CustomizeGroup>
-                  <CustomizeField>
-                    <FieldLabel>AI agent name</FieldLabel>
-                    <NameInput>AI agent</NameInput>
-                  </CustomizeField>
+                <CustomizeSection>
+                  <CustomizeSectionTitle>Customize tone and voice</CustomizeSectionTitle>
 
-                  <CustomizeField $gap={12}>
-                    <FieldLabel>Conversation style</FieldLabel>
-                    <PersonaList>
-                      {personas.map((persona) => (
-                        <PersonaCard key={persona.id}>
-                          <PersonaIconBox aria-hidden="true">
-                            <PersonaIconImg src={persona.img} alt="" />
-                          </PersonaIconBox>
-                          <PersonaLabel>
-                            <PersonaTitle>{persona.title}</PersonaTitle>
-                            {persona.sub && <PersonaSub>{persona.sub}</PersonaSub>}
-                          </PersonaLabel>
-                          {persona.selected ? (
-                            <PersonaSelectedPill>
-                              <CheckIcon aria-hidden="true" />
-                              Selected
-                            </PersonaSelectedPill>
-                          ) : (
-                            <PersonaSelectPill type="button">Select</PersonaSelectPill>
-                          )}
-                        </PersonaCard>
-                      ))}
-                    </PersonaList>
-                  </CustomizeField>
-                </CustomizeGroup>
-              </CustomizePanelInner>
+                  <CustomizeGroup>
+                    <CustomizeField>
+                      <FieldLabel>AI agent name</FieldLabel>
+                      <NameInput>AI agent</NameInput>
+                    </CustomizeField>
+
+                    <CustomizeField $gap={12}>
+                      <FieldLabel>Conversation style</FieldLabel>
+                      <PersonaList>
+                        {personas.map((persona) => (
+                          <PersonaCard key={persona.id}>
+                            <PersonaIconBox aria-hidden="true">
+                              <PersonaIconImg src={persona.img} alt="" />
+                            </PersonaIconBox>
+                            <PersonaLabel>
+                              <PersonaTitle>{persona.title}</PersonaTitle>
+                              {persona.sub && <PersonaSub>{persona.sub}</PersonaSub>}
+                            </PersonaLabel>
+                            {selectedPersona === persona.id ? (
+                              <PersonaSelectedPill>
+                                <CheckIcon aria-hidden="true" />
+                                Selected
+                              </PersonaSelectedPill>
+                            ) : (
+                              <PersonaSelectPill
+                                type="button"
+                                onClick={() => setSelectedPersona(persona.id)}
+                              >
+                                Select
+                              </PersonaSelectPill>
+                            )}
+                          </PersonaCard>
+                        ))}
+                      </PersonaList>
+                    </CustomizeField>
+                  </CustomizeGroup>
+                </CustomizeSection>
+              </CustomizePanelScroll>
+
+              <CustomizePanelFooter>
+                <PillButtonOutline type="button" onClick={handleComplete}>
+                  I&rsquo;m done for now
+                </PillButtonOutline>
+              </CustomizePanelFooter>
             </CustomizePanel>
 
-            <WelcomeChatColumn>
-              <WelcomeAskHeader>
-                <ModalTitle id="welcome-agent-title">
-                  Let&rsquo;s start with AI answering questions
-                </ModalTitle>
-                <WelcomeSubtext $visible={showSubtext} aria-hidden={!showSubtext}>
-                  We gave it starting info from your website. Ask it a question!
-                </WelcomeSubtext>
-              </WelcomeAskHeader>
+            <WelcomeChatColumn $expanded={customizeOpen}>
+              {customizeOpen ? (
+                <PreviewColumn>
+                  <PreviewTagWrap>
+                    <PreviewTag>Ask your AI agent questions</PreviewTag>
+                  </PreviewTagWrap>
 
-              <WelcomeChatArea $compact={!showComposer}>
-                <WelcomeAgentMessageRow>
-                  <AgentAvatar aria-hidden="true" />
-                  <AgentMessageContent>
-                    <AgentLabel>AI agent</AgentLabel>
-                    <AgentBubble>Hi there. Got a question? I&rsquo;m here to help.</AgentBubble>
-                  </AgentMessageContent>
-                </WelcomeAgentMessageRow>
+                  <PreviewChatArea>
+                    <WelcomeAgentMessageRow>
+                      <AgentAvatar aria-hidden="true" />
+                      <AgentMessageContent>
+                        <AgentLabel>AI agent</AgentLabel>
+                        <AgentBubble>
+                          Hi there. Got a question? I&rsquo;m here to help.
+                        </AgentBubble>
+                      </AgentMessageContent>
+                    </WelcomeAgentMessageRow>
 
-                <WelcomeChatSpacer aria-hidden="true" />
+                    <WelcomeChatSpacer aria-hidden="true" />
 
-                <ChatRevealExpand $open={showComposer}>
-                  <ChatRevealInner>
-                    <WelcomeComposerBlock>
-                      <WelcomeSuggestionsWrap>
-                        {suggestedQuestions.map((question, i) => (
-                          <WelcomeSuggestionPill key={question} type="button" $index={i}>
-                            {question}
-                          </WelcomeSuggestionPill>
-                        ))}
-                      </WelcomeSuggestionsWrap>
-                      <ChatInputRow>
-                        <ChatInputField>Ask AI agent a question</ChatInputField>
-                        <SendButton type="button">Send</SendButton>
-                      </ChatInputRow>
-                    </WelcomeComposerBlock>
-                  </ChatRevealInner>
-                </ChatRevealExpand>
-              </WelcomeChatArea>
+                    <ChatRevealExpand $open={showComposer}>
+                      <ChatRevealInner>
+                        <WelcomeComposerBlock>
+                          <WelcomeSuggestionsWrap>
+                            {suggestedQuestions.map((question, i) => (
+                              <WelcomeSuggestionPill key={question} type="button" $index={i}>
+                                {question}
+                              </WelcomeSuggestionPill>
+                            ))}
+                          </WelcomeSuggestionsWrap>
+                          <ChatInputRow>
+                            <ChatInputField>Ask AI agent a question</ChatInputField>
+                            <SendButton type="button">Send</SendButton>
+                          </ChatInputRow>
+                        </WelcomeComposerBlock>
+                      </ChatRevealInner>
+                    </ChatRevealExpand>
+                  </PreviewChatArea>
+                </PreviewColumn>
+              ) : (
+                <>
+                  <WelcomeAskHeader>
+                    <ModalTitle id="welcome-agent-title">
+                      Let&rsquo;s start with AI answering questions
+                    </ModalTitle>
+                    <WelcomeSubtext $visible={showSubtext} aria-hidden={!showSubtext}>
+                      We gave it starting info from your website. Ask it a question!
+                    </WelcomeSubtext>
+                  </WelcomeAskHeader>
+
+                  <WelcomeChatArea $compact={!showComposer}>
+                    <WelcomeAgentMessageRow>
+                      <AgentAvatar aria-hidden="true" />
+                      <AgentMessageContent>
+                        <AgentLabel>AI agent</AgentLabel>
+                        <AgentBubble>
+                          Hi there. Got a question? I&rsquo;m here to help.
+                        </AgentBubble>
+                      </AgentMessageContent>
+                    </WelcomeAgentMessageRow>
+
+                    <WelcomeChatSpacer aria-hidden="true" />
+
+                    <ChatRevealExpand $open={showComposer}>
+                      <ChatRevealInner>
+                        <WelcomeComposerBlock>
+                          <WelcomeSuggestionsWrap>
+                            {suggestedQuestions.map((question, i) => (
+                              <WelcomeSuggestionPill key={question} type="button" $index={i}>
+                                {question}
+                              </WelcomeSuggestionPill>
+                            ))}
+                          </WelcomeSuggestionsWrap>
+                          <ChatInputRow>
+                            <ChatInputField>Ask AI agent a question</ChatInputField>
+                            <SendButton type="button">Send</SendButton>
+                          </ChatInputRow>
+                        </WelcomeComposerBlock>
+                      </ChatRevealInner>
+                    </ChatRevealExpand>
+                  </WelcomeChatArea>
+                </>
+              )}
             </WelcomeChatColumn>
           </WelcomeBody>
 
-          <ModalFooter
-            style={{ justifyContent: customizeOpen ? 'flex-end' : 'space-between' }}
-          >
-            {!customizeOpen && (
+          {!customizeOpen && (
+            <ModalFooter>
               <FooterAnchor
                 href="#"
                 onClick={(e) => {
@@ -2965,11 +3096,11 @@ export function WelcomeAgentModal({ onClose, onComplete, cardRef, doneCard: Done
               >
                 Customize tone and voice
               </FooterAnchor>
-            )}
-            <PillButtonOutline type="button" onClick={handleComplete}>
-              I&rsquo;m done for now
-            </PillButtonOutline>
-          </ModalFooter>
+              <PillButtonOutline type="button" onClick={handleComplete}>
+                I&rsquo;m done for now
+              </PillButtonOutline>
+            </ModalFooter>
+          )}
         </>
         );
       }}
