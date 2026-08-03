@@ -606,8 +606,8 @@ const tasks = [
     description:
       'Build your knowledge base so AI, your team, and customers all pull from one source.',
     actions: [
-      { label: 'Add knowledge', icon: BookOpenFillIcon, variant: 'primary' },
-      { label: 'Review knowledge', variant: 'basic' },
+      { label: 'Review knowledge', icon: BookOpenFillIcon, variant: 'primary' },
+      { label: 'Add knowledge', variant: 'basic' },
     ],
   },
   {

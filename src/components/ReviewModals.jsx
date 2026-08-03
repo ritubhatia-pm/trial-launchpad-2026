@@ -5,6 +5,7 @@ import { Field, Label, Radio, Checkbox, Hint } from '@zendeskgarden/react-forms'
 import { PALETTE } from '@zendeskgarden/react-theming';
 import GlobeIcon from '@zendeskgarden/svg-icons/src/16/globe-stroke.svg?react';
 import FileDocumentIcon from '@zendeskgarden/svg-icons/src/16/file-document-stroke.svg?react';
+import FileGenericIcon from '@zendeskgarden/svg-icons/src/16/file-generic-stroke.svg?react';
 import XIcon from '@zendeskgarden/svg-icons/src/16/x-stroke.svg?react';
 import PlusIcon from '@zendeskgarden/svg-icons/src/16/plus-stroke.svg?react';
 import CheckCircleIcon from '@zendeskgarden/svg-icons/src/16/check-circle-fill.svg?react';
@@ -376,6 +377,35 @@ const ModalFooter = styled.div`
   border-top: 1px solid ${tokens.subtleBorder};
 `;
 
+const FooterCloseButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 99px;
+  background: transparent;
+  color: ${tokens.emphasisFg};
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(100, 104, 100, 0.08);
+  }
+`;
+
+const FooterRightActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 20px;
+`;
+
 const ModalPillBase = styled.button`
   display: inline-flex;
   align-items: center;
@@ -687,46 +717,12 @@ const TileList = styled.div`
   gap: 8px;
 `;
 
-const TileSections = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-`;
-
-const TileSection = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-`;
-
-const SectionHeading = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-`;
-
-const SectionTitle = styled.p`
-  margin: 0;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
-  letter-spacing: -0.154px;
-  color: ${tokens.titleFg};
-`;
-
-const SectionDescription = styled.p`
-  margin: 0;
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: -0.0004px;
-  color: ${tokens.titleFg};
-`;
-
 const Tile = styled.button`
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: ${({ $compactGap }) => ($compactGap ? '8px' : '12px')};
   width: 100%;
+  max-width: 370px;
   padding: 12px 12px 12px 20px;
   border: ${({ $selected }) =>
     $selected ? `2px solid ${tokens.primaryFg}` : `1px solid ${tokens.subtleBorder}`};
@@ -768,8 +764,8 @@ const StatusRow = styled.div`
 `;
 
 const StatusDot = styled.span`
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   flex-shrink: 0;
   ${({ $published }) =>
@@ -1029,7 +1025,7 @@ const ToastDismiss = styled.button`
 const TOAST_HOLD_MS = 3200;
 const TOAST_EXIT_MS = 220;
 
-function ToastNotice({ variant, onDismiss }) {
+function ToastNotice({ variant, onDismiss, removedLabel = 'Article deleted' }) {
   const [closing, setClosing] = useState(false);
   const published = variant === 'published';
 
@@ -1051,7 +1047,7 @@ function ToastNotice({ variant, onDismiss }) {
         {published ? <CheckCircleStrokeIcon /> : <InfoStrokeIcon />}
       </ToastIconWrap>
       <ToastText $published={published}>
-        {published ? 'Article published' : 'Article deleted'}
+        {published ? 'Article published' : removedLabel}
       </ToastText>
       <ToastDismiss type="button" aria-label="Dismiss" onClick={() => setClosing(true)}>
         <XIcon />
@@ -1309,20 +1305,19 @@ export function ReviewArticlesModal({
   };
 
   const isKnowledgeVariant = variant === 'knowledge';
-  const publishedArticles = isKnowledgeVariant
-    ? articles.filter((a) => a.type === 'crawler' || a.published)
-    : [];
-  const draftArticles = isKnowledgeVariant ? articles.filter((a) => !a.published) : articles;
+  const articleFileIcon = isKnowledgeVariant ? FileGenericIcon : FileDocumentIcon;
+  const ArticleFileIcon = articleFileIcon;
 
   const renderArticleTile = (article) => (
     <Tile
       key={article.id}
       type="button"
       $selected={article.id === selectedId}
+      $compactGap={isKnowledgeVariant}
       onClick={() => goToArticle(article.id)}
     >
       <IconBadge $bg={article.type === 'crawler' ? tokens.azureBg : tokens.greyIconBg}>
-        {article.type === 'crawler' ? <GlobeIcon /> : <FileDocumentIcon />}
+        {article.type === 'crawler' ? <GlobeIcon /> : <ArticleFileIcon />}
       </IconBadge>
       <TileContent>
         <TileTitle>{article.title}</TileTitle>
@@ -1362,42 +1357,12 @@ export function ReviewArticlesModal({
             </ModalSubtext>
           </div>
 
-          {isKnowledgeVariant ? (
-            <TileSections>
-              <TileSection>
-                <SectionHeading>
-                  <SectionTitle>Published knowledge</SectionTitle>
-                  <SectionDescription>
-                    These are live now, giving your AI agent, team, and customers one source to
-                    answer from consistently.
-                  </SectionDescription>
-                </SectionHeading>
-                <TileList>{publishedArticles.map(renderArticleTile)}</TileList>
-              </TileSection>
-              {draftArticles.length > 0 && (
-                <TileSection>
-                  <SectionHeading>
-                    <SectionTitle>Add more knowledge</SectionTitle>
-                    <SectionDescription>
-                      Publish more articles to cover additional topics.
-                    </SectionDescription>
-                  </SectionHeading>
-                  <TileList>{draftArticles.map(renderArticleTile)}</TileList>
-                </TileSection>
-              )}
-            </TileSections>
-          ) : (
-            <TileList>{articles.map(renderArticleTile)}</TileList>
-          )}
+          <TileList>{articles.map(renderArticleTile)}</TileList>
         </ArticlesLeft>
 
         <ArticlesRight>
           <AccentTag>
-            {selected?.type === 'crawler'
-              ? 'Crawler content'
-              : isKnowledgeVariant
-                ? 'Article preview'
-                : 'Article content'}
+            {selected?.type === 'crawler' ? 'Crawler content' : 'Article content'}
           </AccentTag>
 
           <ArticleContentCard>
@@ -1430,9 +1395,9 @@ export function ReviewArticlesModal({
                 <>
               <CardHeaderRow>
                 <IconBadge $bg={tokens.azureBg} $size={40} $icon={16}>
-                  <FileDocumentIcon />
+                  <ArticleFileIcon />
                 </IconBadge>
-                {editing ? (
+                {!isKnowledgeVariant && editing ? (
                   <TitleInput
                     aria-label="Article title"
                     value={selected.title}
@@ -1444,7 +1409,7 @@ export function ReviewArticlesModal({
               </CardHeaderRow>
 
               <ArticleScrollBody>
-                {editing ? (
+                {!isKnowledgeVariant && editing ? (
                   <BodyTextarea
                     aria-label="Article body"
                     value={selected.body}
@@ -1459,12 +1424,14 @@ export function ReviewArticlesModal({
 
               <CardFooter>
                 <DangerPill type="button" onClick={handleDelete}>
-                  Delete
+                  {isKnowledgeVariant ? 'Archive' : 'Delete'}
                 </DangerPill>
                 <FooterRightGroup>
-                  <LinkPill type="button" onClick={() => setEditing((v) => !v)}>
-                    {editing ? 'Done' : 'Edit'}
-                  </LinkPill>
+                  {!isKnowledgeVariant && (
+                    <LinkPill type="button" onClick={() => setEditing((v) => !v)}>
+                      {editing ? 'Done' : 'Edit'}
+                    </LinkPill>
+                  )}
                   <SuccessPill type="button" onClick={handlePublish}>
                     Publish
                   </SuccessPill>
@@ -1479,6 +1446,7 @@ export function ReviewArticlesModal({
               <ToastNotice
                 key={`${toast}-${selectedId}`}
                 variant={toast}
+                removedLabel={isKnowledgeVariant ? 'Article archived' : 'Article deleted'}
                 onDismiss={dismissToast}
               />
             )}
@@ -1487,13 +1455,32 @@ export function ReviewArticlesModal({
       </ArticlesTwoPane>
 
       <ModalFooter>
-        <FooterAnchor href="#" onClick={(e) => e.preventDefault()}>
-          Manage in Knowledge admin
-          <NewWindowIcon />
-        </FooterAnchor>
-        <PillButtonOutline type="button" onClick={close}>
-          {isKnowledgeVariant ? 'Test your AI agent again' : 'Close'}
-        </PillButtonOutline>
+        {isKnowledgeVariant ? (
+          <>
+            <FooterCloseButton type="button" onClick={close}>
+              Close
+            </FooterCloseButton>
+            <FooterRightActions>
+              <FooterAnchor href="#" onClick={(e) => e.preventDefault()}>
+                Edit in Knowledge admin
+                <NewWindowIcon />
+              </FooterAnchor>
+              <PillButtonOutline type="button" onClick={close}>
+                Test your AI agent again
+              </PillButtonOutline>
+            </FooterRightActions>
+          </>
+        ) : (
+          <>
+            <FooterAnchor href="#" onClick={(e) => e.preventDefault()}>
+              Manage in Knowledge admin
+              <NewWindowIcon />
+            </FooterAnchor>
+            <PillButtonOutline type="button" onClick={close}>
+              Close
+            </PillButtonOutline>
+          </>
+        )}
       </ModalFooter>
         </>
         );

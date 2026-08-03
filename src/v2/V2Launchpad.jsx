@@ -1322,8 +1322,8 @@ const tasks = [
     description:
       'The more content you add, the more your AI agent can answer.',
     actions: [
-      { label: 'Add knowledge', icon: BookOpenFillIcon, variant: 'primary' },
-      { label: 'Review knowledge', variant: 'basic' },
+      { label: 'Review knowledge', icon: BookOpenFillIcon, variant: 'primary' },
+      { label: 'Add knowledge', variant: 'basic' },
     ],
   },
   {

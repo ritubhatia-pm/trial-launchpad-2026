@@ -74,7 +74,6 @@ const DONE_WIPE_EASING = 'cubic-bezier(0.33, 0, 0.2, 1)';
 const ACCORDION_MS = 360;
 const DONE_WIPE_MS = 720;
 const MARK_DONE_ADVANCE_MS = 1000;
-const GLOW_COLOR_MS = 480;
 const GLOW_SIZE = 216;
 
 // Task list / visual split — Figma 1027:86457 (flush grouped card, 392px visual pane).
@@ -204,15 +203,6 @@ const checkPopIn = keyframes`
   to {
     opacity: 1;
     transform: scale(1);
-  }
-`;
-
-const glowFadeIn = keyframes`
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 `;
 
@@ -652,26 +642,13 @@ const AiGlowOverlay = styled.div`
   height: ${GLOW_SIZE}px;
   pointer-events: none;
   z-index: 1;
-  transition:
-    top ${({ $animated }) => ($animated ? `${ACCORDION_MS}ms ${SECTION_EASING}` : 'none')},
-    opacity ${GLOW_COLOR_MS}ms ease;
-
-  ${({ $entering }) =>
-    $entering &&
-    css`
-      animation: ${glowFadeIn} ${GLOW_COLOR_MS}ms ease both;
-    `}
+  opacity: 1;
 
   img {
     display: block;
     width: 100%;
     height: 100%;
     max-width: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-    animation: none !important;
   }
 `;
 
@@ -794,8 +771,10 @@ const StatusControl = styled.span`
   border: none;
   border-radius: 99px;
   background: transparent;
+  cursor: pointer;
   flex-shrink: 0;
-  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease;
 
   svg {
     width: 20px;
@@ -809,8 +788,13 @@ const StatusControl = styled.span`
       animation: ${checkPopIn} 0.32s ${SECTION_EASING} both;
     `}
 
+  &:hover {
+    background: rgba(47, 49, 48, 0.08);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     animation: none;
+    transition: none;
   }
 `;
 
@@ -1242,7 +1226,40 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
   );
 
   const statusControl = (
-    <StatusControl data-accordion-chrome $done={done} aria-hidden="true">
+    <StatusControl
+      data-accordion-control
+      $done={done}
+      role="button"
+      tabIndex={0}
+      onClick={(e) => {
+        e.stopPropagation();
+        if (done) {
+          if (open) {
+            onToggleDone(e);
+          } else {
+            onToggle();
+          }
+        } else {
+          onToggleDone(e);
+        }
+      }}
+      onKeyDown={(e) =>
+        handleControlKeyDown(e, (event) => {
+          if (done) {
+            if (open) {
+              onToggleDone(event);
+            } else {
+              onToggle();
+            }
+          } else {
+            onToggleDone(event);
+          }
+        })
+      }
+      aria-label={
+        done ? (open ? 'Mark as not done' : 'Expand') : 'Mark as done'
+      }
+    >
       {done ? (
         <CheckCircleFillIcon aria-hidden="true" />
       ) : (
@@ -1476,8 +1493,8 @@ const tasks = [
     description:
       'The more content you add, the more your AI agent can answer.',
     actions: [
-      { label: 'Add knowledge', icon: BookOpenFillIcon, variant: 'primary' },
-      { label: 'Review knowledge', variant: 'basic' },
+      { label: 'Review knowledge', icon: BookOpenFillIcon, variant: 'primary' },
+      { label: 'Add knowledge', variant: 'basic' },
     ],
   },
   {
@@ -1579,7 +1596,6 @@ function AccordionAiGlowOverlays({ aiGlowOpen, openRowDone }) {
 
   return (
     <AiGlowOverlay
-      $animated
       $top={aiGlowOpen.top}
       $height={aiGlowOpen.height}
       aria-hidden="true"
@@ -1837,7 +1853,7 @@ export function V6Launchpad({
     setShowSkeleton(true);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     measureAccordionOverlayState();
 
     const card = groupedCardRef.current;
@@ -1852,12 +1868,10 @@ export function V6Launchpad({
     if (item) ro.observe(item);
 
     window.addEventListener('resize', measureAccordionOverlayState);
-    const timer = window.setTimeout(measureAccordionOverlayState, ACCORDION_MS + 16);
 
     return () => {
       ro.disconnect();
       window.removeEventListener('resize', measureAccordionOverlayState);
-      window.clearTimeout(timer);
     };
   }, [
     selectedId,
@@ -2120,7 +2134,7 @@ export function V6TrialEssentialsAccordion() {
     return () => window.clearTimeout(timer);
   }, [wipingId]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     measureAccordionOverlayState();
 
     const card = groupedCardRef.current;
@@ -2135,12 +2149,10 @@ export function V6TrialEssentialsAccordion() {
     if (item) ro.observe(item);
 
     window.addEventListener('resize', measureAccordionOverlayState);
-    const timer = window.setTimeout(measureAccordionOverlayState, ACCORDION_MS + 16);
 
     return () => {
       ro.disconnect();
       window.removeEventListener('resize', measureAccordionOverlayState);
-      window.clearTimeout(timer);
     };
   }, [selectedId, measureAccordionOverlayState, wipingId, completedMap]);
 
