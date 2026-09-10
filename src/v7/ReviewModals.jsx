@@ -135,8 +135,8 @@ const Overlay = styled.div`
             ${overlayFadeIn} 0.24s ease-out both
           `};
 
-  @media (max-width: 480px) {
-    padding: 16px;
+  @media (max-width: 768px) {
+    padding: 16px 16px calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -179,8 +179,9 @@ const Dialog = styled.div`
     -webkit-overflow-scrolling: touch;
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 768px) {
     max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px - 96px - env(safe-area-inset-bottom, 0px));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -337,10 +338,17 @@ const PillButtonOutline = styled.button`
   font-weight: 600;
   letter-spacing: -0.154px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.15s ease;
 
   &:hover {
     background: rgba(100, 104, 100, 0.08);
+  }
+
+  @media (max-width: 640px) {
+    height: 36px;
+    padding: 8px 12px;
   }
 `;
 
@@ -355,6 +363,8 @@ const FooterAnchor = styled.a`
   letter-spacing: -0.154px;
   text-decoration: none;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 
   &:hover {
     text-decoration: underline;
@@ -364,17 +374,35 @@ const FooterAnchor = styled.a`
     width: 16px;
     height: 16px;
   }
+
+  @media (max-width: 640px) {
+    font-size: 13px;
+
+    svg {
+      display: none;
+    }
+  }
 `;
 
 const ModalFooter = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-wrap: ${({ $singleRow }) => ($singleRow ? 'nowrap' : 'wrap')};
+  gap: ${({ $singleRow }) => ($singleRow ? '8px' : '12px')};
   padding: 20px;
   background: ${palette.white};
   border-top: 1px solid ${tokens.subtleBorder};
+  flex-shrink: 0;
+
+  @media (max-width: 640px) {
+    ${({ $singleRow }) =>
+      $singleRow &&
+      css`
+        padding: 12px 16px;
+        gap: 8px;
+      `}
+  }
 `;
 
 const FooterCloseButton = styled.button`
@@ -393,17 +421,40 @@ const FooterCloseButton = styled.button`
   font-weight: 600;
   letter-spacing: -0.154px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.15s ease;
 
   &:hover {
     background: rgba(100, 104, 100, 0.08);
+  }
+
+  @media (max-width: 640px) {
+    height: 36px;
+    padding: 8px 12px;
   }
 `;
 
 const FooterRightActions = styled.div`
   display: flex;
   align-items: center;
-  gap: 20px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+`;
+
+const FullLabel = styled.span`
+  @media (max-width: 640px) {
+    display: none;
+  }
+`;
+
+const ShortLabel = styled.span`
+  display: none;
+
+  @media (max-width: 640px) {
+    display: inline;
+  }
 `;
 
 const ModalPillBase = styled.button`
@@ -1647,7 +1698,7 @@ export function ReviewArticlesModal({
       </ArticlesTwoPane>
       )}
 
-      <ModalFooter>
+      <ModalFooter $singleRow={isKnowledgeVariant}>
         {isKnowledgeVariant ? (
           <>
             <FooterCloseButton type="button" onClick={close}>
@@ -1655,11 +1706,13 @@ export function ReviewArticlesModal({
             </FooterCloseButton>
             <FooterRightActions>
               <FooterAnchor href="#" onClick={(e) => e.preventDefault()}>
-                Edit in Knowledge admin
+                <FullLabel>Edit in Knowledge admin</FullLabel>
+                <ShortLabel>Edit</ShortLabel>
                 <NewWindowIcon />
               </FooterAnchor>
               <PillButtonOutline type="button" onClick={close}>
-                Test your AI agent again
+                <FullLabel>Test your AI agent again</FullLabel>
+                <ShortLabel>Test AI agent</ShortLabel>
               </PillButtonOutline>
             </FooterRightActions>
           </>
