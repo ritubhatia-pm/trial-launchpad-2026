@@ -20,6 +20,8 @@ npm run dev
 
 Open the local URL shown in the terminal (typically `http://localhost:5173`).
 
+Retail Labs prototype: `/retail-labs/`
+
 ## Build
 
 ```bash
