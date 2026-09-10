@@ -41,7 +41,7 @@ import AiStickerIcon from '../assets/ai-sticker.svg?react';
    its content into this exact component, then it "drops" into the launchpad as
    the top section — so both places render the identical card. Imported at
    render-time only; the module cycle with LaunchpadMainContent is safe. */
-import { TrialTopSection } from './LaunchpadMainContent';
+import { TrialTopSection } from '../components/LaunchpadMainContent';
 
 const palette = PALETTE;
 
