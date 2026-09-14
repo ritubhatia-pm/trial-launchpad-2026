@@ -8,8 +8,8 @@ import { AIAgentsSubnav } from 'zendesk-globalnav-template/chrome';
 import { DropInFlight } from '../components/LaunchpadMainContent';
 import { V7PostTrialLaunchpadScreen } from './V7PostTrialLaunchpad';
 import { PrototypeNav } from '../components/PrototypeNav';
-import { TrialWelcome } from '../components/TrialWelcome';
-import { WelcomeAgentModal } from '../components/ReviewModals';
+import { TrialWelcome } from './TrialWelcome';
+import { WelcomeAgentModal } from './ReviewModals';
 import { V7FirstTaskDoneCard, V7Launchpad, V7_WELCOME_DONE_WIDTH } from './V7Launchpad';
 
 // Flora theme configuration with increased border radius for modern, rounded appearance
@@ -33,23 +33,59 @@ function prefersReducedMotion() {
 
 // Mirrors src/App.css so the V2 entry fills the viewport without touching V1's css.
 const RootFill = createGlobalStyle`
-  #root {
+  html, body, #root {
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100vh;
+    min-height: 100%;
+    height: 100%;
+  }
+
+  #root {
+    height: 100dvh;
+  }
+`;
+
+const SkipLink = styled.a`
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2000;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #2f3130;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:not(:focus) {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    white-space: nowrap;
   }
 `;
 
 const PageContainer = styled.div`
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  width: 100vw;
+  height: 100dvh;
+  width: 100%;
+  max-width: 100%;
   overflow: hidden;
   background-color: #ffffff;
   position: relative;
   isolation: isolate;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+`;
+
+const AppHeader = styled.header`
+  flex-shrink: 0;
+  max-width: 100%;
 `;
 
 const MainContainer = styled.div`
@@ -58,14 +94,11 @@ const MainContainer = styled.div`
   min-height: 0;
   width: 100%;
   z-index: 1;
-
-  @media (max-width: 768px) {
-    flex-direction: column;
-  }
 `;
 
-const NavAndSubnav = styled.div`
+const NavAndSubnav = styled.nav`
   display: flex;
+  flex-shrink: 0;
 `;
 
 const MainContent = styled.main`
@@ -85,10 +118,12 @@ const MainContent = styled.main`
   min-width: 0;
   overflow-x: hidden;
   overflow-y: auto;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
 
   @media (max-width: 768px) {
     margin-top: 0;
     border-radius: 0;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 `;
 
@@ -201,10 +236,14 @@ function V7App() {
     <ThemeProvider theme={floraTheme}>
       <RootFill />
       <PageContainer>
-        <TopBar currentProduct={currentProduct} onProductChange={handleProductChange} />
+        <SkipLink href="#launchpad-main">Skip to launchpad</SkipLink>
+
+        <AppHeader>
+          <TopBar currentProduct={currentProduct} onProductChange={handleProductChange} />
+        </AppHeader>
 
         <MainContainer>
-          <NavAndSubnav>
+          <NavAndSubnav aria-label="Admin Center">
             <MainNav
               currentProduct={currentProduct}
               activeNavItem={activeNavItem}
@@ -217,7 +256,7 @@ function V7App() {
             {isAIAgents && isSubnavExpanded && <AIAgentsSubnav />}
           </NavAndSubnav>
 
-          <MainContent>
+          <MainContent id="launchpad-main" tabIndex={-1}>
             {renderScreen()}
           </MainContent>
         </MainContainer>

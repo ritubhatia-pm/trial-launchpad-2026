@@ -19,9 +19,9 @@ import ChevronDownIcon from '@zendeskgarden/svg-icons/src/16/chevron-down-stroke
    flattened PNG of the product illustration that sits in the grouped card's
    kale-tinted preview pane. */
 import launchpadIllustration from '../assets/v2-launchpad-illustration.png';
-import v7IdleVisual from '../assets/v5-idle-visual.svg';
+import v6IdleVisual from '../assets/v5-idle-visual.svg';
 import aiGlowDoneSvg from '../assets/v6-ai-glow-done.svg';
-import aiGlowOpenSvg from '../assets/v7-ai-glow-open.svg';
+import aiGlowOpenSvg from '../assets/v6-ai-glow-open.svg';
 import {
   ReviewArticlesModal,
   AddKnowledgeModal,
@@ -30,7 +30,7 @@ import {
   InviteTeamModal,
   V4CompletionModal,
   RecommendationModal,
-} from '../components/ReviewModals';
+} from './ReviewModals';
 import { V7PostTrialLaunchpadScreen } from './V7PostTrialLaunchpad';
 
 const palette = PALETTE;
@@ -199,7 +199,7 @@ const checkPopIn = keyframes`
   }
 `;
 
-const ContentArea = styled.div`
+const ContentArea = styled.article`
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
@@ -222,7 +222,7 @@ const ContentArea = styled.div`
 
 /* --------------------------------- Header --------------------------------- */
 
-const PageHeader = styled.div`
+const PageHeader = styled.header`
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -232,7 +232,7 @@ const PageHeader = styled.div`
 /* ---------------------------- Admin copilot row --------------------------- */
 
 const CopilotBlock = styled.section`
-  margin-bottom: 40px;
+  margin-bottom: 24px;
 `;
 
 const CopilotHeading = styled.div`
@@ -249,10 +249,13 @@ const CopilotSparkle = styled(SparkleFillIcon)`
   flex-shrink: 0;
 `;
 
-const QuickPromptRow = styled.div`
+const QuickPromptRow = styled.ul`
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 `;
 
 const QuickPromptChip = styled.button`
@@ -435,17 +438,24 @@ function GlowPurpleButton({ children, icon: Icon, ...props }) {
 
 /* --------------------------- Essentials section --------------------------- */
 
-const SectionHeaderRow = styled.div`
+const SectionHeaderRow = styled.header`
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  margin-bottom: 20px;
+`;
+
+const SectionHeaderTop = styled.div`
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 20px;
+  gap: 16px;
 
   @media (max-width: 768px) {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 8px;
   }
 `;
 
@@ -461,25 +471,15 @@ const ProgressWrap = styled.div`
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
-  flex-shrink: 0;
-
-  @media (max-width: 768px) {
-    align-items: flex-start;
-    width: 100%;
-  }
+  width: 100%;
 `;
 
 const ProgressTrack = styled.div`
-  width: 300px;
+  width: 100%;
   height: 12px;
   background: rgba(100, 104, 100, 0.16);
   border-radius: 6px;
   overflow: hidden;
-
-  @media (max-width: 768px) {
-    width: 100%;
-    max-width: 300px;
-  }
 `;
 
 const ProgressFill = styled.div`
@@ -513,9 +513,10 @@ const GroupedCardShell = styled.div`
   gap: 0;
   width: 100%;
   background: ${palette.white};
+  border: 1px solid ${flora.cardBorder};
   border-radius: 16px;
-  /* Allow AI glow blobs to extend past the left card edge. */
-  overflow: visible;
+  overflow: hidden;
+  box-sizing: border-box;
 
   @media (max-width: 1024px) {
     flex-direction: column;
@@ -524,31 +525,29 @@ const GroupedCardShell = styled.div`
 
 const CardListShell = styled.div`
   position: relative;
-  flex: 1 1 0;
+  flex: 1 1 auto;
   min-width: 0;
+  min-height: min-content;
   display: flex;
   flex-direction: column;
-  border: 1px solid ${flora.cardBorder};
-  border-right: none;
-  border-radius: 16px 0 0 16px;
   background: ${palette.white};
-  /* Glow sits at the left edge; don't clip horizontally. */
-  overflow-x: visible;
-  overflow-y: hidden;
+  overflow: hidden;
 
   @media (max-width: 1024px) {
-    border-radius: 16px 16px 0 0;
-    border-right: 1px solid ${flora.cardBorder};
-    border-bottom: none;
+    flex: none;
+    width: 100%;
   }
 `;
 
-const TaskList = styled.div`
+const TaskList = styled.ul`
   display: flex;
   flex-direction: column;
   width: 100%;
   min-width: 0;
   position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 `;
 
 /* Wipe-only overlay — card carries the open tint; this animates blue out on mark-done. */
@@ -581,34 +580,35 @@ const OpenRowGradient = styled.div`
   }
 `;
 
-/* Accordion item — V7 Figma 1059:128459 / 1059:128485 / 1060:129948:
+/* Accordion item — V6 Figma 1059:128459 / 1059:128485 / 1060:129948:
    closed-not done | closed-done | open (+ mark-as-done anchor) */
-const AccordionItem = styled.div`
+const AccordionItem = styled.li`
   display: flex;
   flex-direction: column;
   gap: ${({ $open }) => ($open ? '32px' : '0')};
   position: relative;
   overflow: visible;
-  /* Open padding matches Figma 1306:26468 (pt 24 / px 20 / pb 40). */
-  padding: ${({ $open }) => ($open ? '24px 20px 40px' : '20px')};
+  padding: ${({ $open }) => ($open ? '24px 20px 32px' : '20px')};
   min-height: ${({ $open }) => ($open ? 'auto' : 'auto')};
   box-sizing: border-box;
   justify-content: ${({ $open }) => ($open ? 'flex-start' : 'center')};
   border-bottom: 1px solid
     ${({ $open }) => ($open ? flora.inputBorder : flora.cardBorder)};
-  background: transparent;
+  isolation: isolate;
+  background: ${({ $open, $done }) =>
+    $open ? ($done ? flora.green100 : flora.blue100) : 'transparent'};
 
-  /* Row fill sits below card-level AI glow overlay. */
+  /* Closed rows stay opaque white so the glow cannot show through. */
   &::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: ${palette.white};
+    background: ${({ $open }) => ($open ? 'transparent' : palette.white)};
     z-index: 0;
     pointer-events: none;
   }
 
-  & > * {
+  & > *:not([data-row-glow]) {
     position: relative;
     z-index: 2;
   }
@@ -635,8 +635,26 @@ const AiGlowOverlay = styled.div`
   width: ${GLOW_SIZE}px;
   height: ${GLOW_SIZE}px;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
   opacity: 1;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+`;
+
+const AccordionRowGlow = styled.div`
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: ${GLOW_SIZE}px;
+  height: ${GLOW_SIZE}px;
+  pointer-events: none;
+  z-index: 1;
 
   img {
     display: block;
@@ -674,7 +692,7 @@ const MarkAsDoneFooter = styled.div`
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  padding-left: 52px;
+  padding-left: 10px;
   box-sizing: border-box;
   animation: ${actionsReveal} ${ACCORDION_MS}ms ${SECTION_EASING} both;
 
@@ -698,16 +716,19 @@ const AccordionExpandInner = styled.div`
   min-height: 0;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 32px;
 `;
 
 const AccordionActionsAnimated = styled.div`
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 12px;
   width: 100%;
-  padding-left: 52px;
+  margin: 0;
+  padding: 0 0 0 10px;
   box-sizing: border-box;
   animation: ${actionsReveal} ${ACCORDION_MS}ms ${SECTION_EASING} both;
 
@@ -753,7 +774,7 @@ const AccordionHeaderText = styled.div`
   justify-content: center;
 `;
 
-const StatusControl = styled.span`
+const StatusControl = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -792,7 +813,7 @@ const StatusControl = styled.span`
   }
 `;
 
-const ChevronControl = styled.span`
+const ChevronControl = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1178,6 +1199,7 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
     <AccordionHeaderText data-accordion-chrome $open={open}>
       {open ? (
         <LG
+          tag="h3"
           isBold
           style={{
             margin: 0,
@@ -1191,6 +1213,7 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
         </LG>
       ) : (
         <MD
+          tag="h3"
           style={{
             margin: 0,
             color: flora.eyebrowFg,
@@ -1221,10 +1244,9 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
 
   const statusControl = (
     <StatusControl
+      type="button"
       data-accordion-control
       $done={done}
-      role="button"
-      tabIndex={0}
       onClick={(e) => {
         e.stopPropagation();
         if (done) {
@@ -1237,19 +1259,6 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
           onToggleDone(e);
         }
       }}
-      onKeyDown={(e) =>
-        handleControlKeyDown(e, (event) => {
-          if (done) {
-            if (open) {
-              onToggleDone(event);
-            } else {
-              onToggle();
-            }
-          } else {
-            onToggleDone(event);
-          }
-        })
-      }
       aria-label={
         done ? (open ? 'Mark as not done' : 'Expand') : 'Mark as done'
       }
@@ -1264,14 +1273,12 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
 
   const chevronControl = (
     <ChevronControl
+      type="button"
       data-accordion-control
-      role="button"
-      tabIndex={0}
       onClick={(e) => {
         e.stopPropagation();
         onToggle();
       }}
-      onKeyDown={(e) => handleControlKeyDown(e, () => onToggle())}
       aria-expanded={open}
       aria-label={open ? 'Collapse' : 'Expand'}
     >
@@ -1291,6 +1298,11 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
       $wiping={wiping}
       $hidden={hidden}
     >
+      {open && (
+        <AccordionRowGlow data-row-glow aria-hidden="true">
+          <img src={done ? aiGlowDoneSvg : aiGlowOpenSvg} alt="" />
+        </AccordionRowGlow>
+      )}
       <AccordionHeaderRow
         data-accordion-chrome
         $open={open}
@@ -1351,7 +1363,7 @@ const CopilotColumnLabel = styled.span`
   color: ${flora.emphasis};
 `;
 
-const IllustrationPaneShell = styled.div`
+const IllustrationPaneShell = styled.aside`
   position: relative;
   flex: 0 0 ${VISUAL_PANE_WIDTH}px;
   width: ${VISUAL_PANE_WIDTH}px;
@@ -1359,18 +1371,15 @@ const IllustrationPaneShell = styled.div`
   align-self: stretch;
   padding: 0;
   box-sizing: border-box;
-  border: 1px solid ${flora.visualBorder};
-  border-left: none;
-  border-radius: 0 16px 16px 0;
+  border-left: 1px solid ${flora.visualBorder};
   overflow: hidden;
 
   @media (max-width: 1024px) {
     flex: none;
     width: 100%;
     min-width: 0;
-    border-radius: 0 0 16px 16px;
-    border-left: 1px solid ${flora.visualBorder};
-    border-top: none;
+    border-left: none;
+    border-top: 1px solid ${flora.visualBorder};
     min-height: 280px;
   }
 
@@ -1405,8 +1414,13 @@ const VisualStage = styled.div`
 const VisualAsset = styled.img`
   position: ${({ $layered }) => ($layered ? 'absolute' : 'relative')};
   display: block;
-  max-height: 320px;
-  max-width: 280px;
+  max-height: 100%;
+  max-width: ${({ $idleVisual, $copilotVisual, $knowledgeVisual }) => {
+    if ($idleVisual) return 'min(100%, 300px)';
+    if ($copilotVisual) return '228px';
+    if ($knowledgeVisual) return '200px';
+    return '250px';
+  }};
   width: auto;
   height: auto;
   object-fit: contain;
@@ -1415,6 +1429,10 @@ const VisualAsset = styled.img`
     $animation
       ? css`${$animation} ${ACCORDION_MS}ms ${SECTION_EASING} both`
       : 'none'};
+
+  @media (max-width: 1024px) {
+    max-width: min(420px, 100%);
+  }
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -1428,16 +1446,14 @@ function getPaneBackground(active, done) {
 const copilotPrompts = [
   'What can admin copilot do?',
   'Help me get started',
-  'Show me examples',
 ];
 
 const publicAsset = (file) => `${import.meta.env.BASE_URL}${file}`;
 
-// Tasks 1–2 keep prior transparent GIFs; 3–5 use motion GIFs.
 const V7_TASK_VISUALS = {
   'ai-agent': publicAsset('animation-transparent.gif'),
   knowledge: publicAsset('animation-bubbles-knowledge-transparent.gif'),
-  'agent-workspace': publicAsset('animation-tickets.gif'),
+  copilot: publicAsset('animation-tickets.gif'),
   ticket: publicAsset('animation-email-typing.gif'),
   team: publicAsset('animation-avatars.gif'),
 };
@@ -1450,7 +1466,7 @@ const taskVisuals = {
 const taskVisualAlts = {
   'ai-agent': 'AI agent answering customer questions',
   knowledge: 'AI agent icon for knowledge and consistent answers',
-  'agent-workspace': 'Agent drafting a ticket reply with AI assistance',
+  copilot: 'Agent drafting a ticket reply with AI assistance',
   ticket: 'Connect email and send a support message',
   team: 'Teammates joining the trial one by one',
 };
@@ -1493,17 +1509,23 @@ const tasks = [
       { label: 'Add knowledge', variant: 'basic' },
     ],
   },
-  // Figma 1306:26468 — replaces "Give everyone a copilot"
   {
-    id: 'agent-workspace',
-    title: 'See every ticket in one place',
-    description:
-      'Conversations from every channel become tickets both AI agents and your team resolve.',
+    id: 'copilot',
+    title: 'Give everyone a copilot',
+    description: 'Copilot guides agents through tickets and helps admins optimize.',
+    layout: 'copilot-columns',
     actions: [
       {
-        label: 'Go to Agent Workspace',
+        label: 'What can admin copilot do?',
+        icon: SparkleFillIcon,
+        variant: 'copilot-prompt',
+        column: 'admin',
+      },
+      {
+        label: 'See agent copilot on a ticket',
         iconEnd: NewWindowStrokeIcon,
         variant: 'primary',
+        column: 'team',
       },
     ],
   },
@@ -1537,6 +1559,14 @@ function getTaskVisualIndex(taskId) {
   return tasks.findIndex((task) => task.id === taskId);
 }
 
+function isKnowledgeVisualTask(taskId) {
+  return taskId === 'knowledge';
+}
+
+function isCopilotVisualTask(taskId) {
+  return taskId === 'copilot';
+}
+
 const IDLE_VISUAL_KEY = 'idle';
 
 function getVisualKey(active, taskId) {
@@ -1544,7 +1574,7 @@ function getVisualKey(active, taskId) {
 }
 
 function getVisualSrc(visualKey) {
-  if (visualKey === IDLE_VISUAL_KEY) return v7IdleVisual;
+  if (visualKey === IDLE_VISUAL_KEY) return v6IdleVisual;
   return taskVisuals[visualKey] || taskVisuals.default;
 }
 
@@ -1645,18 +1675,23 @@ function V7IllustrationPane({ taskId, active, done }) {
   const paneColor = getPaneBackground(active, done);
   const displayVisualKey = visualLayers.incomingVisualKey ?? visualKey;
   const isIdleVisual = displayVisualKey === IDLE_VISUAL_KEY;
+  const knowledgeVisual = isKnowledgeVisualTask(displayVisualKey);
+  const copilotVisual = isCopilotVisualTask(displayVisualKey);
   const enterAnimation =
     visualLayers.direction > 0 ? visualEnterFromRight : visualEnterFromLeft;
   const exitAnimation =
     visualLayers.direction > 0 ? visualExitToLeft : visualExitToRight;
 
   return (
-    <IllustrationPaneShell aria-hidden="true">
+    <IllustrationPaneShell aria-label="Task preview">
       <PaneColorBase $color={paneColor} $animate={colorTransitionReady} />
       <VisualStage>
         {visualLayers.outgoingVisualKey && (
           <VisualAsset
             $layered
+            $idleVisual={visualLayers.outgoingVisualKey === IDLE_VISUAL_KEY}
+            $copilotVisual={isCopilotVisualTask(visualLayers.outgoingVisualKey)}
+            $knowledgeVisual={isKnowledgeVisualTask(visualLayers.outgoingVisualKey)}
             $animation={exitAnimation}
             src={getVisualSrc(visualLayers.outgoingVisualKey)}
             alt=""
@@ -1665,6 +1700,9 @@ function V7IllustrationPane({ taskId, active, done }) {
         {displayVisualKey && (
           <VisualAsset
             $layered={!!visualLayers.outgoingVisualKey}
+            $idleVisual={isIdleVisual}
+            $copilotVisual={copilotVisual}
+            $knowledgeVisual={knowledgeVisual}
             $animation={
               visualLayers.outgoingVisualKey || visualLayers.animateEnter ? enterAnimation : undefined
             }
@@ -1684,17 +1722,19 @@ export function V7FirstTaskDoneCard() {
   const task = tasks[0];
 
   return (
-    <TrialAccordionItem
-      taskId={task.id}
-      open={false}
-      done
-      wiping={false}
-      title={task.title}
-      description={getTaskDescription(task, true)}
-      actions={[]}
-      onToggle={() => {}}
-      onToggleDone={() => {}}
-    />
+    <TaskList>
+      <TrialAccordionItem
+        taskId={task.id}
+        open={false}
+        done
+        wiping={false}
+        title={task.title}
+        description={getTaskDescription(task, true)}
+        actions={[]}
+        onToggle={() => {}}
+        onToggleDone={() => {}}
+      />
+    </TaskList>
   );
 }
 
@@ -1981,25 +2021,35 @@ export function V7Launchpad({
   }
 
   return (
-    <ContentArea aria-label="Launchpad">
+    <ContentArea aria-labelledby="launchpad-heading">
       <AccordionInteractionStyles />
       <V7LaunchpadPageHeader />
       <V7CopilotSection />
 
-      <section>
+      <section aria-labelledby="essentials-heading">
         <SectionHeaderRow>
-          <SectionHeaderLeft>
-            <LG tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
-              Set up your trial essentials
-            </LG>
-            <MD style={{ margin: 0, color: flora.descFg }}>
-            Your trial is taking shape with content pulled from your website. Keep going to see what Zendesk can do.            </MD>
-          </SectionHeaderLeft>
-          <ProgressWrap>
+          <SectionHeaderTop>
+            <SectionHeaderLeft>
+              <LG id="essentials-heading" tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
+                Set up your trial essentials
+              </LG>
+              <MD style={{ margin: 0, color: flora.descFg }}>
+                Your trial is taking shape with content pulled from your website. Keep going to see
+                what Zendesk can do.
+              </MD>
+            </SectionHeaderLeft>
             <ProgressLabel>
               {completedCount} of {TOTAL_TASKS} completed
             </ProgressLabel>
-            <ProgressTrack>
+          </SectionHeaderTop>
+          <ProgressWrap>
+            <ProgressTrack
+              role="meter"
+              aria-label="Trial essentials completed"
+              aria-valuemin={0}
+              aria-valuemax={TOTAL_TASKS}
+              aria-valuenow={completedCount}
+            >
               <ProgressFill style={{ width: `${(completedCount / TOTAL_TASKS) * 100}%` }} />
             </ProgressTrack>
           </ProgressWrap>
@@ -2281,7 +2331,7 @@ export function V7LaunchpadPageHeader() {
   return (
     <PageHeader>
       <SM style={{ margin: 0, color: flora.eyebrowFg }}>Launchpad</SM>
-      <XL tag="h1" style={{ margin: 0, fontSize: '26px', lineHeight: '32px', color: flora.defaultFg }}>
+      <XL id="launchpad-heading" tag="h1" style={{ margin: 0, fontSize: 'clamp(22px, 5vw, 26px)', lineHeight: '1.25', color: flora.defaultFg }}>
         Unlock the full potential of Zendesk
       </XL>
     </PageHeader>
@@ -2292,16 +2342,18 @@ export function V7CopilotSection() {
   return (
     <CopilotBlock>
       <CopilotHeading>
-        <LG style={{ margin: 0, color: flora.defaultFg }}>
+        <LG tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
           Get help from admin copilot
         </LG>
         <CopilotSparkle aria-hidden="true" />
       </CopilotHeading>
       <QuickPromptRow>
         {copilotPrompts.map((label) => (
-          <GlowChip key={label}>
-            {label}
-          </GlowChip>
+          <li key={label}>
+            <GlowChip>
+              {label}
+            </GlowChip>
+          </li>
         ))}
       </QuickPromptRow>
     </CopilotBlock>
