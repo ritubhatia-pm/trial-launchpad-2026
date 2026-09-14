@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import styled, { createGlobalStyle, css, keyframes } from 'styled-components';
 import { LG, MD, SM, XL } from '@zendeskgarden/react-typography';
 import { PALETTE } from '@zendeskgarden/react-theming';
+import { Progress } from '@zendeskgarden/react-loaders';
 import SparkleFillIcon from '@zendeskgarden/svg-icons/src/16/sparkle-fill.svg?react';
 import NewWindowStrokeIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg?react';
 import BotSparkleFillIcon from '@zendeskgarden/svg-icons/src/16/bot-sparkle-fill.svg?react';
@@ -440,63 +441,57 @@ function GlowPurpleButton({ children, icon: Icon, ...props }) {
 
 const SectionHeaderRow = styled.header`
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 16px;
-  margin-bottom: 20px;
-`;
-
-const SectionHeaderTop = styled.div`
-  display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 4px;
+  margin-bottom: 20px;
 
   @media (max-width: 768px) {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    align-items: stretch;
+    gap: 12px;
   }
 `;
 
 const SectionHeaderLeft = styled.div`
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  gap: 4px;
   min-width: 0;
 `;
 
 const ProgressWrap = styled.div`
   display: flex;
+  flex: 0 0 300px;
   flex-direction: column;
   align-items: flex-end;
+  justify-content: center;
   gap: 8px;
-  width: 100%;
+  width: 300px;
+  height: 44px;
+
+  @media (max-width: 768px) {
+    flex-basis: auto;
+    width: 100%;
+    height: auto;
+  }
 `;
 
-const ProgressTrack = styled.div`
-  width: 100%;
-  height: 12px;
-  background: rgba(100, 104, 100, 0.16);
-  border-radius: 6px;
-  overflow: hidden;
-`;
+const EssentialsProgress = styled(Progress)`
+  && {
+    width: 300px;
+    margin: 0;
 
-const ProgressFill = styled.div`
-  height: 100%;
-  background: ${flora.successFg};
-  border-radius: 6px;
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
+    @media (max-width: 768px) {
+      width: 100%;
+    }
   }
 `;
 
 const ProgressLabel = styled(SM)`
   && {
     margin: 0;
-    color: ${flora.descFg};
+    color: ${flora.eyebrowFg};
     font-size: 12px;
     line-height: 16px;
     letter-spacing: -0.0004px;
@@ -2027,30 +2022,25 @@ export function V7Launchpad({
 
       <section aria-labelledby="essentials-heading">
         <SectionHeaderRow>
-          <SectionHeaderTop>
-            <SectionHeaderLeft>
-              <LG id="essentials-heading" tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
-                Set up your trial essentials
-              </LG>
-              <MD style={{ margin: 0, color: flora.descFg }}>
-                Your trial is taking shape with content pulled from your website. Keep going to see
-                what Zendesk can do.
-              </MD>
-            </SectionHeaderLeft>
+          <SectionHeaderLeft>
+            <LG id="essentials-heading" tag="h2" style={{ margin: 0, color: flora.emphasis }}>
+              Set up your trial essentials
+            </LG>
+            <MD style={{ margin: 0, color: flora.eyebrowFg }}>
+              Your trial is taking shape with content pulled from your website. Keep going to see
+              what Zendesk can do.
+            </MD>
+          </SectionHeaderLeft>
+          <ProgressWrap>
             <ProgressLabel>
               {completedCount} of {TOTAL_TASKS} completed
             </ProgressLabel>
-          </SectionHeaderTop>
-          <ProgressWrap>
-            <ProgressTrack
-              role="meter"
+            <EssentialsProgress
+              size="large"
+              color={flora.successFg}
+              value={(completedCount / TOTAL_TASKS) * 100}
               aria-label="Trial essentials completed"
-              aria-valuemin={0}
-              aria-valuemax={TOTAL_TASKS}
-              aria-valuenow={completedCount}
-            >
-              <ProgressFill style={{ width: `${(completedCount / TOTAL_TASKS) * 100}%` }} />
-            </ProgressTrack>
+            />
           </ProgressWrap>
         </SectionHeaderRow>
 

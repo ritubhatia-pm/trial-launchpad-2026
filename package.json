@@ -13,6 +13,7 @@
     "@zendeskgarden/react-avatars": "^9.15.6",
     "@zendeskgarden/react-buttons": "^9.15.6",
     "@zendeskgarden/react-forms": "^9.15.6",
+    "@zendeskgarden/react-loaders": "^9.15.7",
     "@zendeskgarden/react-tabs": "^9.15.6",
     "@zendeskgarden/react-tags": "^9.15.6",
     "@zendeskgarden/react-theming": "^9.15.6",
