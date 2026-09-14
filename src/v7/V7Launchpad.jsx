@@ -595,8 +595,7 @@ const AccordionItem = styled.li`
   border-bottom: 1px solid
     ${({ $open }) => ($open ? flora.inputBorder : flora.cardBorder)};
   isolation: isolate;
-  background: ${({ $open, $done }) =>
-    $open ? ($done ? flora.green100 : flora.blue100) : 'transparent'};
+  background: ${({ $open }) => ($open ? palette.white : 'transparent')};
 
   /* Closed rows stay opaque white so the glow cannot show through. */
   &::before {
