@@ -2,7 +2,7 @@ name: Deploy GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, mobile-v6.5]
   workflow_dispatch:
 
 permissions:
@@ -18,19 +18,66 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+
+      - name: Checkout mobile v6.5
+        uses: actions/checkout@v4
+        with:
+          ref: mobile-v6.5
+          path: v65
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+          cache-dependency-path: |
+            main/package-lock.json
+            v65/package-lock.json
 
-      - run: npm ci --legacy-peer-deps --ignore-scripts
-      - run: npm run build
+      - name: Build main
+        working-directory: main
+        run: |
+          npm ci --legacy-peer-deps --ignore-scripts
+          npm run build
+
+      - name: Build mobile v6.5
+        working-directory: v65
+        env:
+          VITE_BASE_PATH: /mobile-v6.5/
+        run: |
+          npm ci --legacy-peer-deps --ignore-scripts
+          npm run build
+
+      - name: Assemble site
+        run: |
+          mkdir -p site
+          cp -a main/dist/. site/
+          mkdir -p site/mobile-v6.5
+          cp -a v65/dist/. site/mobile-v6.5/
+          cat > site/mobile-v6.5/index.html << 'EOF'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="UTF-8" />
+              <meta http-equiv="refresh" content="0; url=v6-mobile/" />
+              <title>Mobile v6.5</title>
+              <script>
+                location.replace('v6-mobile/' + location.search + location.hash);
+              </script>
+            </head>
+            <body>
+              <p><a href="v6-mobile/">Open Mobile v6.5</a></p>
+            </body>
+          </html>
+          EOF
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build
