@@ -20,8 +20,8 @@ const tokens = {
 };
 
 const SUGGESTED_QUESTIONS = [
-  'Can I return a gift card?',
-  'Do I need to send a photo to return this item?',
+  'Where is my refund?',
+  'Why is my refund smaller than my order total?',
 ];
 
 const dialogPopIn = keyframes`
@@ -340,8 +340,8 @@ export function RetailTestAgentModal({ onClose, onBackToWorkflow, onBuildNextWor
       </CloseButton>
 
       <Header>
-        <Title id="retail-test-agent-title">Start with AI taking the easy questions</Title>
-        <Subtext>We gave it starting info from your website. Ask it a question!</Subtext>
+        <Title id="retail-test-agent-title">See it handle a return</Title>
+        <Subtext>Try asking it about a return, a refund, or an exchange.</Subtext>
       </Header>
 
       <ChatArea>
@@ -373,10 +373,10 @@ export function RetailTestAgentModal({ onClose, onBackToWorkflow, onBuildNextWor
         </DoneLink>
         <FooterRight>
           <GhostButton type="button" onClick={onBackToWorkflow}>
-            Back to workflow
+            Back
           </GhostButton>
           <OutlineButton type="button" onClick={onBuildNextWorkflow}>
-            Build my next workflow
+            Add more retail skills
           </OutlineButton>
         </FooterRight>
       </Footer>

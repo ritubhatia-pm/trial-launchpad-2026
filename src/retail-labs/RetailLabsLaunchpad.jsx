@@ -1477,8 +1477,8 @@ function getAiAgentDescriptionForState(done) {
 
 function getRetailWorkflowsDescriptionForState(done) {
   return done
-    ? 'Build your customized retail practices into intelligent, holistic workflows.'
-    : 'Build and personalize your customized retail practices into intelligent, holistic workflows.';
+    ? 'Your AI agent can handle retail requests from start to finish.'
+    : 'Show your AI agent how to handle returns, orders, deliveries, and more.';
 }
 
 function getTaskDescription(task, done = false) {
@@ -1509,11 +1509,11 @@ const tasks = [
   },
   {
     id: 'retail-workflows',
-    title: 'Automate your retail processes',
+    title: 'Give it some retail skills',
     description:
-      'Build and personalize your customized retail practices into intelligent, holistic workflows.',
+      'Show your AI agent how to handle returns, orders, deliveries, and more.',
     actions: [
-      { label: 'Build workflows', icon: Grid2x2FillIcon, variant: 'primary' },
+      { label: 'Add retail workflows', icon: Grid2x2FillIcon, variant: 'primary' },
     ],
   },
   {
@@ -1952,7 +1952,7 @@ export function RetailLabsLaunchpad({
       if (task.id === 'knowledge' && action.label === 'Review knowledge') {
         return { ...action, onClick: () => setActiveModal('articles') };
       }
-      if (task.id === 'retail-workflows' && action.label === 'Build workflows') {
+      if (task.id === 'retail-workflows' && action.label === 'Add retail workflows') {
         return { ...action, onClick: () => setActiveModal('retail-workflows') };
       }
       if (task.id === 'ticket' && action.label === 'Connect external email') {
@@ -2254,7 +2254,7 @@ export function RetailLabsTrialEssentialsAccordion() {
       if (task.id === 'knowledge' && action.label === 'Review knowledge') {
         return { ...action, onClick: () => setActiveModal('articles') };
       }
-      if (task.id === 'retail-workflows' && action.label === 'Build workflows') {
+      if (task.id === 'retail-workflows' && action.label === 'Add retail workflows') {
         return { ...action, onClick: () => setActiveModal('retail-workflows') };
       }
       if (task.id === 'ticket' && action.label === 'Connect external email') {

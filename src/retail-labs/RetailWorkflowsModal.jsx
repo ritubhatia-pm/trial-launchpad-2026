@@ -36,65 +36,60 @@ const WORKFLOWS = [
     title: 'Returns, refunds, and exchanges',
     preview: [
       {
-        heading: 'Process a return',
+        heading: 'Eligibility & calculation',
         steps: [
-          { text: <>Select <strong>Orders</strong> and open the customer’s order.</> },
+          { text: 'Check return eligibility using store policies and item status. Show the customer financial outcomes after returns or exchanges.' },
           {
             enhanced: true,
             addon: 'revenue',
-            text: 'Exclude in-store purchases, digital products, final sale items, and gift cards.',
+            text: 'If the customer would rather cancel than return, check whether the order can still be canceled and offer that first.',
           },
-          { text: <>Select <strong>Process return</strong>.</> },
+        ],
+      },
+      {
+        heading: 'Exchanges',
+        steps: [
+          { text: 'Identify replacement items, verify availability, and calculate price or shipping differences.', documentEnhanced: true },
           {
             enhanced: true,
             addon: 'revenue',
-            text: 'Select the items to return and enter the return reason.',
+            text: 'Offer an exchange or store credit before issuing a refund to the original payment method.',
           },
-          { text: <>Select <strong>Generate return label</strong>.</> },
         ],
       },
       {
-        heading: 'Process a refund',
+        heading: 'Refunds',
         steps: [
-          { text: <>Open the original orders in <strong>Orders</strong>.</> },
-          {
-            enhanced: true,
-            addon: 'bonus-1',
-            text: 'Confirm the item qualifies for a refund and has not already been refunded.',
-          },
-          { text: <>Select <strong>Issue refund</strong>.</> },
-          {
-            enhanced: true,
-            addon: 'bonus-1',
-            text: 'Select the returned items and enter the refund reason.',
-          },
-          { text: <>Select <strong>Confirm refund</strong>.</> },
+          { text: 'Confirm the refund destination, like store credit or original payment. Share deadlines, labels, and drop-off steps.' },
         ],
       },
       {
-        heading: 'Process an exchange',
+        heading: 'Replacement & escalation',
         steps: [
-          { text: <>Select <strong>Orders</strong> and open the customer’s order.</> },
           {
             enhanced: true,
-            addon: 'bonus-2',
-            text: 'Confirm the replacement item is available before starting the exchange.',
+            addon: 'photo-analysis',
+            text: 'For damaged item claims, ask the customer for a photo and verify the damage before approving a replacement.',
           },
-          { text: <>Select <strong>Create exchange</strong>.</> },
-          { text: 'Select the original item to exchange and search for the replacement item.' },
+          { text: 'Ship free replacements when appropriate. Create replacement orders, confirm shipping addresses, or escalate.' },
           {
             enhanced: true,
-            addon: 'bonus-2',
-            text: 'Apply any price difference before saving the exchange.',
+            addon: 'recurring-issues',
+            text: 'Log the issue against the product and flag it when the same complaint keeps coming up.',
           },
-          { text: <>Select <strong>Save exchange</strong>.</> },
+        ],
+      },
+      {
+        heading: 'Refund status',
+        steps: [
+          { text: 'Check whether the return shipped or arrived and if the refund is on time. Share the refund date and escalate overdue refunds.' },
         ],
       },
     ],
   },
   {
     id: 'orders',
-    title: 'Order management',
+    title: 'Shopping assistant',
     preview: [
       {
         heading: 'Look up an order',
@@ -116,7 +111,7 @@ const WORKFLOWS = [
           { text: 'Add, remove, or replace line items, then update quantities.' },
           {
             enhanced: true,
-            addon: 'bonus-1',
+            addon: 'recurring-issues',
             text: 'Confirm inventory is reserved before promising a new ship date.',
           },
           { text: 'Recalculate tax and shipping, then review the updated order total.' },
@@ -131,7 +126,7 @@ const WORKFLOWS = [
           { text: 'Choose a reason and whether to restock inventory.' },
           {
             enhanced: true,
-            addon: 'bonus-2',
+            addon: 'photo-analysis',
             text: 'Apply any restocking or cancellation fee before confirming.',
           },
           { text: <>Select <strong>Confirm</strong> and send the customer a cancellation or hold notice.</> },
@@ -140,23 +135,32 @@ const WORKFLOWS = [
     ],
   },
   { id: 'tracking', title: 'Order tracking and status' },
-  { id: 'promos', title: 'Promotions and discounts' },
-  { id: 'fulfillment', title: 'Fulfillment and delivery' },
+  { id: 'fulfillment', title: 'Fulfillment and delivery issues' },
   { id: 'billing', title: 'Billing and payments' },
-  { id: 'missing', title: 'Missing or incorrect items' },
+  { id: 'promos', title: 'Promotions and discounts' },
+  { id: 'technical', title: 'Software and technical support' },
+  { id: 'account', title: 'Account management' },
 ];
 
 const ADD_ONS = [
   {
     id: 'revenue',
     title: 'Revenue protection',
-    description: 'Asks customers to send a photograph of the item before processing a return or refund.',
+    description: 'Add how it handles customers who want to cancel instead of return.',
   },
-  { id: 'bonus-1', title: 'Other bonus agent', description: 'Description...' },
-  { id: 'bonus-2', title: 'Other bonus agent', description: 'Description...' },
+  {
+    id: 'photo-analysis',
+    title: 'Damaged product photo analysis',
+    description: 'Add photo verification for damaged item claims.',
+  },
+  {
+    id: 'recurring-issues',
+    title: 'Recurring issues workflow',
+    description: 'Add tracking for recurring complaints about the same product.',
+  },
 ];
 
-const POPULATED_DOC = 'updated-return-policy.docx';
+const POPULATED_DOC = 'Refunds_SOP.docx';
 const DOC_PROCESS_MS = 60000;
 const PUBLISH_MS = 10000;
 
@@ -318,25 +322,6 @@ const TileTitle = styled.span`
   color: ${tokens.emphasis};
 `;
 
-const TileStatus = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: -0.0004px;
-  color: #293239;
-`;
-
-const StatusDot = styled.span`
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 1.5px solid ${({ $published }) => ($published ? tokens.success : '#c2c8cc')};
-  background: ${({ $published }) => ($published ? tokens.success : 'transparent')};
-  box-sizing: border-box;
-`;
-
 const SectionLabel = styled.p`
   margin: 0 0 12px;
   font-size: 14px;
@@ -344,6 +329,13 @@ const SectionLabel = styled.p`
   font-weight: 700;
   letter-spacing: -0.154px;
   color: ${tokens.titleFg};
+`;
+
+const SectionHint = styled.p`
+  margin: -8px 0 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: ${tokens.bodyFg};
 `;
 
 const Dropzone = styled.button`
@@ -568,6 +560,24 @@ const PrimaryButton = styled.button`
   cursor: pointer;
 `;
 
+const OutlineButton = styled.button`
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #999b97;
+  border-radius: 99px;
+  background: ${palette.white};
+  color: ${tokens.emphasis};
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.154px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(100, 104, 100, 0.08);
+  }
+`;
+
 const DisabledButton = styled.button`
   height: 40px;
   padding: 0 16px;
@@ -678,7 +688,7 @@ const PreviewHeading = styled.h3`
   }
 `;
 
-const PreviewList = styled.ol`
+const PreviewList = styled.ul`
   margin: 0;
   padding-left: 20px;
   color: #293239;
@@ -712,10 +722,28 @@ const PreviewStep = styled.li`
 
 const PreviewFooter = styled.div`
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   padding: 20px;
   background: ${tokens.headerBg};
   border-top: 1px solid ${tokens.subtleBorder};
+`;
+
+const ArchiveButton = styled.button`
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 99px;
+  background: transparent;
+  color: ${tokens.emphasis};
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+`;
+
+const DocumentAdded = styled.span`
+  color: #228f67;
 `;
 
 const PublishButton = styled.button`
@@ -767,7 +795,7 @@ const PublishDot = styled.span`
   &:nth-child(3) { animation-delay: 320ms; }
 `;
 
-function WorkflowPreview({ workflow, addons, onPublish, isPublishing, isPublished }) {
+function WorkflowPreview({ workflow, addons, docState, onPublish, isPublishing, isPublished }) {
   const sections = workflow.preview || [
     {
       heading: workflow.title,
@@ -786,12 +814,15 @@ function WorkflowPreview({ workflow, addons, onPublish, isPublishing, isPublishe
             <div key={section.heading}>
               <PreviewHeading>{section.heading}</PreviewHeading>
               <PreviewList>
-                {steps.map((step, index) => (
+                {steps.map((step) => (
                   <PreviewStep
-                    key={`${section.heading}-${index}`}
+                    key={`${section.heading}-${section.steps.indexOf(step)}`}
                     $enhanced={Boolean(step.enhanced)}
                   >
                     {step.text}
+                    {step.documentEnhanced && docState === 'ready' ? (
+                      <DocumentAdded> {'{Added from uploaded document crawl.}'}</DocumentAdded>
+                    ) : null}
                   </PreviewStep>
                 ))}
               </PreviewList>
@@ -800,6 +831,7 @@ function WorkflowPreview({ workflow, addons, onPublish, isPublishing, isPublishe
         })}
       </PreviewBody>
       <PreviewFooter>
+        <ArchiveButton type="button">Archive</ArchiveButton>
         <PublishButton
           type="button"
           onClick={onPublish}
@@ -807,7 +839,7 @@ function WorkflowPreview({ workflow, addons, onPublish, isPublishing, isPublishe
           $loading={isPublishing}
           $inactive={isPublished}
           aria-busy={isPublishing}
-          aria-label={isPublishing ? 'Publishing' : isPublished ? 'Published' : 'Publish'}
+          aria-label={isPublishing ? 'Saving' : isPublished ? 'Saved' : 'Save'}
         >
           {isPublishing ? (
             <PublishDots aria-hidden="true">
@@ -816,7 +848,7 @@ function WorkflowPreview({ workflow, addons, onPublish, isPublishing, isPublishe
               <PublishDot />
             </PublishDots>
           ) : (
-            'Publish'
+            'Save'
           )}
         </PublishButton>
       </PreviewFooter>
@@ -834,8 +866,7 @@ function DocumentationSection({ docState, isDragOver, onPopulate, onClear, onDra
           <LoaderDot />
         </LoaderDots>
         <ProcessingCopy>
-          This may take a few minutes. Feel free to continue building out your agent while this
-          finishes.
+          This may take a few minutes. You can keep building out your agent.
         </ProcessingCopy>
       </ProcessingRow>
     );
@@ -862,7 +893,7 @@ function DocumentationSection({ docState, isDragOver, onPopulate, onClear, onDra
       onDragLeave={onDragLeave}
       onDrop={onDrop}
     >
-      Drag and drop additional documentation here.
+      Drag and drop policies here.
     </Dropzone>
   );
 }
@@ -989,13 +1020,12 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
             <StepLabel>Step {step} of 2</StepLabel>
             {step === 1 ? (
               <>
-                <Title id="retail-workflows-title">Automate your retail processes</Title>
+                <Title id="retail-workflows-title">Give it some retail skills</Title>
                 <Description>
-                  Customize our OOTB AI retail workflows to match your business processes.
+                  Show your AI agent how to handle your most common retail requests.
                 </Description>
                 <WorkflowList>
                   {WORKFLOWS.map((workflow) => {
-                    const isPublished = publishedIds.includes(workflow.id);
                     return (
                     <WorkflowTile
                       key={workflow.id}
@@ -1008,10 +1038,6 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
                       </TileIcon>
                       <TileCopy>
                         <TileTitle>{workflow.title}</TileTitle>
-                        <TileStatus>
-                          <StatusDot $published={isPublished} aria-hidden="true" />
-                          {isPublished ? 'Published' : 'Draft'}
-                        </TileStatus>
                       </TileCopy>
                     </WorkflowTile>
                     );
@@ -1022,10 +1048,11 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
               <>
                 <Title id="retail-workflows-title">{selected.title}</Title>
                 <Description>
-                  Add documentation to enrich your agent’s knowledge about your returns, refunds,
-                  and exchanges processes.
+                  Let your AI agent check eligibility, process exchanges, and track refunds. Start
+                  with the standard process and build on it with your own policies.
                 </Description>
-                <SectionLabel>Add your documentation</SectionLabel>
+                <SectionLabel>Add your policies (optional)</SectionLabel>
+                <SectionHint>Give it existing documentation so it does it your way.</SectionHint>
                 <DocumentationSection
                   docState={docState}
                   isDragOver={isDragOver}
@@ -1036,9 +1063,9 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
                   onDrop={handleDrop}
                 />
                 <AddonSection>
-                  <SectionLabel>Custom agent add-ons</SectionLabel>
+                  <SectionLabel>Add related workflows (optional)</SectionLabel>
                   <Description>
-                    Add these ready-to-use custom agents to enhance your procedures.
+                    Get your AI agent to handle more.
                   </Description>
                   {ADD_ONS.map((addon) => {
                     const checked = !!addons[addon.id];
@@ -1076,10 +1103,11 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
           <CloseButton type="button" onClick={exitFlow} aria-label="Close">
             <XIcon />
           </CloseButton>
-          <Tag>AI Workflow</Tag>
+          <Tag>Retail workflow</Tag>
           <WorkflowPreview
             workflow={selected}
             addons={addons}
+            docState={docState}
             onPublish={publishSelected}
             isPublishing={isPublishing}
             isPublished={isSelectedPublished}
@@ -1088,7 +1116,7 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
         </DialogBody>
           <Footer>
             <GhostButton type="button" onClick={exitFlow}>
-              Cancel
+              Close
             </GhostButton>
             <FooterRight>
               {step === 1 ? (
@@ -1101,12 +1129,12 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
                     Back
                   </GhostButton>
                   {isSelectedPublished ? (
-                    <PrimaryButton type="button" onClick={openTest}>
+                    <OutlineButton type="button" onClick={openTest}>
                       Test your AI agent again
-                    </PrimaryButton>
+                    </OutlineButton>
                   ) : (
                     <Tooltip
-                      content="Please click publish before testing in your AI agent."
+                      content="Please save before testing in your AI agent."
                       placement="top"
                       type="dark"
                       zIndex={1100}
