@@ -2,7 +2,7 @@ name: Deploy GitHub Pages
 
 on:
   push:
-    branches: [main, mobile-v6.5]
+    branches: [main, mobile-v6.5, conversational-start]
   workflow_dispatch:
 
 permissions:
@@ -30,6 +30,12 @@ jobs:
           ref: mobile-v6.5
           path: v65
 
+      - name: Checkout conversational start
+        uses: actions/checkout@v4
+        with:
+          ref: conversational-start
+          path: conv
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -37,6 +43,7 @@ jobs:
           cache-dependency-path: |
             main/package-lock.json
             v65/package-lock.json
+            conv/package-lock.json
 
       - name: Build main
         working-directory: main
@@ -48,6 +55,14 @@ jobs:
         working-directory: v65
         env:
           VITE_BASE_PATH: /mobile-v6.5/
+        run: |
+          npm ci --legacy-peer-deps --ignore-scripts
+          npm run build
+
+      - name: Build conversational start
+        working-directory: conv
+        env:
+          VITE_BASE_PATH: /trial-start/
         run: |
           npm ci --legacy-peer-deps --ignore-scripts
           npm run build
@@ -71,6 +86,24 @@ jobs:
             </head>
             <body>
               <p><a href="v6-mobile/">Open Mobile v6.5</a></p>
+            </body>
+          </html>
+          EOF
+          mkdir -p site/trial-start
+          cp -a conv/dist/. site/trial-start/
+          cat > site/trial-start/index.html << 'EOF'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="UTF-8" />
+              <meta http-equiv="refresh" content="0; url=conversational-start/" />
+              <title>Conversational trial start</title>
+              <script>
+                location.replace('conversational-start/' + location.search + location.hash);
+              </script>
+            </head>
+            <body>
+              <p><a href="conversational-start/">Open the conversational trial start</a></p>
             </body>
           </html>
           EOF
