@@ -41,6 +41,7 @@ import {
 } from '../components/ReviewModals';
 import { RetailLabsPostTrialLaunchpadScreen } from './RetailLabsPostTrialLaunchpad';
 import { RetailWorkflowsModal } from './RetailWorkflowsModal';
+import { RetailDoneModal } from './RetailDoneModal';
 
 const palette = PALETTE;
 
@@ -1846,6 +1847,11 @@ export function RetailLabsLaunchpad({
     completeTask('retail-workflows');
   };
 
+  const handleRetailDoneForNow = () => {
+    setActiveModal(null);
+    setShowRetailDoneModal(true);
+  };
+
   const completedCount = tasks.reduce((sum, task) => {
     if (task.id === 'ai-agent') {
       return sum + (showFirstTaskDone || completedMap['ai-agent'] ? 1 : 0);
@@ -1855,6 +1861,8 @@ export function RetailLabsLaunchpad({
 
   const allDone = completedCount === TOTAL_TASKS;
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [showRetailDoneModal, setShowRetailDoneModal] = useState(false);
+  const [plansOrigin, setPlansOrigin] = useState(null);
   const [showComparePlans, setShowComparePlans] = useState(false);
   const [showSkeleton, setShowSkeleton] = useState(false);
   const completionShownRef = useRef(false);
@@ -1868,8 +1876,20 @@ export function RetailLabsLaunchpad({
 
   const handleSeePlanOptions = useCallback(() => {
     setShowSuccessModal(false);
+    setPlansOrigin('success');
     setShowComparePlans(true);
   }, []);
+
+  const handleRetailSeePlans = useCallback(() => {
+    setShowRetailDoneModal(false);
+    setPlansOrigin('retail');
+    setShowComparePlans(true);
+  }, []);
+
+  const handleRetailKeepExploring = useCallback(() => {
+    setShowRetailDoneModal(false);
+    completeTask('retail-workflows');
+  }, [completeTask]);
 
   const handleKeepExploring = useCallback(() => {
     setShowSuccessModal(false);
@@ -1878,8 +1898,10 @@ export function RetailLabsLaunchpad({
 
   const handleComparePlansClose = useCallback(() => {
     setShowComparePlans(false);
-    setShowSuccessModal(true);
-  }, []);
+    if (plansOrigin === 'retail') setShowRetailDoneModal(true);
+    else setShowSuccessModal(true);
+    setPlansOrigin(null);
+  }, [plansOrigin]);
 
   const handleComparePlansNotNow = useCallback(() => {
     setShowComparePlans(false);
@@ -2109,6 +2131,7 @@ export function RetailLabsLaunchpad({
         <RetailWorkflowsModal
           onClose={handleRetailWorkflowsClose}
           onComplete={handleRetailWorkflowsComplete}
+          onDoneForNow={handleRetailDoneForNow}
         />
       )}
 
@@ -2122,6 +2145,14 @@ export function RetailLabsLaunchpad({
 
       {activeModal === 'invite-team' && (
         <InviteTeamModal onClose={() => setActiveModal(null)} />
+      )}
+
+      {showRetailDoneModal && !showComparePlans && (
+        <RetailDoneModal
+          onSeePlans={handleRetailSeePlans}
+          onKeepExploring={handleRetailKeepExploring}
+          onClose={() => setShowRetailDoneModal(false)}
+        />
       )}
 
       {showSuccessModal && !showComparePlans && (

@@ -4,6 +4,7 @@ import styled, { keyframes } from 'styled-components';
 import { PALETTE } from '@zendeskgarden/react-theming';
 import CheckDoubleIcon from '@zendeskgarden/svg-icons/src/16/check-double-stroke.svg?react';
 import heroImage from '../assets/trial-welcome-hero.jpg';
+import { scaleLoad } from './loadPace';
 
 const palette = PALETTE;
 
@@ -575,10 +576,10 @@ function RetailSetupLoading({ onComplete }) {
       typeof window !== 'undefined' &&
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const totalMs = prefersReduced ? 800 : RETAIL_SETUP_MS;
-    const beat = prefersReduced ? 120 : 5000;
-    const initialDelay = prefersReduced ? 20 : 400;
-    const lastStepDoneAt = prefersReduced ? 640 : 26000;
+    const totalMs = prefersReduced ? 800 : scaleLoad(RETAIL_SETUP_MS);
+    const beat = prefersReduced ? 120 : scaleLoad(5000);
+    const initialDelay = prefersReduced ? 20 : scaleLoad(400);
+    const lastStepDoneAt = prefersReduced ? 640 : scaleLoad(26000);
     const nestedStart = initialDelay + 3 * beat;
     const nestedGap = beat;
 
@@ -753,7 +754,7 @@ function NextButtonDots() {
 }
 
 export function TrialWelcome({ onComplete, onSkip }) {
-  const [url, setUrl] = useState('joescoffee.com');
+  const [url, setUrl] = useState('https://www.forgeathletics.com');
   const [phase, setPhase] = useState('welcome');
   const [isLookingUp, setIsLookingUp] = useState(false);
 
@@ -763,7 +764,7 @@ export function TrialWelcome({ onComplete, onSkip }) {
       typeof window !== 'undefined' &&
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const waitMs = prefersReduced ? 400 : LOOKUP_MS;
+    const waitMs = prefersReduced ? 400 : scaleLoad(LOOKUP_MS);
     const timer = setTimeout(() => {
       setIsLookingUp(false);
       setPhase('retail');
@@ -833,7 +834,7 @@ export function TrialWelcome({ onComplete, onSkip }) {
                   <UrlInput
                     id="trial-welcome-url"
                     type="url"
-                    placeholder="https://joescoffee.com"
+                    placeholder="https://www.forgeathletics.com"
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
                     onKeyDown={(e) => {

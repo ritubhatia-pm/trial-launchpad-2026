@@ -7,7 +7,9 @@ import FileGenericIcon from '@zendeskgarden/svg-icons/src/16/file-generic-stroke
 import CheckLgStrokeIcon from '@zendeskgarden/svg-icons/src/16/check-lg-stroke.svg?react';
 import TrashStrokeIcon from '@zendeskgarden/svg-icons/src/16/trash-stroke.svg?react';
 import XIcon from '@zendeskgarden/svg-icons/src/16/x-stroke.svg?react';
+import ShoppingCartIcon from '@zendeskgarden/svg-icons/src/16/shopping-cart-stroke.svg?react';
 import { RetailTestAgentModal } from './RetailTestAgentModal';
+import { scaleLoad } from './loadPace';
 
 const palette = PALETTE;
 
@@ -90,46 +92,71 @@ const WORKFLOWS = [
   {
     id: 'orders',
     title: 'Shopping assistant',
+    stepTitle: 'Order management',
+    description:
+      'Let your AI agent cancel orders and update addresses or items. Start with the standard process and build on it with your own policies.',
+    doc: 'updated-policy.docx',
+    hideArchive: true,
+    addOns: [
+      {
+        id: 'revenue',
+        title: 'Revenue protection',
+        description: 'Add how it handles customers who want to cancel an order.',
+      },
+      {
+        id: 'fraud',
+        title: 'Fraud identification',
+        description: 'Add checks for orders a customer doesn’t recognize.',
+      },
+      {
+        id: 'recurring-issues',
+        title: 'Recurring issues workflow',
+        description: 'Add tracking for recurring complaints about the same product.',
+      },
+    ],
+    test: {
+      title: 'See it handle order changes',
+      subtitle: 'Try asking it about changing or canceling an order.',
+      questions: ['Why was my order canceled?', 'Can I remove something from my order?'],
+    },
     preview: [
       {
-        heading: 'Look up an order',
+        heading: 'Cancellation requests',
         steps: [
-          { text: <>Select <strong>Orders</strong> and search by order number or customer email.</> },
-          { text: 'Open the matching order to review items, payment, and fulfillment status.' },
           {
             enhanced: true,
             addon: 'revenue',
-            text: 'Flag high-value or prepaid orders for a payment-risk check before making changes.',
+            text: 'Before canceling, offer to swap the item, change the size, or move the delivery date.',
           },
-          { text: 'Confirm the shipping address and promised delivery date with the customer.' },
+          { text: 'Record reason and check order status. Cancel, void shipping labels, and refund, or explain the refund process.' },
         ],
       },
       {
-        heading: 'Update an order',
+        heading: 'Unrecognized orders',
         steps: [
-          { text: <>Select <strong>Edit order</strong>.</> },
-          { text: 'Add, remove, or replace line items, then update quantities.' },
+          { text: 'Investigate unrecognized orders and payment status. Initiate a return and refund if appropriate.' },
+          {
+            enhanced: true,
+            addon: 'fraud',
+            text: 'Compare the order with the customer’s account, address, and payment history, and flag anything suspicious for review.',
+          },
+        ],
+      },
+      {
+        heading: 'Canceled order inquiries',
+        steps: [
+          { text: 'Identify cancellation reasons and provide next steps when customers ask why an order was canceled.' },
+        ],
+      },
+      {
+        heading: 'Address & item changes',
+        steps: [
+          { text: 'Validate addresses, adjust taxes, and process payment/refunds. Match requested item changes against catalog.' },
           {
             enhanced: true,
             addon: 'recurring-issues',
-            text: 'Confirm inventory is reserved before promising a new ship date.',
+            text: 'Log item swaps against the product and flag it when the same complaint keeps coming up.',
           },
-          { text: 'Recalculate tax and shipping, then review the updated order total.' },
-          { text: <>Select <strong>Save order</strong> and notify the customer of the change.</> },
-        ],
-      },
-      {
-        heading: 'Cancel or hold an order',
-        steps: [
-          { text: 'Confirm the order has not already shipped.' },
-          { text: <>Select <strong>Cancel order</strong> or <strong>Place on hold</strong>.</> },
-          { text: 'Choose a reason and whether to restock inventory.' },
-          {
-            enhanced: true,
-            addon: 'photo-analysis',
-            text: 'Apply any restocking or cancellation fee before confirming.',
-          },
-          { text: <>Select <strong>Confirm</strong> and send the customer a cancellation or hold notice.</> },
         ],
       },
     ],
@@ -142,7 +169,10 @@ const WORKFLOWS = [
   { id: 'account', title: 'Account management' },
 ];
 
-const ADD_ONS = [
+const DEFAULT_DESCRIPTION =
+  'Let your AI agent check eligibility, process exchanges, and track refunds. Start with the standard process and build on it with your own policies.';
+
+const DEFAULT_ADD_ONS = [
   {
     id: 'revenue',
     title: 'Revenue protection',
@@ -160,7 +190,7 @@ const ADD_ONS = [
   },
 ];
 
-const POPULATED_DOC = 'Refunds_SOP.docx';
+const DEFAULT_DOC = 'Refunds_SOP.docx';
 const DOC_PROCESS_MS = 60000;
 const PUBLISH_MS = 10000;
 
@@ -297,13 +327,30 @@ const TileIcon = styled.span`
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: ${tokens.iconBg};
+  background: ${({ $added }) => ($added ? '#d9ecfc' : tokens.iconBg)};
   color: ${tokens.emphasis};
   flex-shrink: 0;
 
   svg {
     width: 16px;
     height: 16px;
+  }
+`;
+
+const TileStatus = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #293239;
+
+  &::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #038153;
   }
 `;
 
@@ -831,7 +878,12 @@ function WorkflowPreview({ workflow, addons, docState, onPublish, isPublishing, 
         })}
       </PreviewBody>
       <PreviewFooter>
-        <ArchiveButton type="button">Archive</ArchiveButton>
+        <ArchiveButton
+          type="button"
+          style={workflow.hideArchive ? { visibility: 'hidden' } : undefined}
+        >
+          Archive
+        </ArchiveButton>
         <PublishButton
           type="button"
           onClick={onPublish}
@@ -856,7 +908,7 @@ function WorkflowPreview({ workflow, addons, docState, onPublish, isPublishing, 
   );
 }
 
-function DocumentationSection({ docState, isDragOver, onPopulate, onClear, onDragOver, onDragLeave, onDrop }) {
+function DocumentationSection({ docName, docState, isDragOver, onPopulate, onClear, onDragOver, onDragLeave, onDrop }) {
   if (docState === 'processing') {
     return (
       <ProcessingRow role="status" aria-live="polite">
@@ -876,8 +928,8 @@ function DocumentationSection({ docState, isDragOver, onPopulate, onClear, onDra
     return (
       <FileRow>
         <FileGenericIcon aria-hidden="true" />
-        <FileName>{POPULATED_DOC}</FileName>
-        <FileRemove type="button" onClick={onClear} aria-label={`Remove ${POPULATED_DOC}`}>
+        <FileName>{docName}</FileName>
+        <FileRemove type="button" onClick={onClear} aria-label={`Remove ${docName}`}>
           <TrashStrokeIcon />
         </FileRemove>
       </FileRow>
@@ -898,11 +950,11 @@ function DocumentationSection({ docState, isDragOver, onPopulate, onClear, onDra
   );
 }
 
-export function RetailWorkflowsModal({ onClose, onComplete }) {
+export function RetailWorkflowsModal({ onClose, onComplete, onDoneForNow }) {
   const [step, setStep] = useState(1);
   const [selectedId, setSelectedId] = useState(WORKFLOWS[0].id);
-  const [addons, setAddons] = useState({});
-  const [docState, setDocState] = useState('empty');
+  const [addonsById, setAddonsById] = useState({});
+  const [docStateById, setDocStateById] = useState({});
   const [isDragOver, setIsDragOver] = useState(false);
   const [publishedIds, setPublishedIds] = useState([]);
   const [publishingIds, setPublishingIds] = useState([]);
@@ -911,8 +963,13 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
   const publishTimers = useRef([]);
   const exitFlowRef = useRef(() => {});
   const selected = WORKFLOWS.find((item) => item.id === selectedId) || WORKFLOWS[0];
+  const addOns = selected.addOns || DEFAULT_ADD_ONS;
+  const addons = addonsById[selectedId] || {};
+  const docState = docStateById[selectedId] || 'empty';
   const isSelectedPublished = publishedIds.includes(selectedId);
   const isPublishing = publishingIds.includes(selectedId);
+
+  const setDocState = (id, next) => setDocStateById((prev) => ({ ...prev, [id]: next }));
 
   const exitFlow = () => {
     if (finishedFirstWorkflow) onComplete?.();
@@ -928,15 +985,6 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
-  useEffect(() => {
-    if (docState !== 'processing') return undefined;
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const waitMs = prefersReduced ? 800 : DOC_PROCESS_MS;
-    const timer = window.setTimeout(() => setDocState('ready'), waitMs);
-    return () => window.clearTimeout(timer);
-  }, [docState]);
-
   useEffect(
     () => () => {
       publishTimers.current.forEach((timer) => window.clearTimeout(timer));
@@ -945,16 +993,27 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
   );
 
   const toggleAddon = (id) => {
-    setAddons((prev) => ({ ...prev, [id]: !prev[id] }));
+    setAddonsById((prev) => {
+      const current = prev[selectedId] || {};
+      return { ...prev, [selectedId]: { ...current, [id]: !current[id] } };
+    });
   };
 
   const populateDocument = () => {
+    const id = selectedId;
     setIsDragOver(false);
-    setDocState('processing');
+    setDocState(id, 'processing');
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const waitMs = prefersReduced ? 800 : scaleLoad(DOC_PROCESS_MS);
+    const timer = window.setTimeout(() => {
+      setDocStateById((prev) => (prev[id] === 'processing' ? { ...prev, [id]: 'ready' } : prev));
+    }, waitMs);
+    publishTimers.current.push(timer);
   };
 
   const clearDocument = () => {
-    setDocState('empty');
+    setDocState(selectedId, 'empty');
   };
 
   const handleDragOver = (event) => {
@@ -976,12 +1035,17 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
     setPublishingIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const waitMs = prefersReduced ? 800 : PUBLISH_MS;
+    const waitMs = prefersReduced ? 800 : scaleLoad(PUBLISH_MS);
     const timer = window.setTimeout(() => {
       setPublishedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
       setPublishingIds((prev) => prev.filter((item) => item !== id));
     }, waitMs);
     publishTimers.current.push(timer);
+  };
+
+  const doneForNow = () => {
+    if (onDoneForNow) onDoneForNow();
+    else exitFlow();
   };
 
   const openTest = () => {
@@ -995,7 +1059,8 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
     const currentId = selectedId;
     setFinishedFirstWorkflow(true);
     setPublishedIds((prev) => (prev.includes(currentId) ? prev : [...prev, currentId]));
-    setSelectedId(WORKFLOWS[1].id);
+    const currentIndex = WORKFLOWS.findIndex((item) => item.id === currentId);
+    setSelectedId(WORKFLOWS[Math.min(currentIndex + 1, WORKFLOWS.length - 1)].id);
     setStep(1);
     setView('workflows');
   };
@@ -1004,7 +1069,9 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
     <Overlay onMouseDown={exitFlow}>
       {view === 'test' ? (
         <RetailTestAgentModal
+          test={selected.test}
           onClose={exitFlow}
+          onDoneForNow={doneForNow}
           onBackToWorkflow={backToWorkflow}
           onBuildNextWorkflow={buildNextWorkflow}
         />
@@ -1026,18 +1093,23 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
                 </Description>
                 <WorkflowList>
                   {WORKFLOWS.map((workflow) => {
+                    const added = publishedIds.includes(workflow.id);
                     return (
                     <WorkflowTile
                       key={workflow.id}
                       type="button"
                       $selected={workflow.id === selectedId}
-                      onClick={() => setSelectedId(workflow.id)}
+                      onClick={() => {
+                        setSelectedId(workflow.id);
+                        if (workflow.preview) setStep(2);
+                      }}
                     >
-                      <TileIcon aria-hidden="true">
-                        <FileGenericIcon />
+                      <TileIcon aria-hidden="true" $added={added}>
+                        {added ? <ShoppingCartIcon /> : <FileGenericIcon />}
                       </TileIcon>
                       <TileCopy>
                         <TileTitle>{workflow.title}</TileTitle>
+                        {added ? <TileStatus>Added</TileStatus> : null}
                       </TileCopy>
                     </WorkflowTile>
                     );
@@ -1046,14 +1118,12 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
               </>
             ) : (
               <>
-                <Title id="retail-workflows-title">{selected.title}</Title>
-                <Description>
-                  Let your AI agent check eligibility, process exchanges, and track refunds. Start
-                  with the standard process and build on it with your own policies.
-                </Description>
+                <Title id="retail-workflows-title">{selected.stepTitle || selected.title}</Title>
+                <Description>{selected.description || DEFAULT_DESCRIPTION}</Description>
                 <SectionLabel>Add your policies (optional)</SectionLabel>
                 <SectionHint>Give it existing documentation so it does it your way.</SectionHint>
                 <DocumentationSection
+                  docName={selected.doc || DEFAULT_DOC}
                   docState={docState}
                   isDragOver={isDragOver}
                   onPopulate={populateDocument}
@@ -1067,7 +1137,7 @@ export function RetailWorkflowsModal({ onClose, onComplete }) {
                   <Description>
                     Get your AI agent to handle more.
                   </Description>
-                  {ADD_ONS.map((addon) => {
+                  {addOns.map((addon) => {
                     const checked = !!addons[addon.id];
                     return (
                     <AddonCard

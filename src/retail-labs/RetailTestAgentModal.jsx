@@ -19,10 +19,11 @@ const tokens = {
   questionBorder: '#c2c8cc',
 };
 
-const SUGGESTED_QUESTIONS = [
-  'Where is my refund?',
-  'Why is my refund smaller than my order total?',
-];
+const DEFAULT_TEST = {
+  title: 'See it handle a return',
+  subtitle: 'Try asking it about a return, a refund, or an exchange.',
+  questions: ['Where is my refund?', 'Why is my refund smaller than my order total?'],
+};
 
 const dialogPopIn = keyframes`
   from { opacity: 0; transform: translateY(14px) scale(0.96); }
@@ -328,7 +329,13 @@ const OutlineButton = styled.button`
   }
 `;
 
-export function RetailTestAgentModal({ onClose, onBackToWorkflow, onBuildNextWorkflow }) {
+export function RetailTestAgentModal({
+  test = DEFAULT_TEST,
+  onClose,
+  onDoneForNow,
+  onBackToWorkflow,
+  onBuildNextWorkflow,
+}) {
   return (
     <Dialog
       role="dialog"
@@ -340,8 +347,8 @@ export function RetailTestAgentModal({ onClose, onBackToWorkflow, onBuildNextWor
       </CloseButton>
 
       <Header>
-        <Title id="retail-test-agent-title">See it handle a return</Title>
-        <Subtext>Try asking it about a return, a refund, or an exchange.</Subtext>
+        <Title id="retail-test-agent-title">{test.title}</Title>
+        <Subtext>{test.subtitle}</Subtext>
       </Header>
 
       <ChatArea>
@@ -354,7 +361,7 @@ export function RetailTestAgentModal({ onClose, onBackToWorkflow, onBuildNextWor
         </AgentMessageRow>
 
         <SuggestionColumn>
-          {SUGGESTED_QUESTIONS.map((question, index) => (
+          {test.questions.map((question, index) => (
             <SuggestionPill key={question} type="button" $index={index}>
               {question}
             </SuggestionPill>
@@ -368,7 +375,7 @@ export function RetailTestAgentModal({ onClose, onBackToWorkflow, onBuildNextWor
       </ChatArea>
 
       <Footer>
-        <DoneLink type="button" onClick={onClose}>
+        <DoneLink type="button" onClick={onDoneForNow || onClose}>
           I’m done for now
         </DoneLink>
         <FooterRight>
