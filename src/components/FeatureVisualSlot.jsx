@@ -8,6 +8,10 @@ export const BUBBLES_KNOWLEDGE_SRC = `${import.meta.env.BASE_URL}animation-bubbl
 export const BUBBLES_KNOWLEDGE_ALT =
   'Knowledge sources connecting to keep AI and team answers consistent';
 
+export const TICKETS_ANIMATION_SRC = `${import.meta.env.BASE_URL}animation-tickets.gif`;
+export const TICKETS_ANIMATION_ALT =
+  'Agent drafting a ticket reply with AI assistance';
+
 const VisualPanel = styled.div`
   display: flex;
   align-items: center;
