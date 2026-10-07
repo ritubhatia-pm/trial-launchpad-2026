@@ -20,6 +20,7 @@ export default defineConfig({
         v6Mobile: resolve(__dirname, 'v6-mobile/index.html'),
         v7: resolve(__dirname, 'v7/index.html'),
         v8: resolve(__dirname, 'v8/index.html'),
+        v9: resolve(__dirname, 'v9/index.html'),
         retailLabs: resolve(__dirname, 'retail-labs/index.html'),
         aiSummitLabs: resolve(__dirname, 'ai-summit-labs/index.html'),
       },
