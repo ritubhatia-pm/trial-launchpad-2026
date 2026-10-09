@@ -1618,10 +1618,17 @@ const taskVisualAlts = {
 
 const SUPPORT_EMAIL = 'support@joescoffee.zendesk.com';
 
-function getAiAgentActionsForState(done) {
-  return done
-    ? [{ label: 'Ask AI agent customer questions', icon: BotSparkleFillIcon, variant: 'primary' }]
-    : [{ label: 'Create an AI agent', icon: BotSparkleFillIcon, variant: 'primary' }];
+function getAiAgentActionsForState(done, { agentReady = false } = {}) {
+  if (done) {
+    return [
+      { label: 'Ask AI agent customer questions', icon: BotSparkleFillIcon, variant: 'primary' },
+    ];
+  }
+  // Agent already created in onboarding — CTA should open/inspect, not create.
+  if (agentReady) {
+    return [{ label: 'Check out your agent', icon: BotSparkleFillIcon, variant: 'primary' }];
+  }
+  return [{ label: 'Create an AI agent', icon: BotSparkleFillIcon, variant: 'primary' }];
 }
 
 function getAiAgentDescriptionForState(done) {
@@ -2086,14 +2093,17 @@ export function V7Launchpad({
 
   const dismissShareEmailToast = useCallback(() => setShowShareEmailToast(false), []);
 
-  const getTaskActions = (task, done = false) => {
+  const getTaskActions = (task, done = false, { agentReady = false } = {}) => {
     const actions =
-      task.id === 'ai-agent' ? getAiAgentActionsForState(done) : task.actions;
+      task.id === 'ai-agent'
+        ? getAiAgentActionsForState(done, { agentReady })
+        : task.actions;
 
     return actions.map((action) => {
       if (
         task.id === 'ai-agent' &&
         (action.label === 'Create an AI agent' ||
+          action.label === 'Check out your agent' ||
           action.label === 'Ask AI agent customer questions')
       ) {
         return { ...action, onClick: () => setActiveModal('ask-agent') };
@@ -2133,7 +2143,7 @@ export function V7Launchpad({
           wiping={false}
           title={task.title}
           description={getTaskDescription(task, false)}
-          actions={getTaskActions(task, false)}
+          actions={getTaskActions(task, false, { agentReady: true })}
           actionsLayout={task.layout}
           onToggle={() => toggle(task.id)}
           onToggleDone={(e) => handleMarkDone(task.id, e)}
@@ -2402,6 +2412,7 @@ export function V7TrialEssentialsAccordion() {
       if (
         task.id === 'ai-agent' &&
         (action.label === 'Create an AI agent' ||
+          action.label === 'Check out your agent' ||
           action.label === 'Ask AI agent customer questions')
       ) {
         return { ...action, onClick: () => setActiveModal('ask-agent') };

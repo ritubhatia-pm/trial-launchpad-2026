@@ -54,8 +54,8 @@ const Dock = styled.div`
   bottom: 24px;
   display: flex;
   flex-direction: column;
-  width: min(420px, calc(100vw - 32px));
-  max-height: min(640px, calc(100dvh - 48px));
+  width: min(480px, calc(100vw - 32px));
+  max-height: min(720px, calc(100dvh - 48px));
   background: ${flora.surface};
   border-radius: 16px;
   box-shadow: 0 20px 40px rgba(10, 13, 14, 0.22);
@@ -94,12 +94,13 @@ const HeaderLogo = styled.span`
   box-shadow: 0 0 0 1px rgba(74, 47, 36, 0.12);
 
   img {
-    width: 118%;
-    height: 118%;
+    width: 158%;
+    height: 158%;
+    max-width: none;
     object-fit: cover;
     object-position: center;
     display: block;
-    margin: -9%;
+    margin: -29%;
   }
 `;
 
@@ -156,7 +157,7 @@ const Chat = styled.div`
   flex: 1;
   flex-direction: column;
   gap: 16px;
-  min-height: 280px;
+  min-height: 360px;
   padding: 20px;
   background: ${flora.chatBg};
   overflow-y: auto;
@@ -178,12 +179,13 @@ const Avatar = styled.div`
   overflow: ${({ $logo }) => ($logo ? 'hidden' : 'visible')};
 
   img {
-    width: 118%;
-    height: 118%;
+    width: 158%;
+    height: 158%;
+    max-width: none;
     object-fit: cover;
     object-position: center;
     display: block;
-    margin: -9%;
+    margin: -29%;
   }
 
   ${({ $logo }) =>
