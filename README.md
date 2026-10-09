@@ -20,6 +20,17 @@ npm run dev
 
 Open the local URL shown in the terminal (typically `http://localhost:5173`).
 
+### Shareable prototype links
+
+After deploy to GitHub Pages (push to `main`):
+
+| Version | Path | Notes |
+| --- | --- | --- |
+| **V11** | [`/v11/`](./v11/) | Full-screen story onboarding → Launchpad + agent floater |
+| **V11.1** | [`/v11.1/`](./v11.1/) | Same flow in a modal over blurred Launchpad |
+
+Local: `http://localhost:5173/v11/` and `http://localhost:5173/v11.1/`
+
 Retail Labs prototype: `/retail-labs/`
 
 ## Build
