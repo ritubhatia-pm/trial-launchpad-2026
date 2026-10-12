@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none" role="img" aria-label="Swift Finance">
+  <defs>
+    <linearGradient id="sf-bg" x1="12" y1="8" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B4FCF"/>
+      <stop offset="1" stop-color="#4338CA"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="url(#sf-bg)"/>
+  <path
+    d="M58 28H38c-6.6 0-12 4.5-12 10.5 0 5.2 3.6 9.2 9 10.8l14 4.2c2.4.7 4 2.4 4 4.5 0 2.8-2.4 5-5.5 5H34v8h25.5c7.2 0 13-5.2 13-11.5 0-5.8-4-10.2-10-12l-14-4.2c-2.2-.6-3.5-2.2-3.5-4.2 0-2.5 2.1-4.6 4.8-4.6H58V28z"
+    fill="#fff"
+  />
+</svg>

@@ -85,8 +85,9 @@ const MainContent = styled.main`
 
 /**
  * V11: full-page conversational onboarding → Launchpad + chatbot floater / dock.
+ * @param {'default' | 'retail'} flow — retail adds industry confirm + starter skills setup.
  */
-export default function App() {
+export default function App({ flow = 'default' }) {
   const [stage, setStage] = useState('onboarding'); // onboarding | launchpad
   const [profile, setProfile] = useState(null);
   const [showAgentDock, setShowAgentDock] = useState(false);
@@ -109,9 +110,10 @@ export default function App() {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    // Keep confetti for now (review holistically later).
     if (!prefersReduced) setShowConfetti(true);
-    // Floater lands first, then the dock expands out of it.
-    window.setTimeout(() => setShowAgentDock(true), prefersReduced ? 80 : 420);
+    // Floater lands, then centered Ask-agent modal reveals.
+    window.setTimeout(() => setShowAgentDock(true), prefersReduced ? 80 : 560);
   };
 
   const handleOnboardingSkip = () => {
@@ -129,6 +131,7 @@ export default function App() {
       <ThemeProvider theme={floraTheme}>
         <RootFill />
         <OnboardingFlow
+          flow={flow}
           onComplete={handleOnboardingComplete}
           onSkip={handleOnboardingSkip}
         />

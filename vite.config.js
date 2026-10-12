@@ -23,6 +23,7 @@ export default defineConfig({
         v9: resolve(__dirname, 'v9/index.html'),
         v10: resolve(__dirname, 'v10/index.html'),
         v11: resolve(__dirname, 'v11/index.html'),
+        v11Retail: resolve(__dirname, 'v11/retail/index.html'),
         v11_1: resolve(__dirname, 'v11.1/index.html'),
         retailLabs: resolve(__dirname, 'retail-labs/index.html'),
         aiSummitLabs: resolve(__dirname, 'ai-summit-labs/index.html'),

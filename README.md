@@ -27,9 +27,10 @@ After deploy to GitHub Pages (push to `main`):
 | Version | Path | Notes |
 | --- | --- | --- |
 | **V11** | [`/v11/`](./v11/) | Full-screen story onboarding → Launchpad + agent floater |
+| **V11 Retail** | [`/v11/retail/`](./v11/retail/) | Retail industry detect → confirm → starter skills setup |
 | **V11.1** | [`/v11.1/`](./v11.1/) | Same flow in a modal over blurred Launchpad |
 
-Local: `http://localhost:5173/v11/` and `http://localhost:5173/v11.1/`
+Local: `http://localhost:5173/v11/`, `http://localhost:5173/v11/retail/`, and `http://localhost:5173/v11.1/`
 
 Retail Labs prototype: `/retail-labs/`
 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" fill="none" role="img" aria-label="Swift Finance website preview">
+  <defs>
+    <linearGradient id="hero" x1="0" y1="0" x2="1200" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="0.45" stop-color="#EEF2FF"/>
+      <stop offset="1" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="200" y1="120" x2="520" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#hero)"/>
+  <rect x="0" y="0" width="1200" height="56" fill="#fff" fill-opacity="0.92"/>
+  <rect x="72" y="18" width="28" height="20" rx="6" fill="#4F46E5"/>
+  <text x="108" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1E293B">Swift Finance</text>
+  <text x="900" y="34" font-family="system-ui, sans-serif" font-size="13" fill="#64748B">Product</text>
+  <text x="980" y="34" font-family="system-ui, sans-serif" font-size="13" fill="#64748B">Solutions</text>
+  <text x="1080" y="34" font-family="system-ui, sans-serif" font-size="13" fill="#64748B">Login</text>
+  <text x="72" y="168" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="700" fill="#0F172A">
+    Construction loan management, simplified
+  </text>
+  <text x="72" y="218" font-family="system-ui, sans-serif" font-size="18" fill="#475569">
+    Automate draws, inspections, and lender workflows for developers and financial institutions.
+  </text>
+  <rect x="72" y="252" width="168" height="44" rx="22" fill="url(#accent)"/>
+  <text x="108" y="280" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#fff">Book a demo</text>
+  <rect x="256" y="252" width="140" height="44" rx="22" fill="#fff" stroke="#CBD5E1"/>
+  <text x="288" y="280" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#334155">See platform</text>
+  <rect x="640" y="96" width="488" height="320" rx="16" fill="#fff" stroke="#E2E8F0"/>
+  <rect x="664" y="120" width="200" height="12" rx="6" fill="#E2E8F0"/>
+  <rect x="664" y="148" width="320" height="8" rx="4" fill="#F1F5F9"/>
+  <rect x="664" y="168" width="280" height="8" rx="4" fill="#F1F5F9"/>
+  <rect x="664" y="208" width="440" height="72" rx="10" fill="#EEF2FF"/>
+  <rect x="664" y="296" width="160" height="10" rx="5" fill="#C7D2FE"/>
+  <rect x="664" y="320" width="120" height="10" rx="5" fill="#E2E8F0"/>
+  <path d="M72 420h1056" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="72" y="448" width="96" height="8" rx="4" fill="#CBD5E1"/>
+  <rect x="184" y="448" width="72" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="272" y="448" width="88" height="8" rx="4" fill="#E2E8F0"/>
+</svg>

@@ -4,12 +4,14 @@ import styled, { css, keyframes } from 'styled-components';
 import { PALETTE } from '@zendeskgarden/react-theming';
 import ZendeskIcon from '@zendeskgarden/svg-icons/src/16/zendesk-stroke.svg?react';
 import CheckCircleIcon from '@zendeskgarden/svg-icons/src/16/check-circle-fill.svg?react';
-import LinkIcon from '@zendeskgarden/svg-icons/src/16/link-stroke.svg?react';
-import heroImage from '../assets/trial-welcome-hero.jpg';
-import joesCover from '../assets/joes-coffee-cover.png';
-import joesLogo from '../assets/joes-coffee-logo.png';
 import aiGlow from '../assets/v11-ai-glow.svg';
-import { buildDomainProfile } from './domainProfile';
+import {
+  buildDomainProfile,
+  RETAIL_DEMO_URL,
+  RETAIL_SETUP_PHASES,
+  RETAIL_SKILLS,
+} from './domainProfile';
+import CheckDoubleIcon from '@zendeskgarden/svg-icons/src/16/check-double-stroke.svg?react';
 
 const palette = PALETTE;
 
@@ -32,8 +34,14 @@ const flora = {
   cardShadow: '0 12px 40px rgba(10, 13, 14, 0.1)',
 };
 
-const BEAT_MS = 1700;
-const BEAT_GAP = 380;
+/** Gap between ~30s setup phases (each phase carries its own `ms`). */
+const PHASE_GAP_MS = 400;
+
+/** Demo signup may prefill a URL; empty = ask, don’t pretend we found one. */
+const DEMO_SUGGESTED_URL = 'swiftfinance.io';
+
+/** Brief crawl pause before industry confirm (retail detection beat). */
+const RETAIL_DETECT_MS = 2200;
 
 const fadeIn = keyframes`
   from { opacity: 0; transform: translateY(12px) scale(0.985); }
@@ -421,13 +429,14 @@ const TeaserSpinner = styled.span`
 /** Description that settles under the morphing title. */
 const LeadLine = styled.p`
   margin: ${({ $show }) => ($show ? '6px 0 0' : '0')};
-  max-width: ${({ $modal }) => ($modal ? '34ch' : '40ch')};
+  max-width: ${({ $modal }) => ($modal ? '48ch' : '56ch')};
   font-size: ${({ $modal }) => ($modal ? '13px' : '15px')};
   line-height: ${({ $modal }) => ($modal ? '18px' : '22px')};
   color: ${flora.bodyFg};
   text-align: center;
+  text-wrap: balance;
   opacity: ${({ $show }) => ($show ? 1 : 0)};
-  max-height: ${({ $show }) => ($show ? '5em' : '0')};
+  max-height: ${({ $show }) => ($show ? '4.5em' : '0')};
   overflow: hidden;
   transform: translateY(${({ $show }) => ($show ? '0' : '8px')});
   transition:
@@ -440,7 +449,7 @@ const LeadLine = styled.p`
     transition: none;
     opacity: ${({ $show }) => ($show ? 1 : 0)};
     transform: none;
-    max-height: ${({ $show }) => ($show ? '5em' : '0')};
+    max-height: ${({ $show }) => ($show ? '4.5em' : '0')};
   }
 `;
 
@@ -503,21 +512,16 @@ const StoryStack = styled.div`
 const StoryTitle = styled.h1`
   margin: ${({ $modal }) => ($modal ? '0 0 6px' : '0 0 12px')};
   font-size: ${({ $modal }) => ($modal ? '20px' : 'clamp(22px, 3.4vw, 28px)')};
-  line-height: 1.2;
+  line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.03em;
   color: ${flora.titleFg};
-  white-space: nowrap;
-
-  @media (max-width: 420px) {
-    white-space: normal;
-    text-wrap: balance;
-  }
+  text-wrap: balance;
 `;
 
 const StoryBody = styled.p`
-  margin: ${({ $modal }) => ($modal ? '0 auto 12px' : '0 auto 24px')};
-  max-width: ${({ $modal }) => ($modal ? '34ch' : '40ch')};
+  margin: ${({ $modal }) => ($modal ? '0 auto 12px' : '0 auto 20px')};
+  max-width: ${({ $modal }) => ($modal ? '38ch' : '44ch')};
   font-size: ${({ $modal }) => ($modal ? '13px' : '15px')};
   line-height: ${({ $modal }) => ($modal ? '18px' : '22px')};
   color: ${flora.bodyFg};
@@ -585,11 +589,11 @@ const Btn = styled.button`
 `;
 
 const PrimaryBtn = styled(Btn)`
-  background: ${({ $brand }) => ($brand ? $brand.accent : flora.emphasis)};
+  background: ${flora.emphasis};
   color: ${palette.white};
 
   &:hover:not(:disabled) {
-    background: ${({ $brand }) => ($brand ? '#3a241c' : '#1f2120')};
+    background: #1f2120;
   }
 `;
 
@@ -604,6 +608,121 @@ const SkipBtn = styled(Btn)`
   }
 `;
 
+/** Confirm / skip row — matches Figma action footer (link left, primary right). */
+const ActionFooter = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: ${({ $modal }) => ($modal ? '100%' : '600px')};
+  margin-top: ${({ $modal }) => ($modal ? '16px' : '20px')};
+  padding: 11px 0 10px;
+  box-sizing: border-box;
+`;
+
+const FooterLink = styled.button`
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: ${({ $modal }) => ($modal ? '14px' : '15px')};
+  font-weight: 600;
+  color: ${flora.link};
+  cursor: pointer;
+  text-align: left;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
+const FooterPrimary = styled.button`
+  flex-shrink: 0;
+  min-height: ${({ $modal }) => ($modal ? '40px' : '48px')};
+  padding: 0 20px;
+  border: none;
+  border-radius: 99px;
+  background: ${flora.emphasis};
+  color: ${palette.white};
+  font-family: inherit;
+  font-size: ${({ $modal }) => ($modal ? '14px' : '15px')};
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #1f2120;
+  }
+`;
+
+const DetectPill = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 24px auto 0;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: ${flora.successSoft};
+  border: 1px solid ${flora.successBorder};
+  color: ${flora.success};
+  font-size: 13px;
+  font-weight: 600;
+`;
+
+const RetailSkillList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+`;
+
+const RetailSkillItem = styled.li`
+  font-size: 13px;
+  line-height: 18px;
+  font-style: italic;
+  color: ${flora.bodyFg};
+`;
+
+const RetailProgress = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+`;
+
+const RetailProgressItem = styled.li`
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: ${flora.success};
+
+  svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+  }
+
+  strong {
+    font-weight: 700;
+    color: ${flora.titleFg};
+  }
+`;
+
 const StatusPill = styled.div`
   display: inline-flex;
   align-items: center;
@@ -612,12 +731,11 @@ const StatusPill = styled.div`
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
-  padding: ${({ $withLogo }) => ($withLogo ? '6px 14px 6px 6px' : '8px 14px')};
+  padding: 8px 14px;
   border-radius: 99px;
-  background: ${({ $brand }) => ($brand ? $brand.accentSoft : flora.successSoft)};
-  border: 1px solid
-    ${({ $brand }) => ($brand ? 'rgba(74, 47, 36, 0.18)' : flora.successBorder)};
-  color: ${({ $brand }) => ($brand ? $brand.accent : flora.success)};
+  background: ${flora.successSoft};
+  border: 1px solid ${flora.successBorder};
+  color: ${flora.success};
   font-size: 13px;
   font-weight: 600;
 `;
@@ -644,39 +762,14 @@ const Spark = styled.span`
   }
 `;
 
-const PreviewFrame = styled.div`
+const KnowledgeCard = styled.div`
   width: 100%;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid
-    ${({ $brand }) => ($brand?.chromeBorder ? $brand.chromeBorder : flora.border)};
-  background: ${flora.canvas};
+  border: 1px solid ${flora.border};
+  background: ${flora.surface};
   margin-bottom: ${({ $modal }) => ($modal ? '10px' : '14px')};
   text-align: left;
-`;
-
-const PreviewChrome = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  border-bottom: 1px solid
-    ${({ $brand }) =>
-      $brand?.accent ? 'rgba(74, 47, 36, 0.35)' : flora.border};
-  background: ${({ $brand }) => ($brand?.accent ? $brand.accent : '#eef0f0')};
-`;
-
-const Dot = styled.span`
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: ${({ $c }) => $c};
-  opacity: 0.75;
-`;
-
-const PreviewBody = styled.div`
-  position: relative;
-  background: ${flora.surface};
 `;
 
 const Bone = styled.span`
@@ -693,61 +786,19 @@ const Bone = styled.span`
 `;
 
 const ProfileShell = styled.div`
-  padding: ${({ $modal }) => ($modal ? '12px' : '16px')};
+  padding: ${({ $modal }) => ($modal ? '14px' : '18px')};
   display: flex;
   flex-direction: column;
-  gap: ${({ $modal }) => ($modal ? '12px' : '16px')};
+  gap: ${({ $modal }) => ($modal ? '14px' : '18px')};
   background: ${flora.surface};
   color: ${flora.titleFg};
   text-align: left;
 `;
 
-const Identity = styled.div`
+const Handshake = styled.div`
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: ${({ $modal }) => ($modal ? '8px' : '10px')};
-  margin-bottom: ${({ $modal }) => ($modal ? '4px' : '6px')};
-`;
-
-const LogoPair = styled.div`
-  display: inline-flex;
   align-items: center;
-  gap: ${({ $modal }) => ($modal ? '8px' : '10px')};
-  flex-shrink: 0;
-`;
-
-const CustomerMark = styled.span`
-  width: ${({ $modal }) => ($modal ? '40px' : '48px')};
-  height: ${({ $modal }) => ($modal ? '40px' : '48px')};
-  border-radius: 50%;
-  background: ${flora.emphasis};
-  color: ${palette.white};
-  font-size: ${({ $modal }) => ($modal ? '14px' : '16px')};
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(47, 57, 65, 0.08);
-
-  /* Asset has white padding around the circular mark — scale past it. */
-  img {
-    width: 158%;
-    height: 158%;
-    max-width: none;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-  }
-`;
-
-const PairX = styled.span`
-  font-size: ${({ $modal }) => ($modal ? '12px' : '14px')};
-  font-weight: 600;
-  line-height: 1;
-  color: ${flora.labelFg};
-  opacity: 0.7;
+  gap: ${({ $modal }) => ($modal ? '10px' : '12px')};
 `;
 
 const ZendeskMark = styled.span`
@@ -759,7 +810,7 @@ const ZendeskMark = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 0 1px rgba(3, 54, 61, 0.12);
+  flex-shrink: 0;
 
   svg {
     width: ${({ $modal }) => ($modal ? '18px' : '22px')};
@@ -767,15 +818,43 @@ const ZendeskMark = styled.span`
   }
 `;
 
+const PairX = styled.span`
+  font-size: ${({ $modal }) => ($modal ? '13px' : '15px')};
+  font-weight: 600;
+  color: ${flora.labelFg};
+  opacity: 0.75;
+`;
+
+const CustomerMark = styled.span`
+  width: ${({ $modal }) => ($modal ? '40px' : '48px')};
+  height: ${({ $modal }) => ($modal ? '40px' : '48px')};
+  border-radius: 50%;
+  background: ${({ $accent }) => $accent || flora.emphasis};
+  color: ${palette.white};
+  font-size: ${({ $modal }) => ($modal ? '14px' : '16px')};
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(47, 57, 65, 0.08);
+  flex-shrink: 0;
+
+  img {
+    width: ${({ $logoScale = 1 }) => `${$logoScale * 100}%`};
+    height: ${({ $logoScale = 1 }) => `${$logoScale * 100}%`};
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+`;
+
 const BrandName = styled.span`
   font-size: ${({ $modal }) => ($modal ? '15px' : '17px')};
   font-weight: 600;
   color: ${flora.titleFg};
-`;
-
-const DomainText = styled.span`
-  font-size: ${({ $modal }) => ($modal ? '12px' : '13px')};
-  color: ${flora.link};
+  min-width: 0;
 `;
 
 const FieldBlock = styled.div`
@@ -784,52 +863,67 @@ const FieldBlock = styled.div`
   gap: 6px;
 `;
 
-const LightLabel = styled.span`
+const LightLabel = styled.label`
   font-size: 11px;
   font-weight: 600;
   color: ${flora.labelFg};
 `;
 
-const FieldValue = styled.p`
-  margin: 0;
-  font-size: 13px;
-  line-height: 18px;
-  color: ${flora.titleFg};
-`;
-
-const UrlChip = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
+const DescArea = styled.textarea`
   width: 100%;
   box-sizing: border-box;
-  margin: ${({ $modal }) => ($modal ? '0 0 10px' : '0 0 16px')};
-  padding: ${({ $modal }) => ($modal ? '8px 12px' : '12px 16px')};
-  border-radius: 99px;
-  background: ${({ $brand }) => ($brand?.latte ? $brand.latte : flora.canvas)};
-  border: 1px solid
-    ${({ $brand }) => ($brand?.chromeBorder ? $brand.chromeBorder : flora.border)};
+  min-height: ${({ $modal }) => ($modal ? '88px' : '110px')};
+  padding: 10px 12px;
+  border: 1px solid ${flora.border};
+  border-radius: 10px;
+  background: ${flora.surface};
   color: ${flora.titleFg};
-  font-size: ${({ $modal }) => ($modal ? '13px' : '14px')};
-  font-weight: 600;
-  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  resize: vertical;
+  outline: none;
 
-  svg {
-    width: ${({ $modal }) => ($modal ? '14px' : '16px')};
-    height: ${({ $modal }) => ($modal ? '14px' : '16px')};
-    flex-shrink: 0;
-    color: ${({ $brand }) => ($brand?.caramel ? $brand.caramel : flora.bodyFg)};
-  }
-
-  span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: ${({ $brand }) => ($brand?.caramel ? $brand.caramel : flora.link)};
+  &:focus {
+    border-color: ${flora.link};
+    box-shadow: 0 0 0 3px rgba(31, 115, 183, 0.2);
   }
 `;
 
-/** Compact completion checklist inside the review card. */
+const CrawlPanel = styled.div`
+  position: relative;
+  height: ${({ $modal }) => ($modal ? '140px' : '180px')};
+  background: #eef2f4;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+`;
+
+const CrawlCaption = styled.div`
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(23, 26, 28, 0.78);
+  color: ${palette.white};
+  font-size: 12px;
+  font-weight: 600;
+`;
+
+/** Compact completion checklist — shown once on review. */
 const ReadyStrip = styled.ul`
   display: flex;
   flex-wrap: wrap;
@@ -845,7 +939,7 @@ const ReadyItem = styled.li`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: ${({ $brand }) => ($brand ? $brand.accent : flora.success)};
+  color: ${flora.success};
   font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -854,42 +948,6 @@ const ReadyItem = styled.li`
     flex-shrink: 0;
     width: 14px;
     height: 14px;
-  }
-`;
-
-const CardTop = styled.div`
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-`;
-
-const CoverBadge = styled.span`
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  padding: 3px 7px;
-  border-radius: 6px;
-  background: rgba(23, 26, 28, 0.72);
-  color: ${palette.white};
-  font-size: 10px;
-  font-weight: 600;
-`;
-
-const CoverWrap = styled.div`
-  position: relative;
-  height: ${({ $modal }) => ($modal ? '88px' : '140px')};
-  border-radius: ${({ $modal }) => ($modal ? '10px' : '12px')};
-  overflow: hidden;
-  background: #eef2f4;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: ${({ $zoom }) => $zoom || 'center'};
-    transform: ${({ $zoom }) => ($zoom ? 'scale(1.08)' : 'none')};
-    transform-origin: left center;
-    display: block;
   }
 `;
 
@@ -931,80 +989,88 @@ function WelcomeTitle({ firstName, lifted, id }) {
   );
 }
 
-function BrandAvatar({ profile, logoSrc, modal = false }) {
+function HandshakeRow({ profile, logoSrc, brandTheme, modal = false }) {
   return (
-    <LogoPair $modal={modal} aria-hidden="true">
-      <CustomerMark $modal={modal}>
-        {logoSrc ? <img src={logoSrc} alt="" /> : profile.logoInitial}
-      </CustomerMark>
-      <PairX $modal={modal}>×</PairX>
-      <ZendeskMark $modal={modal}>
+    <Handshake $modal={modal}>
+      <ZendeskMark $modal={modal} aria-hidden="true">
         <ZendeskIcon />
       </ZendeskMark>
-    </LogoPair>
+      <PairX $modal={modal} aria-hidden="true">
+        ×
+      </PairX>
+      <CustomerMark
+        $modal={modal}
+        $accent={brandTheme?.accent}
+        $logoScale={brandTheme?.logoScale ?? 1}
+        aria-hidden="true"
+      >
+        {logoSrc ? <img src={logoSrc} alt="" /> : profile.logoInitial}
+      </CustomerMark>
+      <BrandName $modal={modal}>{profile.brand}</BrandName>
+    </Handshake>
   );
 }
 
 function ProfilePreview({
   profile,
   description,
-  audience,
-  statuses,
-  ready,
-  coverSrc,
+  onDescriptionChange,
+  factsReady,
+  showCrawl,
+  crawlSrc,
+  crawlCaption,
   logoSrc,
   brandTheme,
   modal = false,
 }) {
-  const coverReady = ready || statuses[0] === 'done';
-  const descReady = ready || statuses[1] === 'done';
-  const audienceReady = ready || statuses[2] === 'done' || statuses[3] === 'done';
-  const image = coverSrc || heroImage;
+  if (showCrawl) {
+    return (
+      <CrawlPanel $modal={modal}>
+        {crawlSrc ? <img src={crawlSrc} alt="" /> : <Bone style={{ height: '100%' }} />}
+        <CrawlCaption>
+          <Spark aria-hidden="true" />
+          {crawlCaption}
+        </CrawlCaption>
+      </CrawlPanel>
+    );
+  }
+
+  if (!factsReady) {
+    return (
+      <ProfileShell $modal={modal}>
+        <HandshakeRow
+          profile={profile}
+          logoSrc={logoSrc}
+          brandTheme={brandTheme}
+          modal={modal}
+        />
+        <div aria-hidden="true" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <Bone style={{ height: 10, width: '100%' }} />
+          <Bone style={{ height: 10, width: '92%' }} />
+          <Bone style={{ height: 10, width: '78%' }} />
+          <Bone style={{ height: 10, width: '64%' }} />
+        </div>
+      </ProfileShell>
+    );
+  }
 
   return (
     <ProfileShell $modal={modal}>
-      {coverReady ? (
-        <CoverWrap $modal={modal} $zoom={coverSrc ? '50% 18%' : undefined}>
-          <img src={image} alt="" />
-          <CoverBadge>{profile.coverHint}</CoverBadge>
-        </CoverWrap>
-      ) : (
-        <Bone
-          style={{ height: modal ? 88 : 140, borderRadius: modal ? 10 : 12 }}
-          aria-hidden="true"
+      <HandshakeRow
+        profile={profile}
+        logoSrc={logoSrc}
+        brandTheme={brandTheme}
+        modal={modal}
+      />
+
+      <FieldBlock>
+        <LightLabel htmlFor="v11-business-desc">Business description</LightLabel>
+        <DescArea
+          $modal={modal}
+          id="v11-business-desc"
+          value={description}
+          onChange={(e) => onDescriptionChange?.(e.target.value)}
         />
-      )}
-
-      <CardTop>
-        <Identity $modal={modal}>
-          <BrandAvatar profile={profile} logoSrc={logoSrc} modal={modal} />
-          <BrandName $modal={modal}>{profile.brand}</BrandName>
-        </Identity>
-      </CardTop>
-
-      <FieldBlock>
-        <LightLabel>Business description</LightLabel>
-        {descReady ? (
-          <FieldValue>{description}</FieldValue>
-        ) : (
-          <div aria-hidden="true" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <Bone style={{ height: 10, width: '100%' }} />
-            <Bone style={{ height: 10, width: '90%' }} />
-            <Bone style={{ height: 10, width: '72%' }} />
-          </div>
-        )}
-      </FieldBlock>
-
-      <FieldBlock>
-        <LightLabel>Target audience</LightLabel>
-        {audienceReady ? (
-          <FieldValue>{audience}</FieldValue>
-        ) : (
-          <div aria-hidden="true" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <Bone style={{ height: 10, width: '86%' }} />
-            <Bone style={{ height: 10, width: '60%' }} />
-          </div>
-        )}
       </FieldBlock>
     </ProfileShell>
   );
@@ -1015,29 +1081,70 @@ function ProfilePreview({
  * Pattern from reference screenshots; palette from prior v11.
  * @param {'fullscreen' | 'modal'} presentation — modal sits over blurred Launchpad (v11.1).
  */
-export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen' }) {
+export function OnboardingFlow({
+  onComplete,
+  onSkip,
+  presentation = 'fullscreen',
+  /** `retail` prefills a retail demo site and exercises the industry fork. */
+  flow = 'default',
+  /** URL from signup / CRM. Empty/null → ask; set → “found this for you”. */
+  suggestedWebsiteUrl,
+}) {
+  const isRetailFlow = flow === 'retail';
+  const resolvedSuggestedUrl =
+    suggestedWebsiteUrl !== undefined
+      ? suggestedWebsiteUrl
+      : isRetailFlow
+        ? RETAIL_DEMO_URL
+        : DEMO_SUGGESTED_URL;
   const isModal = presentation === 'modal';
-  const [step, setStep] = useState('welcome'); // welcome | generating | review
+  const hasSuggestedUrl = Boolean(
+    resolvedSuggestedUrl && normalizeUrl(resolvedSuggestedUrl),
+  );
+  const [step, setStep] = useState('welcome');
+  // welcome | detecting | industry-confirm | generating | review
   const [teaserLifted, setTeaserLifted] = useState(false);
   const [showSubline, setShowSubline] = useState(false);
   const [showWebsite, setShowWebsite] = useState(false);
-  const [websiteUrl, setWebsiteUrl] = useState('joescoffee.com');
+  const [websiteUrl, setWebsiteUrl] = useState(
+    hasSuggestedUrl ? normalizeUrl(resolvedSuggestedUrl) : '',
+  );
+  const [retailAccepted, setRetailAccepted] = useState(null);
+  const [skillRevealCount, setSkillRevealCount] = useState(0);
   const [laborIndex, setLaborIndex] = useState(-1);
   const [laborStatuses, setLaborStatuses] = useState(['hidden', 'hidden', 'hidden', 'hidden']);
 
-  const profile = useMemo(() => buildDomainProfile(websiteUrl), [websiteUrl]);
+  const profile = useMemo(() => {
+    const host = normalizeUrl(websiteUrl);
+    if (host) {
+      const next = buildDomainProfile(host);
+      // Retail entry forces the industry fork even if heuristics miss the host.
+      if (isRetailFlow) return { ...next, isRetail: true, industry: 'Retail' };
+      return next;
+    }
+    // No URL yet — keep welcome copy generic (don’t invent a brand).
+    return {
+      ...buildDomainProfile('example.com'),
+      brand: '',
+      userName: 'there',
+      host: '',
+      isRetail: isRetailFlow,
+    };
+  }, [websiteUrl, isRetailFlow]);
   const [description, setDescription] = useState(profile.description);
-  const [audience, setAudience] = useState(profile.audience);
-  const beats = profile.setupBeats;
+  const beats = useMemo(
+    () => (retailAccepted ? RETAIL_SETUP_PHASES : profile.setupBeats),
+    [retailAccepted, profile.setupBeats],
+  );
   const setupKey = beats.map((b) => b.short).join('|');
-  const laborComplete = laborStatuses.every((s) => s === 'done');
-  const displayUrl = `https://${profile.host}`;
+  const laborComplete = laborStatuses.length > 0 && laborStatuses.every((s) => s === 'done');
+  const factsReady = step === 'review' || laborComplete;
+  const activePhase = laborIndex >= 0 ? beats[laborIndex]?.phase : 'crawl';
+  const showCrawl = step === 'generating' && (laborIndex < 0 || activePhase === 'crawl');
   const firstName = profile.userName === 'there' ? null : profile.userName;
   const brandTheme = profile.brandTheme;
-  // Subtle brand tint after site confirm — logo/cover show we pulled real assets.
-  const branded = step !== 'welcome' && Boolean(brandTheme);
-  const coverSrc = brandTheme?.useAssets ? joesCover : null;
-  const logoSrc = brandTheme?.useAssets ? joesLogo : null;
+  const crawlSrc = brandTheme?.useAssets ? brandTheme.cover : null;
+  const logoSrc = brandTheme?.useAssets ? brandTheme.logo : null;
 
   // Story beats (paced for presentation):
   // 1) Title alone  2) Personalized tailor line  3) Hold  4) Lift  5) Website step
@@ -1048,11 +1155,8 @@ export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen'
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    // Word rise finishes ~0.7–0.9s; let Joe's greeting breathe first.
     const sublineAt = prefersReduced ? 160 : 1600;
-    // Full hero (title + tailor line) holds before the morph.
     const liftAt = prefersReduced ? 320 : 4200;
-    // Website cascade starts once the title is mid-flight.
     const websiteAt = prefersReduced ? 360 : liftAt + 750;
 
     const timers = [
@@ -1066,9 +1170,8 @@ export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen'
   useEffect(() => {
     if (step === 'review') {
       setDescription(profile.description);
-      setAudience(profile.audience);
     }
-  }, [profile.description, profile.audience, step]);
+  }, [profile.description, step]);
 
   useEffect(() => {
     if (step !== 'generating') return undefined;
@@ -1076,16 +1179,19 @@ export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen'
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const beatMs = prefersReduced ? 700 : BEAT_MS;
-    const gap = prefersReduced ? 180 : BEAT_GAP;
-    const delay = prefersReduced ? 220 : 400;
+    const gap = prefersReduced ? 120 : PHASE_GAP_MS;
+    const delay = prefersReduced ? 180 : 500;
+    const scale = prefersReduced ? 0.12 : 1;
 
-    setLaborStatuses(['hidden', 'hidden', 'hidden', 'hidden']);
+    setLaborStatuses(beats.map(() => 'hidden'));
     setLaborIndex(-1);
+    setSkillRevealCount(0);
 
     const timers = [];
-    beats.forEach((_, i) => {
-      const at = delay + i * (beatMs + gap);
+    let cursor = delay;
+    beats.forEach((beat, i) => {
+      const beatMs = Math.max(400, Math.round((beat.ms || 4000) * scale));
+      const startAt = cursor;
       timers.push(
         window.setTimeout(() => {
           setLaborIndex(i);
@@ -1094,8 +1200,17 @@ export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen'
             next[i] = 'loading';
             return next;
           });
-        }, at),
+        }, startAt),
       );
+      if (beat.nestSkills) {
+        RETAIL_SKILLS.forEach((_, si) => {
+          timers.push(
+            window.setTimeout(() => {
+              setSkillRevealCount((prev) => Math.max(prev, si + 1));
+            }, startAt + Math.round(((si + 1) / (RETAIL_SKILLS.length + 1)) * beatMs)),
+          );
+        });
+      }
       timers.push(
         window.setTimeout(() => {
           setLaborStatuses((prev) => {
@@ -1103,44 +1218,85 @@ export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen'
             next[i] = 'done';
             return next;
           });
-        }, at + beatMs),
+        }, startAt + beatMs),
       );
+      cursor = startAt + beatMs + gap;
     });
 
-    const doneAt = delay + beats.length * (beatMs + gap) + (prefersReduced ? 250 : 500);
-    timers.push(window.setTimeout(() => setStep('review'), doneAt));
+    timers.push(
+      window.setTimeout(() => setStep('review'), cursor + (prefersReduced ? 200 : 600)),
+    );
 
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [step, setupKey, beats]);
+
+  const beginWorkspaceSetup = () => setStep('generating');
 
   const startGenerating = () => {
     const host = normalizeUrl(websiteUrl);
     if (!host) return;
     setWebsiteUrl(host);
-    setStep('generating');
+    const nextProfile = buildDomainProfile(host);
+    const detectedRetail = isRetailFlow || nextProfile.isRetail;
+    if (detectedRetail) {
+      setStep('detecting');
+      return;
+    }
+    beginWorkspaceSetup();
+  };
+
+  useEffect(() => {
+    if (step !== 'detecting') return undefined;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const t = window.setTimeout(
+      () => setStep('industry-confirm'),
+      prefersReduced ? 200 : RETAIL_DETECT_MS,
+    );
+    return () => window.clearTimeout(t);
+  }, [step]);
+
+  const confirmRetail = () => {
+    setRetailAccepted(true);
+    beginWorkspaceSetup();
+  };
+
+  const skipRetailSetup = () => {
+    setRetailAccepted(false);
+    beginWorkspaceSetup();
   };
 
   const finishOnboarding = () => {
     onComplete?.({
       ...profile,
       description,
-      audience,
+      retailAccepted,
+      flow: isRetailFlow || retailAccepted ? 'retail' : 'default',
     });
   };
 
   const activeBeat =
-    laborIndex >= 0 ? beats[laborIndex] : { activity: 'Opening your site', short: 'Start' };
+    laborIndex >= 0
+      ? beats[laborIndex]
+      : { activity: 'Opening your website', detail: 'Web crawler is starting', done: 'Start' };
   const statusLabel =
     laborIndex < 0
-      ? `Reading ${profile.host}`
+      ? `Opening ${profile.host}`
       : laborStatuses[laborIndex] === 'loading'
         ? activeBeat.activity
         : activeBeat.done;
 
   const onWelcome = step === 'welcome';
+  const onIndustryFork = step === 'detecting' || step === 'industry-confirm';
+  const showRetailSkills =
+    retailAccepted && (activeBeat?.nestSkills || skillRevealCount > 0);
   const siteInputId = isModal ? 'v11-1-site' : 'v11-site';
+  const sitePrompt = hasSuggestedUrl
+    ? 'Found this website for you. Is this correct?'
+    : 'What is your website?';
 
-  const flow = (
+  const flowUi = (
     <Page
       $modal={isModal}
       role={isModal ? 'dialog' : undefined}
@@ -1159,7 +1315,7 @@ export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen'
       ) : null}
 
       <Stage
-        $welcome={onWelcome}
+        $welcome={onWelcome || onIndustryFork}
         $modal={isModal}
         key={step === 'generating' || step === 'review' ? 'build' : step}
       >
@@ -1180,17 +1336,19 @@ export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen'
                   lifted={teaserLifted}
                 />
                 <LeadLine $modal={isModal} $show={showWebsite}>
-                  Just add your website and we&rsquo;ll customize your trial with
-                  tickets and info that match what you do.
+                  Just add your website and we&rsquo;ll customize your Trial with an
+                  Agent,
+                  <br />
+                  knowledge, and tickets that are personal to your business.
                 </LeadLine>
               </TitleCluster>
               {/* Unmount spinner on lift — collapsing ring left a dark sliver under the lead. */}
               {showSubline && !teaserLifted && (
                 <>
                   <TeaserSub>
-                    {profile.brand
-                      ? `Next, let\u2019s tailor your Zendesk workspace for ${profile.brand}.`
-                      : 'Next, let\u2019s tailor your Zendesk workspace and AI agent.'}
+                    {hasSuggestedUrl && profile.brand
+                      ? `Next: customize your Trial for ${profile.brand}.`
+                      : 'Next: customize your Trial with an Agent and knowledge.'}
                   </TeaserSub>
                   <TeaserSpinnerSlot aria-hidden="true">
                     <TeaserSpinner />
@@ -1200,7 +1358,7 @@ export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen'
 
               <WebsiteEnter $modal={isModal} $show={showWebsite}>
                 <SitePrompt $modal={isModal} id={`${siteInputId}-prompt`}>
-                  We found this website for you. Is this correct?
+                  {sitePrompt}
                 </SitePrompt>
                 <Field $modal={isModal} style={{ marginBottom: 0 }}>
                   <TextInput
@@ -1244,64 +1402,133 @@ export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen'
           </WelcomeScene>
         )}
 
+        {step === 'detecting' && (
+          <StoryStack $modal={isModal}>
+            <StoryTitle id="v11-onboarding-title" $modal={isModal}>
+              Reading {profile.host || 'your website'}
+            </StoryTitle>
+            <StoryBody $modal={isModal}>
+              Matching industry signals from your public pages…
+            </StoryBody>
+            <DetectPill>
+              <Spark aria-hidden="true" />
+              Detecting industry
+            </DetectPill>
+          </StoryStack>
+        )}
+
+        {step === 'industry-confirm' && (
+          <StoryStack $modal={isModal} style={{ maxWidth: isModal ? 440 : 560 }}>
+            <StoryTitle
+              id="v11-onboarding-title"
+              $modal={isModal}
+              style={{ whiteSpace: 'normal', textWrap: 'balance' }}
+            >
+              Based on your website, your business is in retail. Does this look
+              right?
+            </StoryTitle>
+            <StoryBody $modal={isModal} style={{ maxWidth: '42ch' }}>
+              We&rsquo;ll set you up with best-practice workflows for businesses in
+              your industry.
+            </StoryBody>
+            <ActionFooter $modal={isModal}>
+              <FooterLink type="button" $modal={isModal} onClick={skipRetailSetup}>
+                No, skip retail setup
+              </FooterLink>
+              <FooterPrimary type="button" $modal={isModal} onClick={confirmRetail}>
+                Yes, that&rsquo;s correct
+              </FooterPrimary>
+            </ActionFooter>
+          </StoryStack>
+        )}
+
         {(step === 'generating' || step === 'review') && (
           <StoryStack $modal={isModal}>
             <StoryTitle id="v11-onboarding-title" $modal={isModal}>
               {step === 'generating'
-                ? `Setting up ${profile.brand} in Zendesk`
-                : `We're getting things ready for ${profile.brand}`}
+                ? 'Setting up Zendesk for you'
+                : 'Here\u2019s what we know about you'}
             </StoryTitle>
-            <StoryBody $modal={isModal}>
-              {step === 'generating'
-                ? `We're shaping your workspace and AI agent from ${profile.host} — knowledge, profile, and answers that fit ${profile.brand}.`
-                : `Articles, knowledge base, your first ticket, and your personal AI agent.`}
-            </StoryBody>
+            {step === 'generating' ? (
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  marginBottom: isModal ? 12 : 20,
+                }}
+              >
+                <StatusPill>
+                  <Spark aria-hidden="true" />
+                  {activeBeat.detail || statusLabel}
+                </StatusPill>
+              </div>
+            ) : (
+              <StoryBody $modal={isModal}>
+                {retailAccepted
+                  ? 'We\u2019ll use it next for retail skills, knowledge, and your AI agent.'
+                  : 'We\u2019ll use it next for knowledge, tickets, and your AI agent.'}
+              </StoryBody>
+            )}
 
-            <UrlChip $modal={isModal} $brand={branded ? brandTheme : null}>
-              <LinkIcon aria-hidden="true" />
-              <span>{displayUrl}</span>
-            </UrlChip>
-
-            <PreviewFrame $modal={isModal} $brand={branded ? brandTheme : null}>
-              <PreviewChrome $brand={branded ? brandTheme : null} aria-hidden="true">
-                <Dot $c="#ff5f57" />
-                <Dot $c="#febc2e" />
-                <Dot $c="#28c840" />
-              </PreviewChrome>
-              <PreviewBody>
-                <ProfilePreview
-                  profile={profile}
-                  description={description}
-                  audience={audience}
-                  statuses={laborStatuses}
-                  ready={step === 'review' || laborComplete}
-                  coverSrc={coverSrc}
-                  logoSrc={logoSrc}
-                  brandTheme={branded ? brandTheme : null}
-                  modal={isModal}
-                />
-              </PreviewBody>
-            </PreviewFrame>
+            <KnowledgeCard $modal={isModal}>
+              <ProfilePreview
+                profile={profile}
+                description={description}
+                onDescriptionChange={setDescription}
+                factsReady={factsReady && !showCrawl}
+                showCrawl={showCrawl}
+                crawlSrc={crawlSrc}
+                crawlCaption={
+                  laborIndex < 0
+                    ? `Opening ${profile.host}`
+                    : activeBeat.activity
+                }
+                logoSrc={logoSrc}
+                brandTheme={brandTheme}
+                modal={isModal}
+              />
+            </KnowledgeCard>
 
             <StatusSlot $modal={isModal}>
               {step === 'generating' ? (
-                <StatusPill $brand={branded ? brandTheme : null}>
-                  <Spark aria-hidden="true" />
-                  {statusLabel}
-                </StatusPill>
+                showRetailSkills && skillRevealCount > 0 ? (
+                  <RetailSkillList aria-label="Retail skills">
+                    {RETAIL_SKILLS.slice(0, skillRevealCount).map((item) => (
+                      <RetailSkillItem key={item}>{item}</RetailSkillItem>
+                    ))}
+                  </RetailSkillList>
+                ) : null
+              ) : retailAccepted ? (
+                <RetailProgress aria-label="Retail setup complete">
+                  <RetailProgressItem>
+                    <CheckDoubleIcon aria-hidden="true" />
+                    Setting up support channels for your customers
+                  </RetailProgressItem>
+                  <RetailProgressItem>
+                    <CheckDoubleIcon aria-hidden="true" />
+                    Creating views and ticket fields related to your business
+                  </RetailProgressItem>
+                  <RetailProgressItem>
+                    <CheckDoubleIcon aria-hidden="true" />
+                    <span>
+                      Creating starter <strong>retail</strong> skills to automate 35%
+                      of your contacts
+                    </span>
+                  </RetailProgressItem>
+                </RetailProgress>
               ) : (
                 <ReadyStrip aria-label="Setup complete">
-                  <ReadyItem $brand={branded ? brandTheme : null}>
+                  <ReadyItem>
                     <CheckCircleIcon aria-hidden="true" />
                     Articles and knowledge base
                   </ReadyItem>
-                  <ReadyItem $brand={branded ? brandTheme : null}>
+                  <ReadyItem>
                     <CheckCircleIcon aria-hidden="true" />
-                    Ticket view
+                    First ticket
                   </ReadyItem>
-                  <ReadyItem $brand={branded ? brandTheme : null}>
+                  <ReadyItem>
                     <CheckCircleIcon aria-hidden="true" />
-                    AI Agent is now ready
+                    AI Agent
                   </ReadyItem>
                 </ReadyStrip>
               )}
@@ -1312,7 +1539,6 @@ export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen'
                 <PrimaryBtn
                   type="button"
                   $modal={isModal}
-                  $brand={branded ? brandTheme : null}
                   onClick={finishOnboarding}
                 >
                   Take me there
@@ -1326,10 +1552,10 @@ export function OnboardingFlow({ onComplete, onSkip, presentation = 'fullscreen'
   );
 
   if (isModal) {
-    return createPortal(<ModalScrim>{flow}</ModalScrim>, document.body);
+    return createPortal(<ModalScrim>{flowUi}</ModalScrim>, document.body);
   }
 
-  return flow;
+  return flowUi;
 }
 
 export default OnboardingFlow;
