@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{At as t,It as n,Nt as r,Pt as i,Vt as a,ct as o,dt as s,gt as c,lt as l,ut as u,zt as d}from"./LaunchpadMainContent-B5wAvUhx.js";import{t as f}from"./ThemeProvider-RSyzPsBv.js";import{n as p,r as m,t as h}from"./AgentFloater-BfLOR0dX.js";import{r as g}from"./V7PostTrialLaunchpad-DDXxSCf0.js";var _=d(),v=e(a(),1),y=c(),b=r`
+import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{At as t,It as n,Nt as r,Pt as i,Vt as a,ct as o,dt as s,gt as c,lt as l,ut as u,zt as d}from"./LaunchpadMainContent-B5wAvUhx.js";import{t as f}from"./ThemeProvider-RSyzPsBv.js";import{n as p,r as m,t as h}from"./AgentFloater--0KsvwwN.js";import{r as g}from"./V7PostTrialLaunchpad-DDXxSCf0.js";var _=d(),v=e(a(),1),y=c(),b=r`
   0% {
     opacity: 1;
     transform: translate3d(0, -20px, 0) rotate(0deg) scale(1);

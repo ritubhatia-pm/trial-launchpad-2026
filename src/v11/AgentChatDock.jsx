@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import styled, { keyframes } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 import { Button, Input, Modal } from '@zendesk-ui/react-components';
 import { tone, type } from './flora';
 
@@ -36,6 +36,7 @@ const ChatHeader = styled(Modal.Header)`
     padding: 24px 56px 16px 24px;
     border-bottom: none;
     font-weight: inherit;
+    background-color: ${({ $accentSoft, theme }) => $accentSoft || tone(theme, 'surface')};
   }
 `;
 
@@ -206,6 +207,26 @@ const ComposerField = styled.div`
   min-width: 0;
 `;
 
+const SendButton = styled(Button)`
+  ${({ $accent }) =>
+    $accent &&
+    css`
+      &&,
+      &&:hover,
+      &&:active,
+      &&:focus-visible {
+        background-color: ${$accent};
+        border-color: ${$accent};
+        color: ${({ theme }) => tone(theme, 'onEmphasis')};
+      }
+
+      &&:hover,
+      &&:active {
+        filter: brightness(0.92);
+      }
+    `}
+`;
+
 /**
  * Centered “Ask your AI agent” modal — brand logo lives in the chat content,
  * Zendesk chrome stays black. Matches Launchpad AskAgentModal pattern.
@@ -256,7 +277,7 @@ export function AgentChatDock({ profile, onClose, onDone }) {
         },
       }}
     >
-      <ChatHeader>
+      <ChatHeader $accentSoft={brandTheme?.accentSoft}>
         <Title id="v11-agent-modal-title">
           {profile?.brand ? `${profile.brand} Assistant` : 'Ask your AI agent questions'}
         </Title>
@@ -299,7 +320,9 @@ export function AgentChatDock({ profile, onClose, onDone }) {
                 aria-label="Ask AI agent a question"
               />
             </ComposerField>
-            <Button isPrimary>Send</Button>
+            <SendButton isPrimary $accent={brandAccent}>
+              Send
+            </SendButton>
           </Composer>
         </Chat>
       </ChatBody>

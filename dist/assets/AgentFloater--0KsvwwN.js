@@ -1682,6 +1682,7 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{At as t,Bt as n,Ct as 
     padding: 24px 56px 16px 24px;
     border-bottom: none;
     font-weight: inherit;
+    background-color: ${({$accentSoft:e,theme:t})=>e||q(t,`surface`)};
   }
 `,Ta=o.h2`
   margin: 0;
@@ -1813,7 +1814,23 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{At as t,Bt as n,Ct as 
 `,Ba=o.div`
   flex: 1;
   min-width: 0;
-`;function Va({profile:e,onClose:t,onDone:n}){let[r,i]=(0,O.useState)(!1),a=(0,O.useRef)(null),o=e?.suggestedQuestions||[],s=e?.agentName||`AI agent`,c=e?.agentGreeting||`Hi there. Got a question? I’m here to help.`,l=e?.brandTheme,u=!!(l?.useAssets&&l?.logo),d=l?.logo,f=l?.logoScale??1,p=l?.accent;return(0,O.useEffect)(()=>{let e=typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches,t=window.setTimeout(()=>a.current?.focus(),e?40:420),n=window.setTimeout(()=>i(!0),e?80:2200);return()=>{window.clearTimeout(t),window.clearTimeout(n)}},[]),(0,L.jsxs)(Ca,{isCentered:!0,onClose:t,"aria-labelledby":`v11-agent-modal-title`,backdropProps:{style:{backgroundColor:`rgba(23, 26, 28, 0.45)`,backdropFilter:`blur(6px)`,WebkitBackdropFilter:`blur(6px)`}},children:[(0,L.jsxs)(wa,{children:[(0,L.jsx)(Ta,{id:`v11-agent-modal-title`,children:e?.brand?`${e.brand} Assistant`:`Ask your AI agent questions`}),(0,L.jsx)(Ea,{children:`We gave it starting info from your website. Ask it a question!`})]}),(0,L.jsx)(Da,{children:(0,L.jsxs)(Oa,{children:[(0,L.jsxs)(ka,{children:[(0,L.jsx)(Aa,{$logo:u,$accent:p,$logoScale:f,"aria-hidden":`true`,children:u?(0,L.jsx)(`img`,{src:d,alt:``}):null}),(0,L.jsxs)(ja,{children:[(0,L.jsx)(Ma,{children:s}),(0,L.jsx)(Na,{children:c})]})]}),(0,L.jsx)(Pa,{"aria-hidden":`true`}),r?(0,L.jsx)(Fa,{children:o.map((e,t)=>(0,L.jsx)(Ia,{isPill:!0,size:`small`,$delay:t*160,children:e},e))}):null,(0,L.jsxs)(za,{children:[(0,L.jsx)(Ba,{children:(0,L.jsx)(La,{ref:a,placeholder:`Ask AI agent a question`,"aria-label":`Ask AI agent a question`})}),(0,L.jsx)(R,{isPrimary:!0,children:`Send`})]})]})}),(0,L.jsxs)(Ra,{children:[(0,L.jsx)(G.FooterItem,{children:(0,L.jsx)(R,{isLink:!0,children:`Customize tone and voice`})}),(0,L.jsx)(G.FooterItem,{children:(0,L.jsx)(R,{isPill:!0,onClick:n||t,children:`I’m done for now`})})]}),(0,L.jsx)(G.Close,{"aria-label":`Close`})]})}var Ha=d`
+`,Va=o(R)`
+  ${({$accent:e})=>e&&a`
+      &&,
+      &&:hover,
+      &&:active,
+      &&:focus-visible {
+        background-color: ${e};
+        border-color: ${e};
+        color: ${({theme:e})=>q(e,`onEmphasis`)};
+      }
+
+      &&:hover,
+      &&:active {
+        filter: brightness(0.92);
+      }
+    `}
+`;function Ha({profile:e,onClose:t,onDone:n}){let[r,i]=(0,O.useState)(!1),a=(0,O.useRef)(null),o=e?.suggestedQuestions||[],s=e?.agentName||`AI agent`,c=e?.agentGreeting||`Hi there. Got a question? I’m here to help.`,l=e?.brandTheme,u=!!(l?.useAssets&&l?.logo),d=l?.logo,f=l?.logoScale??1,p=l?.accent;return(0,O.useEffect)(()=>{let e=typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches,t=window.setTimeout(()=>a.current?.focus(),e?40:420),n=window.setTimeout(()=>i(!0),e?80:2200);return()=>{window.clearTimeout(t),window.clearTimeout(n)}},[]),(0,L.jsxs)(Ca,{isCentered:!0,onClose:t,"aria-labelledby":`v11-agent-modal-title`,backdropProps:{style:{backgroundColor:`rgba(23, 26, 28, 0.45)`,backdropFilter:`blur(6px)`,WebkitBackdropFilter:`blur(6px)`}},children:[(0,L.jsxs)(wa,{$accentSoft:l?.accentSoft,children:[(0,L.jsx)(Ta,{id:`v11-agent-modal-title`,children:e?.brand?`${e.brand} Assistant`:`Ask your AI agent questions`}),(0,L.jsx)(Ea,{children:`We gave it starting info from your website. Ask it a question!`})]}),(0,L.jsx)(Da,{children:(0,L.jsxs)(Oa,{children:[(0,L.jsxs)(ka,{children:[(0,L.jsx)(Aa,{$logo:u,$accent:p,$logoScale:f,"aria-hidden":`true`,children:u?(0,L.jsx)(`img`,{src:d,alt:``}):null}),(0,L.jsxs)(ja,{children:[(0,L.jsx)(Ma,{children:s}),(0,L.jsx)(Na,{children:c})]})]}),(0,L.jsx)(Pa,{"aria-hidden":`true`}),r?(0,L.jsx)(Fa,{children:o.map((e,t)=>(0,L.jsx)(Ia,{isPill:!0,size:`small`,$delay:t*160,children:e},e))}):null,(0,L.jsxs)(za,{children:[(0,L.jsx)(Ba,{children:(0,L.jsx)(La,{ref:a,placeholder:`Ask AI agent a question`,"aria-label":`Ask AI agent a question`})}),(0,L.jsx)(Va,{isPrimary:!0,$accent:p,children:`Send`})]})]})}),(0,L.jsxs)(Ra,{children:[(0,L.jsx)(G.FooterItem,{children:(0,L.jsx)(R,{isLink:!0,children:`Customize tone and voice`})}),(0,L.jsx)(G.FooterItem,{children:(0,L.jsx)(R,{isPill:!0,onClick:n||t,children:`I’m done for now`})})]}),(0,L.jsx)(G.Close,{"aria-label":`Close`})]})}var Ua=d`
   from {
     opacity: 0;
     transform: scale(0.7);
@@ -1822,10 +1839,10 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{At as t,Bt as n,Ct as 
     opacity: 1;
     transform: scale(1);
   }
-`,Ua=d`
+`,Wa=d`
   0%, 100% { box-shadow: 0 8px 24px rgba(10, 13, 14, 0.28); }
   50% { box-shadow: 0 8px 28px rgba(10, 13, 14, 0.4); }
-`,Wa=o.button`
+`,Ga=o.button`
   position: fixed;
   z-index: 1090;
   right: 24px;
@@ -1837,7 +1854,7 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{At as t,Bt as n,Ct as 
   background: transparent;
   cursor: pointer;
   appearance: none;
-  animation: ${Ha} 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: ${Ua} 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   @media (max-width: 520px) {
     right: 16px;
@@ -1853,7 +1870,7 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{At as t,Bt as n,Ct as 
     outline-offset: 4px;
     border-radius: 50%;
   }
-`,Ga=o.span`
+`,Ka=o.span`
   position: absolute;
   left: 2px;
   top: 0;
@@ -1862,7 +1879,7 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{At as t,Bt as n,Ct as 
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 2px 8px rgba(10, 13, 14, 0.12);
-`,Ka=o.span`
+`,qa=o.span`
   position: absolute;
   right: 0;
   bottom: 0;
@@ -1872,9 +1889,9 @@ import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{At as t,Bt as n,Ct as 
   background: #0f1110;
   display: grid;
   place-items: center;
-  animation: ${Ua} 2.8s ease-in-out infinite;
+  animation: ${Wa} 2.8s ease-in-out infinite;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`;function qa(){return(0,L.jsx)(`svg`,{width:`22`,height:`18`,viewBox:`0 0 22 18`,fill:`none`,"aria-hidden":`true`,children:(0,L.jsx)(`path`,{d:`M2.5 2.75C2.5 1.78 3.28 1 4.25 1h13.5c.97 0 1.75.78 1.75 1.75v8c0 .97-.78 1.75-1.75 1.75H9.1L5.2 16.2a.6.6 0 0 1-.95-.48v-2.22H4.25C3.28 13.5 2.5 12.72 2.5 11.75v-9Z`,fill:`#ffffff`})})}function Ja({onClick:e,hidden:t=!1}){return t?null:(0,Ne.createPortal)((0,L.jsxs)(Wa,{type:`button`,onClick:e,"aria-label":`Open AI agent chat`,title:`Open AI agent`,children:[(0,L.jsx)(Ga,{"aria-hidden":`true`}),(0,L.jsx)(Ka,{"aria-hidden":`true`,children:(0,L.jsx)(qa,{})})]}),document.body)}export{_r as a,z as c,yr as i,I as l,Va as n,U as o,xa as r,V as s,Ja as t};
+`;function Ja(){return(0,L.jsx)(`svg`,{width:`22`,height:`18`,viewBox:`0 0 22 18`,fill:`none`,"aria-hidden":`true`,children:(0,L.jsx)(`path`,{d:`M2.5 2.75C2.5 1.78 3.28 1 4.25 1h13.5c.97 0 1.75.78 1.75 1.75v8c0 .97-.78 1.75-1.75 1.75H9.1L5.2 16.2a.6.6 0 0 1-.95-.48v-2.22H4.25C3.28 13.5 2.5 12.72 2.5 11.75v-9Z`,fill:`#ffffff`})})}function Ya({onClick:e,hidden:t=!1}){return t?null:(0,Ne.createPortal)((0,L.jsxs)(Ga,{type:`button`,onClick:e,"aria-label":`Open AI agent chat`,title:`Open AI agent`,children:[(0,L.jsx)(Ka,{"aria-hidden":`true`}),(0,L.jsx)(qa,{"aria-hidden":`true`,children:(0,L.jsx)(Ja,{})})]}),document.body)}export{_r as a,z as c,yr as i,I as l,Ha as n,U as o,xa as r,V as s,Ya as t};
