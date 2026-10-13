@@ -48,8 +48,9 @@ jobs:
       - name: Build main
         working-directory: main
         run: |
-          npm ci --legacy-peer-deps --ignore-scripts
-          npm run build
+          # Flora packages live on Zendesk's private registry, which this
+          # workflow cannot sign in to. Publish the build committed in dist/.
+          test -d dist
 
       - name: Build mobile v6.5
         working-directory: v65

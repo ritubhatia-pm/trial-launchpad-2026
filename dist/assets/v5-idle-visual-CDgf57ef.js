@@ -1,0 +1,1 @@
+var e=`/assets/v5-idle-visual-DFuVdkoC.svg`;export{e as t};
