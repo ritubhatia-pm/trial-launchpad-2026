@@ -258,7 +258,7 @@ export function AgentChatDock({ profile, onClose, onDone }) {
     >
       <ChatHeader>
         <Title id="v11-agent-modal-title">
-          {profile?.brand ? `${profile.brand} Assistance` : 'Ask your AI agent questions'}
+          {profile?.brand ? `${profile.brand} Assistant` : 'Ask your AI agent questions'}
         </Title>
         <Sub>We gave it starting info from your website. Ask it a question!</Sub>
       </ChatHeader>
