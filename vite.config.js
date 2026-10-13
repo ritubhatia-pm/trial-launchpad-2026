@@ -47,7 +47,7 @@ export default defineConfig({
         svgo: false,
         titleProp: true,
       },
-      include: '**/*.svg?react',
+      include: ['**/*.svg?react', '**/@zendesk-ui/assets/icons/**/*.svg'],
     }),
   ],
 })

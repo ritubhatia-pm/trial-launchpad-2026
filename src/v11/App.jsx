@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import styled, { createGlobalStyle } from 'styled-components';
-import { ThemeProvider, DEFAULT_THEME } from '@zendeskgarden/react-theming';
+import { ThemeProvider } from '@zendesk-ui/react-components';
 import { TopBar } from 'zendesk-globalnav-template/chrome';
 import { MainNav } from 'zendesk-globalnav-template/chrome';
 import { KnowledgeSubnav } from 'zendesk-globalnav-template/chrome';
@@ -9,17 +9,8 @@ import { V7Launchpad } from '../v10/V7Launchpad';
 import { OnboardingFlow } from './OnboardingFlow';
 import { AgentChatDock } from './AgentChatDock';
 import { AgentFloater } from './AgentFloater';
-import { ConfettiBurst } from './ConfettiBurst';
-
-const floraTheme = {
-  ...DEFAULT_THEME,
-  borderRadii: {
-    ...DEFAULT_THEME.borderRadii,
-    sm: '4px',
-    md: '8px',
-    lg: '16px',
-  },
-};
+import { getStoryboardFrameFromSearch } from './storyboardFrames';
+import { buildDomainProfile } from './domainProfile';
 
 const RootFill = createGlobalStyle`
   html, body, #root {
@@ -88,20 +79,27 @@ const MainContent = styled.main`
  * @param {'default' | 'retail'} flow — retail adds industry confirm + starter skills setup.
  */
 export default function App({ flow = 'default' }) {
-  const [stage, setStage] = useState('onboarding'); // onboarding | launchpad
-  const [profile, setProfile] = useState(null);
-  const [showAgentDock, setShowAgentDock] = useState(false);
-  const [showFloater, setShowFloater] = useState(false);
-  const [showConfetti, setShowConfetti] = useState(false);
+  const storyboard =
+    typeof window !== 'undefined'
+      ? getStoryboardFrameFromSearch(window.location.search)
+      : null;
+  const freezeLaunchpad = storyboard?.stage === 'launchpad';
+
+  const [stage, setStage] = useState(
+    freezeLaunchpad ? 'launchpad' : 'onboarding',
+  ); // onboarding | launchpad
+  const [profile, setProfile] = useState(() =>
+    freezeLaunchpad ? buildDomainProfile('swiftfinance.io') : null,
+  );
+  const [showAgentDock, setShowAgentDock] = useState(
+    Boolean(storyboard?.launchpad?.showAgentDock),
+  );
+  const [showFloater, setShowFloater] = useState(
+    freezeLaunchpad ? Boolean(storyboard?.launchpad?.showFloater ?? true) : false,
+  );
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
-
-  useEffect(() => {
-    if (!showConfetti) return undefined;
-    const t = window.setTimeout(() => setShowConfetti(false), 3200);
-    return () => window.clearTimeout(t);
-  }, [showConfetti]);
 
   const handleOnboardingComplete = (nextProfile) => {
     setProfile(nextProfile);
@@ -110,8 +108,6 @@ export default function App({ flow = 'default' }) {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    // Keep confetti for now (review holistically later).
-    if (!prefersReduced) setShowConfetti(true);
     // Floater lands, then centered Ask-agent modal reveals.
     window.setTimeout(() => setShowAgentDock(true), prefersReduced ? 80 : 560);
   };
@@ -128,7 +124,7 @@ export default function App({ flow = 'default' }) {
 
   if (stage === 'onboarding') {
     return (
-      <ThemeProvider theme={floraTheme}>
+      <ThemeProvider>
         <RootFill />
         <OnboardingFlow
           flow={flow}
@@ -143,7 +139,7 @@ export default function App({ flow = 'default' }) {
   const isAIAgents = currentProduct === 'ai-agents';
 
   return (
-    <ThemeProvider theme={floraTheme}>
+    <ThemeProvider>
       <RootFill />
       <PageContainer>
         <AppHeader>
@@ -174,8 +170,6 @@ export default function App({ flow = 'default' }) {
             <V7Launchpad topSectionReady welcomeActive={showAgentDock} />
           </MainContent>
         </MainContainer>
-
-        {showConfetti ? <ConfettiBurst count={220} /> : null}
 
         {showFloater && profile ? (
           <AgentFloater hidden={showAgentDock} onClick={openAgentDock} />

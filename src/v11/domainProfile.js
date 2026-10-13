@@ -3,7 +3,7 @@
  * not real crawl data. Default demo: Swift Finance (fintech / construction lending).
  */
 
-import swiftCover from '../assets/swift-finance-cover.svg';
+import websiteSnapshot from '../assets/aig-website-snapshot.png';
 import swiftLogo from '../assets/swift-finance-logo.svg';
 import joesCover from '../assets/joes-coffee-cover.png';
 import joesLogo from '../assets/joes-coffee-logo.png';
@@ -164,9 +164,9 @@ const SWIFT_BRAND_THEME = {
   chromeBorder: 'rgba(99, 102, 241, 0.22)',
   useAssets: true,
   logo: swiftLogo,
-  cover: swiftCover,
+  cover: websiteSnapshot,
   logoScale: 1,
-  coverZoom: '50% 22%',
+  coverZoom: 'center top',
 };
 
 const COFFEE_BRAND_THEME = {

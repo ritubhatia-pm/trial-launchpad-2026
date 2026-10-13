@@ -27,13 +27,6 @@
   <text x="108" y="280" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#fff">Book a demo</text>
   <rect x="256" y="252" width="140" height="44" rx="22" fill="#fff" stroke="#CBD5E1"/>
   <text x="288" y="280" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#334155">See platform</text>
-  <rect x="640" y="96" width="488" height="320" rx="16" fill="#fff" stroke="#E2E8F0"/>
-  <rect x="664" y="120" width="200" height="12" rx="6" fill="#E2E8F0"/>
-  <rect x="664" y="148" width="320" height="8" rx="4" fill="#F1F5F9"/>
-  <rect x="664" y="168" width="280" height="8" rx="4" fill="#F1F5F9"/>
-  <rect x="664" y="208" width="440" height="72" rx="10" fill="#EEF2FF"/>
-  <rect x="664" y="296" width="160" height="10" rx="5" fill="#C7D2FE"/>
-  <rect x="664" y="320" width="120" height="10" rx="5" fill="#E2E8F0"/>
   <path d="M72 420h1056" stroke="#CBD5E1" stroke-width="1"/>
   <rect x="72" y="448" width="96" height="8" rx="4" fill="#CBD5E1"/>
   <rect x="184" y="448" width="72" height="8" rx="4" fill="#E2E8F0"/>
