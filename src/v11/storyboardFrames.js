@@ -82,7 +82,7 @@ export const V11_STORYBOARD_FRAMES = [
   },
   {
     id: '11-review',
-    label: '11 — Review · profile + Take me there',
+    label: '11 — Review · profile + Test your AI agent',
     stage: 'onboarding',
     onboarding: {
       step: 'review',

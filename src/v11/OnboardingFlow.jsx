@@ -2411,7 +2411,7 @@ export function OnboardingFlow({
                 style={{ width: 'min(100%, 448px)', margin: '24px auto 0' }}
               >
                 <Button isPrimary isStretched onClick={finishOnboarding}>
-                  Take me there
+                  Test your AI agent
                 </Button>
               </Actions>
             ) : null}
