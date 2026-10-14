@@ -527,7 +527,218 @@ function BrandStage({ profile, reading }) {
   );
 }
 
+/* ---------- Legibility studies: same full-bleed snapshot, four ways to hold the name ---------- */
+
+const StudyCard = styled.article`
+  ${cardBase}
+  border-color: transparent;
+`;
+
+const StudyPhoto = styled.div`
+  position: absolute;
+  inset: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+`;
+
+const StudyIdentity = styled.div`
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 24px;
+`;
+
+const OnDark = styled(StudyIdentity)`
+  ${Name} {
+    margin-top: 14px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+
+  ${Meta} {
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+`;
+
+/** E. The snapshot stays sharp. A short gradient covers only the text. */
+const ShortScrim = styled.div`
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 46%;
+  background: linear-gradient(
+    0deg,
+    rgba(10, 13, 14, 0.72) 0%,
+    rgba(10, 13, 14, 0.4) 42%,
+    transparent 100%
+  );
+`;
+
+function ScrimOnly({ profile, reading }) {
+  return (
+    <StudyCard>
+      <StudyPhoto>
+        <img src={profile.brandTheme.cover} alt="" />
+      </StudyPhoto>
+      <ShortScrim aria-hidden="true" />
+      <Status reading={reading} place="top-right" />
+      <OnDark>
+        <BrandLogo profile={profile} />
+        <Name>{profile.brand}</Name>
+        <Meta>{meta(profile)}</Meta>
+      </OnDark>
+    </StudyCard>
+  );
+}
+
+/** F. The site ends in a solid white sheet. Text is dark, so it always reads. */
+const Sheet = styled.div`
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 168px;
+  background: ${({ theme }) => tone(theme, 'surface')};
+`;
+
+const SheetIdentity = styled(StudyIdentity)`
+  ${Name} {
+    margin-top: 12px;
+  }
+`;
+
+function WhiteSheet({ profile, reading }) {
+  return (
+    <StudyCard>
+      <StudyPhoto>
+        <img src={profile.brandTheme.cover} alt="" />
+      </StudyPhoto>
+      <Sheet />
+      <Status reading={reading} place="top-right" />
+      <SheetIdentity>
+        <BrandLogo profile={profile} />
+        <Name>{profile.brand}</Name>
+        <Meta>{meta(profile)}</Meta>
+      </SheetIdentity>
+    </StudyCard>
+  );
+}
+
+/** G. Blur lives inside a plate, so the rest of the site stays sharp. */
+const Plate = styled.div`
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 24px rgba(10, 13, 14, 0.16);
+  backdrop-filter: blur(18px);
+
+  ${Name} {
+    margin-top: 10px;
+  }
+`;
+
+function GlassPlate({ profile, reading }) {
+  return (
+    <StudyCard>
+      <StudyPhoto>
+        <img src={profile.brandTheme.cover} alt="" />
+      </StudyPhoto>
+      <Status reading={reading} place="top-right" />
+      <Plate>
+        <BrandLogo profile={profile} size={48} />
+        <Name>{profile.brand}</Name>
+        <Meta>{meta(profile)}</Meta>
+      </Plate>
+    </StudyCard>
+  );
+}
+
+/** H. A flat dark band. No fade, so the photo above it stays untouched. */
+const InkBand = styled.div`
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 156px;
+  background: #1b1f21;
+`;
+
+function DarkBand({ profile, reading }) {
+  return (
+    <StudyCard>
+      <StudyPhoto>
+        <img src={profile.brandTheme.cover} alt="" />
+      </StudyPhoto>
+      <InkBand />
+      <Status reading={reading} place="top-right" />
+      <OnDark>
+        <BrandLogo profile={profile} />
+        <Name>{profile.brand}</Name>
+        <Meta>{meta(profile)}</Meta>
+      </OnDark>
+    </StudyCard>
+  );
+}
+
+const STUDIES = [
+  {
+    id: 'e',
+    label: 'E. Short scrim',
+    note: 'No blur. The site stays sharp, and a short gradient covers only the name.',
+    Component: ScrimOnly,
+  },
+  {
+    id: 'f',
+    label: 'F. White sheet',
+    note: 'The site ends cleanly. The name sits on white, so it reads on any page.',
+    Component: WhiteSheet,
+  },
+  {
+    id: 'g',
+    label: 'G. Glass plate',
+    note: 'The blur is boxed into a plate. Everything outside it stays sharp.',
+    Component: GlassPlate,
+  },
+  {
+    id: 'h',
+    label: 'H. Dark band',
+    note: 'A flat dark band. The photo above it is not faded or blurred.',
+    Component: DarkBand,
+  },
+];
+
 /* ---------- Page ---------- */
+
+const SectionTitle = styled.h2`
+  max-width: 1440px;
+  margin: 56px auto 8px;
+  ${type.xl}
+  font-weight: 600;
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+`;
+
+const SectionSub = styled.p`
+  max-width: 1440px;
+  margin: 0 auto 24px;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, 'bodyFg')};
+`;
 
 const VARIANTS = [
   {
@@ -573,7 +784,7 @@ export default function BusinessProfileVariations() {
         <PageHeader>
           <div>
             <PageTitle>Business profile card</PageTitle>
-            <PageSub>Four variations, shown at the real review-column size.</PageSub>
+            <PageSub>Same card size as the review step. The legibility studies keep the full-bleed site.</PageSub>
           </div>
           <Controls>
             <Segment role="group" aria-label="Business">
@@ -595,6 +806,23 @@ export default function BusinessProfileVariations() {
           </Controls>
         </PageHeader>
 
+        <SectionTitle>Legibility</SectionTitle>
+        <SectionSub>
+          Four ways to keep the name readable without smearing the website.
+        </SectionSub>
+        <Grid>
+          {STUDIES.map(({ id, label, note, Component }) => (
+            <Slot key={id} id={`variant-${id}`}>
+              <SlotLabel>{label}</SlotLabel>
+              <SlotNote>{note}</SlotNote>
+              <Frame>
+                <Component profile={profile} reading={reading} />
+              </Frame>
+            </Slot>
+          ))}
+        </Grid>
+
+        <SectionTitle>Earlier directions</SectionTitle>
         <Grid>
           {VARIANTS.map(({ id, label, note, Component }) => (
             <Slot key={id} id={`variant-${id}`}>

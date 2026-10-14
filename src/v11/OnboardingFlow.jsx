@@ -162,20 +162,10 @@ const Page = styled.div`
     `}
 `;
 
-/** Glow rises from below the fold and blooms past its resting strength. */
-const glowRise = keyframes`
-  0% {
-    opacity: 0;
-    transform: translateY(100%) scale(0.85, 0.35);
-  }
-  70% {
-    opacity: 1;
-    transform: translateY(0) scale(1, 1.25);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1, 1);
-  }
+/** The wash travels up from completely below the clip. Nothing fades in place. */
+const glowEnter = keyframes`
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 `;
 
 /** Slow breathing once the glow has settled. */
@@ -192,20 +182,39 @@ const glowSwell = keyframes`
 `;
 
 /**
- * Soft wash that rises from the bottom edge of the screen.
+ * Clips the wash. The colored layer starts one full height below this edge,
+ * so the screen is white until it travels up.
  */
-const BottomGlow = styled.div`
-  position: fixed;
+const GlowClip = styled.div`
+  position: ${({ $modal }) => ($modal ? 'absolute' : 'fixed')};
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 0;
   width: 100%;
-  height: 46vh;
-  min-height: 240px;
-  max-height: 460px;
+  height: ${({ $modal }) => ($modal ? '42%' : '46vh')};
+  min-height: ${({ $modal }) => ($modal ? '0' : '240px')};
+  max-height: ${({ $modal }) => ($modal ? 'none' : '460px')};
+  overflow: hidden;
   pointer-events: none;
   user-select: none;
+`;
+
+const GlowTravel = styled.div`
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  animation: ${glowEnter} 1.6s cubic-bezier(0.45, 0.05, 0.2, 1) 0.35s forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    animation: none;
+  }
+`;
+
+const GlowWash = styled.div`
+  width: 100%;
+  height: 100%;
   transform-origin: 50% 100%;
   background: linear-gradient(
     to top,
@@ -214,9 +223,7 @@ const BottomGlow = styled.div`
     rgba(232, 245, 214, 0.28) 58%,
     rgba(244, 245, 245, 0) 100%
   );
-  animation:
-    ${glowRise} 1.15s cubic-bezier(0.16, 1, 0.3, 1) both,
-    ${glowBreathe} 4.5s ease-in-out 1.15s infinite;
+  animation: ${glowBreathe} 4.5s ease-in-out 1.95s infinite;
 
   &::after {
     content: '';
@@ -239,16 +246,6 @@ const BottomGlow = styled.div`
       }
     `}
 
-  ${({ $modal }) =>
-    $modal &&
-    css`
-      position: absolute;
-      width: 100%;
-      height: 42%;
-      min-height: 0;
-      max-height: none;
-    `}
-
   @media (prefers-reduced-motion: reduce) {
     animation: none;
 
@@ -257,6 +254,16 @@ const BottomGlow = styled.div`
     }
   }
 `;
+
+function BottomGlow({ $modal, $swell }) {
+  return (
+    <GlowClip $modal={$modal} aria-hidden="true">
+      <GlowTravel>
+        <GlowWash $swell={$swell} />
+      </GlowTravel>
+    </GlowClip>
+  );
+}
 
 const BrandMark = styled.div`
   position: relative;
@@ -746,28 +753,6 @@ const SiteView = styled.div`
     transition: opacity 0.6s ease;
   }
 
-  /*
-   * Legibility scrim for the logo and name: darkest at the bottom, gone by
-   * the upper third, so the snapshot still reads as the background.
-   */
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(
-      0deg,
-      rgba(10, 13, 14, 0.62) 0%,
-      rgba(10, 13, 14, 0.5) 18%,
-      rgba(10, 13, 14, 0.3) 34%,
-      rgba(10, 13, 14, 0.1) 50%,
-      transparent 62%
-    );
-    opacity: ${({ $ready }) => ($ready ? 1 : 0)};
-    transition: opacity 0.6s ease;
-  }
-
   /* Scan band while the crawler reads the page. */
   &::after {
     z-index: 2;
@@ -886,37 +871,23 @@ const BusinessMeta = styled.p`
   color: ${({ theme }) => tone(theme, 'labelFg')};
 `;
 
-/** Logo, name, and industry sit on the black end of the gradient. */
+/** Name sits on a plate, so the blur never smears the rest of the site. */
 const HeroIdentity = styled.div`
   position: absolute;
   z-index: 3;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 24px;
-
-  /* Soft blur behind the text, fading out upward, so the scrim can stay light. */
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -24px 0 0;
-    z-index: -1;
-    pointer-events: none;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    mask-image: linear-gradient(0deg, #000 55%, transparent 100%);
-    -webkit-mask-image: linear-gradient(0deg, #000 55%, transparent 100%);
-  }
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 24px rgba(10, 13, 14, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 
   ${BusinessName} {
-    margin-top: 14px;
-    color: #fff;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-  }
-
-  ${BusinessMeta} {
-    color: rgba(255, 255, 255, 0.92);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    margin-top: 10px;
   }
 `;
 
@@ -1726,7 +1697,7 @@ export function OnboardingFlow({
       aria-modal={isModal ? true : undefined}
       aria-labelledby={isModal ? 'v11-onboarding-title' : undefined}
     >
-      <BottomGlow key={`glow-${step}`} $modal={isModal} $swell={step === 'review'} aria-hidden="true" />
+      <BottomGlow $modal={isModal} $swell={step === 'review'} />
       <SetupProgress
         value={progressPct}
         size="small"

@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom';
-import styled, { keyframes } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 const popIn = keyframes`
   from {
@@ -20,8 +20,18 @@ const pulse = keyframes`
 const Wrap = styled.button`
   position: fixed;
   z-index: 1090;
-  right: ${({ $offsetRight = 0 }) => `${24 + $offsetRight}px`};
+  right: 24px;
   bottom: 24px;
+  transition: right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Copilot is 360px plus its 8px gap. Sit at the bottom-right of the content, just left of it. */
+  ${({ $clearCopilot }) =>
+    $clearCopilot &&
+    css`
+      @media (min-width: 1101px) {
+        right: 384px;
+      }
+    `}
   width: 60px;
   height: 60px;
   padding: 0;
@@ -90,14 +100,14 @@ function ChatBubbleIcon() {
 /**
  * Website-style chatbot launcher. Opens / reopens the AI agent dock.
  */
-export function AgentFloater({ onClick, hidden = false, offsetRight = 0 }) {
+export function AgentFloater({ onClick, hidden = false, clearCopilot = false }) {
   if (hidden) return null;
 
   return createPortal(
     <Wrap
       type="button"
       onClick={onClick}
-      $offsetRight={offsetRight}
+      $clearCopilot={clearCopilot}
       aria-label="Open AI agent chat"
       title="Open AI agent"
     >

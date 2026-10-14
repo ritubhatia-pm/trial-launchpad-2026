@@ -87,6 +87,9 @@ const MainContent = styled.main`
   }
 `;
 
+/** Onboarding already built the agent, knowledge, copilot ticket, and email ticket. */
+const SET_UP_IN_ONBOARDING = ['ai-agent', 'knowledge', 'copilot', 'ticket'];
+
 /**
  * V11: full-page conversational onboarding → Launchpad + chatbot floater / dock.
  * @param {'default' | 'retail'} flow — retail adds industry confirm + starter skills setup.
@@ -191,6 +194,9 @@ export default function App({ flow = 'default' }) {
                 ) : null
               }
               profile={profile}
+              initialDone={SET_UP_IN_ONBOARDING}
+              agentViewLabel="View AI agent"
+              onViewAgent={openAgentDock}
               welcomeActive={showAgentDock}
               essentialsHeading={
                 profile?.brand ? `Review setup for ${profile.brand}` : 'Review your setup'
@@ -206,7 +212,7 @@ export default function App({ flow = 'default' }) {
           <AgentFloater
             hidden={showAgentDock}
             onClick={openAgentDock}
-            offsetRight={copilotOpen ? 368 : 0}
+            clearCopilot={copilotOpen}
           />
         ) : null}
 

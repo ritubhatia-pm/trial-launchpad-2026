@@ -1618,7 +1618,10 @@ const taskVisualAlts = {
 
 const SUPPORT_EMAIL = 'support@joescoffee.zendesk.com';
 
-function getAiAgentActionsForState(done, { agentReady = false } = {}) {
+function getAiAgentActionsForState(done, { agentReady = false, viewLabel = null } = {}) {
+  if (viewLabel) {
+    return [{ label: viewLabel, icon: BotSparkleFillIcon, variant: 'primary' }];
+  }
   if (done) {
     return [
       { label: 'Ask AI agent customer questions', icon: BotSparkleFillIcon, variant: 'primary' },
@@ -1929,15 +1932,26 @@ export function V7Launchpad({
   onAllDone = null,
   /** V11 brand profile: modal content, support address, and plan title follow the company. */
   profile = null,
+  /** Task ids already finished before the user lands (V11 sets these up in onboarding). */
+  initialDone = null,
+  /** Label for the AI agent action once the agent exists, e.g. "View AI agent". */
+  agentViewLabel = null,
+  /** Opens the host's own agent chat instead of the built-in modal. */
+  onViewAgent = null,
 }) {
   const brandContent = profile?.launchpad;
   const supportEmail = brandContent?.supportEmail || SUPPORT_EMAIL;
   const mountDropKeyRef = useRef(dropInKey);
   const showFirstTaskDone = dropInKey > mountDropKeyRef.current;
-  const welcomePreview = welcomeActive && !showFirstTaskDone;
+  const welcomePreview = welcomeActive && !showFirstTaskDone && !initialDone;
 
-  const [selectedId, setSelectedId] = useState(() => (welcomeActive ? null : tasks[0].id));
-  const [completedMap, setCompletedMap] = useState({});
+  const [selectedId, setSelectedId] = useState(() => {
+    if (initialDone) return tasks.find((task) => !initialDone.includes(task.id))?.id ?? null;
+    return welcomeActive ? null : tasks[0].id;
+  });
+  const [completedMap, setCompletedMap] = useState(() =>
+    initialDone ? Object.fromEntries(initialDone.map((id) => [id, true])) : {},
+  );
   const [wipingId, setWipingId] = useState(null);
   const [activeModal, setActiveModal] = useState(initialModal === 'ask-agent' ? 'ask-agent' : null);
   const [showShareEmailToast, setShowShareEmailToast] = useState(false);
@@ -2110,17 +2124,12 @@ export function V7Launchpad({
   const getTaskActions = (task, done = false, { agentReady = false } = {}) => {
     const actions =
       task.id === 'ai-agent'
-        ? getAiAgentActionsForState(done, { agentReady })
+        ? getAiAgentActionsForState(done, { agentReady, viewLabel: agentViewLabel })
         : task.actions;
 
     return actions.map((action) => {
-      if (
-        task.id === 'ai-agent' &&
-        (action.label === 'Create an AI agent' ||
-          action.label === 'Check out your agent' ||
-          action.label === 'Ask AI agent customer questions')
-      ) {
-        return { ...action, onClick: () => setActiveModal('ask-agent') };
+      if (task.id === 'ai-agent') {
+        return { ...action, onClick: onViewAgent || (() => setActiveModal('ask-agent')) };
       }
       if (task.id === 'knowledge' && action.label === 'Add knowledge') {
         return { ...action, onClick: () => setActiveModal('add') };
@@ -2147,7 +2156,7 @@ export function V7Launchpad({
   const renderTask = (task) => {
     const isFirst = task.id === 'ai-agent';
 
-    if (isFirst && welcomeActive && !showFirstTaskDone) {
+    if (isFirst && welcomePreview) {
       return (
         <TrialAccordionItem
           key={task.id}
