@@ -35,10 +35,10 @@ const GOAL_PILLS = [
   'Scale customer support',
   'Improve agent productivity',
   'Improve response time',
-  'Other',
+  'I am not sure',
 ];
 
-/** Demo signup may prefill a URL; empty = ask, don’t pretend we found one. */
+/** Demo signup may prefill a URL; empty = ask, don't pretend we found one. */
 const DEMO_SUGGESTED_URL = 'swiftfinance.io';
 
 /** Brief crawl pause before industry confirm (retail detection beat). */
@@ -527,7 +527,7 @@ const ThinkingDot = styled.span`
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: ${({ theme }) => tone(theme, 'labelFg')};
+  background: #8b5cf6;
   animation: ${dotBounce} 1.1s ease-in-out infinite;
   animation-delay: ${({ $i }) => `${$i * 0.18}s`};
 `;
@@ -1250,7 +1250,7 @@ function SetupMomentsFeed({
     <SetupFeed
       $modal={modal}
       $flush={flush}
-      aria-label="What we’re setting up"
+      aria-label="What we're setting up"
       aria-live="polite"
     >
       {done.map((moment) => {
@@ -1522,7 +1522,7 @@ function BusinessHeader({
   snapshot = true,
   celebrate = false,
 }) {
-  const meta = [profile.host, profile.industry].filter(Boolean).join(' \u00b7 ');
+  const meta = [profile.host, profile.industry].filter(Boolean).join(' · ');
   const host = profile.host || 'your website';
   const siteReady = t >= BUILD_TIMELINE.snapshot;
   const identityReady = t >= BUILD_TIMELINE.identity;
@@ -1846,7 +1846,7 @@ function buildPersonalItems(profile) {
       Icon: FileDocumentIcon,
       title: 'Knowledge base',
       waiting: `Starts after we read ${host}`,
-      loading: `Drafting articles from ${host}\u2026`,
+      loading: `Drafting articles from ${host}…`,
       done: `${articles.length} articles drafted from ${host}`,
       artifacts: articles.map((t) => ({ text: t })),
     },
@@ -1855,7 +1855,7 @@ function buildPersonalItems(profile) {
       Icon: BotSparkleIcon,
       title: 'AI agent',
       waiting: 'Learns from your knowledge base',
-      loading: `Setting up ${profile.brand || agentName} AI Agent\u2026`,
+      loading: `Setting up ${profile.brand || agentName} AI Agent…`,
       done: `Setting up ${profile.brand || agentName} AI Agent`,
       artifacts: (profile.suggestedQuestions || []).map((q) => ({ text: q })),
     },
@@ -1864,7 +1864,7 @@ function buildPersonalItems(profile) {
       Icon: InboxIcon,
       title: 'First ticket',
       waiting: `Uses what your agent knows about ${brand}`,
-      loading: `Writing a sample ${brand} ticket\u2026`,
+      loading: `Writing a sample ${brand} ticket…`,
       done: `A sample ticket from a ${brand} customer`,
       artifacts: profile.ticketSubject
         ? [
@@ -1881,7 +1881,7 @@ function buildPersonalItems(profile) {
       Icon: GearIcon,
       title: 'Views & Custom fields',
       waiting: 'Set up after your first ticket',
-      loading: `Setting up views and custom fields for ${brand}\u2026`,
+      loading: `Setting up views and custom fields for ${brand}…`,
       done: `Views and custom fields configured for ${brand}`,
       artifacts: [],
     },
@@ -1983,7 +1983,7 @@ function WelcomeTitle({ firstName, id }) {
       {words.map((word, i) => (
         <TitleWord key={`${word}-${i}`} $delay={i * 40}>
           {word}
-          {i < words.length - 1 ? '\u00A0' : ''}
+          {i < words.length - 1 ? ' ' : ''}
         </TitleWord>
       ))}
     </TeaserTitle>
@@ -2091,7 +2091,7 @@ export function OnboardingFlow({
   presentation = 'fullscreen',
   /** `retail` prefills a retail demo site and exercises the industry fork. */
   flow = 'default',
-  /** URL from signup / CRM. Empty/null → ask; set → “found this for you”. */
+  /** URL from signup / CRM. Empty/null → ask; set → "found this for you". */
   suggestedWebsiteUrl,
 }) {
   const isRetailFlow = flow === 'retail';
@@ -2157,7 +2157,7 @@ export function OnboardingFlow({
       if (isRetailFlow) return { ...next, isRetail: true, industry: 'Retail' };
       return next;
     }
-    // No URL yet — keep welcome copy generic (don’t invent a brand).
+    // No URL yet — keep welcome copy generic (don't invent a brand).
     return {
       ...buildDomainProfile('example.com'),
       brand: '',
@@ -2556,6 +2556,15 @@ export function OnboardingFlow({
                 </AssistantHighlight>
               </AssistantMessage>
 
+              {!showWebsite && (
+                <ThinkingWrap aria-label="Thinking…" style={{ paddingTop: 28, alignSelf: 'flex-start' }}>
+                  <ThinkingDot $i={0} />
+                  <ThinkingDot $i={1} />
+                  <ThinkingDot $i={2} />
+                  <span style={{ fontSize: 13, color: '#8b5cf6', marginLeft: 4, fontWeight: 500 }}>Thinking...</span>
+                </ThinkingWrap>
+              )}
+
               <WebsiteEnter $modal={isModal} $show={showWebsite}>
                 <ConvBlock>
                   {/* Q1 — website */}
@@ -2657,7 +2666,7 @@ export function OnboardingFlow({
                       <ThinkingDot $i={0} />
                       <ThinkingDot $i={1} />
                       <ThinkingDot $i={2} />
-                      <span style={{ fontSize: 13, color: 'inherit', marginLeft: 4 }}>Thinking...</span>
+                      <span style={{ fontSize: 13, color: '#8b5cf6', marginLeft: 4, fontWeight: 500 }}>Thinking...</span>
                     </ThinkingWrap>
                   )}
 
@@ -2666,7 +2675,7 @@ export function OnboardingFlow({
                     <ConvLabel $prominent>Set your first goal</ConvLabel>
                     <AssistantBody>
                       Great — now let&rsquo;s focus your setup around what matters most
-                      to your gaming platform. What&rsquo;s your main goal right now?
+                      to your platform. What&rsquo;s your main goal right now?
                       Pick one or tell me in your own words.
                     </AssistantBody>
                     <PillRow role="group" aria-label="Goal options">
@@ -2766,7 +2775,7 @@ export function OnboardingFlow({
             <StoryTitle id="v11-onboarding-title" $modal={isModal}>
               {step === 'generating'
                 ? 'Customizing your trial'
-                : 'Here\u2019s what we know about you'}
+                : 'Here’s what we know about you'}
             </StoryTitle>
             {step === 'review' || (showSetupFeed && !isModal) ? (
               <StoryBody
@@ -2775,8 +2784,8 @@ export function OnboardingFlow({
                 aria-hidden={step !== 'review' ? true : undefined}
               >
                 {retailAccepted
-                  ? 'We\u2019ll use it next for retail skills, knowledge, and your AI agent.'
-                  : 'We\u2019ll use it next for knowledge, tickets, and your AI agent.'}
+                  ? 'We’ll use it next for retail skills, knowledge, and your AI agent.'
+                  : 'We’ll use it next for knowledge, tickets, and your AI agent.'}
               </StoryBody>
             ) : null}
 
