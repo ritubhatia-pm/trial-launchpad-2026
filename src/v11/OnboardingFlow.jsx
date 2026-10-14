@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styled, { css, keyframes } from 'styled-components';
 import {
@@ -9,6 +9,7 @@ import {
   Progress,
   Skeleton,
   Spinner,
+  Tag,
 } from '@zendesk-ui/react-components';
 import ZendeskIcon from '@zendesk-ui/assets/icons/20px/logo-zendesk-fill.svg?react';
 import BotSparkleIcon from '@zendesk-ui/assets/icons/20px/bot-sparkle-fill.svg?react';
@@ -73,6 +74,23 @@ const cascadeIn = keyframes`
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+`;
+
+/**
+ * The action grows into place with the ready moment. Height stays collapsed
+ * during the delay, so the page doesn't open an empty gap and then fill it.
+ */
+const buttonArrive = keyframes`
+  from {
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    margin-top: 24px;
+    opacity: 1;
   }
 `;
 
@@ -497,17 +515,6 @@ const DecisionBlock = styled.div`
   margin-top: ${({ theme }) => theme.space.sm};
 `;
 
-const ManualAction = styled(Button)`
-  && {
-    align-self: center;
-    height: auto;
-    min-height: 0;
-    margin-top: ${({ theme }) => theme.space.xs};
-    font-size: ${({ theme }) => theme.fontSizes.sm};
-    line-height: ${({ theme }) => theme.lineHeights.sm};
-  }
-`;
-
 /** Open stack — no card chrome around the generating/review beat. */
 const StoryStack = styled.div`
   width: 100%;
@@ -524,6 +531,30 @@ const StoryTitle = styled.h1`
   ${type.h1}
   color: ${({ theme }) => tone(theme, 'titleFg')};
   text-wrap: balance;
+
+  ${({ $pair }) =>
+    $pair &&
+    css`
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: center;
+      width: max-content;
+      max-width: calc(100vw - 48px);
+      text-wrap: wrap;
+
+      span {
+        white-space: nowrap;
+      }
+
+      @media (max-width: 860px) {
+        width: 100%;
+
+        span {
+          white-space: normal;
+        }
+      }
+    `}
 `;
 
 const StoryBody = styled.p`
@@ -540,15 +571,28 @@ const Actions = styled.div`
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  /* Arrives after the panel acknowledges completion. */
+  /* Follows the ready header, so the button lands as the checks confirm. */
   ${({ $reveal }) =>
     $reveal &&
     css`
-      animation: ${cascadeIn} 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
+      display: grid;
+      overflow: hidden;
+      animation: ${buttonArrive} 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+
+      > * {
+        min-height: 0;
+        overflow: hidden;
+      }
     `}
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
+    ${({ $reveal }) =>
+      $reveal &&
+      css`
+        grid-template-rows: 1fr;
+        opacity: 1;
+      `}
   }
 `;
 
@@ -618,7 +662,8 @@ const BUILD_TIMELINE = {
   agent: { start: 13200, artifacts: [16200, 17400], done: 18000 },
   ticket: { start: 18600, artifacts: [], done: 22200 },
   views: { start: 22800, artifacts: [], done: 25800 },
-  review: 27200,
+  /** A short breath after the last row, then the ready moment and the button. */
+  review: 26400,
 };
 
 /** Confirmed retail adds starter skills between the agent and the sample ticket. */
@@ -627,7 +672,7 @@ const RETAIL_BUILD_TIMELINE = {
   skills: { start: 18600, artifacts: [19800, 20600, 21400], done: 22000 },
   ticket: { start: 22600, artifacts: [], done: 26200 },
   views: { start: 26800, artifacts: [], done: 29800 },
-  review: 31200,
+  review: 30400,
 };
 
 const buildTimelineFor = (retail) => (retail ? RETAIL_BUILD_TIMELINE : BUILD_TIMELINE);
@@ -651,31 +696,43 @@ const scanSweep = keyframes`
   to { transform: translateY(260%); }
 `;
 
+/** Holds the band visible through both passes, then fades it out. */
+const scanFade = keyframes`
+  0%,
+  92% { opacity: 0.85; }
+  100% { opacity: 0; }
+`;
+
 const BusinessCard = styled.section`
   width: 100%;
   box-sizing: border-box;
-  padding: ${({ $modal }) => ($modal ? '16px' : '24px')};
-  border: 1px solid ${({ theme }) => tone(theme, 'border')};
+  padding: ${({ $modal, $hero }) => ($hero ? '0' : $modal ? '16px' : '24px')};
+  border: ${({ theme, $hero }) => ($hero ? 'none' : `1px solid ${tone(theme, 'border')}`)};
   border-radius: 12px;
   background: ${({ theme }) => tone(theme, 'surface')};
   box-shadow: 0 8px 24px rgba(10, 13, 14, 0.06);
   text-align: left;
   margin-top: ${({ $flush }) => ($flush ? '0' : '24px')};
+  position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: ${({ $hero }) => ($hero ? '396px' : '0')};
 `;
 
 const SiteFrame = styled.div`
-  margin: -24px -24px 0;
-  background: #f8f9f9;
+  position: absolute;
+  inset: 0;
+  background: ${({ theme }) => tone(theme, 'surface')};
 `;
 
 const SiteView = styled.div`
-  position: relative;
-  /* Tall enough for the homepage hero, short enough that the button stays on screen. */
-  height: 168px;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   isolation: isolate;
-  background: #eef2f4;
+  background: ${({ theme }) => tone(theme, 'surface')};
 
   img {
     position: absolute;
@@ -684,14 +741,14 @@ const SiteView = styled.div`
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: ${({ $zoom }) => $zoom || 'center top'};
+    object-position: left top;
     opacity: ${({ $ready }) => ($ready ? 1 : 0)};
     transition: opacity 0.6s ease;
   }
 
   /*
-   * Fades the lower half of the snapshot into the card, so a busy or cut-off
-   * page dissolves under the logo. Eased stops avoid a visible band.
+   * Legibility scrim for the logo and name: darkest at the bottom, gone by
+   * the upper third, so the snapshot still reads as the background.
    */
   &::before {
     content: '';
@@ -699,11 +756,14 @@ const SiteView = styled.div`
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: ${({ theme }) => {
-      const card = tone(theme, 'surface');
-      const mix = (pct) => `color-mix(in srgb, ${card} ${pct}%, transparent)`;
-      return `linear-gradient(0deg, ${card} 0%, ${mix(92)} 12%, ${mix(72)} 26%, ${mix(46)} 40%, ${mix(22)} 54%, ${mix(7)} 66%, transparent 78%)`;
-    }};
+    background: linear-gradient(
+      0deg,
+      rgba(10, 13, 14, 0.62) 0%,
+      rgba(10, 13, 14, 0.5) 18%,
+      rgba(10, 13, 14, 0.3) 34%,
+      rgba(10, 13, 14, 0.1) 50%,
+      transparent 62%
+    );
     opacity: ${({ $ready }) => ($ready ? 1 : 0)};
     transition: opacity 0.6s ease;
   }
@@ -716,14 +776,22 @@ const SiteView = styled.div`
     left: 0;
     right: 0;
     top: 0;
-    height: 40%;
+    height: 32%;
     background: ${({ theme }) =>
-      `linear-gradient(180deg, transparent 0%, color-mix(in srgb, ${tone(theme, 'success')} 18%, transparent) 100%)`};
+      `linear-gradient(180deg, transparent 0%, color-mix(in srgb, ${tone(theme, 'success')} 12%, transparent) 100%)`};
     border-bottom: 1px solid
-      ${({ theme }) => `color-mix(in srgb, ${tone(theme, 'success')} 70%, transparent)`};
-    opacity: ${({ $scanning }) => ($scanning ? 1 : 0)};
+      ${({ theme }) => `color-mix(in srgb, ${tone(theme, 'success')} 40%, transparent)`};
+    filter: blur(0.4px);
+    opacity: ${({ $scanning }) => ($scanning ? 0.85 : 0)};
     transition: opacity 0.4s ease;
-    animation: ${scanSweep} 1.8s ease-in-out infinite;
+    ${({ $scanning }) =>
+      $scanning &&
+      css`
+        /* Two slower passes, then the band stays hidden. */
+        animation:
+          ${scanSweep} 2.1s ease-in-out 2 forwards,
+          ${scanFade} 4.2s linear forwards;
+      `}
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -734,24 +802,17 @@ const SiteView = styled.div`
   }
 `;
 
-const SiteCaption = styled.span`
+const SiteCaption = styled(Tag)`
   position: absolute;
-  right: 12px;
-  bottom: 12px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  border-radius: 4px;
-  background: ${({ theme }) => tone(theme, 'surface')};
-  border: 1px solid ${({ theme }) => tone(theme, 'border')};
-  box-shadow: 0 2px 8px rgba(10, 13, 14, 0.08);
-  ${type.sm}
-  font-weight: 600;
-  color: ${({ theme }) => tone(theme, 'titleFg')};
-  opacity: ${({ $show }) => ($show ? 1 : 0)};
-  transition: opacity 0.4s ease;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  display: ${({ $show }) => ($show ? 'inline-flex' : 'none')};
+  max-width: calc(100% - 24px);
+  background-color: ${({ theme }) => tone(theme, 'titleFg')};
+  color: ${({ theme }) => tone(theme, 'onEmphasis')};
+  box-shadow: 0 2px 8px rgba(10, 13, 14, 0.16);
+  transition: none;
 `;
 
 /** Holds the final layout; a bone covers it until the value is known. */
@@ -783,10 +844,10 @@ const SlotBone = styled(Bone)`
 const LogoSlot = styled(RevealSlot)`
   width: 64px;
   height: 64px;
-  margin-top: -32px;
   border-radius: 16px;
-  box-shadow: 0 0 0 3px ${({ theme }) => tone(theme, 'surface')};
-  background: ${({ theme }) => tone(theme, 'surface')};
+  box-shadow: 0 4px 16px rgba(10, 13, 14, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
 `;
 
 const BusinessLogo = styled.span`
@@ -825,162 +886,38 @@ const BusinessMeta = styled.p`
   color: ${({ theme }) => tone(theme, 'labelFg')};
 `;
 
-const BlurbSlot = styled.div`
-  position: relative;
-  margin-top: 16px;
-`;
-
-const BusinessBlurb = styled.p`
-  margin: 0;
-  ${type.md}
-  color: ${({ theme }) => tone(theme, 'titleFg')};
-  /* Text stays in the layout while loading so the card doesn't grow. */
-  visibility: ${({ $hidden }) => ($hidden ? 'hidden' : 'visible')};
-`;
-
-const chunkIn = keyframes`
-  from { opacity: 0; }
-  to { opacity: 1; }
-`;
-
-const StreamParagraph = styled.span`
-  display: block;
-
-  & + & {
-    margin-top: 8px;
-  }
-`;
-
-/** Unrevealed chunks keep their space so the paragraph never reflows while streaming. */
-const StreamChunk = styled.span`
-  visibility: ${({ $shown }) => ($shown ? 'visible' : 'hidden')};
-
-  ${({ $shown }) =>
-    $shown &&
-    css`
-      animation: ${chunkIn} 0.4s ease-out both;
-    `}
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`;
-
-const VisuallyHidden = styled.span`
+/** Logo, name, and industry sit on the black end of the gradient. */
+const HeroIdentity = styled.div`
   position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-`;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 24px;
 
-const STREAM_WORD_MS = 32;
-const STREAM_SENTENCE_PAUSE_MS = 140;
+  /* Soft blur behind the text, fading out upward, so the scrim can stay light. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -24px 0 0;
+    z-index: -1;
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    mask-image: linear-gradient(0deg, #000 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(0deg, #000 55%, transparent 100%);
+  }
 
-/** Splits text into paragraphs of words, each with a scheduled start time. */
-function buildStream(text) {
-  let at = 0;
-  return text
-    .split(/\n{2,}/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean)
-    .map((paragraph) => {
-      const chunks = paragraph.split(/\s+/).map((word) => {
-        const chunk = { text: word, at };
-        at += STREAM_WORD_MS + (/[.!?]$/.test(word) ? STREAM_SENTENCE_PAUSE_MS : 0);
-        return chunk;
-      });
-      at += STREAM_SENTENCE_PAUSE_MS;
-      return chunks;
-    });
-}
+  ${BusinessName} {
+    margin-top: 14px;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
 
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches),
-  );
-  useEffect(() => {
-    const query = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    if (!query) return undefined;
-    const onChange = () => setReduced(query.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
-  return reduced;
-}
-
-/**
- * ChatGPT-style reveal driven by `elapsed` (ms since generation started; negative = not started).
- * The parent clock ticks every 100ms, so a per-frame clock takes over once streaming starts —
- * otherwise words land in visible batches.
- * Screen readers get the whole text once at the start instead of a fragment per word.
- */
-function StreamingText({ text, elapsed }) {
-  const reduced = usePrefersReducedMotion();
-  const paragraphs = useMemo(() => buildStream(text), [text]);
-  const [frameElapsed, setFrameElapsed] = useState(-1);
-  const elapsedRef = useRef(elapsed);
-  elapsedRef.current = elapsed;
-  const started = elapsed >= 0;
-  const now = Math.max(elapsed, frameElapsed);
-  const chunks = paragraphs.flat();
-  const lastChunk = chunks[chunks.length - 1];
-  const done = reduced || (started && (!lastChunk || now >= lastChunk.at));
-  const isShown = (chunk) => started && (reduced || now >= chunk.at);
-
-  useEffect(() => {
-    if (!started) setFrameElapsed(-1);
-  }, [started]);
-
-  useEffect(() => {
-    if (!started || done) return undefined;
-    const origin = performance.now() - elapsedRef.current;
-    let frame = requestAnimationFrame(function tick() {
-      setFrameElapsed(performance.now() - origin);
-      frame = requestAnimationFrame(tick);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [started, done]);
-
-  return (
-    <>
-      {started ? <VisuallyHidden>{text}</VisuallyHidden> : null}
-      <span aria-hidden="true">
-        {paragraphs.map((paragraph, p) => (
-          <StreamParagraph key={p}>
-            {paragraph.map((chunk, c) => (
-              <Fragment key={c}>
-                {c > 0 ? ' ' : null}
-                <StreamChunk $shown={isShown(chunk)}>{chunk.text}</StreamChunk>
-              </Fragment>
-            ))}
-          </StreamParagraph>
-        ))}
-      </span>
-    </>
-  );
-}
-
-const BlurbBones = styled.div`
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-`;
-
-const SourceNote = styled.p`
-  margin: 12px 0 0;
-  ${type.sm}
-  font-style: italic;
-  color: ${({ theme }) => tone(theme, 'labelFg')};
-  visibility: ${({ $hidden }) => ($hidden ? 'hidden' : 'visible')};
+  ${BusinessMeta} {
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
 `;
 
 function BusinessHeader({
@@ -991,12 +928,13 @@ function BusinessHeader({
   t = BUILD_DONE_MS,
   snapshot = true,
   timeline = BUILD_TIMELINE,
+  /** False after the industry confirm: the site was already scanned. */
+  allowScan = true,
 }) {
   const meta = [profile.host, profile.industry].filter(Boolean).join(' \u00b7 ');
   const host = profile.host || 'your website';
   const siteReady = t >= BUILD_TIMELINE.snapshot;
   const identityReady = t >= BUILD_TIMELINE.identity;
-  const aboutReady = t >= BUILD_TIMELINE.about;
   const setupComplete = t >= timeline.review;
   const caption = !siteReady
     ? `Opening ${host}`
@@ -1014,31 +952,8 @@ function BusinessHeader({
     </BusinessLogo>
   );
 
-  return (
+  const identity = (
     <>
-      {snapshot ? (
-        <SiteFrame>
-          <SiteView
-            $ready={siteReady}
-            $scanning={siteReady && !setupComplete}
-            $zoom={brandTheme?.coverZoom || 'center top'}
-          >
-            {!siteReady || !crawlSrc ? (
-              <Bone style={{ position: 'absolute', inset: 0, height: 'auto', borderRadius: 0 }} />
-            ) : null}
-            {crawlSrc ? <img src={crawlSrc} alt={`${host} homepage`} /> : null}
-            <SiteCaption $show={Boolean(caption)} aria-live="polite">
-              {caption ? (
-                <>
-                  <StatusSpinner size={12} decorative />
-                  {caption}
-                </>
-              ) : null}
-            </SiteCaption>
-          </SiteView>
-        </SiteFrame>
-      ) : null}
-
       {snapshot ? (
         <LogoSlot $ready={identityReady}>
           {logo}
@@ -1062,21 +977,24 @@ function BusinessHeader({
           )}
         </RevealSlot>
       ) : null}
-      <BlurbSlot>
-        <BusinessBlurb $hidden={!aboutReady}>
-          <StreamingText text={profile.description} elapsed={t - BUILD_TIMELINE.about} />
-        </BusinessBlurb>
-        {aboutReady ? null : (
-          <BlurbBones aria-hidden="true">
-            <Bone style={{ height: 10, width: '100%' }} />
-            <Bone style={{ height: 10, width: '96%' }} />
-            <Bone style={{ height: 10, width: '90%' }} />
-            <Bone style={{ height: 10, width: '58%' }} />
-          </BlurbBones>
-        )}
-      </BlurbSlot>
-      <SourceNote $hidden={!aboutReady}>AI-generated content from website.</SourceNote>
     </>
+  );
+
+  if (!snapshot) return identity;
+
+  return (
+    <SiteFrame>
+      <SiteView $ready={siteReady} $scanning={allowScan && siteReady && !setupComplete}>
+        {!siteReady || !crawlSrc ? (
+          <Bone style={{ position: 'absolute', inset: 0, height: 'auto', borderRadius: 0 }} />
+        ) : null}
+        {crawlSrc ? <img src={crawlSrc} alt={`${host} homepage`} /> : null}
+        <SiteCaption size="medium" $show={Boolean(caption)} aria-live="polite">
+          {caption}
+        </SiteCaption>
+      </SiteView>
+      <HeroIdentity>{identity}</HeroIdentity>
+    </SiteFrame>
   );
 }
 
@@ -1271,7 +1189,9 @@ const PersonalRow = styled.li`
   flex: 1;
   grid-template-columns: 20px minmax(0, 1fr);
   column-gap: 12px;
-  align-items: center;
+  /* Content stays centered in the stretched row; the check sits on the title line. */
+  align-content: center;
+  align-items: start;
   padding: ${({ theme }) => `${theme.space.base * 4}px`};
   border-radius: ${({ theme }) => theme.borderRadii.md};
   background: ${({ theme, $standalone }) =>
@@ -1340,6 +1260,7 @@ const ArtifactList = styled.ul`
   display: grid;
   grid-template-columns: ${({ $columns }) =>
     $columns > 1 ? `repeat(${$columns}, minmax(0, 1fr))` : 'minmax(0, 1fr)'};
+  justify-items: start;
   gap: ${({ theme }) => theme.space.xs};
   margin: ${({ theme }) => theme.space.sm} 0 0;
   padding: 0;
@@ -1352,11 +1273,11 @@ const Artifact = styled.li`
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: ${({ $block }) => ($block ? 'flex-start' : 'center')};
+  justify-content: flex-start;
   min-height: ${({ $block }) => ($block ? 'auto' : '32px')};
   padding: ${({ $block }) => ($block ? '8px 12px' : '6px 12px')};
   border-radius: ${({ $block }) => ($block ? '8px' : '99px')};
-  text-align: ${({ $block }) => ($block ? 'left' : 'center')};
+  text-align: left;
   ${({ $block }) =>
     $block &&
     css`
@@ -1452,8 +1373,8 @@ function buildPersonalItems(profile, retail = false) {
       Icon: GearIcon,
       title: 'Views & Custom fields',
       waiting: 'Set up after your first ticket',
-      loading: `Setting up views and custom fields for ${brand}\u2026`,
-      done: `Views and custom fields configured for ${brand}`,
+      loading: `Setting up views and Custom fields for ${brand}\u2026`,
+      done: `Views and Custom fields configured for ${brand}`,
       artifacts: [],
     },
   ];
@@ -1612,7 +1533,6 @@ function WelcomeTitle({ firstName, id }) {
  */
 export function OnboardingFlow({
   onComplete,
-  onSkip,
   presentation = 'fullscreen',
   /** `retail` prefills a retail demo site and exercises the industry fork. */
   flow = 'default',
@@ -1646,7 +1566,9 @@ export function OnboardingFlow({
   const [websiteUrl, setWebsiteUrl] = useState(
     hasSuggestedUrl ? normalizeUrl(resolvedSuggestedUrl) : DEMO_SUGGESTED_URL,
   );
-  const [retailAccepted, setRetailAccepted] = useState(null);
+  const [retailAccepted, setRetailAccepted] = useState(
+    freeze && isRetailFlow && storyboard?.step === 'review' ? true : null,
+  );
   /** Elapsed ms on the customizing beat; drives BUILD_TIMELINE. */
   const [buildMs, setBuildMs] = useState(
     typeof storyboard?.buildMs === 'number' ? storyboard.buildMs : 0,
@@ -1655,6 +1577,11 @@ export function OnboardingFlow({
   const [holdBuild, setHoldBuild] = useState(false);
   /** Where the customizing clock resumes from (0, or the industry pause). */
   const resumeFromRef = useRef(0);
+  /**
+   * The website scan plays once, on the first read. Confirming retail resumes
+   * setup from that same read, so the sweep does not start over.
+   */
+  const [allowScan, setAllowScan] = useState(true);
   const welcomeIntroDone = useRef(freeze || Boolean(storyboard?.showWebsite));
 
   const profile = useMemo(() => {
@@ -1676,7 +1603,6 @@ export function OnboardingFlow({
   }, [websiteUrl, isRetailFlow]);
   const [description, setDescription] = useState(profile.description);
   const firstName = profile.userName === 'there' ? null : profile.userName;
-  const needsIndustryConfirm = Boolean(profile.isRetail) && retailAccepted === null;
   const retailSetup = Boolean(retailAccepted);
   const timeline = buildTimelineFor(retailSetup);
   const brandTheme = profile.brandTheme;
@@ -1694,8 +1620,8 @@ export function OnboardingFlow({
     return undefined;
   }, [step, freeze]);
 
-  // One clock for the whole customizing beat, then review. Retail sites pause
-  // at the industry beat for the confirm, then resume from the same point.
+  // One clock for the whole customizing beat, then review. Retail confirmation
+  // happens before this clock starts, so scanning begins only after the choice.
   useEffect(() => {
     if (freeze || holdBuild) return undefined;
     if (step !== 'generating') return undefined;
@@ -1703,11 +1629,6 @@ export function OnboardingFlow({
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      if (needsIndustryConfirm) {
-        setBuildMs(BUILD_TIMELINE.industry);
-        setStep('industry-confirm');
-        return undefined;
-      }
       setBuildMs(BUILD_DONE_MS);
       const t = window.setTimeout(() => setStep('review'), 600);
       return () => window.clearTimeout(t);
@@ -1716,12 +1637,6 @@ export function OnboardingFlow({
     setBuildMs(resumeFromRef.current);
     const tick = window.setInterval(() => {
       const elapsed = performance.now() - startedAt;
-      if (needsIndustryConfirm && elapsed >= BUILD_TIMELINE.industry) {
-        window.clearInterval(tick);
-        setBuildMs(BUILD_TIMELINE.industry);
-        setStep('industry-confirm');
-        return;
-      }
       setBuildMs(elapsed);
       if (elapsed >= timeline.review) {
         window.clearInterval(tick);
@@ -1729,12 +1644,13 @@ export function OnboardingFlow({
       }
     }, 100);
     return () => window.clearInterval(tick);
-  }, [step, needsIndustryConfirm, freeze, holdBuild, timeline]);
+  }, [step, freeze, holdBuild, timeline]);
 
   const beginWorkspaceSetup = (fromMs = 0) => {
     resumeFromRef.current = fromMs;
     setHoldBuild(false);
     setBuildMs(fromMs);
+    setAllowScan(fromMs === 0);
     setStep('generating');
   };
 
@@ -1759,17 +1675,23 @@ export function OnboardingFlow({
     setWebsiteUrl(host);
     setDescription(buildDomainProfile(host).description);
     setRetailAccepted(null);
-    beginWorkspaceSetup(0);
+    if (profile.isRetail) {
+      setBuildMs(0);
+      setAllowScan(true);
+      setStep('industry-confirm');
+      return;
+    }
+    beginWorkspaceSetup();
   };
 
   const confirmRetail = () => {
     setRetailAccepted(true);
-    beginWorkspaceSetup(BUILD_TIMELINE.industry);
+    beginWorkspaceSetup();
   };
 
   const skipRetailSetup = () => {
     setRetailAccepted(false);
-    beginWorkspaceSetup(BUILD_TIMELINE.industry);
+    beginWorkspaceSetup();
   };
 
   const finishOnboarding = () => {
@@ -1894,11 +1816,6 @@ export function OnboardingFlow({
                       Continue
                     </Button>
                   </Actions>
-                  {onSkip ? (
-                    <ManualAction isLink onClick={onSkip}>
-                      Or set up manually.
-                    </ManualAction>
-                  ) : null}
                 </DecisionBlock>
               </WebsiteEnter>
             </TeaserBlock>
@@ -1907,9 +1824,9 @@ export function OnboardingFlow({
 
         {step === 'industry-confirm' && (
           <StoryStack $modal={isModal}>
-            <StoryTitle id="v11-onboarding-title" $modal={isModal}>
-              Based on your website, your business is in retail. Does this look
-              right?
+            <StoryTitle id="v11-onboarding-title" $modal={isModal} $pair>
+              <span>Based on your website, your business is in retail.</span>
+              <span>Does this look right?</span>
             </StoryTitle>
             <StoryBody $modal={isModal}>
               We&rsquo;ll set you up with best-practice workflows for businesses in
@@ -1951,7 +1868,7 @@ export function OnboardingFlow({
 
             {!isModal ? (
               <ReviewColumns $stretch>
-                <BusinessCard $modal={isModal} $flush>
+                <BusinessCard $modal={isModal} $flush $hero>
                   <BusinessHeader
                     profile={{ ...profile, description }}
                     logoSrc={logoSrc}
@@ -1959,6 +1876,7 @@ export function OnboardingFlow({
                     crawlSrc={crawlSrc}
                     t={buildT}
                     timeline={timeline}
+                    allowScan={allowScan}
                   />
                 </BusinessCard>
                 <PersonalizationPanel
@@ -1978,6 +1896,7 @@ export function OnboardingFlow({
                   t={buildT}
                   snapshot={false}
                   timeline={timeline}
+                  allowScan={allowScan}
                 />
                 <PersonalizationPanel
                   profile={profile}

@@ -1372,8 +1372,8 @@ const CRAWLER_ARTICLE = {
   published: false,
 };
 
-function buildInitialArticles(includeCrawlerFirst, variant) {
-  const articles = INITIAL_ARTICLES.map((article) => ({ ...article, type: 'article' }));
+function buildInitialArticles(includeCrawlerFirst, variant, source = INITIAL_ARTICLES) {
+  const articles = source.map((article) => ({ ...article, type: 'article' }));
   if (!includeCrawlerFirst) return articles;
   const crawler =
     variant === 'knowledge'
@@ -1402,8 +1402,12 @@ export function ReviewArticlesModal({
   onResolved,
   includeCrawlerFirst = false,
   variant = 'articles',
+  /** Brand-specific drafts; falls back to the default demo set. */
+  articles: sourceArticles,
 }) {
-  const initialArticlesRef = useRef(buildInitialArticles(includeCrawlerFirst, variant));
+  const initialArticlesRef = useRef(
+    buildInitialArticles(includeCrawlerFirst, variant, sourceArticles || INITIAL_ARTICLES),
+  );
   const [articles, setArticles] = useState(initialArticlesRef.current);
   const [selectedId, setSelectedId] = useState(
     getDefaultSelectedId(includeCrawlerFirst, variant),
@@ -2096,8 +2100,8 @@ function CustomerFace() {
   );
 }
 
-export function ExampleTicketModal({ onClose }) {
-  const [draft, setDraft] = useState(EXAMPLE_TICKET_DRAFT);
+export function ExampleTicketModal({ onClose, ticket }) {
+  const [draft, setDraft] = useState(ticket?.draft || EXAMPLE_TICKET_DRAFT);
   const draftRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -2128,11 +2132,15 @@ export function ExampleTicketModal({ onClose }) {
                 <CustomerFace />
               </CustomerAvatar>
               <AgentMessageContent>
-                <AgentLabel>Customer Ticket</AgentLabel>
+                <AgentLabel>{ticket?.customer || 'Customer Ticket'}</AgentLabel>
                 <AgentBubble>
-                  Hi, I ordered two bags of the house blend yesterday for our office (order #1842)
-                  and tracking still says it hasn&apos;t shipped. We&apos;re in Buda — could I pick
-                  it up instead?
+                  {ticket?.message || (
+                    <>
+                      Hi, I ordered two bags of the house blend yesterday for our office (order #1842)
+                      and tracking still says it hasn&apos;t shipped. We&apos;re in Buda — could I pick
+                      it up instead?
+                    </>
+                  )}
                 </AgentBubble>
               </AgentMessageContent>
             </AgentMessageRow>
@@ -2160,7 +2168,10 @@ export function ExampleTicketModal({ onClose }) {
   );
 }
 
-export function AskAgentModal({ onClose }) {
+export function AskAgentModal({ onClose, profile }) {
+  const questions = profile?.suggestedQuestions?.length
+    ? profile.suggestedQuestions
+    : suggestedQuestions;
   return (
     <ModalShell width={544} onClose={onClose} labelledBy="ask-agent-title">
       {(close) => (
@@ -2178,13 +2189,15 @@ export function AskAgentModal({ onClose }) {
             <AgentMessageRow>
               <AgentAvatar aria-hidden="true" />
               <AgentMessageContent>
-                <AgentLabel>AI agent</AgentLabel>
-                <AgentBubble>Hi there. Got a question? I&rsquo;m here to help.</AgentBubble>
+                <AgentLabel>{profile?.agentName || 'AI agent'}</AgentLabel>
+                <AgentBubble>
+                  {profile?.agentGreeting || 'Hi there. Got a question? I\u2019m here to help.'}
+                </AgentBubble>
               </AgentMessageContent>
             </AgentMessageRow>
 
             <SuggestionColumn>
-              {suggestedQuestions.map((question, i) => (
+              {questions.map((question, i) => (
                 <SuggestionPill key={question} type="button" $index={i}>
                   {question}
                 </SuggestionPill>
@@ -4240,7 +4253,7 @@ const recoPlans = [
   },
 ];
 
-export function RecommendationModal({ onNotNow, onClose }) {
+export function RecommendationModal({ onNotNow, onClose, brand = 'Joe\u2019s Coffee' }) {
   return (
     <ModalShell
       width={920}
@@ -4252,7 +4265,7 @@ export function RecommendationModal({ onNotNow, onClose }) {
       {(close) => (
         <>
           <RecoTop>
-            <RecoTitle id="reco-title">Compare plans for Joe&rsquo;s Coffee</RecoTitle>
+            <RecoTitle id="reco-title">Compare plans for {brand}</RecoTitle>
             <RecoSub>
               We recommend Support Team based on your company size and trial usage.
             </RecoSub>

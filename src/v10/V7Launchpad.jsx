@@ -1927,7 +1927,11 @@ export function V7Launchpad({
   /** V11 name for the same heading. */
   essentialsHeading,
   onAllDone = null,
+  /** V11 brand profile: modal content, support address, and plan title follow the company. */
+  profile = null,
 }) {
+  const brandContent = profile?.launchpad;
+  const supportEmail = brandContent?.supportEmail || SUPPORT_EMAIL;
   const mountDropKeyRef = useRef(dropInKey);
   const showFirstTaskDone = dropInKey > mountDropKeyRef.current;
   const welcomePreview = welcomeActive && !showFirstTaskDone;
@@ -2086,10 +2090,10 @@ export function V7Launchpad({
 
   const handleShareSupportEmail = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(SUPPORT_EMAIL);
+      await navigator.clipboard.writeText(supportEmail);
     } catch {
       const textarea = document.createElement('textarea');
-      textarea.value = SUPPORT_EMAIL;
+      textarea.value = supportEmail;
       textarea.setAttribute('readonly', '');
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
@@ -2099,7 +2103,7 @@ export function V7Launchpad({
       document.body.removeChild(textarea);
     }
     setShowShareEmailToast(true);
-  }, []);
+  }, [supportEmail]);
 
   const dismissShareEmailToast = useCallback(() => setShowShareEmailToast(false), []);
 
@@ -2131,7 +2135,7 @@ export function V7Launchpad({
         return { ...action, onClick: () => setActiveModal('connect-email') };
       }
       if (task.id === 'ticket' && action.variant === 'share-email') {
-        return { ...action, onClick: handleShareSupportEmail };
+        return { ...action, sublabel: supportEmail, onClick: handleShareSupportEmail };
       }
       if (task.id === 'team' && action.label === 'Invite team') {
         return { ...action, onClick: () => setActiveModal('invite-team') };
@@ -2278,6 +2282,7 @@ export function V7Launchpad({
         <ReviewArticlesModal
           variant="knowledge"
           includeCrawlerFirst
+          articles={brandContent?.articles}
           onClose={() => setActiveModal(null)}
           onResolved={() => setActiveModal(null)}
         />
@@ -2288,11 +2293,11 @@ export function V7Launchpad({
       )}
 
       {activeModal === 'ask-agent' && (
-        <AskAgentModal onClose={() => setActiveModal(null)} />
+        <AskAgentModal profile={profile} onClose={() => setActiveModal(null)} />
       )}
 
       {activeModal === 'example-ticket' && (
-        <ExampleTicketModal onClose={() => setActiveModal(null)} />
+        <ExampleTicketModal ticket={brandContent?.ticket} onClose={() => setActiveModal(null)} />
       )}
 
       {activeModal === 'connect-email' && (
@@ -2313,6 +2318,7 @@ export function V7Launchpad({
 
       {showComparePlans && (
         <RecommendationModal
+          brand={profile?.brand}
           onNotNow={handleComparePlansNotNow}
           onClose={handleComparePlansClose}
         />

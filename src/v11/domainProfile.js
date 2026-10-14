@@ -189,6 +189,226 @@ const COFFEE_BRAND_THEME = {
   coverZoom: '50% 18%',
 };
 
+/**
+ * What the Launchpad modals show for each demo brand: drafted articles, the
+ * sample ticket with its copilot reply, and the forwarding address.
+ */
+const SWIFT_LAUNCHPAD = {
+  supportEmail: 'support@swiftfinance.zendesk.com',
+  agentSub: 'The more knowledge, the more it can answer.',
+  articles: [
+    {
+      id: 'a1',
+      title: 'How do I submit a draw request?',
+      body: `Submitting a draw request
+
+Draw requests move a loan from construction progress to funding. You can submit one from the loan page in Swift Finance.
+
+Steps
+• Open the loan and select "New draw request".
+• Add the amount for each budget line and attach invoices or lien waivers.
+• Submit. Your lender is notified and an inspection is requested automatically.
+
+Good to know
+• You can save a draft and finish it later.
+• You'll get an email at each step: inspection, review, and approval.`,
+      published: false,
+    },
+    {
+      id: 'a2',
+      title: 'How are site inspections scheduled?',
+      body: `Site inspections
+
+Every draw request needs a site inspection before your lender can approve it.
+
+How it works
+• Swift Finance requests an inspection as soon as you submit a draw.
+• The inspector contacts the site contact on the loan to pick a time.
+• Most inspections happen within 2–3 business days.
+
+After the visit
+• The inspection report is uploaded to the draw.
+• You can see the status any time under Inspections.`,
+      published: false,
+    },
+    {
+      id: 'a3',
+      title: 'How long does draw approval take?',
+      body: `Draw approval times
+
+Once the inspection report is in, your lender reviews the draw.
+
+Typical timing
+• Lender review: within 1 business day of the inspection report
+• Funds released: usually the same day the draw is approved
+
+If a draw is taking longer
+• Check the draw for requested documents.
+• Contact support with the loan and draw number and we'll follow up with your lender.`,
+      published: false,
+    },
+    {
+      id: 'a4',
+      title: 'How do I add a borrower to a loan?',
+      body: `Adding a borrower
+
+Lenders and loan admins can add borrowers and developers to a loan.
+
+Steps
+• Open the loan and go to People.
+• Select "Add borrower" and enter their name and email.
+• Choose what they can do: view only, submit draws, or manage documents.
+
+The borrower gets an invite email and can sign in right away.`,
+      published: false,
+    },
+    {
+      id: 'a5',
+      title: 'What documents do I need for a draw?',
+      body: `Draw documents
+
+Lenders usually ask for the same few documents with every draw.
+
+Common documents
+• Contractor invoices for the work completed
+• Conditional lien waivers from your contractors
+• Updated budget, if any line items changed
+
+Your lender may ask for more. Any requested documents show on the draw.`,
+      published: false,
+    },
+    {
+      id: 'a6',
+      title: 'How do I contact Swift Finance support?',
+      body: `Contacting support
+
+There are a few ways to reach the Swift Finance team.
+
+Options
+• Chat with us from any page in Swift Finance
+• Email support@swiftfinance.io
+
+Response times
+• Chat: typically within a few minutes during business hours
+• Email: within one business day`,
+      published: true,
+    },
+  ],
+  ticket: {
+    customer: 'Dana Ruiz · Riverside Residences',
+    message:
+      'Hi, we submitted Draw #6 for Riverside Residences on Monday and it still shows as pending inspection. Our framing contractor needs to be paid Friday. Can you tell me where it\u2019s at?',
+    draft:
+      'Hi Dana, thanks for reaching out. I checked Draw #6 for Riverside Residences. The site inspection is booked for Wednesday morning, and once the inspector uploads the report, your lender can approve the $1,200,000 draw. Most approvals are released within one business day of the report, so Friday is on track. I\u2019ll update you as soon as the inspection is in.\n\nThanks,\nSwift Finance Support',
+  },
+};
+
+const FORGE_LAUNCHPAD = {
+  supportEmail: 'support@forgeathletics.zendesk.com',
+  agentSub: 'The more knowledge, the more it can answer.',
+  articles: [
+    {
+      id: 'a1',
+      title: 'Where is my order?',
+      body: `Tracking your order
+
+Once your order ships, you'll get an email with a tracking link.
+
+Steps
+• Open your shipping confirmation email and select "Track order".
+• Or go to Track Order on forgeathletics.com and enter your order number.
+• Tracking can take up to 24 hours to update after your order ships.
+
+Need help?
+• If tracking hasn't moved in 3 days, contact us and we'll look into it.`,
+      published: false,
+    },
+    {
+      id: 'a2',
+      title: 'What are your shipping options?',
+      body: `Shipping and delivery
+
+Forge Athletics ships across the US. Shipping is free on orders over $100.
+
+Options
+• Standard: 3–5 business days
+• Express: 2 business days
+• Overnight: next business day when ordered before 12:00 pm ET
+
+You'll get a tracking link as soon as your order ships.`,
+      published: false,
+    },
+    {
+      id: 'a3',
+      title: 'How do I start a return or exchange?',
+      body: `Returns and exchanges
+
+Didn't get the fit right? You can return or exchange unworn gear within 30 days of delivery.
+
+How to start
+• Go to Returns on forgeathletics.com and enter your order number.
+• Choose a refund or an exchange for a different size or color.
+• Print the prepaid label and drop off your package.
+
+Refunds go back to your original payment method within 5–7 business days.`,
+      published: false,
+    },
+    {
+      id: 'a4',
+      title: 'How do I find my size?',
+      body: `Finding your size
+
+Our Size Guide has measurements for every product, from the Forge Motion Tee to the Tempo Run Jacket.
+
+Tips
+• Measure your chest, waist, and hips, then match them to the chart.
+• Between sizes? Size up for training layers, size down for compression.
+• Every product page shows how it fits: slim, regular, or relaxed.
+
+Not sure? Exchanges for a new size are free.`,
+      published: false,
+    },
+    {
+      id: 'a5',
+      title: 'How do I care for my Forge gear?',
+      body: `Caring for your gear
+
+Our sweat-wicking, four-way stretch fabrics last longer with a little care.
+
+Washing
+• Machine wash cold with like colors.
+• Skip fabric softener. It blocks the sweat-wicking finish.
+• Hang dry or tumble dry low.
+
+Following these steps keeps the fit and stretch session after session.`,
+      published: false,
+    },
+    {
+      id: 'a6',
+      title: 'How do I contact Forge Athletics support?',
+      body: `Contacting support
+
+There are a few ways to reach the Forge Athletics team.
+
+Options
+• Chat with us on forgeathletics.com
+• Email support@forgeathletics.com
+
+Response times
+• Chat: typically within a few minutes
+• Email: within one business day`,
+      published: true,
+    },
+  ],
+  ticket: {
+    customer: 'Jordan Lee',
+    message:
+      'Hi, I ordered the Apex Training Short in medium (order #4821) and it\u2019s a little tight. Can I swap it for a large before my race on Saturday?',
+    draft:
+      'Hi Jordan, thanks for reaching out. Order #4821 is within our 30-day exchange window, so I\u2019ve started an exchange for the Apex Training Short in large. You\u2019ll get a prepaid return label by email, and I\u2019ve upgraded the new pair to express shipping so it arrives before Saturday. Good luck at the race!\n\nThanks,\nForge Athletics Support',
+  },
+};
+
 function buildSwiftFinanceProfile(host) {
   const brand = 'Swift Finance';
   const userName = 'Alex';
@@ -222,21 +442,25 @@ function buildSwiftFinanceProfile(host) {
       { title: 'Onboarding developers & borrowers', sub: 'Just drafted' },
     ],
     setupBeats: SETUP_PHASES,
-    ticketSubject: 'Question about your business',
-    ticketReply: 'Thanks for reaching out. I can help with the questions customers ask most.',
+    ticketSubject: 'Draw #6 still pending inspection',
+    ticketReply: 'Thanks for reaching out. I can help with draw requests, inspections, and approvals.',
     ticketFrom: 'Sample · just now',
     agentName: `${brand} Assistant`,
     dockTitle: 'Ask your AI agent questions',
     agentSub: 'Grounded in your knowledge',
-    agentGreeting:
-      'Hi there. Questions about your business? I can help.',
+    agentGreeting: `Hi there. Questions about draw requests, inspections, or your loans at ${brand}? I can help.`,
+    launchpad: SWIFT_LAUNCHPAD,
     intents: [
       'Answer lending workflow questions',
       'Guide users to the right policy',
       'Escalate to a human',
     ],
     sources: [host, 'Help center'],
-    suggestedQuestions: ['What can you help with?', 'How do I reach you?'],
+    suggestedQuestions: [
+      'How do I submit a draw request?',
+      'What\u2019s the status of my inspection?',
+      'How do I add a borrower?',
+    ],
     coverHint: 'From your website',
     logoInitial: 'S',
     isRetail: false,
@@ -269,7 +493,7 @@ function buildForgeAthleticsProfile(host) {
     brand,
     userName: 'Alex',
     description:
-      'Forge Athletics is an online and in-store retailer of performance apparel, footwear, and training gear for everyday athletes. It offers free shipping on larger orders and 30-day returns, so most support questions are about orders, sizing, and returns.',
+      'Forge Athletics sells performance apparel and gear for training, running, recovery, and everyday wear. It offers free shipping on orders over $100, so most support questions are about orders, sizing, and returns.',
     industry: 'Retail',
     subIndustry: 'Athletic apparel',
     location: 'United States',
@@ -279,15 +503,16 @@ function buildForgeAthleticsProfile(host) {
     retailSkills: RETAIL_SKILLS,
     supportEmail: `support@${host}`,
     overviewTitle: `Welcome to ${brand}`,
-    overviewBody: `${brand} helps everyday athletes find the right gear and get it fast.`,
+    overviewBody: `${brand} makes performance gear for the ones who show up.`,
     articles: [
       { title: 'Shipping & delivery', sub: 'Just drafted' },
       { title: 'Returns & exchanges', sub: 'Just drafted' },
       { title: 'Size guide', sub: 'Just drafted' },
     ],
     setupBeats: SETUP_PHASES,
-    ticketSubject: 'Question about an order',
-    ticketReply: 'Thanks for reaching out. I can help with the questions customers ask most.',
+    ticketSubject: 'Exchange for a larger size',
+    ticketReply: 'Thanks for reaching out. I can help with orders, sizing, and returns.',
+    launchpad: FORGE_LAUNCHPAD,
     ticketFrom: 'Sample · just now',
     agentName: `${brand} Assistant`,
     dockTitle: 'Ask your AI agent questions',
@@ -295,7 +520,11 @@ function buildForgeAthleticsProfile(host) {
     agentGreeting: `Hi there. Questions about orders, sizing, or returns at ${brand}? I can help.`,
     intents: ['Answer product questions', 'Help with orders', 'Escalate to a human'],
     sources: [host, 'Help center'],
-    suggestedQuestions: ['What can you help with?', 'How do I reach you?'],
+    suggestedQuestions: [
+      'Where is my order?',
+      'How do I start a return?',
+      'What size should I order?',
+    ],
     coverHint: 'From your website',
     logoInitial: 'F',
     brandTheme: FORGE_BRAND_THEME,

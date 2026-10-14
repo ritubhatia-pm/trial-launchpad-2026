@@ -127,13 +127,6 @@ export default function App() {
     window.setTimeout(() => setShowAgentDock(true), prefersReduced ? 80 : 420);
   };
 
-  const handleOnboardingSkip = () => {
-    setStage('launchpad');
-    setProfile(null);
-    setShowFloater(false);
-    setShowAgentDock(false);
-  };
-
   const closeAgentDock = () => setShowAgentDock(false);
   const openAgentDock = () => setShowAgentDock(true);
 
@@ -171,6 +164,7 @@ export default function App() {
           <MainContent id="launchpad-main" tabIndex={-1}>
             <V7Launchpad
               topSectionReady={!onboardingActive}
+              profile={profile}
               welcomeActive={onboardingActive || showAgentDock}
             />
           </MainContent>
@@ -180,7 +174,6 @@ export default function App() {
           <OnboardingFlow
             presentation="modal"
             onComplete={handleOnboardingComplete}
-            onSkip={handleOnboardingSkip}
           />
         ) : null}
 

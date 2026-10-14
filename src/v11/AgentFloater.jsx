@@ -20,7 +20,7 @@ const pulse = keyframes`
 const Wrap = styled.button`
   position: fixed;
   z-index: 1090;
-  right: 24px;
+  right: ${({ $offsetRight = 0 }) => `${24 + $offsetRight}px`};
   bottom: 24px;
   width: 60px;
   height: 60px;
@@ -90,13 +90,14 @@ function ChatBubbleIcon() {
 /**
  * Website-style chatbot launcher. Opens / reopens the AI agent dock.
  */
-export function AgentFloater({ onClick, hidden = false }) {
+export function AgentFloater({ onClick, hidden = false, offsetRight = 0 }) {
   if (hidden) return null;
 
   return createPortal(
     <Wrap
       type="button"
       onClick={onClick}
+      $offsetRight={offsetRight}
       aria-label="Open AI agent chat"
       title="Open AI agent"
     >

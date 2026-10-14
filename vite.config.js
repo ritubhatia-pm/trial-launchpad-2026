@@ -24,6 +24,7 @@ export default defineConfig({
         v10: resolve(__dirname, 'v10/index.html'),
         v11: resolve(__dirname, 'v11/index.html'),
         v11Retail: resolve(__dirname, 'v11/retail/index.html'),
+        v11BusinessProfile: resolve(__dirname, 'v11/business-profile/index.html'),
         v11_1: resolve(__dirname, 'v11.1/index.html'),
         v01Tg: resolve(__dirname, 'v01-tg/index.html'),
         v01TgRetail: resolve(__dirname, 'v01-tg/retail/index.html'),

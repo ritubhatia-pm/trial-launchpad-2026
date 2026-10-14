@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import styled, { keyframes } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 import { Button, Input, Modal } from '@zendesk-ui/react-components';
 import { tone, type } from './flora';
 
@@ -11,6 +11,52 @@ const suggestIn = keyframes`
   65% {
     opacity: 1;
     transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+`;
+
+/** Hand-off from onboarding: the agent takes focus, overshoots, and settles. */
+const agentArrive = keyframes`
+  0% {
+    opacity: 0.2;
+    transform: translateY(72px) scale(0.84);
+    filter: blur(14px);
+    box-shadow:
+      0 40px 96px rgba(10, 13, 14, 0.3),
+      0 0 0 0 color-mix(in srgb, var(--agent-accent) 0%, transparent);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(-7px) scale(1.018);
+    filter: blur(0);
+    box-shadow:
+      0 32px 80px rgba(10, 13, 14, 0.26),
+      0 0 0 14px color-mix(in srgb, var(--agent-accent) 18%, transparent);
+  }
+  76% {
+    transform: translateY(2px) scale(0.996);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    box-shadow:
+      0 24px 64px rgba(10, 13, 14, 0.22),
+      0 0 0 28px transparent;
+  }
+`;
+
+const glowBloom = keyframes`
+  0% {
+    opacity: 0;
+    transform: scale(0.72, 0.32);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.08, 1.14);
   }
   100% {
     opacity: 1;
@@ -30,6 +76,18 @@ const ChatModal = styled(Modal)`
     max-height: calc(100vh - 48px);
     overflow: hidden;
     border-radius: ${({ theme }) => theme.borderRadii.lg};
+    --agent-accent: ${({ $accent }) => $accent || '#6929c4'};
+    ${({ $entrance }) =>
+      $entrance &&
+      css`
+        animation: ${agentArrive} 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+      `}
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    && {
+      animation: none;
+    }
   }
 `;
 
@@ -60,6 +118,14 @@ const Sub = styled.p`
   color: ${({ theme }) => tone(theme, 'bodyFg')};
 `;
 
+/** Sits on the header's 24px grid, centered on the title line. */
+const ChatClose = styled(Modal.Close)`
+  && {
+    top: 19px;
+    right: 14px;
+  }
+`;
+
 const ChatBody = styled(Modal.Body)`
   && {
     position: relative;
@@ -82,26 +148,37 @@ const Chat = styled.div`
   gap: 16px;
   min-height: 0;
   padding: 16px 24px;
-  background: ${({ theme }) => tone(theme, 'chatBg')};
   overflow-y: auto;
 `;
 
-/** Brand color stays off the controls. It washes the chat from the bottom, like the page glow. */
+/** Brand color stays off the controls. It washes the chat from the bottom, up to about halfway. */
 const ChatGlow = styled.div`
   position: absolute;
   left: -12%;
   right: -12%;
-  bottom: -18%;
+  bottom: -14%;
   z-index: 0;
-  height: 58%;
+  height: 76%;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 70% 100% at 50% 100%,
-    color-mix(in srgb, ${({ $accent }) => $accent} 46%, transparent) 0%,
-    color-mix(in srgb, ${({ $accent }) => $accent} 18%, transparent) 46%,
-    transparent 74%
+    ellipse 76% 100% at 50% 100%,
+    color-mix(in srgb, ${({ $accent }) => $accent} 64%, transparent) 0%,
+    color-mix(in srgb, ${({ $accent }) => $accent} 38%, transparent) 36%,
+    color-mix(in srgb, ${({ $accent }) => $accent} 16%, transparent) 62%,
+    transparent 90%
   );
   filter: blur(18px);
+
+  ${({ $entrance }) =>
+    $entrance &&
+    css`
+      transform-origin: 50% 100%;
+      animation: ${glowBloom} 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    `}
 `;
 
 const Row = styled.div`
@@ -272,7 +349,7 @@ const ComposerField = styled.div`
  * Centered “Ask your AI agent” modal — brand logo lives in the chat content,
  * Zendesk chrome stays black. Matches Launchpad AskAgentModal pattern.
  */
-export function AgentChatDock({ profile, onClose, onDone }) {
+export function AgentChatDock({ profile, onClose, onDone, entrance = false }) {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const inputRef = useRef(null);
   const questions = profile?.suggestedQuestions || [];
@@ -307,6 +384,9 @@ export function AgentChatDock({ profile, onClose, onDone }) {
   return (
     <ChatModal
       isCentered
+      isAnimated={!entrance}
+      $entrance={entrance}
+      $accent={brandAccent}
       focusOnMount={false}
       onClose={onClose}
       aria-labelledby="v11-agent-modal-title"
@@ -325,7 +405,7 @@ export function AgentChatDock({ profile, onClose, onDone }) {
         <Sub>We gave it starting info from your website. Ask it a question!</Sub>
       </ChatHeader>
       <ChatBody>
-        {brandAccent ? <ChatGlow $accent={brandAccent} aria-hidden="true" /> : null}
+        {brandAccent ? <ChatGlow $accent={brandAccent} $entrance={entrance} aria-hidden="true" /> : null}
         <Chat>
           <Row>
             <Avatar
@@ -376,7 +456,7 @@ export function AgentChatDock({ profile, onClose, onDone }) {
           </Button>
         </Modal.FooterItem>
       </ChatFooter>
-      <Modal.Close aria-label="Close" />
+      <ChatClose aria-label="Close" />
     </ChatModal>
   );
 }

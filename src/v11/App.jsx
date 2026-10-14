@@ -7,10 +7,12 @@ import { KnowledgeSubnav } from 'zendesk-globalnav-template/chrome';
 import { AIAgentsSubnav } from 'zendesk-globalnav-template/chrome';
 import { V7Launchpad } from '../v10/V7Launchpad';
 import { OnboardingFlow } from './OnboardingFlow';
+import { AdminCopilotPanel } from './AdminCopilotPanel';
 import { AgentChatDock } from './AgentChatDock';
 import { AgentFloater } from './AgentFloater';
 import { getStoryboardFrameFromSearch } from './storyboardFrames';
-import { buildDomainProfile } from './domainProfile';
+import { buildDomainProfile, RETAIL_DEMO_URL } from './domainProfile';
+import { tone, type } from './flora';
 
 const RootFill = createGlobalStyle`
   html, body, #root {
@@ -55,6 +57,17 @@ const NavAndSubnav = styled.nav`
   flex-shrink: 0;
 `;
 
+/** Company description in the slot the admin copilot prompts used to occupy. */
+const BrandIntro = styled.p`
+  margin: 0 0 24px;
+  max-width: 68ch;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: ${({ $accent }) => `color-mix(in srgb, ${$accent} 10%, white)`};
+  ${type.md}
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+`;
+
 const MainContent = styled.main`
   box-sizing: border-box;
   display: flex;
@@ -89,7 +102,9 @@ export default function App({ flow = 'default' }) {
     freezeLaunchpad ? 'launchpad' : 'onboarding',
   ); // onboarding | launchpad
   const [profile, setProfile] = useState(() =>
-    freezeLaunchpad ? buildDomainProfile('swiftfinance.io') : null,
+    freezeLaunchpad
+      ? buildDomainProfile(flow === 'retail' ? RETAIL_DEMO_URL : 'swiftfinance.io')
+      : null,
   );
   const [showAgentDock, setShowAgentDock] = useState(
     Boolean(storyboard?.launchpad?.showAgentDock),
@@ -100,26 +115,25 @@ export default function App({ flow = 'default' }) {
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
+  const [copilotOpen, setCopilotOpen] = useState(true);
 
+  /** True only for the hand-off from onboarding; reopening from the floater uses the default modal motion. */
+  const [agentEntrance, setAgentEntrance] = useState(false);
+
+  // The agent opens in the same frame as the Launchpad, so the page is never
+  // shown unblurred and then covered.
   const handleOnboardingComplete = (nextProfile) => {
     setProfile(nextProfile);
     setStage('launchpad');
     setShowFloater(true);
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    // Floater lands, then centered Ask-agent modal reveals.
-    window.setTimeout(() => setShowAgentDock(true), prefersReduced ? 80 : 560);
+    setAgentEntrance(true);
+    setShowAgentDock(true);
   };
 
-  const handleOnboardingSkip = () => {
-    setStage('launchpad');
-    setProfile(null);
-    setShowFloater(false);
+  const closeAgentDock = () => {
     setShowAgentDock(false);
+    setAgentEntrance(false);
   };
-
-  const closeAgentDock = () => setShowAgentDock(false);
   const openAgentDock = () => setShowAgentDock(true);
 
   if (stage === 'onboarding') {
@@ -129,7 +143,6 @@ export default function App({ flow = 'default' }) {
         <OnboardingFlow
           flow={flow}
           onComplete={handleOnboardingComplete}
-          onSkip={handleOnboardingSkip}
         />
       </ThemeProvider>
     );
@@ -169,21 +182,38 @@ export default function App({ flow = 'default' }) {
           <MainContent id="launchpad-main" tabIndex={-1}>
             <V7Launchpad
               topSectionReady
+              hideCopilot
+              afterHeader={
+                profile?.description ? (
+                  <BrandIntro $accent={profile.brandTheme?.accent || '#4F46E5'}>
+                    {profile.description}
+                  </BrandIntro>
+                ) : null
+              }
+              profile={profile}
               welcomeActive={showAgentDock}
               essentialsHeading={
                 profile?.brand ? `Review setup for ${profile.brand}` : 'Review your setup'
               }
             />
           </MainContent>
+          {copilotOpen ? (
+            <AdminCopilotPanel onClose={() => setCopilotOpen(false)} />
+          ) : null}
         </MainContainer>
 
         {showFloater && profile ? (
-          <AgentFloater hidden={showAgentDock} onClick={openAgentDock} />
+          <AgentFloater
+            hidden={showAgentDock}
+            onClick={openAgentDock}
+            offsetRight={copilotOpen ? 368 : 0}
+          />
         ) : null}
 
         {showAgentDock && profile ? (
           <AgentChatDock
             profile={profile}
+            entrance={agentEntrance}
             onClose={closeAgentDock}
             onDone={closeAgentDock}
           />
