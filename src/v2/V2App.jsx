@@ -6,10 +6,10 @@ import { MainNav } from 'zendesk-globalnav-template/chrome';
 import { KnowledgeSubnav } from 'zendesk-globalnav-template/chrome';
 import { AIAgentsSubnav } from 'zendesk-globalnav-template/chrome';
 import { DropInFlight, PostTrialLaunchpadScreen } from '../components/LaunchpadMainContent';
-import { PrototypeNav } from '../components/PrototypeNav';
 import { TrialWelcome } from '../components/TrialWelcome';
 import { WelcomeAgentModal } from '../components/ReviewModals';
 import { V2FirstTaskDoneCard, V2Launchpad, V2_WELCOME_DONE_WIDTH } from './V2Launchpad';
+import { usePrototypeScreenState } from '../prototype/prototypeCatalog';
 
 // Flora theme configuration with increased border radius for modern, rounded appearance
 const floraTheme = {
@@ -95,7 +95,7 @@ function V2App() {
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
-  const [screen, setScreen] = useState('welcome');
+  const [screen, setScreen] = usePrototypeScreenState('welcome');
   const [resetKey, setResetKey] = useState(0);
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
   const [dropInKey, setDropInKey] = useState(0);
@@ -111,14 +111,6 @@ function V2App() {
     setIsSubnavExpanded(false);
   };
 
-  const handleSelectScreen = (id) => {
-    setShowWelcomeModal(false);
-    setFlight(null);
-    setTopSectionReady(true);
-    setPendingFlight(false);
-    setScreen(id);
-    setResetKey((k) => k + 1);
-  };
 
   const handleWelcomeSkip = () => {
     setShowWelcomeModal(false);
@@ -220,8 +212,6 @@ function V2App() {
             {renderScreen()}
           </MainContent>
         </MainContainer>
-
-        <PrototypeNav current={screen} onSelect={handleSelectScreen} />
 
         {showWelcomeModal && (
           <WelcomeAgentModal

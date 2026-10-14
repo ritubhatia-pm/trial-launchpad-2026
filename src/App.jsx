@@ -6,11 +6,11 @@ import { MainNav } from 'zendesk-globalnav-template/chrome';
 import { KnowledgeSubnav } from 'zendesk-globalnav-template/chrome';
 import { AIAgentsSubnav } from 'zendesk-globalnav-template/chrome';
 import { LaunchpadMainContent } from './components/LaunchpadMainContent';
-import { PrototypeNav } from './components/PrototypeNav';
 import { TrialWelcome } from './components/TrialWelcome';
 import { PostTrialPlaceholder } from './components/PrototypePlaceholders';
 import { WelcomeAgentModal } from './components/ReviewModals';
 import './App.css';
+import { usePrototypeScreenState } from './prototype/prototypeCatalog';
 
 // Flora theme configuration with increased border radius for modern, rounded appearance
 const floraTheme = {
@@ -77,25 +77,13 @@ function App() {
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
-  const [screen, setScreen] = useState('launchpad');
-  const [resetKey, setResetKey] = useState(0);
+  const [screen, setScreen] = usePrototypeScreenState('launchpad');
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
-  // Incremented when the welcome-flow modal is dismissed, which tells the
-  // launchpad to (re)play the two AI-agent rows' entrance animation.
-  const [animateAgentRowsKey, setAnimateAgentRowsKey] = useState(0);
 
   const handleProductChange = (productId) => {
     setCurrentProduct(productId);
     setActiveNavItem(0);
     setIsSubnavExpanded(false);
-  };
-
-  // Switch screens and always bump the reset key so re-selecting the current
-  // screen still remounts it back to its onload state (a fresh refresh).
-  const handleSelectScreen = (id) => {
-    setShowWelcomeModal(false);
-    setScreen(id);
-    setResetKey((k) => k + 1);
   };
 
   // Trial Welcome loader finished: reveal the real launchpad behind the scrim,
@@ -105,22 +93,15 @@ function App() {
     setShowWelcomeModal(true);
   };
 
-  // Welcome modal dismissed (e.g. "I'm done for now"): reveal the launchpad
-  // underneath and trigger the two agent rows to animate in.
-  const handleWelcomeDismiss = () => {
-    setShowWelcomeModal(false);
-    setAnimateAgentRowsKey((k) => k + 1);
-  };
-
   const renderScreen = () => {
     switch (screen) {
       case 'welcome':
-        return <TrialWelcome key={resetKey} onComplete={handleWelcomeComplete} />;
+        return <TrialWelcome onComplete={handleWelcomeComplete} />;
       case 'post-trial':
-        return <PostTrialPlaceholder key={resetKey} />;
+        return <PostTrialPlaceholder />;
       case 'launchpad':
       default:
-        return <LaunchpadMainContent key={resetKey} />;
+        return <LaunchpadMainContent />;
     }
   };
 
@@ -150,8 +131,6 @@ function App() {
             {renderScreen()}
           </MainContent>
         </MainContainer>
-
-        <PrototypeNav current={screen} onSelect={handleSelectScreen} />
 
         {showWelcomeModal && (
           <WelcomeAgentModal onClose={() => setShowWelcomeModal(false)} />

@@ -10,6 +10,7 @@ import { RetailLabsPostTrialLaunchpadScreen } from './RetailLabsPostTrialLaunchp
 import { TrialWelcome } from './TrialWelcome';
 import { WelcomeAgentModal } from '../components/ReviewModals';
 import { RetailLabsFirstTaskDoneCard, RetailLabsLaunchpad, RETAIL_LABS_WELCOME_DONE_WIDTH } from './RetailLabsLaunchpad';
+import { usePrototypeScreenState } from '../prototype/prototypeCatalog';
 
 // Flora theme configuration with increased border radius for modern, rounded appearance
 const floraTheme = {
@@ -95,7 +96,7 @@ function RetailLabsApp() {
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
-  const [screen, setScreen] = useState('welcome');
+  const [screen, setScreen] = usePrototypeScreenState('welcome');
   const [resetKey, setResetKey] = useState(0);
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
   const [dropInKey, setDropInKey] = useState(0);
