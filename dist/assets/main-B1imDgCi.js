@@ -1,4 +1,4 @@
-import{A as e,O as t,a as n,v as r,w as i,y as a}from"./StyledButton-DxG7bmeN.js";import{i as o,t as s}from"./PrototypeToolsGate-DpFv99VQ.js";import{t as c}from"./ThemeProvider-xYsijWip.js";import{at as l,it as u,lt as d,n as f,ot as p,rt as m,st as h,x as g}from"./LaunchpadMainContent-e_mEDryW.js";import{t as _}from"./TrialWelcome-BqfzSIia.js";import{o as v}from"./prototypeCatalog-DzbCuSpF.js";var y=e(t(),1),b=o(),x=n(),S={descFg:`#68737d`,cardBorder:`#eae9e8`,eyebrowFg:`#646864`,surface:a.white},C=i.div`
+import{A as e,O as t,a as n,v as r,w as i,y as a}from"./StyledButton-DxG7bmeN.js";import{i as o,t as s}from"./PrototypeToolsGate-DpFv99VQ.js";import{t as c}from"./ThemeProvider-xYsijWip.js";import{at as l,it as u,lt as d,n as f,ot as p,rt as m,st as h,x as g}from"./LaunchpadMainContent-H09BpnY7.js";import{t as _}from"./TrialWelcome-CTqvxCl-.js";import{o as v}from"./prototypeCatalog-DzbCuSpF.js";var y=e(t(),1),b=o(),x=n(),S={descFg:`#68737d`,cardBorder:`#eae9e8`,eyebrowFg:`#646864`,surface:a.white},C=i.div`
   display: flex;
   align-items: center;
   justify-content: center;

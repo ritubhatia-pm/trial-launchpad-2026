@@ -87,8 +87,8 @@ const MainContent = styled.main`
   }
 `;
 
-/** Onboarding already built the agent, knowledge, copilot ticket, and email ticket. */
-const SET_UP_IN_ONBOARDING = ['ai-agent', 'knowledge', 'copilot', 'ticket'];
+/** Onboarding already built the agent, knowledge, and sample ticket. */
+const SET_UP_IN_ONBOARDING = ['ai-agent', 'knowledge', 'ticket'];
 
 /**
  * V11: full-page conversational onboarding → Launchpad + chatbot floater / dock.
