@@ -62,6 +62,7 @@ const Sub = styled.p`
 
 const ChatBody = styled(Modal.Body)`
   && {
+    position: relative;
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -69,6 +70,7 @@ const ChatBody = styled(Modal.Body)`
     height: auto;
     padding: 0;
     overflow: hidden;
+    background: ${({ theme }) => tone(theme, 'chatBg')};
   }
 `;
 
@@ -202,11 +204,18 @@ const Suggestion = styled(Button)`
     letter-spacing: -0.011em;
     font-feature-settings: 'liga' off, 'clig' off;
     color: ${({ theme }) => tone(theme, 'titleFg')};
+    background-color: ${({ theme }) => tone(theme, 'surface')};
     text-align: center;
     transform-origin: center;
     opacity: 0;
     animation: ${suggestIn} 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: ${({ $delay }) => `${$delay}ms`};
+
+    &:hover,
+    &:active,
+    &:focus-visible {
+      background-color: ${({ theme }) => tone(theme, 'surface')};
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -220,6 +229,8 @@ const Suggestion = styled(Button)`
 const AskInput = styled(Input)`
   && {
     border-radius: ${({ theme }) => theme.borderRadii.full};
+    /* Clear the pill curve. 12px padding sits under a 20px radius and clips the first word. */
+    padding-inline: 20px;
   }
 `;
 
@@ -234,9 +245,19 @@ const ChatFooter = styled(Modal.Footer)`
   }
 `;
 
-const Composer = styled.div`
+/** Pinned under the thread so focusing the field does not scroll the greeting away. */
+const ComposerDock = styled.div`
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  flex-shrink: 0;
+  padding: 0 24px 16px;
+`;
+
+const Composer = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
@@ -304,8 +325,8 @@ export function AgentChatDock({ profile, onClose, onDone }) {
         <Sub>We gave it starting info from your website. Ask it a question!</Sub>
       </ChatHeader>
       <ChatBody>
+        {brandAccent ? <ChatGlow $accent={brandAccent} aria-hidden="true" /> : null}
         <Chat>
-          {brandAccent ? <ChatGlow $accent={brandAccent} aria-hidden="true" /> : null}
           <Row>
             <Avatar
               $logo={showBrandLogo}
@@ -322,7 +343,8 @@ export function AgentChatDock({ profile, onClose, onDone }) {
           </Row>
 
           <Spacer aria-hidden="true" />
-
+        </Chat>
+        <ComposerDock>
           {showSuggestions ? (
             <Suggestions>
               {questions.map((q, i) => (
@@ -332,19 +354,17 @@ export function AgentChatDock({ profile, onClose, onDone }) {
               ))}
             </Suggestions>
           ) : null}
-
           <Composer>
             <ComposerField>
               <AskInput
                 ref={inputRef}
-                autoFocus
                 placeholder="Ask AI agent a question"
                 aria-label="Ask AI agent a question"
               />
             </ComposerField>
             <Button isPrimary>Send</Button>
           </Composer>
-        </Chat>
+        </ComposerDock>
       </ChatBody>
       <ChatFooter>
         <Modal.FooterItem>

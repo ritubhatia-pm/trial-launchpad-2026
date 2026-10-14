@@ -14,6 +14,7 @@ import ZendeskIcon from '@zendesk-ui/assets/icons/20px/logo-zendesk-fill.svg?rea
 import BotSparkleIcon from '@zendesk-ui/assets/icons/20px/bot-sparkle-fill.svg?react';
 import FileDocumentIcon from '@zendesk-ui/assets/icons/20px/file-document-stroke.svg?react';
 import InboxIcon from '@zendesk-ui/assets/icons/20px/inbox-fill.svg?react';
+import GearIcon from '@zendesk-ui/assets/icons/20px/gear-fill.svg?react';
 import SparkleFillIcon from '@zendesk-ui/assets/icons/20px/sparkle-fill.svg?react';
 import CircleCheckIcon from '@zendesk-ui/assets/icons/20px/circle-check-fill.svg?react';
 import ChevronLeftIcon from '@zendesk-ui/assets/icons/20px/chevron-horizontal-fill.svg?react';
@@ -569,7 +570,7 @@ const ReviewColumns = styled.div`
   gap: 16px;
   width: 100%;
   margin-top: 24px;
-  align-items: ${({ $stretch }) => ($stretch ? 'stretch' : 'start')};
+  align-items: stretch;
   text-align: left;
 
   @media (max-width: 760px) {
@@ -602,7 +603,7 @@ function StatusSpinner({
 
 /**
  * One real-time story for the customizing beat (ms from setup start).
- * Order follows the dependency chain: site → company → knowledge → agent → ticket.
+ * Order follows the dependency chain: site → company → knowledge → agent → ticket → views.
  */
 const BUILD_TIMELINE = {
   snapshot: 2400,
@@ -616,7 +617,8 @@ const BUILD_TIMELINE = {
   knowledge: { start: 7200, artifacts: [9000, 10400, 11800], done: 12600 },
   agent: { start: 13200, artifacts: [16200, 17400], done: 18000 },
   ticket: { start: 18600, artifacts: [], done: 22200 },
-  review: 23600,
+  views: { start: 22800, artifacts: [], done: 25800 },
+  review: 27200,
 };
 
 /** Confirmed retail adds starter skills between the agent and the sample ticket. */
@@ -624,7 +626,8 @@ const RETAIL_BUILD_TIMELINE = {
   ...BUILD_TIMELINE,
   skills: { start: 18600, artifacts: [19800, 20600, 21400], done: 22000 },
   ticket: { start: 22600, artifacts: [], done: 26200 },
-  review: 27600,
+  views: { start: 26800, artifacts: [], done: 29800 },
+  review: 31200,
 };
 
 const buildTimelineFor = (retail) => (retail ? RETAIL_BUILD_TIMELINE : BUILD_TIMELINE);
@@ -663,7 +666,6 @@ const BusinessCard = styled.section`
 
 const SiteFrame = styled.div`
   margin: -24px -24px 0;
-  border-bottom: 1px solid ${({ theme }) => tone(theme, 'border')};
   background: #f8f9f9;
 `;
 
@@ -672,11 +674,13 @@ const SiteView = styled.div`
   /* Tall enough for the homepage hero, short enough that the button stays on screen. */
   height: 168px;
   overflow: hidden;
+  isolation: isolate;
   background: #eef2f4;
 
   img {
     position: absolute;
     inset: 0;
+    z-index: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -685,20 +689,38 @@ const SiteView = styled.div`
     transition: opacity 0.6s ease;
   }
 
+  /*
+   * Fades the lower half of the snapshot into the card, so a busy or cut-off
+   * page dissolves under the logo. Eased stops avoid a visible band.
+   */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: ${({ theme }) => {
+      const card = tone(theme, 'surface');
+      const mix = (pct) => `color-mix(in srgb, ${card} ${pct}%, transparent)`;
+      return `linear-gradient(0deg, ${card} 0%, ${mix(92)} 12%, ${mix(72)} 26%, ${mix(46)} 40%, ${mix(22)} 54%, ${mix(7)} 66%, transparent 78%)`;
+    }};
+    opacity: ${({ $ready }) => ($ready ? 1 : 0)};
+    transition: opacity 0.6s ease;
+  }
+
   /* Scan band while the crawler reads the page. */
   &::after {
+    z-index: 2;
     content: '';
     position: absolute;
     left: 0;
     right: 0;
     top: 0;
     height: 40%;
-    background: linear-gradient(
-      180deg,
-      rgba(91, 91, 214, 0) 0%,
-      rgba(91, 91, 214, 0.14) 100%
-    );
-    border-bottom: 1px solid ${({ theme }) => tone(theme, 'setupBorder')};
+    background: ${({ theme }) =>
+      `linear-gradient(180deg, transparent 0%, color-mix(in srgb, ${tone(theme, 'success')} 18%, transparent) 100%)`};
+    border-bottom: 1px solid
+      ${({ theme }) => `color-mix(in srgb, ${tone(theme, 'success')} 70%, transparent)`};
     opacity: ${({ $scanning }) => ($scanning ? 1 : 0)};
     transition: opacity 0.4s ease;
     animation: ${scanSweep} 1.8s ease-in-out infinite;
@@ -716,7 +738,7 @@ const SiteCaption = styled.span`
   position: absolute;
   right: 12px;
   bottom: 12px;
-  z-index: 1;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1112,6 +1134,13 @@ const PersonalPanel = styled.div`
   box-shadow: ${({ $standalone }) =>
     $standalone ? '0 8px 24px rgba(10, 13, 14, 0.06)' : 'none'};
   text-align: left;
+  ${({ $standalone }) =>
+    $standalone &&
+    css`
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    `}
   ${({ $complete }) =>
     $complete &&
     css`
@@ -1230,6 +1259,7 @@ const PanelCount = styled.span`
 const PersonalList = styled.ul`
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -1238,9 +1268,10 @@ const PersonalList = styled.ul`
 
 const PersonalRow = styled.li`
   display: grid;
+  flex: 1;
   grid-template-columns: 20px minmax(0, 1fr);
   column-gap: 12px;
-  align-items: start;
+  align-items: center;
   padding: ${({ theme }) => `${theme.space.base * 4}px`};
   border-radius: ${({ theme }) => theme.borderRadii.md};
   background: ${({ theme, $standalone }) =>
@@ -1306,8 +1337,9 @@ const RowPending = styled.span`
 `;
 
 const ArtifactList = styled.ul`
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: ${({ $columns }) =>
+    $columns > 1 ? `repeat(${$columns}, minmax(0, 1fr))` : 'minmax(0, 1fr)'};
   gap: ${({ theme }) => theme.space.xs};
   margin: ${({ theme }) => theme.space.sm} 0 0;
   padding: 0;
@@ -1318,8 +1350,13 @@ const Artifact = styled.li`
   position: relative;
   max-width: 100%;
   box-sizing: border-box;
-  padding: ${({ $block }) => ($block ? '8px 12px' : '4px 8px')};
+  display: flex;
+  align-items: center;
+  justify-content: ${({ $block }) => ($block ? 'flex-start' : 'center')};
+  min-height: ${({ $block }) => ($block ? 'auto' : '32px')};
+  padding: ${({ $block }) => ($block ? '8px 12px' : '6px 12px')};
   border-radius: ${({ $block }) => ($block ? '8px' : '99px')};
+  text-align: ${({ $block }) => ($block ? 'left' : 'center')};
   ${({ $block }) =>
     $block &&
     css`
@@ -1389,7 +1426,6 @@ function buildPersonalItems(profile, retail = false) {
       waiting: `Starts after we read ${host}`,
       loading: `Adding ${host} to your knowledge base\u2026`,
       done: `${host} added as a knowledge source`,
-      note: 'Draft articles will appear in Knowledge as we create them.',
       artifacts: [],
     },
     {
@@ -1398,8 +1434,8 @@ function buildPersonalItems(profile, retail = false) {
       title: 'AI agent',
       waiting: 'Learns from your knowledge base',
       loading: `Training ${agentName}\u2026`,
-      done: `${agentName} can answer:`,
-      artifacts: (profile.suggestedQuestions || []).map((q) => ({ text: q })),
+      done: `${agentName} is ready to answer`,
+      artifacts: [],
     },
     ...skills,
     {
@@ -1409,15 +1445,16 @@ function buildPersonalItems(profile, retail = false) {
       waiting: `Uses what your agent knows about ${brand}`,
       loading: `Writing a sample ${brand} ticket\u2026`,
       done: `A sample ticket from a ${brand} customer`,
-      artifacts: profile.ticketSubject
-        ? [
-            {
-              text: profile.ticketSubject,
-              meta: (profile.ticketFrom || '').replace(/^From\s+/i, ''),
-              block: true,
-            },
-          ]
-        : [],
+      artifacts: [],
+    },
+    {
+      id: 'views',
+      Icon: GearIcon,
+      title: 'Views & Custom fields',
+      waiting: 'Set up after your first ticket',
+      loading: `Setting up views and custom fields for ${brand}\u2026`,
+      done: `Views and custom fields configured for ${brand}`,
+      artifacts: [],
     },
   ];
 }
@@ -1501,7 +1538,13 @@ function PersonalizationPanel({
                   </RowNote>
                 ) : null}
                 {item.artifacts.length ? (
-                  <ArtifactList>
+                  <ArtifactList
+                    $columns={
+                      item.artifacts.some((a) => a.block) || item.artifacts.length !== 2
+                        ? 1
+                        : 2
+                    }
+                  >
                     {item.artifacts.map((a, ai) => {
                       const landed = ai < revealed;
                       return (

@@ -222,25 +222,21 @@ function buildSwiftFinanceProfile(host) {
       { title: 'Onboarding developers & borrowers', sub: 'Just drafted' },
     ],
     setupBeats: SETUP_PHASES,
-    ticketSubject: 'Status update on draw request #1042?',
-    ticketReply:
-      'Your draw request is in review. Inspection photos are attached and the lender team will post funding within 2 business days once approved.',
-    ticketFrom: 'From Jordan · just now',
+    ticketSubject: 'Question about your business',
+    ticketReply: 'Thanks for reaching out. I can help with the questions customers ask most.',
+    ticketFrom: 'Sample · just now',
     agentName: `${brand} Assistant`,
     dockTitle: 'Ask your AI agent questions',
     agentSub: 'Grounded in your knowledge',
     agentGreeting:
-      'Hi there. Questions about draw requests, lender access, or onboarding? I can help.',
+      'Hi there. Questions about your business? I can help.',
     intents: [
       'Answer lending workflow questions',
       'Guide users to the right policy',
       'Escalate to a human',
     ],
     sources: [host, 'Help center'],
-    suggestedQuestions: [
-      'How do draw requests work?',
-      'Who can access the lender dashboard?',
-    ],
+    suggestedQuestions: ['What can you help with?', 'How do I reach you?'],
     coverHint: 'From your website',
     logoInitial: 'S',
     isRetail: false,
@@ -290,17 +286,16 @@ function buildForgeAthleticsProfile(host) {
       { title: 'Size guide', sub: 'Just drafted' },
     ],
     setupBeats: SETUP_PHASES,
-    ticketSubject: 'Where is my order #4821?',
-    ticketReply:
-      "Thanks for reaching out! Your Ember Trainer 2 shipped yesterday. Here's your tracking link and the expected delivery date.",
-    ticketFrom: 'From Maya · just now',
+    ticketSubject: 'Question about an order',
+    ticketReply: 'Thanks for reaching out. I can help with the questions customers ask most.',
+    ticketFrom: 'Sample · just now',
     agentName: `${brand} Assistant`,
     dockTitle: 'Ask your AI agent questions',
     agentSub: 'Grounded in your knowledge',
     agentGreeting: `Hi there. Questions about orders, sizing, or returns at ${brand}? I can help.`,
     intents: ['Answer product questions', 'Help with orders', 'Escalate to a human'],
     sources: [host, 'Help center'],
-    suggestedQuestions: ['What size should I order?', 'Can I exchange for a different color?'],
+    suggestedQuestions: ['What can you help with?', 'How do I reach you?'],
     coverHint: 'From your website',
     logoInitial: 'F',
     brandTheme: FORGE_BRAND_THEME,
@@ -385,11 +380,9 @@ export function buildDomainProfile(websiteUrl = 'swiftfinance.io') {
         ? { ...beat, activity: `Opening ${host}`, detail: `Web crawler is reading ${host}` }
         : beat,
     ),
-    ticketSubject: isRetail ? 'Where is my order #4821?' : `Question about ${brand}`,
-    ticketReply: isRetail
-      ? `Thanks for reaching out! Your order is on the way. Here's a tracking link and what to expect at pickup.`
-      : `Thanks for reaching out! Here's what I found, and next steps if you still need help.`,
-    ticketFrom: 'From Maya · just now',
+    ticketSubject: 'Question from a customer',
+    ticketReply: 'Thanks for reaching out. I can help with the questions customers ask most.',
+    ticketFrom: 'Sample · just now',
     agentName: `${brand} Assistant`,
     dockTitle: 'Ask your AI agent questions',
     agentSub: 'Grounded in your knowledge',
@@ -398,11 +391,7 @@ export function buildDomainProfile(websiteUrl = 'swiftfinance.io') {
       ? ['Answer product questions', 'Help with orders', 'Escalate to a human']
       : ['Answer common questions', 'Point people to the right help', 'Escalate to a human'],
     sources: [host, 'Help center'],
-    suggestedQuestions: isCoffee
-      ? ['What are your store hours?', 'Do you offer catering?']
-      : isRetail
-        ? ['Where is my order?', 'How do returns work?']
-        : [`What does ${brand} help with?`, 'How do I contact support?'],
+    suggestedQuestions: ['What can you help with?', 'How do I reach you?'],
     coverHint: 'From your website',
     logoInitial: brand.trim().charAt(0).toUpperCase() || 'Z',
     brandTheme: isCoffee ? COFFEE_BRAND_THEME : null,
