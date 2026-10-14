@@ -1,0 +1,1 @@
+import{A as e,O as t,a as n}from"./StyledButton-DxG7bmeN.js";import{i as r,t as i}from"./PrototypeToolsGate-BUbkcS7y.js";/* empty css             */import{t as a}from"./App-5TJ5kpAI.js";var o=e(t(),1),s=r(),c=n();(0,s.createRoot)(document.getElementById(`root`)).render((0,c.jsxs)(o.StrictMode,{children:[(0,c.jsx)(a,{}),(0,c.jsx)(i,{})]}));
