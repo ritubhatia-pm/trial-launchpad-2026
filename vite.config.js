@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url'
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 
 export default defineConfig({
-  base: process.env.VITE_BASE_PATH || '/',
+  base: process.env.VITE_BASE_PATH || './',
   build: {
     rollupOptions: {
       input: {
@@ -25,6 +25,8 @@ export default defineConfig({
         v11: resolve(__dirname, 'v11/index.html'),
         v11Retail: resolve(__dirname, 'v11/retail/index.html'),
         v11_1: resolve(__dirname, 'v11.1/index.html'),
+        v01Tg: resolve(__dirname, 'v01-tg/index.html'),
+        v01TgRetail: resolve(__dirname, 'v01-tg/retail/index.html'),
         retailLabs: resolve(__dirname, 'retail-labs/index.html'),
         aiSummitLabs: resolve(__dirname, 'ai-summit-labs/index.html'),
       },
