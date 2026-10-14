@@ -1921,6 +1921,10 @@ export function V7Launchpad({
   firstSlotRef,
   welcomeActive = false,
   initialModal = null,
+  hideCopilot = false,
+  afterHeader = null,
+  essentialsSectionTitle = 'Set up your trial essentials',
+  onAllDone = null,
 }) {
   const mountDropKeyRef = useRef(dropInKey);
   const showFirstTaskDone = dropInKey > mountDropKeyRef.current;
@@ -2021,9 +2025,13 @@ export function V7Launchpad({
   useEffect(() => {
     if (allDone && !completionShownRef.current) {
       completionShownRef.current = true;
-      setShowSuccessModal(true);
+      if (onAllDone) {
+        onAllDone();
+      } else {
+        setShowSuccessModal(true);
+      }
     }
-  }, [allDone]);
+  }, [allDone, onAllDone]);
 
   const handleSeePlanOptions = useCallback(() => {
     setShowSuccessModal(false);
@@ -2208,14 +2216,15 @@ export function V7Launchpad({
     <ContentArea aria-labelledby="launchpad-heading">
       <AccordionInteractionStyles />
       <V7LaunchpadPageHeader />
-      <V7CopilotSection />
+      {afterHeader}
+      {!hideCopilot && <V7CopilotSection />}
 
       <section aria-labelledby="essentials-heading">
         <SectionHeaderRow>
           <SectionHeaderTop>
             <SectionHeaderLeft>
               <LG id="essentials-heading" tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
-                Set up your trial essentials
+                {essentialsSectionTitle}
               </LG>
               <MD style={{ margin: 0, color: flora.descFg }}>
                 We've started your trial with content from your website. Keep going to see more.
