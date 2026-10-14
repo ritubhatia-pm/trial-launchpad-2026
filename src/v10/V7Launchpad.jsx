@@ -1924,6 +1924,8 @@ export function V7Launchpad({
   hideCopilot = false,
   afterHeader = null,
   essentialsSectionTitle = 'Set up your trial essentials',
+  /** V11 name for the same heading. */
+  essentialsHeading,
   onAllDone = null,
 }) {
   const mountDropKeyRef = useRef(dropInKey);
@@ -2224,7 +2226,7 @@ export function V7Launchpad({
           <SectionHeaderTop>
             <SectionHeaderLeft>
               <LG id="essentials-heading" tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
-                {essentialsSectionTitle}
+                {essentialsHeading ?? essentialsSectionTitle}
               </LG>
               <MD style={{ margin: 0, color: flora.descFg }}>
                 We've started your trial with content from your website. Keep going to see more.

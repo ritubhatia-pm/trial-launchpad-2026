@@ -1,1 +1,0 @@
-var e=`/assets/trial-welcome-hero-DWtnDL8_.jpg`;export{e as t};

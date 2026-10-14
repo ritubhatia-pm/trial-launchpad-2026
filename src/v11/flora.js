@@ -45,8 +45,13 @@ export const paint = (key) =>
   ({ theme }) =>
     tone(theme, key);
 
-/** Flora type scale: 22/28, 14/20, 12/16. */
+/** Flora type scale. H1 is the XXXL heading: 36 / 44, semibold. */
 export const type = {
+  h1: css`
+    font-size: ${({ theme }) => theme.fontSizes.xxxl};
+    line-height: ${({ theme }) => theme.lineHeights.xxxl};
+    font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  `,
   xxl: css`
     font-size: ${({ theme }) => theme.fontSizes.xl};
     line-height: ${({ theme }) => theme.lineHeights.xl};

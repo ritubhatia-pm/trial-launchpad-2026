@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{Vt as t,gt as n,zt as r}from"./LaunchpadMainContent-B5wAvUhx.js";import{n as i,t as a}from"./RetailLabsApp-_Dlvj_E8.js";var o=e(t(),1),s=r(),c=n();i(.5),(0,s.createRoot)(document.getElementById(`root`)).render((0,c.jsx)(o.StrictMode,{children:(0,c.jsx)(a,{})}));

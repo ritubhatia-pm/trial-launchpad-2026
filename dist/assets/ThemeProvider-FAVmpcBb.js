@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Bh1tDfsg.js";import{At as t,Rt as n,Vt as r}from"./LaunchpadMainContent-BKNojq0D.js";var i=e(r()),a=({theme:e=t,...r})=>i.createElement(n,Object.assign({theme:e},r));export{a as t};

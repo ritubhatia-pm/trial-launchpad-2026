@@ -1,18 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
-import styled, { css, keyframes } from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { Button, Input, Modal } from '@zendesk-ui/react-components';
 import { tone, type } from './flora';
 
 const suggestIn = keyframes`
-  from {
+  0% {
     opacity: 0;
-    transform: translateX(12px);
+    transform: scale(0.86);
   }
-  to {
+  65% {
     opacity: 1;
-    transform: translateX(0);
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 `;
+
+/** Suggestions arrive together, one second after the modal is on screen. */
+const SUGGEST_AT_MS = 1000;
 
 const ChatModal = styled(Modal)`
   && {
@@ -36,7 +43,7 @@ const ChatHeader = styled(Modal.Header)`
     padding: 24px 56px 16px 24px;
     border-bottom: none;
     font-weight: inherit;
-    background-color: ${({ $accentSoft, theme }) => $accentSoft || tone(theme, 'surface')};
+    background-color: ${({ theme }) => tone(theme, 'surface')};
   }
 `;
 
@@ -66,6 +73,7 @@ const ChatBody = styled(Modal.Body)`
 `;
 
 const Chat = styled.div`
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -76,7 +84,27 @@ const Chat = styled.div`
   overflow-y: auto;
 `;
 
+/** Brand color stays off the controls. It washes the chat from the bottom, like the page glow. */
+const ChatGlow = styled.div`
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: -18%;
+  z-index: 0;
+  height: 58%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 100% at 50% 100%,
+    color-mix(in srgb, ${({ $accent }) => $accent} 46%, transparent) 0%,
+    color-mix(in srgb, ${({ $accent }) => $accent} 18%, transparent) 46%,
+    transparent 74%
+  );
+  filter: blur(18px);
+`;
+
 const Row = styled.div`
+  position: relative;
+  z-index: 1;
   display: flex;
   gap: 8px;
   align-items: flex-start;
@@ -149,10 +177,14 @@ const Bubble = styled.div`
 `;
 
 const Spacer = styled.div`
+  position: relative;
+  z-index: 1;
   flex: 1;
 `;
 
 const Suggestions = styled.div`
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -161,13 +193,19 @@ const Suggestions = styled.div`
 
 const Suggestion = styled(Button)`
   && {
-    max-width: 100%;
-    height: auto;
-    padding: 8px 12px;
+    /* Medium/Default: 14/20 regular, in the system face. Italic is the suggestion voice. */
+    font-family: ${({ theme }) => theme.fonts.system};
+    ${type.md}
     font-style: italic;
     font-weight: ${({ theme }) => theme.fontWeights.regular};
+    /* Medium tracking. The theme has no letter-spacing token; -0.011em is -0.154px at 14px. */
+    letter-spacing: -0.011em;
+    font-feature-settings: 'liga' off, 'clig' off;
+    color: ${({ theme }) => tone(theme, 'titleFg')};
+    text-align: center;
+    transform-origin: center;
     opacity: 0;
-    animation: ${suggestIn} 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: ${suggestIn} 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: ${({ $delay }) => `${$delay}ms`};
   }
 
@@ -197,6 +235,8 @@ const ChatFooter = styled(Modal.Footer)`
 `;
 
 const Composer = styled.div`
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -205,26 +245,6 @@ const Composer = styled.div`
 const ComposerField = styled.div`
   flex: 1;
   min-width: 0;
-`;
-
-const SendButton = styled(Button)`
-  ${({ $accent }) =>
-    $accent &&
-    css`
-      &&,
-      &&:hover,
-      &&:active,
-      &&:focus-visible {
-        background-color: ${$accent};
-        border-color: ${$accent};
-        color: ${({ theme }) => tone(theme, 'onEmphasis')};
-      }
-
-      &&:hover,
-      &&:active {
-        filter: brightness(0.92);
-      }
-    `}
 `;
 
 /**
@@ -249,16 +269,15 @@ export function AgentChatDock({ profile, onClose, onDone }) {
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    const focusTimer = window.setTimeout(
-      () => inputRef.current?.focus(),
-      prefersReduced ? 40 : 420,
-    );
-    const suggestTimer = window.setTimeout(
-      () => setShowSuggestions(true),
-      prefersReduced ? 80 : 2200,
-    );
+    const focusInput = () => inputRef.current?.focus({ preventScroll: true });
+    focusInput();
+    const focusFrame = window.requestAnimationFrame(focusInput);
+    // The dialog claims focus as it finishes opening. Put the cursor back in the field.
+    const focusTimer = window.setTimeout(focusInput, prefersReduced ? 40 : 360);
+    const suggestTimer = window.setTimeout(() => setShowSuggestions(true), SUGGEST_AT_MS);
 
     return () => {
+      window.cancelAnimationFrame(focusFrame);
       window.clearTimeout(focusTimer);
       window.clearTimeout(suggestTimer);
     };
@@ -267,6 +286,7 @@ export function AgentChatDock({ profile, onClose, onDone }) {
   return (
     <ChatModal
       isCentered
+      focusOnMount={false}
       onClose={onClose}
       aria-labelledby="v11-agent-modal-title"
       backdropProps={{
@@ -277,7 +297,7 @@ export function AgentChatDock({ profile, onClose, onDone }) {
         },
       }}
     >
-      <ChatHeader $accentSoft={brandTheme?.accentSoft}>
+      <ChatHeader>
         <Title id="v11-agent-modal-title">
           {profile?.brand ? `${profile.brand} Assistant` : 'Ask your AI agent questions'}
         </Title>
@@ -285,6 +305,7 @@ export function AgentChatDock({ profile, onClose, onDone }) {
       </ChatHeader>
       <ChatBody>
         <Chat>
+          {brandAccent ? <ChatGlow $accent={brandAccent} aria-hidden="true" /> : null}
           <Row>
             <Avatar
               $logo={showBrandLogo}
@@ -305,7 +326,7 @@ export function AgentChatDock({ profile, onClose, onDone }) {
           {showSuggestions ? (
             <Suggestions>
               {questions.map((q, i) => (
-                <Suggestion key={q} isPill size="small" $delay={i * 160}>
+                <Suggestion key={q} size="small" isBasic={false} $delay={i * 90}>
                   {q}
                 </Suggestion>
               ))}
@@ -316,13 +337,12 @@ export function AgentChatDock({ profile, onClose, onDone }) {
             <ComposerField>
               <AskInput
                 ref={inputRef}
+                autoFocus
                 placeholder="Ask AI agent a question"
                 aria-label="Ask AI agent a question"
               />
             </ComposerField>
-            <SendButton isPrimary $accent={brandAccent}>
-              Send
-            </SendButton>
+            <Button isPrimary>Send</Button>
           </Composer>
         </Chat>
       </ChatBody>

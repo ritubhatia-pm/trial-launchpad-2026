@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1024px;
+    height: 640px;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    background: #f4f2ee;
+    color: #141414;
+  }
+  .promo {
+    height: 28px;
+    background: #141414;
+    color: #f4f2ee;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  nav {
+    height: 56px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    background: #fff;
+    border-bottom: 1px solid #e6e2da;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+  .links { display: flex; gap: 24px; font-size: 13px; font-weight: 600; color: #3a3a3a; }
+  .tools { margin-left: auto; display: flex; gap: 18px; font-size: 13px; color: #3a3a3a; }
+  .hero {
+    height: 300px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .copy { padding: 48px 40px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .kick { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c2410c; }
+  h1 { font-size: 54px; line-height: 0.98; font-weight: 900; letter-spacing: -0.035em; }
+  .copy p { font-size: 14px; line-height: 20px; color: #4a4a4a; max-width: 360px; }
+  .ctas { display: flex; gap: 10px; margin-top: 4px; }
+  .btn { height: 38px; padding: 0 18px; border-radius: 99px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; }
+  .btn.dark { background: #141414; color: #fff; }
+  .btn.line { border: 1.5px solid #141414; }
+  .visual {
+    position: relative;
+    background: linear-gradient(150deg, #c2410c 0%, #ea580c 55%, #fb923c 100%);
+    overflow: hidden;
+  }
+  .visual .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 28px solid rgba(255, 255, 255, 0.16);
+  }
+  .visual .r1 { width: 380px; height: 380px; right: -90px; top: -60px; }
+  .visual .r2 { width: 220px; height: 220px; left: 40px; bottom: -110px; border-width: 18px; }
+  .visual .tag {
+    position: absolute;
+    left: 32px;
+    bottom: 28px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    width: 220px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  }
+  .tag b { display: block; font-size: 13px; }
+  .tag span { font-size: 12px; color: #6a6a6a; }
+  .tag .price { float: right; font-weight: 800; color: #141414; font-size: 13px; }
+  .visual .big {
+    position: absolute;
+    right: 28px;
+    top: 26px;
+    font-size: 96px;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1;
+  }
+  .row { padding: 22px 40px 0; display: flex; align-items: baseline; justify-content: space-between; }
+  .row h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .row a { font-size: 12px; font-weight: 700; text-decoration: underline; }
+  .grid { padding: 14px 40px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card .img { height: 150px; border-radius: 10px; position: relative; overflow: hidden; }
+  .card .img::after {
+    content: '';
+    position: absolute;
+    width: 120px; height: 120px; border-radius: 50%;
+    right: -30px; bottom: -40px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .card b { display: block; font-size: 12px; margin-top: 8px; }
+  .card span { font-size: 12px; color: #6a6a6a; }
+  .c1 { background: #1f2937; } .c2 { background: #d6d3cb; } .c3 { background: #7c2d12; } .c4 { background: #a3b18a; }
+  .badge { position: absolute; top: 10px; left: 10px; background: #fff; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 99px; z-index: 1; }
+</style>
+</head>
+<body>
+  <div class="promo">Free shipping over $75 · 30-day returns</div>
+  <nav>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#141414" />
+        <path d="M18 40 L32 24 L46 40" fill="none" stroke="#fb923c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M22 48 L32 37 L42 48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      FORGE ATHLETICS
+    </div>
+    <div class="links"><span>New</span><span>Men</span><span>Women</span><span>Training</span><span>Run</span><span>Sale</span></div>
+    <div class="tools"><span>Search</span><span>Track order</span><span>Bag (2)</span></div>
+  </nav>
+  <section class="hero">
+    <div class="copy">
+      <div class="kick">Fall training collection</div>
+      <h1>Built for<br />the next rep.</h1>
+      <p>Performance apparel, footwear, and gear made to move with you — from the first warm-up to the final set.</p>
+      <div class="ctas"><span class="btn dark">Shop new arrivals</span><span class="btn line">Find your fit</span></div>
+    </div>
+    <div class="visual">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="big">FA/26</div>
+      <div class="tag"><span class="price">$128</span><b>Ember Trainer 2</b><span>Cross-training shoe · 6 colors</span></div>
+    </div>
+  </section>
+  <div class="row"><h2>Best sellers</h2><a>Shop all</a></div>
+  <div class="grid">
+    <div class="card"><div class="img c1"><span class="badge">New</span></div><b>Anvil Training Short</b><span>$48</span></div>
+    <div class="card"><div class="img c2"></div><b>Core Seamless Tee</b><span>$38</span></div>
+    <div class="card"><div class="img c3"><span class="badge">Bestseller</span></div><b>Forge Hoodie</b><span>$84</span></div>
+    <div class="card"><div class="img c4"></div><b>Stride Run Tight</b><span>$72</span></div>
+  </div>
+</body>
+</html>

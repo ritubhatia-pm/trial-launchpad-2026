@@ -3,12 +3,15 @@
  * not real crawl data. Default demo: Swift Finance (fintech / construction lending).
  */
 
-import websiteSnapshot from '../assets/aig-website-snapshot.png';
+import websiteSnapshot from '../assets/swift-finance-website.jpg';
 import swiftLogo from '../assets/swift-finance-logo.svg';
 import joesCover from '../assets/joes-coffee-cover.png';
 import joesLogo from '../assets/joes-coffee-logo.png';
+import forgeLogo from '../assets/forge-athletics-logo.svg';
+import forgeSnapshot from '../assets/forge-athletics-website.jpg';
 
 const SWIFT_HOST = /swiftfinance/i;
+const FORGE_HOST = /forgeathletics/i;
 
 /** Heuristic: crawl would tag these hosts as retail. Fintech defaults stay out. */
 export function isRetailIndustry(host = '', brand = '') {
@@ -191,7 +194,7 @@ function buildSwiftFinanceProfile(host) {
   const userName = 'Alex';
 
   const description =
-    'Swift Finance is a financial technology company that provides construction loan management software designed to simplify and automate the lending process for real estate developers and financial institutions.';
+    'Swift Finance provides construction loan management software for real estate developers and lenders. Its platform brings draw requests, inspections, and approvals into one place to speed up funding.';
 
   return {
     host,
@@ -245,11 +248,73 @@ function buildSwiftFinanceProfile(host) {
   };
 }
 
+const FORGE_BRAND_THEME = {
+  accent: '#C2410C',
+  accentSoft: '#FFF1E8',
+  accentMute: 'rgba(194, 65, 12, 0.12)',
+  glow: 'rgba(194, 65, 12, 0.14)',
+  glowAccent: 'rgba(234, 88, 12, 0.12)',
+  latte: '#FFF7F0',
+  caramel: '#EA580C',
+  chrome: '#F3E6DC',
+  chromeBorder: 'rgba(234, 88, 12, 0.22)',
+  useAssets: true,
+  logo: forgeLogo,
+  cover: forgeSnapshot,
+  logoScale: 1,
+  coverZoom: 'center top',
+};
+
+function buildForgeAthleticsProfile(host) {
+  const brand = 'Forge Athletics';
+
+  return {
+    host,
+    brand,
+    userName: 'Alex',
+    description:
+      'Forge Athletics is an online and in-store retailer of performance apparel, footwear, and training gear for everyday athletes. It offers free shipping on larger orders and 30-day returns, so most support questions are about orders, sizing, and returns.',
+    industry: 'Retail',
+    subIndustry: 'Athletic apparel',
+    location: 'United States',
+    employees: '51–200',
+    tags: [host, 'Retail', 'Athletic apparel', 'Orders', 'Returns'],
+    isRetail: true,
+    retailSkills: RETAIL_SKILLS,
+    supportEmail: `support@${host}`,
+    overviewTitle: `Welcome to ${brand}`,
+    overviewBody: `${brand} helps everyday athletes find the right gear and get it fast.`,
+    articles: [
+      { title: 'Shipping & delivery', sub: 'Just drafted' },
+      { title: 'Returns & exchanges', sub: 'Just drafted' },
+      { title: 'Size guide', sub: 'Just drafted' },
+    ],
+    setupBeats: SETUP_PHASES,
+    ticketSubject: 'Where is my order #4821?',
+    ticketReply:
+      "Thanks for reaching out! Your Ember Trainer 2 shipped yesterday. Here's your tracking link and the expected delivery date.",
+    ticketFrom: 'From Maya · just now',
+    agentName: `${brand} Assistant`,
+    dockTitle: 'Ask your AI agent questions',
+    agentSub: 'Grounded in your knowledge',
+    agentGreeting: `Hi there. Questions about orders, sizing, or returns at ${brand}? I can help.`,
+    intents: ['Answer product questions', 'Help with orders', 'Escalate to a human'],
+    sources: [host, 'Help center'],
+    suggestedQuestions: ['What size should I order?', 'Can I exchange for a different color?'],
+    coverHint: 'From your website',
+    logoInitial: 'F',
+    brandTheme: FORGE_BRAND_THEME,
+  };
+}
+
 export function buildDomainProfile(websiteUrl = 'swiftfinance.io') {
   const host = parseWebsiteHost(websiteUrl);
   const isSwiftFinance = SWIFT_HOST.test(host);
   if (isSwiftFinance) {
     return buildSwiftFinanceProfile(host);
+  }
+  if (FORGE_HOST.test(host)) {
+    return buildForgeAthleticsProfile(host);
   }
 
   const brand = brandNameFromHost(host);

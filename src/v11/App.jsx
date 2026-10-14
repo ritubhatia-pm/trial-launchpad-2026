@@ -167,7 +167,13 @@ export default function App({ flow = 'default' }) {
           </NavAndSubnav>
 
           <MainContent id="launchpad-main" tabIndex={-1}>
-            <V7Launchpad topSectionReady welcomeActive={showAgentDock} />
+            <V7Launchpad
+              topSectionReady
+              welcomeActive={showAgentDock}
+              essentialsHeading={
+                profile?.brand ? `Review setup for ${profile.brand}` : 'Review your setup'
+              }
+            />
           </MainContent>
         </MainContainer>
 

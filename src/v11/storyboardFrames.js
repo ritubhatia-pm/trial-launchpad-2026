@@ -84,13 +84,7 @@ export const V11_STORYBOARD_FRAMES = [
     id: '11-review',
     label: '11 — Review · profile + Test your AI agent',
     stage: 'onboarding',
-    onboarding: {
-      step: 'review',
-      sitePreviewReady: false,
-      showCrawlSkeleton: false,
-      laborIndex: 3,
-      laborStatuses: ['done', 'done', 'done', 'done'],
-    },
+    onboarding: { step: 'review' },
   },
   {
     id: '12-launchpad-floater',

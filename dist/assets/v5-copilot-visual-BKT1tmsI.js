@@ -1,1 +1,0 @@
-var e=`/assets/v5-copilot-visual-B-_l1E2e.png`;export{e as t};
