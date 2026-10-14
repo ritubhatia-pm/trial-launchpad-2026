@@ -524,7 +524,7 @@ function PrototypeToolsInner() {
       <ToolReset />
       <CommentCursor $on={commentMode} />
       <div data-prototype-tools>
-        {comments.map((comment, index) => {
+        {(commentMode || threadsOpen ? comments : []).map((comment, index) => {
           const position = resolveCommentPosition(comment, {
             querySelector: (selector) => document.querySelector(selector),
             viewportWidth: window.innerWidth,
@@ -722,7 +722,10 @@ function PrototypeToolsInner() {
               <Row>
                 <ToolButton
                   $active={commentMode}
-                  onClick={() => setCommentMode((value) => !value)}
+                  onClick={() => {
+                    if (commentMode) setDraft(null);
+                    setCommentMode((value) => !value);
+                  }}
                 >
                   {commentMode ? 'Stop commenting' : 'Add comment'}
                 </ToolButton>
