@@ -10,6 +10,7 @@ import ChevronUpIcon from '@zendeskgarden/svg-icons/src/16/chevron-up-stroke.svg
 import GlobeIcon from '@zendeskgarden/svg-icons/src/16/globe-stroke.svg?react';
 import FileDocumentIcon from '@zendeskgarden/svg-icons/src/16/file-document-stroke.svg?react';
 import SparkleFillIcon from '@zendeskgarden/svg-icons/src/16/sparkle-fill.svg?react';
+import HeadsetSparkleFillIcon from '@zendeskgarden/svg-icons/src/16/headset-sparkle-fill.svg?react';
 import ZendeskIcon from '@zendeskgarden/svg-icons/src/16/zendesk-fill.svg?react';
 import EmailIcon from '@zendeskgarden/svg-icons/src/16/email-stroke.svg?react';
 import UserSoloIcon from '@zendeskgarden/svg-icons/src/16/user-solo-stroke.svg?react';
@@ -1751,6 +1752,84 @@ function KnowledgeExpandedCard({ expanded, onToggle, done, setDone }) {
   );
 }
 
+const copilotContent = {
+  title: 'Give everyone a copilot',
+  description: "Your team's got a copilot in their corner.",
+};
+
+function CopilotExpandedCard({ expanded, onToggle, done, setDone }) {
+
+  if (!expanded) {
+    return (
+      <CollapsedCard
+        status={done ? 'done' : 'not-started'}
+        title={copilotContent.title}
+        description={copilotContent.description}
+        expanded={false}
+        onToggle={onToggle}
+        animateIn={done}
+      />
+    );
+  }
+
+  return (
+    <CardShell $elevated {...doneShellProps(done)}>
+      <CollapseButton type="button" onClick={onToggle} aria-expanded aria-label="Collapse">
+        <ChevronUpIcon />
+      </CollapseButton>
+
+      <ExpandedCardBody>
+        <ExpandedLeft>
+          <ExpandedHeader>
+            <StatusTag status={done ? 'done' : 'not-started'} />
+            <LG tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
+              {copilotContent.title}
+            </LG>
+            <SM style={{ margin: 0, color: flora.defaultFg }}>{copilotContent.description}</SM>
+          </ExpandedHeader>
+
+          <CopilotSection>
+            <CopilotCard $animated>
+              <CopilotCardIcon $color="#8d59b1">
+                <SparkleFillIcon />
+              </CopilotCardIcon>
+              <CopilotCardTitle>
+                <strong>Admin Copilot</strong>
+                <span>For admins like you</span>
+              </CopilotCardTitle>
+              <QuickPrompts>
+                <GlowPill>What can copilot do?</GlowPill>
+                <GlowPill>Review my setup</GlowPill>
+                <GlowPill>Help me optimize</GlowPill>
+              </QuickPrompts>
+            </CopilotCard>
+
+            <CopilotCard>
+              <CopilotCardIcon $color="#5568c9">
+                <HeadsetSparkleFillIcon />
+              </CopilotCardIcon>
+              <CopilotCardTitle>
+                <strong>Agent copilot</strong>
+                <span>For solving tickets</span>
+              </CopilotCardTitle>
+              <AgentPreview aria-label="Agent copilot preview placeholder" />
+            </CopilotCard>
+          </CopilotSection>
+
+          <ActionRow style={{ gap: 24 }}>
+            <PrimaryButton type="button">See agent copilot in action</PrimaryButton>
+            <DoneActionButton done={done} setDone={setDone} />
+          </ActionRow>
+        </ExpandedLeft>
+
+        <ExpandedRight {...doneRightProps(done)}>
+          <PreviewPlaceholder $height={245} aria-label="Copilot preview placeholder" />
+        </ExpandedRight>
+      </ExpandedCardBody>
+    </CardShell>
+  );
+}
+
 const ticketContent = {
   title: 'Try a real ticket',
   description: 'Bring in a customer email and see how it works in Zendesk.',
@@ -2161,10 +2240,10 @@ export function TrialTopSection({ expanded: expandedProp, onToggle: onToggleProp
 // Total launchpad sections the progress tracker counts against (one section —
 // "Watch your AI agent" — is currently commented out, but the denominator
 // stays 6 per the intended launchpad).
-const TOTAL_SECTIONS = 4;
+const TOTAL_SECTIONS = 6;
 // Section ids (besides the first section) that own a done state and count toward
 // progress. The first section's done is driven by the welcome-flow drop-in.
-const DONE_SECTION_IDS = ['knowledge', 'try-ticket', 'bring-team'];
+const DONE_SECTION_IDS = ['knowledge', 'try-ticket', 'copilot', 'bring-team'];
 // Hold after the top section lands before it collapses and Knowledge opens.
 const POST_DROPIN_HOLD_MS = 2000;
 // Delay after "Mark as done" before auto-opening the next incomplete section.
@@ -2362,6 +2441,13 @@ export function LaunchpadMainContent({
           onToggle={() => toggle('try-ticket')}
           done={!!doneMap['try-ticket']}
           setDone={(value) => handleSectionDone('try-ticket', value)}
+        />
+
+        <CopilotExpandedCard
+          expanded={!welcomePreview && expandedId === 'copilot'}
+          onToggle={() => toggle('copilot')}
+          done={!!doneMap.copilot}
+          setDone={(value) => handleSectionDone('copilot', value)}
         />
 
         <TeamExpandedCard

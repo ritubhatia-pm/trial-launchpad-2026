@@ -2,6 +2,8 @@ import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import styled, { css, keyframes } from 'styled-components';
 import { MD, SM } from '@zendeskgarden/react-typography';
 import { PALETTE } from '@zendeskgarden/react-theming';
+import NewWindowStrokeIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg?react';
+import SparkleFillIcon from '@zendeskgarden/svg-icons/src/16/sparkle-fill.svg?react';
 import BotSparkleFillIcon from '@zendeskgarden/svg-icons/src/16/bot-sparkle-fill.svg?react';
 import BookOpenFillIcon from '@zendeskgarden/svg-icons/src/16/book-open-fill.svg?react';
 import EmailFillIcon from '@zendeskgarden/svg-icons/src/16/email-fill.svg?react';
@@ -606,6 +608,19 @@ const tasks = [
     actions: [
       { label: 'Review knowledge', icon: BookOpenFillIcon, variant: 'primary' },
       { label: 'Add knowledge', variant: 'basic' },
+    ],
+  },
+  {
+    id: 'copilot',
+    title: 'Give everyone a copilot',
+    description: 'Copilot guides agents through tickets and helps admins optimize.',
+    actions: [
+      { label: 'Chat with Admin copilot', icon: SparkleFillIcon, variant: 'purple' },
+      {
+        label: 'See Agent copilot on a ticket',
+        iconEnd: NewWindowStrokeIcon,
+        variant: 'basic',
+      },
     ],
   },
   {

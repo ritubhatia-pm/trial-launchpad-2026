@@ -1655,6 +1655,25 @@ const tasks = [
     ],
   },
   {
+    id: 'copilot',
+    title: 'Give everyone a copilot',
+    description: 'Guides agents, helps admins.',
+    layout: 'copilot-columns',
+    actions: [
+      {
+        label: 'What it does',
+        icon: SparkleFillIcon,
+        variant: 'copilot-prompt',
+        column: 'admin',
+      },
+      {
+        label: 'See a ticket',
+        variant: 'primary',
+        column: 'team',
+      },
+    ],
+  },
+  {
     id: 'ticket',
     title: 'Try a real ticket',
     description: 'Connect your email, or start with one we made for you.',
