@@ -92,11 +92,11 @@ const MainContent = styled.main`
   }
 `;
 
-function RetailLabsApp() {
+function RetailLabsApp({ initialScreen = 'welcome' }) {
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
-  const [screen, setScreen] = usePrototypeScreenState('welcome');
+  const [screen, setScreen] = usePrototypeScreenState(initialScreen);
   const [resetKey, setResetKey] = useState(0);
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
   const [dropInKey, setDropInKey] = useState(0);

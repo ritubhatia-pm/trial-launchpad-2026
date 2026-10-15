@@ -9,7 +9,7 @@ setLoadPace(0.5)
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RetailLabsApp />
+    <RetailLabsApp initialScreen="launchpad" />
     <PrototypeTools />
   </StrictMode>,
 )
