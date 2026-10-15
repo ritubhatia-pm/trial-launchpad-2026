@@ -800,7 +800,7 @@ export function TrialWelcome({ onComplete, onSkip }) {
             {isRetail ? (
               <IntroBlock>
                 <Heading id="trial-retail-title">
-                  Based on your website, your business is in retail. Does this look right?
+                  Based on your website, your business is in B2C Retail. Does this look right?
                 </Heading>
                 <MobileHero>
                   <HeroImg

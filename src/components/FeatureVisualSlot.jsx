@@ -1,14 +1,19 @@
 import styled from 'styled-components';
+import aiAgentAnimation from '../assets/ai-agent-animation.gif';
+import knowledgeAnimation from '../assets/knowledge-animation.gif';
+import copilotTicketAnimation from '../assets/copilot-ticket-animation.gif';
 
-export const ANIMATION_SRC = `${import.meta.env.BASE_URL}animation.gif`;
+// Bundle the task animations with the app. Public GIF URLs are relative to the
+// page, so they 404 on nested routes like /ai-summit-labs/.
+export const ANIMATION_SRC = aiAgentAnimation;
 export const ANIMATION_ALT =
   'AI agent chat conversation resolving into a completed checklist';
 
-export const BUBBLES_KNOWLEDGE_SRC = `${import.meta.env.BASE_URL}animation-bubbles-knowledge.gif`;
+export const BUBBLES_KNOWLEDGE_SRC = knowledgeAnimation;
 export const BUBBLES_KNOWLEDGE_ALT =
   'Knowledge sources connecting to keep AI and team answers consistent';
 
-export const TICKETS_ANIMATION_SRC = `${import.meta.env.BASE_URL}animation-tickets.gif`;
+export const TICKETS_ANIMATION_SRC = copilotTicketAnimation;
 export const TICKETS_ANIMATION_ALT =
   'Agent drafting a ticket reply with AI assistance';
 
