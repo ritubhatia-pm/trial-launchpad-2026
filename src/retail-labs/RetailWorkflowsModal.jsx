@@ -96,23 +96,7 @@ const WORKFLOWS = [
       'Let your AI agent help shoppers find the right products and buy with confidence. Start with the standard process and build on it with your own policies.',
     doc: 'updated-policy.docx',
     hideArchive: true,
-    addOns: [
-      {
-        id: 'revenue',
-        title: 'Revenue protection',
-        description: 'Add how it handles customers who want to cancel an order.',
-      },
-      {
-        id: 'fraud',
-        title: 'Fraud identification',
-        description: 'Add checks for orders a customer doesn’t recognize.',
-      },
-      {
-        id: 'recurring-issues',
-        title: 'Recurring issues workflow',
-        description: 'Add tracking for recurring complaints about the same product.',
-      },
-    ],
+    hideRelatedWorkflows: true,
     test: {
       title: 'See it handle order changes',
       subtitle: 'Try asking it about changing or canceling an order.',
@@ -1138,6 +1122,7 @@ export function RetailWorkflowsModal({ onClose, onComplete, onDoneForNow }) {
                   onDragLeave={handleDragLeave}
                   onDrop={handleDrop}
                 />
+                {selected.hideRelatedWorkflows ? null : (
                 <AddonSection>
                   <SectionLabel>Add related workflows (optional)</SectionLabel>
                   <Description>
@@ -1170,6 +1155,7 @@ export function RetailWorkflowsModal({ onClose, onComplete, onDoneForNow }) {
                     );
                   })}
                 </AddonSection>
+                )}
               </>
             )}
           </LeftScroll>
