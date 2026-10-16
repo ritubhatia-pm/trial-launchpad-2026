@@ -2,6 +2,7 @@ import styled from 'styled-components';
 import aiAgentAnimation from '../assets/ai-agent-animation.gif';
 import knowledgeAnimation from '../assets/knowledge-animation.gif';
 import copilotTicketAnimation from '../assets/copilot-ticket-animation.gif';
+import retailSkillsAnimation from '../assets/retail-skills-animation.gif';
 
 // Bundle the task animations with the app. Public GIF URLs are relative to the
 // page, so they 404 on nested routes like /ai-summit-labs/.
@@ -16,6 +17,10 @@ export const BUBBLES_KNOWLEDGE_ALT =
 export const TICKETS_ANIMATION_SRC = copilotTicketAnimation;
 export const TICKETS_ANIMATION_ALT =
   'Agent drafting a ticket reply with AI assistance';
+
+export const RETAIL_SKILLS_SRC = retailSkillsAnimation;
+export const RETAIL_SKILLS_ALT =
+  'AI agent recommending products in a shopper conversation';
 
 const VisualPanel = styled.div`
   display: flex;

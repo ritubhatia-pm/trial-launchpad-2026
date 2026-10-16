@@ -28,6 +28,8 @@ import {
   ANIMATION_SRC,
   BUBBLES_KNOWLEDGE_ALT,
   BUBBLES_KNOWLEDGE_SRC,
+  RETAIL_SKILLS_ALT,
+  RETAIL_SKILLS_SRC,
 } from '../components/FeatureVisualSlot';
 import {
   ReviewArticlesModal,
@@ -1451,6 +1453,7 @@ const copilotPrompts = [
 const taskVisuals = {
   'ai-agent': ANIMATION_SRC,
   knowledge: BUBBLES_KNOWLEDGE_SRC,
+  'retail-workflows': RETAIL_SKILLS_SRC,
   copilot: v6CopilotVisual,
   default: launchpadIllustration,
 };
@@ -1458,6 +1461,7 @@ const taskVisuals = {
 const taskVisualAlts = {
   'ai-agent': ANIMATION_ALT,
   knowledge: BUBBLES_KNOWLEDGE_ALT,
+  'retail-workflows': RETAIL_SKILLS_ALT,
   copilot: 'Copilot knowledge illustration',
 };
 
@@ -1565,6 +1569,14 @@ function getVisualSrc(visualKey) {
   return taskVisuals[visualKey] || taskVisuals.default;
 }
 
+// The retail GIF has no loop. Browsers keep a finished GIF on its last frame,
+// so each time the accordion opens it needs a new URL to play from the start.
+function visualSrcForPlay(visualKey, playId) {
+  const src = getVisualSrc(visualKey);
+  if (visualKey !== 'retail-workflows' || !src || !playId) return src;
+  return `${src}${src.includes('?') ? '&' : '?'}play=${playId}`;
+}
+
 function measureAccordionOverlays(card, selectedId) {
   if (!card) {
     return { openRowGradient: null, aiGlowOpen: null };
@@ -1608,6 +1620,12 @@ function RetailLabsIllustrationPane({ taskId, active, done }) {
   const visualKey = getVisualKey(active, taskId);
   const settledVisualRef = useRef(visualKey);
   const isFirstRender = useRef(true);
+  const retailPlayRef = useRef(visualKey === 'retail-workflows' ? 1 : 0);
+  const prevVisualKeyRef = useRef(visualKey);
+  if (visualKey === 'retail-workflows' && prevVisualKeyRef.current !== visualKey) {
+    retailPlayRef.current += 1;
+  }
+  prevVisualKeyRef.current = visualKey;
   const [colorTransitionReady, setColorTransitionReady] = useState(false);
   const [visualLayers, setVisualLayers] = useState({
     outgoingVisualKey: null,
@@ -1675,17 +1693,23 @@ function RetailLabsIllustrationPane({ taskId, active, done }) {
       <VisualStage>
         {visualLayers.outgoingVisualKey && (
           <VisualAsset
+            key={visualLayers.outgoingVisualKey}
             $layered
             $idleVisual={visualLayers.outgoingVisualKey === IDLE_VISUAL_KEY}
             $copilotVisual={isCopilotVisualTask(visualLayers.outgoingVisualKey)}
             $knowledgeVisual={isKnowledgeVisualTask(visualLayers.outgoingVisualKey)}
             $animation={exitAnimation}
-            src={getVisualSrc(visualLayers.outgoingVisualKey)}
+            src={visualSrcForPlay(visualLayers.outgoingVisualKey, retailPlayRef.current)}
             alt=""
           />
         )}
         {displayVisualKey && (
           <VisualAsset
+            key={
+              displayVisualKey === 'retail-workflows'
+                ? `${displayVisualKey}-${retailPlayRef.current}`
+                : displayVisualKey
+            }
             $layered={!!visualLayers.outgoingVisualKey}
             $idleVisual={isIdleVisual}
             $copilotVisual={copilotVisual}
@@ -1693,7 +1717,7 @@ function RetailLabsIllustrationPane({ taskId, active, done }) {
             $animation={
               visualLayers.outgoingVisualKey || visualLayers.animateEnter ? enterAnimation : undefined
             }
-            src={getVisualSrc(displayVisualKey)}
+            src={visualSrcForPlay(displayVisualKey, retailPlayRef.current)}
             alt={isIdleVisual ? '' : (taskVisualAlts[displayVisualKey] ?? '')}
           />
         )}
