@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styled, { createGlobalStyle, css } from 'styled-components';
-import { Button, ThemeProvider } from '@zendesk-ui/react-components';
+import { Button } from '@zendeskgarden/react-buttons';
+import { ThemeProvider } from '@zendeskgarden/react-theming';
 import {
   PROTOTYPE_ROUTES,
   buildPrototypeUrl,

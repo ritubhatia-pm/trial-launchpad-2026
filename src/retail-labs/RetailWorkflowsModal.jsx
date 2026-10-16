@@ -91,8 +91,7 @@ const WORKFLOWS = [
   },
   {
     id: 'orders',
-    title: 'Shopping assistant',
-    stepTitle: 'Order management',
+    title: 'Shopping Assistant',
     description:
       'Let your AI agent cancel orders and update addresses or items. Start with the standard process and build on it with your own policies.',
     doc: 'updated-policy.docx',
@@ -121,43 +120,32 @@ const WORKFLOWS = [
     },
     preview: [
       {
-        heading: 'Cancellation requests',
-        steps: [
-          {
-            enhanced: true,
-            addon: 'revenue',
-            text: 'Before canceling, offer to swap the item, change the size, or move the delivery date.',
-          },
-          { text: 'Record reason and check order status. Cancel, void shipping labels, and refund, or explain the refund process.' },
-        ],
+        heading: 'Proactive engagement',
+        body: 'Monitor a shopper’s behavioral signals—such as extended dwell time, checkout hesitation, or zero search results—and initiate a contextual conversation before the buyer drops off.',
       },
       {
-        heading: 'Unrecognized orders',
-        steps: [
-          { text: 'Investigate unrecognized orders and payment status. Initiate a return and refund if appropriate.' },
-          {
-            enhanced: true,
-            addon: 'fraud',
-            text: 'Compare the order with the customer’s account, address, and payment history, and flag anything suspicious for review.',
-          },
-        ],
+        heading: 'Intent discovery',
+        body: 'Understand what the customer is looking for',
       },
       {
-        heading: 'Canceled order inquiries',
-        steps: [
-          { text: 'Identify cancellation reasons and provide next steps when customers ask why an order was canceled.' },
-        ],
+        heading: 'Product discovery',
+        body: 'Products are surfaced based on the intent discovery step or based on the interest displayed by the customers in particular product pages.',
       },
       {
-        heading: 'Address & item changes',
-        steps: [
-          { text: 'Validate addresses, adjust taxes, and process payment/refunds. Match requested item changes against catalog.' },
-          {
-            enhanced: true,
-            addon: 'recurring-issues',
-            text: 'Log item swaps against the product and flag it when the same complaint keeps coming up.',
-          },
-        ],
+        heading: 'Product comparison',
+        body: 'This comparison is based on the information provided in the product description.',
+      },
+      {
+        heading: 'Product Q&A',
+        body: 'Answer product specification questions.',
+      },
+      {
+        heading: 'Cart hesitation',
+        body: 'Remove friction before checkout by answering questions regarding your products and policies, such as shipping, returns, cancellation, and payment.',
+      },
+      {
+        heading: 'Cross-sell',
+        body: 'Only triggered after the customer has added products to cart. The products in the cart are used as context to surface complementary products for cross-selling opportunities.',
       },
     ],
   },
@@ -723,16 +711,26 @@ const PreviewBody = styled.div`
   padding: 24px 40px 32px;
 `;
 
+const PreviewSection = styled.div`
+  & + & {
+    margin-top: 28px;
+  }
+`;
+
 const PreviewHeading = styled.h3`
-  margin: 16px 0 8px;
+  margin: 0 0 4px;
   font-size: 14px;
-  line-height: 25px;
+  line-height: 20px;
   font-weight: 700;
   color: #293239;
+`;
 
-  &:first-child {
-    margin-top: 0;
-  }
+const PreviewText = styled.p`
+  margin: 0;
+  color: #293239;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
 `;
 
 const PreviewList = styled.ul`
@@ -855,25 +853,29 @@ function WorkflowPreview({ workflow, addons, docState, onPublish, isPublishing, 
       <PreviewHeader>{workflow.title}</PreviewHeader>
       <PreviewBody>
         {sections.map((section) => {
-          const steps = section.steps.filter((step) => !step.enhanced || addons?.[step.addon]);
+          const steps = section.steps?.filter((step) => !step.enhanced || addons?.[step.addon]);
 
           return (
-            <div key={section.heading}>
+            <PreviewSection key={section.heading}>
               <PreviewHeading>{section.heading}</PreviewHeading>
-              <PreviewList>
-                {steps.map((step) => (
-                  <PreviewStep
-                    key={`${section.heading}-${section.steps.indexOf(step)}`}
-                    $enhanced={Boolean(step.enhanced)}
-                  >
-                    {step.text}
-                    {step.documentEnhanced && docState === 'ready' ? (
-                      <DocumentAdded> {'{Added from uploaded document crawl.}'}</DocumentAdded>
-                    ) : null}
-                  </PreviewStep>
-                ))}
-              </PreviewList>
-            </div>
+              {section.body ? (
+                <PreviewText>{section.body}</PreviewText>
+              ) : (
+                <PreviewList>
+                  {steps.map((step) => (
+                    <PreviewStep
+                      key={`${section.heading}-${section.steps.indexOf(step)}`}
+                      $enhanced={Boolean(step.enhanced)}
+                    >
+                      {step.text}
+                      {step.documentEnhanced && docState === 'ready' ? (
+                        <DocumentAdded> {'{Added from uploaded document crawl.}'}</DocumentAdded>
+                      ) : null}
+                    </PreviewStep>
+                  ))}
+                </PreviewList>
+              )}
+            </PreviewSection>
           );
         })}
       </PreviewBody>
