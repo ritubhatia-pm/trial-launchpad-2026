@@ -93,7 +93,7 @@ const WORKFLOWS = [
     id: 'orders',
     title: 'Shopping Assistant',
     description:
-      'Let your AI agent cancel orders and update addresses or items. Start with the standard process and build on it with your own policies.',
+      'Let your AI agent help shoppers find the right products and buy with confidence. Start with the standard process and build on it with your own policies.',
     doc: 'updated-policy.docx',
     hideArchive: true,
     addOns: [
