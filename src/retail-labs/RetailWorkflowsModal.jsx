@@ -116,7 +116,11 @@ const WORKFLOWS = [
     test: {
       title: 'See it handle order changes',
       subtitle: 'Try asking it about changing or canceling an order.',
-      questions: ['Why was my order canceled?', 'Can I remove something from my order?'],
+      questions: [
+        'Show me eco-friendly trail running shoes',
+        'Is this blender dishwasher safe?',
+        'What accessories work best with this camera?',
+      ],
     },
     preview: [
       {
