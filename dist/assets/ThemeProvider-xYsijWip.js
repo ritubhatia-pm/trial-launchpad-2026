@@ -1,1 +1,0 @@
-import{A as e,E as t,O as n,v as r}from"./StyledButton-DxG7bmeN.js";var i=e(n()),a=({theme:e=r,...n})=>i.createElement(t,Object.assign({theme:e},n));export{a as t};

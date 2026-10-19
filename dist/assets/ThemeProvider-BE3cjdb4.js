@@ -1,0 +1,1 @@
+import{D as e,T as t,_ as n,k as r}from"./StyledButton-BWdti6YB.js";var i=r(e()),a=({theme:e=n,...r})=>i.createElement(t,Object.assign({theme:e},r));export{a as t};
