@@ -2316,7 +2316,7 @@ export function OnboardingFlow({
                       </PersonalizeHeading>
                       <PersonalizeSub>
                         {step === "review"
-                          ? "We\u2019ll use it next for knowledge, tickets, and your AI agent."
+                          ? "See how Zendesk delivers faster resolutions and better outcomes."
                           : "This takes about a minute. Everything comes from your website."}
                       </PersonalizeSub>
                     </>

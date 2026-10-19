@@ -2131,7 +2131,7 @@ export function OnboardingFlow({
                 {step === 'review'
                   ? retailAccepted
                     ? 'We\u2019ll use it next for retail skills, knowledge, and your AI agent.'
-                    : 'We\u2019ll use it next for knowledge, tickets, and your AI agent.'
+                    : 'See how Zendesk delivers faster resolutions and better outcomes.'
                   : 'This takes about a minute. Everything comes from your website.'}
               </PersonalizeSub>
             </PersonalizeIntro>
