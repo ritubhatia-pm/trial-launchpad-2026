@@ -1,0 +1,2361 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import styled, { css, keyframes } from "styled-components";
+import {
+  Button,
+  Field,
+  IconButton,
+  Input,
+  Progress,
+  Skeleton,
+  Spinner,
+  Tag,
+} from "@zendesk-ui/react-components";
+import ZendeskIcon from "@zendesk-ui/assets/icons/20px/logo-zendesk-fill.svg?react";
+import SparkleFillIcon from "@zendesk-ui/assets/icons/20px/sparkle-fill.svg?react";
+import ChevronLeftIcon from "@zendesk-ui/assets/icons/20px/chevron-horizontal-fill.svg?react";
+import CheckSmIcon from "@zendeskgarden/svg-icons/src/16/check-sm-stroke.svg?react";
+import {
+  buildDomainProfile,
+  RETAIL_DEMO_URL,
+  RETAIL_SKILLS,
+} from "./domainProfile";
+import { getStoryboardFrameFromSearch } from "./storyboardFrames";
+import { tone, type } from "./flora";
+import retailConfirmPhoto from "./assets/retail-confirm.jpg";
+
+/** Demo signup may prefill a URL; empty = ask, don’t pretend we found one. */
+const DEMO_SUGGESTED_URL = "swiftfinance.io";
+
+const fadeOnly = keyframes`
+  from { opacity: 0; }
+  to { opacity: 1; }
+`;
+
+const fadeIn = keyframes`
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+`;
+
+const scrimFadeIn = keyframes`
+  from { opacity: 0; }
+  to { opacity: 1; }
+`;
+
+const modalPopIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+`;
+
+/** Welcome entrance: the words travel into place, and the fade finishes first. */
+const welcomeLift = keyframes`
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+const cascadeIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+/**
+ * The action grows into place with the ready moment. Height stays collapsed
+ * during the delay, so the page doesn't open an empty gap and then fill it.
+ */
+const buttonArrive = keyframes`
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+`;
+
+/** Blurred Launchpad behind the story — same pattern as v10 TrialWelcome. */
+const ModalScrim = styled.div`
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  background: rgba(23, 26, 28, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+  animation: ${scrimFadeIn} 0.24s ease-out both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const Page = styled.div`
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 24px 36px;
+  padding-bottom: max(36px, env(safe-area-inset-bottom));
+  background: ${({ theme }) => tone(theme, "canvas")};
+  color: ${({ theme }) => tone(theme, "titleFg")};
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: ${({ theme }) => theme?.fonts?.system || "system-ui, sans-serif"};
+
+  /* Industry confirm + personalization: top-anchored so the Zendesk mark keeps
+     one position while content height changes between and within steps. */
+  ${({ $anchorTop, $modal }) =>
+    $anchorTop &&
+    !$modal &&
+    css`
+      justify-content: flex-start;
+      align-items: center;
+      padding: clamp(56px, 10vh, 96px) clamp(24px, 5vw, 80px);
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
+    `}
+
+  ${({ $modal }) =>
+    $modal &&
+    css`
+      /* Stretch to content; never scroll. */
+      min-height: 0;
+      height: auto;
+      justify-content: flex-start;
+      width: min(480px, calc(100vw - 32px));
+      max-height: calc(100dvh - 32px);
+      margin: 0;
+      padding: 16px 18px 18px;
+      border-radius: 16px;
+      box-shadow: 0 20px 28px rgba(10, 13, 14, 0.16);
+      overflow: hidden;
+      animation: ${modalPopIn} 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    `}
+`;
+
+/**
+ * Figma Logo zendesk (8919:2073) — 52×52 mark, titleFg.
+ * Same treatment on welcome, industry confirm, and personalization.
+ */
+const BrandMark = styled.div`
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: ${({ theme }) => tone(theme, "titleFg")};
+  padding: 0;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+
+  svg {
+    width: 52px;
+    height: 52px;
+    display: block;
+  }
+`;
+
+/**
+ * Step progress pinned to the viewport edge, 8px.
+ * The fill bridges web Matcha into Flora’s in-product success green as it grows.
+ */
+const SetupProgress = styled(Progress)`
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  margin: 0;
+
+  &&,
+  && > div,
+  && > div > div {
+    height: 8px;
+    border-radius: 0;
+  }
+
+  && {
+    background-color: ${({ theme }) => tone(theme, "successSoft")};
+  }
+
+  /* The indicator is the direct child. Its gradient is viewport-wide, so the
+     visible fill starts as web Matcha and reaches Flora success as it fills. */
+  && > div {
+    background-color: transparent;
+    background-image: linear-gradient(
+      90deg,
+      ${({ theme }) => tone(theme, "matcha")} 0%,
+      ${({ theme }) => tone(theme, "successEmphasis")} 100%
+    );
+    background-size: 100vw 8px;
+    background-repeat: no-repeat;
+    background-position: left center;
+    transition: width 0.6s ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    && > div > div {
+      transition: none;
+    }
+  }
+`;
+
+const BackButton = styled(IconButton)`
+  position: absolute !important;
+  z-index: 3;
+  top: ${({ $modal }) => ($modal ? "12px" : "16px")};
+  left: ${({ $modal }) => ($modal ? "12px" : "24px")};
+`;
+
+const Stage = styled.div`
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+  /* Welcome: 480 (Figma). Personalization scales; other wide: 960. */
+  max-width: ${({ $modal, $wide, $welcome, $personalize }) =>
+    $modal
+      ? "420px"
+      : $personalize
+        ? "min(1120px, 100%)"
+        : $wide
+          ? "960px"
+          : $welcome
+            ? "480px"
+            : "480px"};
+  display: flex;
+  flex-direction: column;
+  align-items: ${({ $personalize }) => ($personalize ? "stretch" : "center")};
+  gap: ${({ $personalize }) => ($personalize ? "36px" : "16px")};
+  margin-top: ${({ $welcome, $modal, $personalize }) =>
+    $welcome || $modal || $personalize ? "0" : "clamp(8px, 3vh, 24px)"};
+  margin-inline: auto;
+  /* Fullscreen: hug content so the page can vertically center the UI. */
+  flex: ${({ $welcome, $modal }) => ($welcome && $modal ? 1 : "none")};
+  min-height: ${({ $welcome, $modal }) => {
+    if (!$welcome) return "auto";
+    return $modal ? "400px" : "auto";
+  }};
+  animation: ${({ $welcome, $personalize }) =>
+      $welcome || $personalize ? "none" : fadeIn}
+    0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+/** Screen 1 — Figma “Website entry”: 480px centered column, gap 20. */
+const WelcomeScene = styled.div`
+  position: relative;
+  width: 100%;
+  flex: ${({ $modal }) => ($modal ? 1 : "none")};
+  min-height: ${({ $modal }) => ($modal ? "400px" : "auto")};
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+`;
+
+const TeaserBlock = styled.div`
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0;
+  gap: 20px;
+
+  > :first-child {
+    animation: ${welcomeLift} 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > :first-child {
+      animation: none;
+    }
+  }
+`;
+
+const TitleCluster = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  text-align: center;
+  overflow: hidden;
+`;
+
+const TeaserTitle = styled.h1`
+  margin: 0;
+  width: 100%;
+  ${type.h1}
+  color: ${({ theme }) => tone(theme, "titleFg")};
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+`;
+
+/** Fixed break: “Welcome to your” / “trial, {name}”. Long names wrap on line 2. */
+const TitleLine = styled.span`
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+`;
+
+const TitleWord = styled.span`
+  display: inline-block;
+  animation: ${welcomeLift} 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: ${({ $delay }) => `${$delay}ms`};
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const TeaserSub = styled.p`
+  margin: 0;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, "bodyFg")};
+  white-space: nowrap;
+  max-width: none;
+  overflow: hidden;
+  max-height: ${({ $hide }) => ($hide ? "0" : "4.5em")};
+  opacity: ${({ $hide }) => ($hide ? 0 : 1)};
+  transform: translateY(${({ $hide }) => ($hide ? "-6px" : "0")});
+  animation: ${cascadeIn} 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    opacity 0.45s ease,
+    max-height 0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (max-width: 420px) {
+    white-space: normal;
+    text-wrap: balance;
+    max-width: 32ch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    transition: none;
+  }
+`;
+
+/** Wrapper owns the enter motion so it doesn't fight the spin's rotate transform. */
+const TeaserSpinnerSlot = styled.div`
+  flex-shrink: 0;
+  animation: ${cascadeIn} 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+/** Supporting line — Medium/Default + fg-subtle, full column width (Figma). */
+const LeadLine = styled.p`
+  margin: 0;
+  width: 100%;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, "bodyFg")};
+  text-align: center;
+  text-wrap: balance;
+  opacity: ${({ $show }) => ($show ? 1 : 0)};
+  max-height: ${({ $show }) => ($show ? "6em" : "0")};
+  overflow: hidden;
+  transform: translateY(${({ $show }) => ($show ? "0" : "6px")});
+  ${({ $show }) =>
+    $show &&
+    css`
+      animation: ${welcomeLift} 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.68s both;
+    `}
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: ${({ $show }) => ($show ? 1 : 0)};
+    transform: none;
+    max-height: ${({ $show }) => ($show ? "6em" : "0")};
+  }
+`;
+
+/** Field + helper — Figma gap 12. */
+const WebsiteEnter = styled.div`
+  width: 100%;
+  display: ${({ $show }) => ($show ? "flex" : "none")};
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  text-align: left;
+  pointer-events: ${({ $show }) => ($show ? "auto" : "none")};
+  animation: ${({ $show }) => ($show ? welcomeLift : "none")} 0.75s
+    cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: ${({ $show }) => ($show ? 1 : 0)};
+  }
+`;
+
+const FieldHint = styled.p`
+  margin: 0;
+  width: 100%;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, "bodyFg")};
+`;
+
+/** Continue + secondary — Figma gap 8. */
+const DecisionBlock = styled.div`
+  width: 100%;
+  display: ${({ $show }) => ($show ? "flex" : "none")};
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: ${({ $show }) => ($show ? welcomeLift : "none")} 0.75s
+    cubic-bezier(0.16, 1, 0.3, 1) 0.96s both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const SkipLink = styled.div`
+  display: flex;
+  justify-content: center;
+`;
+
+/** Open stack — no card chrome around the generating/review beat. */
+const StoryStack = styled.div`
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: ${({ $modal }) => ($modal ? "0" : "0 16px")};
+  text-align: center;
+`;
+
+const StoryTitle = styled.h1`
+  margin: 0;
+  ${type.h1}
+  color: ${({ theme }) => tone(theme, "titleFg")};
+  text-wrap: balance;
+
+  ${({ $pair }) =>
+    $pair &&
+    css`
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      align-self: center;
+      width: max-content;
+      max-width: calc(100vw - 48px);
+      text-wrap: wrap;
+
+      span {
+        white-space: nowrap;
+      }
+
+      @media (max-width: 860px) {
+        width: 100%;
+
+        span {
+          white-space: normal;
+        }
+      }
+    `}
+`;
+
+const StoryBody = styled.p`
+  margin: 8px auto 0;
+  max-width: 100%;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, "bodyFg")};
+  text-wrap: balance;
+  /* Keep the line during setup so the columns don't drop when review starts. */
+  visibility: ${({ $reserve }) => ($reserve ? "hidden" : "visible")};
+`;
+
+const Actions = styled.div`
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  /* Follows the ready header, so the button lands as the checks confirm. */
+  ${({ $reveal }) =>
+    $reveal &&
+    css`
+      display: grid;
+      overflow: hidden;
+      animation: ${buttonArrive} 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+
+      > * {
+        min-height: 0;
+        overflow: hidden;
+      }
+    `}
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    ${({ $reveal }) =>
+      $reveal &&
+      css`
+        grid-template-rows: 1fr;
+        opacity: 1;
+      `}
+  }
+`;
+
+/** Confirm / skip row — link on the left, primary on the right. */
+const ActionFooter = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-top: 24px;
+  box-sizing: border-box;
+`;
+
+/** Retail-only beat between Continue and the industry confirm. */
+const RETAIL_CHECK_MS = 2200;
+
+const CheckingScene = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  animation: ${cascadeIn} 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const CheckingStatus = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
+const CheckingTitle = styled.h1`
+  margin: 0;
+  ${type.lg}
+  color: ${({ theme }) => tone(theme, "titleFg")};
+`;
+
+const CheckingSub = styled.p`
+  margin: 0;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, "bodyFg")};
+`;
+
+/**
+ * Retail industry confirm. One reading column (finding → question → actions)
+ * with the photo in the side column, inside the same frame as personalization.
+ */
+const RetailCopy = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 560px;
+`;
+
+const RetailFinding = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const RetailEyebrow = styled.p`
+  margin: 0;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, "labelFg")};
+`;
+
+const RetailHeadline = styled.h1`
+  margin: 0;
+  ${type.h1}
+  color: ${({ theme }) => tone(theme, "titleFg")};
+  text-wrap: balance;
+`;
+
+const RetailAccent = styled.span`
+  color: ${({ theme }) => tone(theme, "retailAccent")};
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+`;
+
+const RetailDecisionCopy = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid ${({ theme }) => tone(theme, "borderSubtle")};
+`;
+
+const RetailPhoto = styled.div`
+  width: 100%;
+  aspect-ratio: 336 / 218;
+  max-height: 218px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: ${({ theme }) => tone(theme, "recessed")};
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  @media (max-width: 900px) {
+    display: none;
+  }
+`;
+
+const RetailQuestion = styled.h2`
+  margin: 0;
+  ${type.xl}
+  color: ${({ theme }) => tone(theme, "titleFg")};
+`;
+
+const RetailBody = styled.p`
+  margin: 0;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, "bodyFg")};
+  text-wrap: pretty;
+`;
+
+const RetailActions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+`;
+
+/** Review only: profile on the left, personalization status on the right. */
+const ReviewColumns = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  margin-top: 24px;
+  align-items: stretch;
+  text-align: left;
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+`;
+
+const Bone = styled(Skeleton)`
+  display: block;
+`;
+
+function StatusSpinner({
+  size = 16,
+  color = "foreground.primary",
+  label = "Loading",
+  decorative = false,
+}) {
+  return (
+    <Spinner
+      size={`${size}px`}
+      color={color}
+      role={decorative ? undefined : "status"}
+      aria-label={decorative ? undefined : label}
+      aria-hidden={decorative ? true : undefined}
+    />
+  );
+}
+
+/* ---------- Business profile card (customizing beat) ---------- */
+
+/**
+ * One real-time story for the customizing beat (ms from setup start).
+ * The first row is already loading when the screen opens; the site snapshot
+ * lands shortly after, while knowledge is still in progress.
+ */
+const BUILD_TIMELINE = {
+  snapshot: 1200,
+  identity: 1200,
+  industry: 1800,
+  about: 1800,
+  knowledge: { start: 0, artifacts: [2400, 3800, 5200], done: 6000 },
+  agent: { start: 6600, artifacts: [9600, 10800], done: 11400 },
+  views: { start: 12000, artifacts: [], done: 14400 },
+  ticket: { start: 15000, artifacts: [], done: 18000 },
+  /** A short breath after the last row, then the ready moment and the button. */
+  review: 18600,
+};
+
+/** Figma 8923:547 / 8919:1397: knowledge → agent → skills → views → ticket. */
+const RETAIL_BUILD_TIMELINE = {
+  ...BUILD_TIMELINE,
+  skills: { start: 12000, artifacts: [13200, 14000, 14800], done: 15400 },
+  views: { start: 16000, artifacts: [], done: 18400 },
+  ticket: { start: 19000, artifacts: [], done: 22000 },
+  review: 22600,
+};
+
+const buildTimelineFor = (retail) =>
+  retail ? RETAIL_BUILD_TIMELINE : BUILD_TIMELINE;
+
+const BUILD_DONE_MS = Number.MAX_SAFE_INTEGER;
+
+/**
+ * Three fixed beats. The bar holds still on each screen and jumps once when the beat changes:
+ * 1. Website entry — one third
+ * 2. Customizing the trial, including the retail confirm — two thirds
+ * 3. Here's what we know — full
+ */
+function setupProgress(step) {
+  if (step === "review") return 1;
+  if (step === "generating" || step === "industry-confirm") return 2 / 3;
+  return 1 / 3;
+}
+
+const scanSweep = keyframes`
+  from { transform: translateY(-100%); }
+  to { transform: translateY(260%); }
+`;
+
+/** Holds the band visible through both passes, then fades it out. */
+const scanFade = keyframes`
+  0%,
+  92% { opacity: 0.85; }
+  100% { opacity: 0; }
+`;
+
+const BusinessCard = styled.section`
+  width: 100%;
+  box-sizing: border-box;
+  padding: ${({ $modal, $hero }) => ($hero ? "0" : $modal ? "16px" : "24px")};
+  border: ${({ theme, $hero }) => ($hero ? "none" : `1px solid ${tone(theme, "border")}`)};
+  border-radius: 12px;
+  background: ${({ theme }) => tone(theme, "surface")};
+  box-shadow: 0 8px 24px rgba(10, 13, 14, 0.06);
+  text-align: left;
+  margin-top: ${({ $flush }) => ($flush ? "0" : "24px")};
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: ${({ $hero }) => ($hero ? "396px" : "0")};
+`;
+
+const SiteFrame = styled.div`
+  position: absolute;
+  inset: 0;
+  background: ${({ theme }) => tone(theme, "surface")};
+`;
+
+const SiteView = styled.div`
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: ${({ theme }) => tone(theme, "surface")};
+
+  img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+    opacity: ${({ $ready }) => ($ready ? 1 : 0)};
+    transition: opacity 0.6s ease;
+  }
+
+  /* Scan band while the crawler reads the page. */
+  &::after {
+    z-index: 2;
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 32%;
+    background: ${({ theme }) =>
+      `linear-gradient(180deg, transparent 0%, color-mix(in srgb, ${tone(theme, "success")} 12%, transparent) 100%)`};
+    border-bottom: 1px solid
+      ${({ theme }) => `color-mix(in srgb, ${tone(theme, "success")} 40%, transparent)`};
+    filter: blur(0.4px);
+    opacity: ${({ $scanning }) => ($scanning ? 0.85 : 0)};
+    transition: opacity 0.4s ease;
+    ${({ $scanning }) =>
+      $scanning &&
+      css`
+        /* Two slower passes, then the band stays hidden. */
+        animation:
+          ${scanSweep} 2.1s ease-in-out 2 forwards,
+          ${scanFade} 4.2s linear forwards;
+      `}
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      animation: none;
+      display: none;
+    }
+  }
+`;
+
+const SiteCaption = styled(Tag)`
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  display: ${({ $show }) => ($show ? "inline-flex" : "none")};
+  max-width: calc(100% - 24px);
+  background-color: ${({ theme }) => tone(theme, "titleFg")};
+  color: ${({ theme }) => tone(theme, "onEmphasis")};
+  box-shadow: 0 2px 8px rgba(10, 13, 14, 0.16);
+  transition: none;
+`;
+
+/** Holds the final layout; a bone covers it until the value is known. */
+const RevealSlot = styled.div`
+  position: relative;
+
+  > :not([data-bone]) {
+    opacity: ${({ $ready }) => ($ready ? 1 : 0)};
+    transition: opacity 0.45s ease;
+  }
+`;
+
+const SlotBone = styled(Bone)`
+  position: absolute;
+  left: 0;
+  ${({ $fill }) =>
+    $fill
+      ? css`
+          inset: 0;
+          height: auto;
+          border-radius: inherit;
+        `
+      : css`
+          top: 50%;
+          transform: translateY(-50%);
+        `}
+`;
+
+const LogoSlot = styled(RevealSlot)`
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(10, 13, 14, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+`;
+
+const BusinessLogo = styled.span`
+  position: relative;
+  width: ${({ $size = 48 }) => `${$size}px`};
+  height: ${({ $size = 48 }) => `${$size}px`};
+  border-radius: 12px;
+  overflow: hidden;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background: ${({ theme, $accent }) => $accent || tone(theme, "emphasis")};
+  color: ${({ theme }) => tone(theme, "onEmphasis")};
+  ${type.lg}
+  font-weight: 600;
+
+  img {
+    width: ${({ $logoScale = 1 }) => `${$logoScale * 100}%`};
+    height: ${({ $logoScale = 1 }) => `${$logoScale * 100}%`};
+    max-width: none;
+    object-fit: cover;
+    display: block;
+  }
+`;
+
+const BusinessName = styled.h2`
+  margin: 16px 0 0;
+  ${type.xxl}
+  font-weight: 600;
+  color: ${({ theme }) => tone(theme, "titleFg")};
+`;
+
+const BusinessMeta = styled.p`
+  margin: 4px 0 0;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, "labelFg")};
+`;
+
+/** Name sits on a plate, so the blur never smears the rest of the site. */
+const HeroIdentity = styled.div`
+  position: absolute;
+  z-index: 3;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 24px rgba(10, 13, 14, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  ${BusinessName} {
+    margin-top: 10px;
+  }
+`;
+
+function BusinessHeader({
+  profile,
+  logoSrc,
+  brandTheme,
+  crawlSrc,
+  t = BUILD_DONE_MS,
+  snapshot = true,
+  timeline = BUILD_TIMELINE,
+  /** False after the industry confirm: the site was already scanned. */
+  allowScan = true,
+}) {
+  const meta = [profile.host, profile.industry]
+    .filter(Boolean)
+    .join(" \u00b7 ");
+  const host = profile.host || "your website";
+  const siteReady = t >= BUILD_TIMELINE.snapshot;
+  const identityReady = t >= BUILD_TIMELINE.identity;
+  const setupComplete = t >= timeline.review;
+  const caption = !siteReady
+    ? `Opening ${host}`
+    : !setupComplete
+      ? "Reading your website to personalize your trial"
+      : null;
+
+  const logo = (
+    <BusinessLogo
+      $accent={brandTheme?.accent}
+      $logoScale={brandTheme?.logoScale ?? 1}
+      aria-hidden="true"
+    >
+      {logoSrc ? <img src={logoSrc} alt="" /> : profile.logoInitial}
+    </BusinessLogo>
+  );
+
+  const identity = (
+    <>
+      {snapshot ? (
+        <LogoSlot $ready={identityReady}>
+          {logo}
+          {identityReady ? null : (
+            <SlotBone data-bone $fill aria-hidden="true" />
+          )}
+        </LogoSlot>
+      ) : (
+        logo
+      )}
+
+      <RevealSlot $ready={identityReady}>
+        <BusinessName>{profile.brand}</BusinessName>
+        {identityReady ? null : (
+          <SlotBone
+            data-bone
+            aria-hidden="true"
+            style={{ height: 16, width: "48%", marginTop: 8 }}
+          />
+        )}
+      </RevealSlot>
+      {meta ? (
+        <RevealSlot $ready={identityReady}>
+          <BusinessMeta>{meta}</BusinessMeta>
+          {identityReady ? null : (
+            <SlotBone
+              data-bone
+              aria-hidden="true"
+              style={{ height: 10, width: "70%", marginTop: 2 }}
+            />
+          )}
+        </RevealSlot>
+      ) : null}
+    </>
+  );
+
+  if (!snapshot) return identity;
+
+  return (
+    <SiteFrame>
+      <SiteView
+        $ready={siteReady}
+        $scanning={allowScan && siteReady && !setupComplete}
+      >
+        {!siteReady || !crawlSrc ? (
+          <Bone
+            style={{
+              position: "absolute",
+              inset: 0,
+              height: "auto",
+              borderRadius: 0,
+            }}
+          />
+        ) : null}
+        {crawlSrc ? <img src={crawlSrc} alt={`${host} homepage`} /> : null}
+        <SiteCaption size="medium" $show={Boolean(caption)} aria-live="polite">
+          {caption}
+        </SiteCaption>
+      </SiteView>
+      <HeroIdentity>{identity}</HeroIdentity>
+    </SiteFrame>
+  );
+}
+
+/**
+ * Completion moment, in order: header check + ring, row checks re-confirm top to
+ * bottom, one sheen across the panel, the panel ring settles. `--ack` / `--sheen`
+ * carry theme colors into the keyframes.
+ */
+const panelAck = keyframes`
+  0% { box-shadow: 0 8px 24px rgba(10, 13, 14, 0.06), 0 0 0 0 var(--ack); }
+  30% { box-shadow: 0 12px 32px rgba(10, 13, 14, 0.1), 0 0 0 5px var(--ack); }
+  100% { box-shadow: 0 8px 24px rgba(10, 13, 14, 0.06), 0 0 0 14px transparent; }
+`;
+
+const panelSheen = keyframes`
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+`;
+
+const checkPop = keyframes`
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+`;
+
+const checkConfirm = keyframes`
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+`;
+
+const readyPing = keyframes`
+  0% { opacity: 0.7; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(2.4); }
+`;
+
+const headerSwap = keyframes`
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+`;
+
+/** Figma 78:1255 “Ready to begin” — 32px pad, 20px gap to CTA, xl radius. */
+const PersonalPanel = styled.div`
+  --ack: ${({ theme }) => tone(theme, "successBorder")};
+  --sheen: ${({ theme }) => tone(theme, "successSoft")};
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  border-radius: ${({ theme }) => theme.borderRadii.xl};
+  background: ${({ theme }) => tone(theme, "surface")};
+  border: 1px solid ${({ theme }) => tone(theme, "border")};
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  ${({ $standalone }) =>
+    $standalone &&
+    css`
+      flex: 1 1 0;
+      min-width: 0;
+    `}
+  ${({ $complete }) =>
+    $complete &&
+    css`
+      animation: ${panelAck} 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          100deg,
+          transparent 25%,
+          var(--sheen) 50%,
+          transparent 75%
+        );
+        opacity: 0.7;
+        mix-blend-mode: multiply;
+        transform: translateX(-100%);
+        animation: ${panelSheen} 1.1s cubic-bezier(0.45, 0, 0.2, 1) 0.45s both;
+      }
+    `}
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+
+    &::after {
+      display: none;
+    }
+  }
+`;
+
+/** Header check on completion, with one ring that spreads out and fades. */
+const ReadyMark = styled.span`
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  animation: ${checkPop} 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid ${({ theme }) => tone(theme, "success")};
+    opacity: 0;
+    animation: ${readyPing} 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+
+    &::after {
+      display: none;
+    }
+  }
+`;
+
+const PanelHeader = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: ${({ theme }) => tone(theme, "titleFg")};
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: ${({ theme, $complete }) => tone(theme, $complete ? "success" : "setup")};
+  }
+`;
+
+const HeaderSwap = styled.span`
+  display: contents;
+
+  > * {
+    animation: ${headerSwap} 0.35s ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > * {
+      animation: none;
+    }
+  }
+`;
+
+const DoneCheck = styled.span`
+  display: inline-flex;
+  color: ${({ theme }) => tone(theme, "success")};
+  animation: ${checkPop} 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  ${({ $confirmDelay }) =>
+    $confirmDelay !== undefined &&
+    css`
+      animation: ${checkConfirm} 0.45s cubic-bezier(0.22, 1, 0.36, 1)
+        ${$confirmDelay}ms both;
+    `}
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const PanelTitle = styled.h3`
+  margin: 0;
+  flex: 1;
+  ${type.md}
+  font-weight: 600;
+  color: ${({ theme }) => tone(theme, "titleFg")};
+`;
+
+const PanelCount = styled.span`
+  ${type.sm}
+  color: ${({ theme }) => tone(theme, "labelFg")};
+  font-variant-numeric: tabular-nums;
+`;
+
+const PersonalList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+`;
+
+/** Figma setup item: 20px check + 14px gap, 16px vertical padding. */
+const PersonalRow = styled.li`
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  padding: 16px 0;
+  background: transparent;
+  border-bottom: 1px solid ${({ theme }) => tone(theme, "borderSubtle")};
+
+  &:last-child {
+    border-bottom: none;
+  }
+`;
+
+const RowBody = styled.div`
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+`;
+
+const RowTitle = styled.span`
+  ${type.md}
+  color: ${({ theme, $state }) =>
+    $state === "pending" ? tone(theme, "mutedFg") : tone(theme, "titleFg")};
+  overflow-wrap: anywhere;
+`;
+
+/** Flora Loader text — purple base with a light sweep while the row is active. */
+const loaderShimmer = keyframes`
+  0% { background-position: 180% center; }
+  100% { background-position: -180% center; }
+`;
+
+const LoaderText = styled.span`
+  ${type.md}
+  display: inline;
+  overflow-wrap: anywhere;
+  /* Soft sweep: base setup purple with a slight lift, not a bright flash. */
+  background-image: linear-gradient(
+    90deg,
+    ${({ theme }) => tone(theme, "setup")} 0%,
+    ${({ theme }) => tone(theme, "setup")} 42%,
+    ${({ theme }) => `color-mix(in srgb, ${tone(theme, "setup")} 72%, white)`}
+      50%,
+    ${({ theme }) => tone(theme, "setup")} 58%,
+    ${({ theme }) => tone(theme, "setup")} 100%
+  );
+  background-size: 280% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: ${loaderShimmer} 2.8s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-image: none;
+    color: ${({ theme }) => tone(theme, "setup")};
+    -webkit-text-fill-color: ${({ theme }) => tone(theme, "setup")};
+  }
+`;
+
+const RowHostLink = styled.a`
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: ${({ theme }) => tone(theme, "link")};
+  }
+`;
+
+const RowNote = styled.span`
+  ${type.sm}
+  color: ${({ theme }) => tone(theme, "labelFg")};
+  /* Holds its line while loading so the row doesn't grow when it finishes. */
+  visibility: ${({ $hidden }) => ($hidden ? "hidden" : "visible")};
+  ${({ $hidden }) =>
+    !$hidden &&
+    css`
+      animation: ${cascadeIn} 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    `}
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+/** Status on the left: check when done, loader while working, ring while waiting. */
+const RowMark = styled.span`
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: ${({ theme }) => tone(theme, "success")};
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+`;
+
+const RowPending = styled.span`
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid ${({ theme }) => tone(theme, "border")};
+`;
+
+const ArtifactList = styled.ul`
+  display: grid;
+  grid-template-columns: ${({ $columns }) =>
+    $columns > 1 ? `repeat(${$columns}, minmax(0, 1fr))` : "minmax(0, 1fr)"};
+  justify-items: start;
+  gap: ${({ theme }) => theme.space.xs};
+  margin: ${({ theme }) => theme.space.sm} 0 0;
+  padding: 0;
+  list-style: none;
+`;
+
+const Artifact = styled.li`
+  position: relative;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: ${({ $block }) => ($block ? "auto" : "32px")};
+  padding: ${({ $block }) => ($block ? "8px 12px" : "6px 12px")};
+  border-radius: ${({ $block }) => ($block ? "8px" : "99px")};
+  text-align: left;
+  ${({ $block }) =>
+    $block &&
+    css`
+      width: 100%;
+    `}
+  border: 1px solid ${({ theme, $pending }) =>
+    $pending ? "transparent" : tone(theme, "border")};
+  background: ${({ theme, $pending }) =>
+    $pending ? "transparent" : tone(theme, "surface")};
+  ${type.sm}
+  color: ${({ theme }) => tone(theme, "titleFg")};
+  animation: ${({ $pending }) => ($pending ? "none" : cascadeIn)} 0.4s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: ${({ $delay = 0 }) => `${$delay}ms`};
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const ArtifactLabel = styled.span`
+  display: flex;
+  flex-direction: ${({ $block }) => ($block ? "column" : "row")};
+  gap: ${({ $block }) => ($block ? "2px" : "0")};
+  visibility: ${({ $hidden }) => ($hidden ? "hidden" : "visible")};
+
+  strong {
+    font-weight: 600;
+  }
+`;
+
+const ArtifactBone = styled(Bone)`
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border-radius: inherit;
+`;
+
+const ArtifactMeta = styled.span`
+  color: ${({ theme }) => tone(theme, "labelFg")};
+`;
+
+/** Setup rows for the personalization card (Figma order + copy). */
+function buildPersonalItems(profile, retail = false) {
+  const host = profile.host || "your website";
+  if (retail) {
+    return [
+      {
+        id: "knowledge",
+        waiting: `Adding ${host} as a knowledge source`,
+        loading: `Adding ${host} as a knowledge source`,
+        done: `Added ${host} as a knowledge source`,
+        hostParts: {
+          waiting: ["Adding", "as a knowledge source"],
+          done: ["Added", "as a knowledge source"],
+        },
+        artifacts: [],
+      },
+      {
+        id: "agent",
+        waiting: "Building an AI agent that knows your business",
+        loading: "Building an AI agent that knows your business",
+        done: "Built an AI agent that knows your business",
+        artifacts: [],
+      },
+      {
+        id: "skills",
+        waiting: "Creating retail skills for your most common requests",
+        loading: "Creating retail skills for your most common requests",
+        done: "Created retail skills for your most common requests",
+        artifacts: (profile.retailSkills || RETAIL_SKILLS).map((skill) =>
+          skill.replace(/[\u201c\u201d"]/g, ""),
+        ),
+        skillTags: true,
+      },
+      {
+        id: "views",
+        waiting: "Giving you relevant views and custom fields",
+        loading: "Giving you relevant views and custom fields",
+        done: "Gave you relevant views and custom fields",
+        artifacts: [],
+      },
+      {
+        id: "ticket",
+        waiting: "Creating a sample ticket",
+        loading: "Creating a sample ticket",
+        done: "Created a sample ticket",
+        artifacts: [],
+      },
+    ];
+  }
+  return [
+    {
+      id: "knowledge",
+      waiting: `Creating help articles from ${host}`,
+      loading: `Creating help articles from ${host}`,
+      done: `Created help articles from ${host}`,
+      hostParts: { done: ["Created help articles from", ""] },
+      artifacts: [],
+    },
+    {
+      id: "agent",
+      waiting: "Building an AI agent that knows your business",
+      loading: "Building an AI agent that knows your business",
+      done: "Built an AI agent that knows your business",
+      linkHost: false,
+      artifacts: [],
+    },
+    {
+      id: "views",
+      waiting: "Giving you relevant views and custom fields",
+      loading: "Giving you relevant views and custom fields",
+      done: "Gave you relevant views and custom fields",
+      artifacts: [],
+    },
+    {
+      id: "ticket",
+      waiting: "Creating a sample ticket",
+      loading: "Creating a sample ticket",
+      done: "Created a sample ticket",
+      linkHost: false,
+      artifacts: [],
+    },
+  ];
+}
+
+/** Row state and how many artifacts have landed at time `t`. */
+function itemProgress(id, count, t, timeline = BUILD_TIMELINE) {
+  const timing = timeline[id];
+  if (t >= timing.done) return { state: "done", revealed: count };
+  if (t < timing.start) return { state: "pending", revealed: 0 };
+  const revealed = timing.artifacts.filter((at) => t >= at).length;
+  return { state: "loading", revealed: Math.min(revealed, count) };
+}
+
+function rowLabel(item, state) {
+  if (state === "done") return item.done;
+  if (state === "loading") return item.loading;
+  return item.waiting;
+}
+
+/** Row label with the host as a link, e.g. “Added {host} as a knowledge source”. */
+function HostLabel({ host, parts }) {
+  const [before, after] = parts;
+  return (
+    <>
+      {before}{" "}
+      <RowHostLink href={`https://${host}`} target="_blank" rel="noreferrer">
+        {host}
+      </RowHostLink>
+      {after ? ` ${after}` : null}
+    </>
+  );
+}
+
+/** Figma 8923:547 pending skill placeholders (132 / 127 / 210 × 24). */
+const SKILL_PLACEHOLDER_WIDTHS = [132, 127, 210];
+
+const SkillList = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: ${({ $done }) => ($done ? "8px" : "10px")};
+  /* 12px in Figma; RowBody already adds 2px. */
+  margin-top: 10px;
+`;
+
+const SkillPlaceholder = styled.span`
+  display: block;
+  height: 24px;
+  width: ${({ $width }) => `${$width}px`};
+  max-width: 100%;
+  border-radius: 50px;
+  background: ${({ theme }) => tone(theme, "skillPlaceholder")};
+`;
+
+const SkillTag = styled(Tag)`
+  animation: ${cascadeIn} 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+/** CTA under checklist — spacing comes from PersonalPanel gap (Figma 20px). */
+const PanelCta = styled.div`
+  margin-top: 0;
+  width: fit-content;
+  max-width: 100%;
+`;
+
+function PersonalizationPanel({
+  profile,
+  t = BUILD_DONE_MS,
+  standalone = false,
+  complete = false,
+  retail = false,
+  onContinue,
+}) {
+  const timeline = buildTimelineFor(retail);
+  const host = profile.host || "your website";
+  const items = buildPersonalItems(profile, retail).map((item) => ({
+    ...item,
+    ...itemProgress(item.id, item.artifacts.length, t, timeline),
+  }));
+  return (
+    <PersonalPanel $standalone={standalone} $complete={complete}>
+      <PersonalList>
+        {items.map((item, index) => {
+          const { state } = item;
+          const label = rowLabel(item, state);
+          const parts =
+            item.hostParts?.[state === "done" ? "done" : "waiting"] ?? null;
+          return (
+            <PersonalRow key={item.id} $state={state}>
+              <RowMark>
+                {state === "done" ? (
+                  <DoneCheck
+                    key={complete ? "confirmed" : "done"}
+                    $confirmDelay={complete ? 180 + index * 110 : undefined}
+                  >
+                    <CheckSmIcon aria-label="Done" />
+                  </DoneCheck>
+                ) : state === "loading" ? (
+                  <StatusSpinner
+                    size={16}
+                    color="foreground.subtle"
+                    label={item.loading}
+                  />
+                ) : (
+                  <RowPending aria-hidden="true" />
+                )}
+              </RowMark>
+              <RowBody>
+                {state === "loading" ? (
+                  <LoaderText role="status" aria-label={label}>
+                    {label}
+                  </LoaderText>
+                ) : (
+                  <RowTitle $state={state}>
+                    {parts ? <HostLabel host={host} parts={parts} /> : label}
+                  </RowTitle>
+                )}
+                {item.skillTags ? (
+                  <SkillList $done={state === "done"}>
+                    {item.artifacts.map((skill, i) =>
+                      i < item.revealed ? (
+                        <SkillTag key={skill} size="large" hue="green">
+                          <span>{skill}</span>
+                        </SkillTag>
+                      ) : (
+                        <SkillPlaceholder
+                          key={skill}
+                          aria-hidden="true"
+                          $width={SKILL_PLACEHOLDER_WIDTHS[i] ?? 160}
+                        />
+                      ),
+                    )}
+                  </SkillList>
+                ) : null}
+              </RowBody>
+            </PersonalRow>
+          );
+        })}
+      </PersonalList>
+      {complete && onContinue ? (
+        <PanelCta>
+          <Actions $reveal>
+            <Button isPrimary onClick={onContinue}>
+              Test your AI agent
+            </Button>
+          </Actions>
+        </PanelCta>
+      ) : null}
+    </PersonalPanel>
+  );
+}
+
+const PersonalizeScene = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: left;
+`;
+
+/**
+ * Fixed 1040px frame shared by industry confirm and personalization, so the
+ * Zendesk mark and the left text column never shift between or within steps.
+ */
+const PersonalizeFrame = styled.div`
+  width: 100%;
+  /* Retail shares the wide frame with the confirm screen. Swift’s shorter
+     checklist uses one centered column, so the snapshot is not a side float. */
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 28px;
+`;
+
+/** Content under the mark fades in place; the mark itself stays put. */
+const PinnedBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  animation: ${fadeOnly} 0.4s ease-out both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const PersonalizeIntro = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+`;
+
+const PersonalizeHeading = styled.h1`
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  ${type.display}
+  color: ${({ theme }) => tone(theme, "titleFg")};
+
+  svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 6px;
+    color: ${({ theme }) => tone(theme, "setup")};
+  }
+
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+`;
+
+const PersonalizeSub = styled.p`
+  margin: 0;
+  ${type.md}
+  color: ${({ theme, $subtle }) => tone(theme, $subtle ? "labelFg" : "bodyFg")};
+`;
+
+/**
+ * Main column + side column. The side column is always reserved, so the
+ * checklist keeps its width when the site preview arrives.
+ */
+const PersonalizeColumns = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 336px);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: start;
+  width: 100%;
+
+  /* Phones only: two columns cannot fit a readable checklist. */
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+`;
+
+const BrandPreview = styled.aside`
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: ${({ $retail }) => ($retail ? "20px" : "16px")};
+  min-width: 0;
+  width: 100%;
+  animation: ${cascadeIn} 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const BrandPreviewIdentity = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
+const BrandPreviewCopy = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+`;
+
+const BrandPreviewName = styled.p`
+  margin: 0;
+  ${type.lg}
+  color: ${({ theme }) => tone(theme, "titleFg")};
+`;
+
+const BrandPreviewHost = styled.p`
+  margin: 0;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, "bodyFg")};
+`;
+
+const BrandPreviewShot = styled.div`
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: ${({ theme }) => tone(theme, "recessed")};
+  border: 1px solid ${({ theme }) => tone(theme, "border")};
+  aspect-ratio: ${({ $retail }) => ($retail ? "336 / 218" : "16 / 10")};
+  max-height: ${({ $retail }) => ($retail ? "218px" : "196px")};
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+`;
+
+function BrandSidePreview({
+  profile,
+  logoSrc,
+  brandTheme,
+  crawlSrc,
+  t,
+  retail = false,
+}) {
+  const websiteRead =
+    t >= Math.max(BUILD_TIMELINE.identity, BUILD_TIMELINE.snapshot);
+  const host =
+    retail && profile.host && profile.industry
+      ? `${profile.host} \u00b7 ${profile.industry}`
+      : profile.host || "";
+  if (!websiteRead) return null;
+
+  return (
+    <BrandPreview $retail={retail}>
+      <BrandPreviewIdentity>
+        <BusinessLogo
+          $accent={brandTheme?.accent}
+          $logoScale={brandTheme?.logoScale ?? 1}
+          aria-hidden="true"
+        >
+          {logoSrc ? <img src={logoSrc} alt="" /> : profile.logoInitial}
+        </BusinessLogo>
+        <BrandPreviewCopy>
+          <BrandPreviewName>{profile.brand}</BrandPreviewName>
+          {host ? <BrandPreviewHost>{host}</BrandPreviewHost> : null}
+        </BrandPreviewCopy>
+      </BrandPreviewIdentity>
+      <BrandPreviewShot $retail={retail}>
+        {crawlSrc ? (
+          <img src={crawlSrc} alt={`${profile.host || "Website"} homepage`} />
+        ) : null}
+      </BrandPreviewShot>
+    </BrandPreview>
+  );
+}
+
+function normalizeUrl(raw) {
+  return String(raw)
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .replace(/^www\./i, "")
+    .split("/")[0];
+}
+
+/** Static title — two lines like the frame; soft word entrance only. */
+function WelcomeTitle({ firstName, id }) {
+  const line1 = ["Welcome", "to", "your"];
+  const line2 = firstName ? ["trial,", firstName] : ["trial"];
+
+  let delay = 420;
+  const renderWords = (words) =>
+    words.map((word, i) => {
+      const wordDelay = delay;
+      delay += 70;
+      return (
+        <TitleWord key={`${word}-${i}`} $delay={wordDelay}>
+          {word}
+          {i < words.length - 1 ? "\u00A0" : ""}
+        </TitleWord>
+      );
+    });
+
+  return (
+    <TeaserTitle id={id}>
+      <TitleLine>{renderWords(line1)}</TitleLine>
+      <TitleLine>{renderWords(line2)}</TitleLine>
+    </TeaserTitle>
+  );
+}
+
+/**
+ * Centered story onboarding in light Flora colors.
+ * Pattern from reference screenshots; palette from prior v11.
+ * @param {'fullscreen' | 'modal'} presentation — modal sits over blurred Launchpad (v11.1).
+ */
+export function OnboardingFlow({
+  onComplete,
+  presentation = "fullscreen",
+  /** `retail` prefills a retail demo site and exercises the industry fork. */
+  flow = "default",
+  /** URL from signup / CRM. Empty/null → ask; set → “found this for you”. */
+  suggestedWebsiteUrl,
+}) {
+  const isRetailFlow = flow === "retail";
+  const storyboard =
+    typeof window !== "undefined"
+      ? getStoryboardFrameFromSearch(window.location.search)?.onboarding
+      : null;
+  const freeze = Boolean(storyboard);
+  const resolvedSuggestedUrl =
+    suggestedWebsiteUrl !== undefined
+      ? suggestedWebsiteUrl
+      : isRetailFlow
+        ? RETAIL_DEMO_URL
+        : DEMO_SUGGESTED_URL;
+  const isModal = presentation === "modal";
+  const hasSuggestedUrl = Boolean(
+    resolvedSuggestedUrl && normalizeUrl(resolvedSuggestedUrl),
+  );
+  const [step, setStep] = useState(storyboard?.step || "welcome");
+  // welcome | checking + industry-confirm (retail sites) | generating | review
+  const [showSubline, setShowSubline] = useState(
+    freeze ? Boolean(storyboard?.showSubline) : false,
+  );
+  const [showWebsite, setShowWebsite] = useState(
+    freeze ? Boolean(storyboard?.showWebsite) : true,
+  );
+  const [websiteUrl, setWebsiteUrl] = useState(
+    hasSuggestedUrl ? normalizeUrl(resolvedSuggestedUrl) : DEMO_SUGGESTED_URL,
+  );
+  const [retailAccepted, setRetailAccepted] = useState(
+    freeze && isRetailFlow && storyboard?.step === "review" ? true : null,
+  );
+  /** Elapsed ms on the customizing beat; drives BUILD_TIMELINE. */
+  const [buildMs, setBuildMs] = useState(
+    typeof storyboard?.buildMs === "number" ? storyboard.buildMs : 0,
+  );
+  /** Back from review holds the finished customizing screen instead of replaying it. */
+  const [holdBuild, setHoldBuild] = useState(false);
+  /** Where the customizing clock resumes from (0, or the industry pause). */
+  const resumeFromRef = useRef(0);
+  /**
+   * The website scan plays once, on the first read. Confirming retail resumes
+   * setup from that same read, so the sweep does not start over.
+   */
+  const [allowScan, setAllowScan] = useState(true);
+  const welcomeIntroDone = useRef(freeze || Boolean(storyboard?.showWebsite));
+
+  const profile = useMemo(() => {
+    const host = normalizeUrl(websiteUrl);
+    if (host) {
+      const next = buildDomainProfile(host);
+      // Retail entry forces the industry fork even if heuristics miss the host.
+      if (isRetailFlow) return { ...next, isRetail: true, industry: "Retail" };
+      return next;
+    }
+    // No URL yet — keep welcome copy generic (don’t invent a brand).
+    return {
+      ...buildDomainProfile("example.com"),
+      brand: "",
+      userName: "there",
+      host: "",
+      isRetail: isRetailFlow,
+    };
+  }, [websiteUrl, isRetailFlow]);
+  const [description, setDescription] = useState(profile.description);
+  const firstName = profile.userName === "there" ? null : profile.userName;
+  const retailSetup = Boolean(retailAccepted);
+  const timeline = buildTimelineFor(retailSetup);
+  const brandTheme = profile.brandTheme;
+  const crawlSrc = brandTheme?.useAssets ? brandTheme.cover : null;
+  const logoSrc = brandTheme?.useAssets ? brandTheme.logo : null;
+
+  // Live welcome opens on the title and the website form. Storyboard frames
+  // still freeze the earlier title-only and loading beats.
+  useEffect(() => {
+    if (freeze) return undefined;
+    if (step !== "welcome") return undefined;
+    welcomeIntroDone.current = true;
+    setShowSubline(false);
+    setShowWebsite(true);
+    return undefined;
+  }, [step, freeze]);
+
+  // One clock for the whole customizing beat, then review. Retail confirmation
+  // happens before this clock starts, so scanning begins only after the choice.
+  useEffect(() => {
+    if (freeze || holdBuild) return undefined;
+    if (step !== "generating") return undefined;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setBuildMs(BUILD_DONE_MS);
+      const t = window.setTimeout(() => setStep("review"), 600);
+      return () => window.clearTimeout(t);
+    }
+    const startedAt = performance.now() - resumeFromRef.current;
+    setBuildMs(resumeFromRef.current);
+    const tick = window.setInterval(() => {
+      const elapsed = performance.now() - startedAt;
+      setBuildMs(elapsed);
+      if (elapsed >= timeline.review) {
+        window.clearInterval(tick);
+        setStep("review");
+      }
+    }, 100);
+    return () => window.clearInterval(tick);
+  }, [step, freeze, holdBuild, timeline]);
+
+  useEffect(() => {
+    if (freeze || step !== "checking") return undefined;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const t = window.setTimeout(() => {
+      if (profile.isRetail) {
+        setStep("industry-confirm");
+        return;
+      }
+      resumeFromRef.current = 0;
+      setHoldBuild(false);
+      setBuildMs(0);
+      setAllowScan(true);
+      setStep("generating");
+    }, prefersReduced ? 600 : RETAIL_CHECK_MS);
+    return () => window.clearTimeout(t);
+  }, [step, freeze, profile.isRetail]);
+
+  const beginWorkspaceSetup = (fromMs = 0) => {
+    resumeFromRef.current = fromMs;
+    setHoldBuild(false);
+    setBuildMs(fromMs);
+    setAllowScan(fromMs === 0);
+    setStep("generating");
+  };
+
+  const goBack = () => {
+    if (step === "review") {
+      setHoldBuild(true);
+      setBuildMs(BUILD_DONE_MS);
+      setStep("generating");
+      return;
+    }
+    if (
+      step === "generating" ||
+      step === "industry-confirm" ||
+      step === "checking"
+    ) {
+      setHoldBuild(false);
+      setBuildMs(0);
+      setRetailAccepted(null);
+      setStep("welcome");
+    }
+  };
+
+  const startGenerating = () => {
+    const host = normalizeUrl(websiteUrl);
+    if (!host) return;
+    setWebsiteUrl(host);
+    setDescription(buildDomainProfile(host).description);
+    setRetailAccepted(null);
+    setBuildMs(0);
+    setAllowScan(true);
+    setStep("checking");
+  };
+
+  const confirmRetail = () => {
+    setRetailAccepted(true);
+    beginWorkspaceSetup();
+  };
+
+  const skipRetailSetup = () => {
+    setRetailAccepted(false);
+    beginWorkspaceSetup();
+  };
+
+  const finishOnboarding = () => {
+    onComplete?.({
+      ...profile,
+      description,
+      retailAccepted,
+      flow: retailAccepted ? "retail" : "default",
+    });
+  };
+
+  const skipWelcomeSetup = () => {
+    onComplete?.({
+      ...profile,
+      description,
+      retailAccepted: null,
+      flow: isRetailFlow ? "retail" : "default",
+      skippedSetup: true,
+    });
+  };
+
+  const onWelcome = step === "welcome";
+  const onIndustryFork = step === "industry-confirm";
+  const showSetupFeed = step === "generating" || step === "review";
+  const pinnedLayout = !isModal && (onIndustryFork || showSetupFeed);
+  const buildT = step === "review" ? BUILD_DONE_MS : buildMs;
+  const progressPct = Math.round(setupProgress(step) * 100);
+  const progressStep =
+    step === "industry-confirm"
+      ? "Industry"
+      : step === "generating"
+        ? "Customizing"
+        : step === "review"
+          ? "Review"
+          : "Website";
+  const siteInputId = isModal ? "v12-1-site" : "v12-site";
+
+  const flowUi = (
+    <Page
+      $modal={isModal}
+      $anchorTop={pinnedLayout}
+      role={isModal ? "dialog" : undefined}
+      aria-modal={isModal ? true : undefined}
+      aria-labelledby={isModal ? "v12-onboarding-title" : undefined}
+    >
+      {!onWelcome ? (
+        <SetupProgress
+          value={progressPct}
+          size="small"
+          aria-label="Setup progress"
+          aria-valuetext={`${progressStep}, ${progressPct}%`}
+        />
+      ) : null}
+      {step !== "welcome" ? (
+        <BackButton
+          $modal={isModal}
+          onClick={goBack}
+          aria-label="Back"
+          size="small"
+        >
+          <ChevronLeftIcon />
+        </BackButton>
+      ) : null}
+      {/* Industry + personalization embed their own mark; other mid-flow steps use this. */}
+      {!onWelcome && !showSetupFeed && !onIndustryFork ? (
+        <BrandMark $modal={isModal}>
+          <ZendeskIcon role="img" aria-label="Zendesk" />
+        </BrandMark>
+      ) : null}
+
+      <Stage
+        $welcome={onWelcome}
+        $modal={isModal}
+        $personalize={pinnedLayout}
+        $wide={onIndustryFork}
+        key={step === "generating" || step === "review" ? "build" : step}
+      >
+        {step === "welcome" && (
+          <WelcomeScene $modal={isModal}>
+            <TeaserBlock $modal={isModal}>
+              <BrandMark $modal={isModal}>
+                <ZendeskIcon role="img" aria-label="Zendesk" />
+              </BrandMark>
+
+              <TitleCluster>
+                <WelcomeTitle id="v12-onboarding-title" firstName={firstName} />
+                {showWebsite ? (
+                  <LeadLine $show>
+                    Just add your website and we&rsquo;ll customize your Trial
+                    with an Agent, knowledge, and tickets that are personal to
+                    your business.
+                  </LeadLine>
+                ) : null}
+                {showSubline && !showWebsite ? (
+                  <>
+                    <TeaserSub>
+                      {hasSuggestedUrl && profile.brand
+                        ? `We\u2019ll customize your trial for ${profile.brand}.`
+                        : "We\u2019ll customize your trial with an agent and knowledge."}
+                    </TeaserSub>
+                    <TeaserSpinnerSlot aria-hidden="true">
+                      <Spinner size="22px" />
+                    </TeaserSpinnerSlot>
+                  </>
+                ) : null}
+              </TitleCluster>
+
+              <WebsiteEnter $show={showWebsite}>
+                <Field>
+                  <Field.Label htmlFor={siteInputId}>Your website</Field.Label>
+                  <Input
+                    id={siteInputId}
+                    value={websiteUrl}
+                    onChange={(e) => setWebsiteUrl(e.target.value)}
+                    placeholder="swiftfinance.io"
+                    autoFocus={showWebsite}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && normalizeUrl(websiteUrl)) {
+                        startGenerating();
+                      }
+                    }}
+                  />
+                </Field>
+                {hasSuggestedUrl ? (
+                  <FieldHint>
+                    We found this website from your sign-up details, but you can
+                    edit it.
+                  </FieldHint>
+                ) : null}
+              </WebsiteEnter>
+
+              <DecisionBlock $show={showWebsite}>
+                <Button
+                  isPrimary
+                  isStretched
+                  disabled={!normalizeUrl(websiteUrl)}
+                  onClick={startGenerating}
+                >
+                  Continue
+                </Button>
+                <SkipLink>
+                  <Button isBasic onClick={skipWelcomeSetup}>
+                    I don&rsquo;t have a website
+                  </Button>
+                </SkipLink>
+              </DecisionBlock>
+            </TeaserBlock>
+          </WelcomeScene>
+        )}
+
+        {step === "checking" && (
+          <CheckingScene role="status" aria-live="polite">
+            <CheckingStatus>
+              <Spinner size="22px" delayMS={0} />
+              <CheckingTitle id="v12-onboarding-title">
+                Checking your website
+              </CheckingTitle>
+            </CheckingStatus>
+            <CheckingSub>
+              Reading {normalizeUrl(websiteUrl)} to see what your business does.
+            </CheckingSub>
+          </CheckingScene>
+        )}
+
+        {step === "industry-confirm" && (
+          <PersonalizeScene>
+            <PersonalizeFrame>
+              <BrandMark>
+                <ZendeskIcon role="img" aria-label="Zendesk" />
+              </BrandMark>
+
+              <PinnedBody>
+                <PersonalizeColumns $retail>
+                  <RetailCopy>
+                    <RetailFinding>
+                      <RetailEyebrow>Based on your website</RetailEyebrow>
+                      <RetailHeadline id="v12-onboarding-title">
+                        Your business is in <RetailAccent>retail</RetailAccent>.
+                      </RetailHeadline>
+                    </RetailFinding>
+
+                    <RetailDecisionCopy>
+                      <RetailQuestion>Does that sound right?</RetailQuestion>
+                      <RetailBody>
+                        If so, Zendesk can automate returns, order tracking, and
+                        other common requests.
+                      </RetailBody>
+                      <RetailActions>
+                        <Button isPrimary onClick={confirmRetail}>
+                          Yes, set up for retail
+                        </Button>
+                        <Button isBasic onClick={skipRetailSetup}>
+                          No, skip retail setup
+                        </Button>
+                      </RetailActions>
+                    </RetailDecisionCopy>
+                  </RetailCopy>
+
+                  <RetailPhoto>
+                    <img
+                      src={retailConfirmPhoto}
+                      alt=""
+                      width={336}
+                      height={218}
+                    />
+                  </RetailPhoto>
+                </PersonalizeColumns>
+              </PinnedBody>
+            </PersonalizeFrame>
+          </PersonalizeScene>
+        )}
+
+        {(step === "generating" || step === "review") && (
+          <PersonalizeScene>
+            <PersonalizeFrame>
+              <BrandMark>
+                <ZendeskIcon role="img" aria-label="Zendesk" />
+              </BrandMark>
+
+              <PinnedBody>
+                <PersonalizeIntro>
+                  {retailSetup ? (
+                    <>
+                      <PersonalizeHeading id="v12-onboarding-title">
+                        {step === "review" ? null : (
+                          <SparkleFillIcon aria-hidden="true" />
+                        )}
+                        <span>
+                          {step === "review"
+                            ? "Your trial is ready"
+                            : profile.brand
+                              ? `Customizing your trial for ${profile.brand}`
+                              : "Customizing your trial"}
+                        </span>
+                      </PersonalizeHeading>
+                      <PersonalizeSub $subtle>
+                        {step === "review"
+                          ? "See how Zendesk delivers faster resolutions and better outcomes."
+                          : "This takes about a minute. Everything comes from your website."}
+                      </PersonalizeSub>
+                    </>
+                  ) : (
+                    <>
+                      <PersonalizeHeading id="v12-onboarding-title">
+                        <SparkleFillIcon aria-hidden="true" />
+                        <span>
+                          {step === "review"
+                            ? profile.brand
+                              ? `Your trial is ready for ${profile.brand}`
+                              : "Your trial is ready"
+                            : "Customizing your trial"}
+                        </span>
+                      </PersonalizeHeading>
+                      <PersonalizeSub>
+                        {step === "review"
+                          ? "We\u2019ll use it next for knowledge, tickets, and your AI agent."
+                          : "This takes about a minute. Everything comes from your website."}
+                      </PersonalizeSub>
+                    </>
+                  )}
+                </PersonalizeIntro>
+
+                <PersonalizeColumns $retail={retailSetup}>
+                  <PersonalizationPanel
+                    profile={profile}
+                    t={buildT}
+                    standalone
+                    complete={step === "review"}
+                    retail={retailSetup}
+                    onContinue={
+                      step === "review" ? finishOnboarding : undefined
+                    }
+                  />
+                  <BrandSidePreview
+                    profile={profile}
+                    logoSrc={logoSrc}
+                    brandTheme={brandTheme}
+                    crawlSrc={crawlSrc}
+                    t={buildT}
+                    retail={retailSetup}
+                  />
+                </PersonalizeColumns>
+              </PinnedBody>
+            </PersonalizeFrame>
+          </PersonalizeScene>
+        )}
+      </Stage>
+    </Page>
+  );
+
+  if (isModal) {
+    return createPortal(<ModalScrim>{flowUi}</ModalScrim>, document.body);
+  }
+
+  return flowUi;
+}
+
+export default OnboardingFlow;

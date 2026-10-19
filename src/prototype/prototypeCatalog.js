@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { V12_FAILURE_SCENARIOS } from '../v12/failureScenarios';
 
 const BASIC_STATES = [
   { id: 'welcome', label: 'Trial welcome', param: 'prototypeScreen' },
@@ -28,6 +29,28 @@ const V11_STATES = [
   ['13-launchpad-agent', 'AI agent'],
 ].map(([id, label]) => ({ id, label, param: id === 'live' ? null : 'v11Frame' }));
 
+const V12_STATES = [
+  ['live', 'Live flow'],
+  ['01-welcome-title', 'Welcome · title'],
+  ['02-welcome-subline', 'Welcome · subline'],
+  ['03-welcome-form-enter', 'Welcome · form entering'],
+  ['04-welcome-form', 'Welcome · website form'],
+  ['05-setup-skeleton-loading-1', 'Setup · opening website'],
+  ['06-setup-snapshot', 'Setup · snapshot'],
+  ['07-setup-snapshot-overlay', 'Setup · company found'],
+  ['08-setup-card-1-loading-2', 'Setup · knowledge'],
+  ['09-setup-card-2-loading-3', 'Setup · AI agent'],
+  ['10-setup-cards-3', 'Setup · first ticket'],
+  ['11-review', 'Review'],
+  ['12-launchpad-floater', 'Launchpad'],
+  ['13-launchpad-agent', 'AI agent'],
+].map(([id, label]) => ({ id, label, param: id === 'live' ? null : 'v12Frame' }));
+
+const failureStatesFor = (flow) =>
+  V12_FAILURE_SCENARIOS.filter((scenario) => scenario.flows.includes(flow)).map(
+    ({ id, label }) => ({ id, label, param: 'v12Fail' }),
+  );
+
 export const PROTOTYPE_ROUTES = [
   { id: 'v1', label: 'V1', path: '/', states: BASIC_STATES },
   { id: 'v2', label: 'V2', path: '/v2/', states: BASIC_STATES },
@@ -43,6 +66,21 @@ export const PROTOTYPE_ROUTES = [
   { id: 'v11', label: 'V11 · Swift Finance', path: '/v11/', states: V11_STATES },
   { id: 'v11-retail', label: 'V11 · Forge Athletics', path: '/v11/retail/', states: V11_STATES },
   { id: 'v11-1', label: 'V11.1 · modal', path: '/v11.1/', states: V11_STATES },
+  { id: 'v12', label: 'V12 · Swift Finance', path: '/v12/', states: V12_STATES },
+  { id: 'v12-retail', label: 'V12 · Forge Athletics', path: '/v12/retail/', states: V12_STATES },
+  {
+    id: 'v12-failure',
+    label: 'V12 · Failure states',
+    path: '/v12/failure/',
+    states: failureStatesFor('default'),
+  },
+  {
+    id: 'v12-retail-failure',
+    label: 'V12 · Retail failure states',
+    path: '/v12/retail/failure/',
+    states: failureStatesFor('retail'),
+  },
+  { id: 'v12-newlayout', label: 'V12 · New layout', path: '/v12/newlayout/', states: V12_STATES },
   { id: 'v01-tg', label: 'V01 TG', path: '/v01-tg/', states: V11_STATES },
   { id: 'v01-tg-retail', label: 'V01 TG · retail', path: '/v01-tg/retail/', states: V11_STATES },
   { id: 'retail-labs', label: 'Retail labs', path: '/retail-labs/', states: BASIC_STATES },

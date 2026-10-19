@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styled, { createGlobalStyle, css, keyframes } from 'styled-components';
 import { LG, MD, SM, XL } from '@zendeskgarden/react-typography';
@@ -1694,7 +1694,16 @@ const tasks = [
   },
 ];
 
-const TOTAL_TASKS = tasks.length;
+/** Inserts `{ after, task }` entries into the default list; unknown `after` ids append. */
+function withExtraTasks(extraTasks) {
+  if (!extraTasks?.length) return tasks;
+  const list = [...tasks];
+  extraTasks.forEach(({ after, task }) => {
+    const idx = list.findIndex((t) => t.id === after);
+    list.splice(idx === -1 ? list.length : idx + 1, 0, task);
+  });
+  return list;
+}
 
 function getTaskVisualIndex(taskId) {
   if (!taskId) return -1;
@@ -1919,7 +1928,11 @@ export function V7Launchpad({
   agentViewLabel = null,
   /** Opens the host's own agent chat instead of the built-in modal. */
   onViewAgent = null,
+  /** Extra tasks for one flow only, e.g. `[{ after: 'knowledge', task }]`. */
+  extraTasks = null,
 }) {
+  const tasks = useMemo(() => withExtraTasks(extraTasks), [extraTasks]);
+  const TOTAL_TASKS = tasks.length;
   const brandContent = profile?.launchpad;
   const supportEmail = brandContent?.supportEmail || SUPPORT_EMAIL;
   const mountDropKeyRef = useRef(dropInKey);

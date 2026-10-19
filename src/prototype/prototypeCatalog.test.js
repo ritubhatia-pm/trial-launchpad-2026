@@ -27,6 +27,11 @@ describe('prototype route catalog', () => {
         'v11',
         'v11-retail',
         'v11-1',
+        'v12',
+        'v12-retail',
+        'v12-failure',
+        'v12-retail-failure',
+        'v12-newlayout',
         'v01-tg',
         'v01-tg-retail',
         'retail-labs',
@@ -83,6 +88,36 @@ describe('prototype route catalog', () => {
       }).href,
     ).toBe(
       'https://example.com/trial-launchpad-2026/v10/?prototype=1&modal=ask-agent',
+    );
+  });
+
+  it('selects the most specific V12 failure route', () => {
+    window.location.pathname =
+      '/trial-launchpad-2026/v12/retail/failure/';
+    window.location.search =
+      '?prototype=1&v12Fail=industry-uncertain';
+    const context = getRouteContext(window.location);
+    expect(context.route.id).toBe('v12-retail-failure');
+    expect(context.basePath).toBe('/trial-launchpad-2026/');
+    expect(getRouteState(context.route, window.location.search)?.id).toBe(
+      'industry-uncertain',
+    );
+  });
+
+  it('builds shareable V12 failure URLs', () => {
+    const route = PROTOTYPE_ROUTES.find(
+      (item) => item.id === 'v12-failure',
+    );
+    const state = route.states.find(
+      (item) => item.id === 'snapshot-unavailable',
+    );
+    expect(
+      buildPrototypeUrl(route, state, {
+        basePath: '/trial-launchpad-2026/',
+        prototype: true,
+      }).href,
+    ).toBe(
+      'https://example.com/trial-launchpad-2026/v12/failure/?prototype=1&v12Fail=snapshot-unavailable',
     );
   });
 });
