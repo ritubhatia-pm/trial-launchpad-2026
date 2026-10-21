@@ -411,7 +411,7 @@ Response times
 
 function buildSwiftFinanceProfile(host) {
   const brand = 'Swift Finance';
-  const userName = 'Alex';
+  const userName = 'Christopher';
 
   const description =
     'Swift Finance provides construction loan management software for real estate developers and lenders. Its platform brings draw requests, inspections, and approvals into one place to speed up funding.';
@@ -491,7 +491,7 @@ function buildForgeAthleticsProfile(host) {
   return {
     host,
     brand,
-    userName: 'Alex',
+    userName: 'Christopher',
     description:
       'Forge Athletics sells performance apparel and gear for training, running, recovery, and everyday wear. It offers free shipping on orders over $100, so most support questions are about orders, sizing, and returns.',
     industry: 'Retail',

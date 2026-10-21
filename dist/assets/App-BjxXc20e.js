@@ -1,4 +1,4 @@
-import{A as e,C as t,E as n,M as r,T as i,j as a,s as o,w as s,y as c}from"./PrototypeToolsGate-Czi97Swa.js";import{r as l}from"./index.esm-CwoagF8Z.js";import{a as u,i as d,r as f,t as p}from"./chevron-horizontal-fill-ClJtpGJY.js";import{et as m,nt as h,rt as g,tt as _}from"./LaunchpadMainContent-B4SLTjex.js";import{a as v,c as y,i as b,n as x,o as S,s as C,t as w}from"./sparkle-fill-DH0jfGIT.js";import{r as T}from"./V7PostTrialLaunchpad-MHxBgt7i.js";import{c as E}from"./joes-coffee-logo-BPhFkWRT.js";import{t as ee}from"./ThemeProvider-CYh9KJ5G.js";import{i as D}from"./forge-athletics-website-B42qp2DV.js";import{t as O}from"./check-sm-stroke-CdP3wJXa.js";import{a as k,i as A,n as j,r as te,t as M}from"./flora-8Nkig2J5.js";import{a as ne,i as re,n as N,r as ie,t as P}from"./AgentFloater-DBshzHIO.js";var ae=`forms.textarea`,F=`
+import{A as e,C as t,E as n,M as r,T as i,j as a,s as o,w as s,y as c}from"./PrototypeToolsGate-Czi97Swa.js";import{r as l}from"./index.esm-CwoagF8Z.js";import{a as u,i as d,r as f,t as p}from"./chevron-horizontal-fill-ClJtpGJY.js";import{et as m,nt as h,rt as g,tt as _}from"./LaunchpadMainContent-B4SLTjex.js";import{a as v,c as y,i as b,n as x,o as S,s as C,t as w}from"./sparkle-fill-DH0jfGIT.js";import{r as T}from"./V7PostTrialLaunchpad-MHxBgt7i.js";import{c as E}from"./joes-coffee-logo-BPhFkWRT.js";import{t as ee}from"./ThemeProvider-CYh9KJ5G.js";import{i as D}from"./forge-athletics-website-B42qp2DV.js";import{t as O}from"./check-sm-stroke-CdP3wJXa.js";import{a as k,i as A,n as j,r as te,t as M}from"./flora-CT6SWmju.js";import{a as ne,i as re,n as N,r as ie,t as P}from"./AgentFloater-UEKkmYCO.js";var ae=`forms.textarea`,F=`
   visibility: hidden;
   position: absolute;
   overflow: hidden;
@@ -222,8 +222,8 @@ import{A as e,C as t,E as n,M as r,T as i,j as a,s as o,w as s,y as c}from"./Pro
   z-index: 1;
   width: 100%;
   box-sizing: border-box;
-  /* Welcome: 480 (Figma). Personalization scales; other wide: 960. */
-  max-width: ${({$modal:e,$wide:t,$welcome:n,$personalize:r})=>e?`420px`:r?`min(1120px, 100%)`:t?`960px`:`480px`};
+  /* Welcome: 640 so longer first names (e.g. Christopher) fit line 2. */
+  max-width: ${({$modal:e,$wide:t,$welcome:n,$personalize:r})=>e?`420px`:r?`min(1120px, 100%)`:t?`960px`:n?`640px`:`480px`};
   display: flex;
   flex-direction: column;
   align-items: ${({$personalize:e})=>e?`stretch`:`center`};
@@ -256,7 +256,7 @@ import{A as e,C as t,E as n,M as r,T as i,j as a,s as o,w as s,y as c}from"./Pro
   align-items: center;
   box-sizing: border-box;
   width: 100%;
-  max-width: 480px;
+  max-width: 640px;
   margin: 0 auto;
   padding: 0;
   gap: 20px;
@@ -277,7 +277,6 @@ import{A as e,C as t,E as n,M as r,T as i,j as a,s as o,w as s,y as c}from"./Pro
   gap: 16px;
   width: 100%;
   text-align: center;
-  overflow: hidden;
 `,Te=n.h1`
   margin: 0;
   width: 100%;
@@ -290,7 +289,7 @@ import{A as e,C as t,E as n,M as r,T as i,j as a,s as o,w as s,y as c}from"./Pro
 `,J=n.span`
   display: block;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 `,Y=n.span`
   display: inline-block;
   animation: ${W} 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;

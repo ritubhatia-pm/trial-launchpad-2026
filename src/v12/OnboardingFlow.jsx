@@ -309,7 +309,7 @@ const Stage = styled.div`
   z-index: 1;
   width: 100%;
   box-sizing: border-box;
-  /* Welcome: 480 (Figma). Personalization scales; other wide: 960. */
+  /* Welcome: 640 so longer first names (e.g. Christopher) fit line 2. */
   max-width: ${({ $modal, $wide, $welcome, $personalize }) =>
     $modal
       ? "420px"
@@ -318,7 +318,7 @@ const Stage = styled.div`
         : $wide
           ? "960px"
           : $welcome
-            ? "480px"
+            ? "640px"
             : "480px"};
   display: flex;
   flex-direction: column;
@@ -342,7 +342,7 @@ const Stage = styled.div`
   }
 `;
 
-/** Screen 1 — Figma “Website entry”: 480px centered column, gap 20. */
+/** Screen 1 — welcome title + form; 640px so longer names fit the H1. */
 const WelcomeScene = styled.div`
   position: relative;
   width: 100%;
@@ -362,7 +362,7 @@ const TeaserBlock = styled.div`
   align-items: center;
   box-sizing: border-box;
   width: 100%;
-  max-width: 480px;
+  max-width: 640px;
   margin: 0 auto;
   padding: 0;
   gap: 20px;
@@ -385,7 +385,6 @@ const TitleCluster = styled.div`
   gap: 16px;
   width: 100%;
   text-align: center;
-  overflow: hidden;
 `;
 
 const TeaserTitle = styled.h1`
@@ -399,11 +398,11 @@ const TeaserTitle = styled.h1`
   align-items: center;
 `;
 
-/** Fixed break: “Welcome to your” / “trial, {name}”. Long names wrap on line 2. */
+/** Fixed break: “Welcome to your” / “trial, {name}”. Extra-long names wrap on line 2. */
 const TitleLine = styled.span`
   display: block;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 `;
 
 const TitleWord = styled.span`
