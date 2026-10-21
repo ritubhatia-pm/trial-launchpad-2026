@@ -49,6 +49,24 @@ const agentArrive = keyframes`
   }
 `;
 
+const glowBloom = keyframes`
+  0% {
+    opacity: 0;
+    transform: scale(0.72, 0.32);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.08, 1.14);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+`;
+
+/** Default Zendesk setup purple when a brand accent isn’t available. */
+const DEFAULT_AGENT_ACCENT = '#6929c4';
+
 /** Suggestions arrive together, one second after the modal is on screen. */
 const SUGGEST_AT_MS = 1000;
 
@@ -61,7 +79,7 @@ const ChatModal = styled(Modal)`
     max-height: calc(100vh - 48px);
     overflow: hidden;
     border-radius: ${({ theme }) => theme.borderRadii.lg};
-    --agent-accent: rgba(10, 13, 14, 0.4);
+    --agent-accent: ${({ $accent }) => $accent || DEFAULT_AGENT_ACCENT};
     ${({ $entrance }) =>
       $entrance &&
       css`
@@ -134,6 +152,36 @@ const Chat = styled.div`
   min-height: 0;
   padding: 16px 24px;
   overflow-y: auto;
+`;
+
+/** Brand / setup purple washes the chat from the bottom, up to about halfway. */
+const ChatGlow = styled.div`
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: -14%;
+  z-index: 0;
+  height: 76%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 76% 100% at 50% 100%,
+    color-mix(in srgb, ${({ $accent }) => $accent} 64%, transparent) 0%,
+    color-mix(in srgb, ${({ $accent }) => $accent} 38%, transparent) 36%,
+    color-mix(in srgb, ${({ $accent }) => $accent} 16%, transparent) 62%,
+    transparent 90%
+  );
+  filter: blur(18px);
+
+  ${({ $entrance }) =>
+    $entrance &&
+    css`
+      transform-origin: 50% 100%;
+      animation: ${glowBloom} 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    `}
 `;
 
 const Row = styled.div`
@@ -316,6 +364,7 @@ export function AgentChatDock({ profile, onClose, onDone, entrance = false }) {
   const brandLogo = brandTheme?.logo;
   const logoScale = brandTheme?.logoScale ?? 1;
   const brandAccent = brandTheme?.accent;
+  const glowAccent = brandAccent || DEFAULT_AGENT_ACCENT;
 
   useEffect(() => {
     const prefersReduced =
@@ -341,6 +390,7 @@ export function AgentChatDock({ profile, onClose, onDone, entrance = false }) {
       isCentered
       isAnimated={!entrance}
       $entrance={entrance}
+      $accent={glowAccent}
       focusOnMount={false}
       onClose={onClose}
       aria-labelledby="v12-agent-modal-title"
@@ -359,6 +409,7 @@ export function AgentChatDock({ profile, onClose, onDone, entrance = false }) {
         <Sub>Ask your AI agent a customer question.</Sub>
       </ChatHeader>
       <ChatBody>
+        <ChatGlow $accent={glowAccent} $entrance={entrance} aria-hidden="true" />
         <Chat>
           <Row>
             <Avatar

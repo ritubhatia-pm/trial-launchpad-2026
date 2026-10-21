@@ -1,1 +1,0 @@
-var e=``+new URL(`v5-copilot-visual-B-_l1E2e.png`,import.meta.url).href;export{e as t};

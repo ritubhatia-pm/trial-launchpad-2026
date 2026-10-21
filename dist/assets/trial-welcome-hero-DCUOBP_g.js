@@ -1,0 +1,1 @@
+var e=new URL(`trial-welcome-hero-DWtnDL8_.jpg`,import.meta.url).href;export{e as t};

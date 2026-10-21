@@ -6,10 +6,10 @@ import {
   Field,
   IconButton,
   Input,
-  Progress,
   Skeleton,
   Spinner,
   Tag,
+  Textarea,
 } from "@zendesk-ui/react-components";
 import ZendeskIcon from "@zendesk-ui/assets/icons/20px/logo-zendesk-fill.svg?react";
 import SparkleFillIcon from "@zendesk-ui/assets/icons/20px/sparkle-fill.svg?react";
@@ -25,7 +25,11 @@ import { tone, type } from "./flora";
 import retailConfirmPhoto from "./assets/retail-confirm.jpg";
 
 /** Demo signup may prefill a URL; empty = ask, don’t pretend we found one. */
-const DEMO_SUGGESTED_URL = "swiftfinance.io";
+const DEMO_SUGGESTED_URL = "https://swiftfinance.io";
+
+/** Placeholder for the no-website business description (Figma 3510:23406). */
+const BUSINESS_DESCRIPTION_PLACEHOLDER =
+  "For example: BrightBloom is a small plant shop based in Portland, Oregon. We sell indoor plants, pots, and care kits online and in our store. Popular items include the Starter Succulent Set and Ceramic Planter Duo. We’re open Tuesday–Sunday, 10am–6pm. Customers can return unused products within 30 days for store credit, an exchange, or a refund. We also offer local delivery within 10 miles.";
 
 const fadeOnly = keyframes`
   from { opacity: 0; }
@@ -78,6 +82,109 @@ const cascadeIn = keyframes`
     transform: translateY(0);
   }
 `;
+
+/** The wash travels up from completely below the clip. Nothing fades in place. */
+const glowEnter = keyframes`
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+`;
+
+/** Slow breathing once the glow has settled. */
+const glowBreathe = keyframes`
+  0%, 100% { opacity: 0.85; transform: scale(1, 1); }
+  50% { opacity: 1; transform: scale(1.04, 1.18); }
+`;
+
+/** One brighter swell when setup finishes. */
+const glowSwell = keyframes`
+  0% { opacity: 0; transform: scaleY(0.9); }
+  35% { opacity: 1; transform: scaleY(1.12); }
+  100% { opacity: 0; transform: scaleY(1); }
+`;
+
+/**
+ * Clips the wash. The colored layer starts one full height below this edge,
+ * so the screen is white until it travels up.
+ */
+const GlowClip = styled.div`
+  position: ${({ $modal }) => ($modal ? "absolute" : "fixed")};
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 100%;
+  height: ${({ $modal }) => ($modal ? "42%" : "46vh")};
+  min-height: ${({ $modal }) => ($modal ? "0" : "240px")};
+  max-height: ${({ $modal }) => ($modal ? "none" : "460px")};
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+`;
+
+const GlowTravel = styled.div`
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  animation: ${glowEnter} 1.6s cubic-bezier(0.45, 0.05, 0.2, 1) 0.35s forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    animation: none;
+  }
+`;
+
+const GlowWash = styled.div`
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  background: linear-gradient(
+    to top,
+    rgba(168, 214, 112, 0.95) 0%,
+    rgba(198, 232, 161, 0.62) 28%,
+    rgba(232, 245, 214, 0.28) 58%,
+    rgba(244, 245, 245, 0) 100%
+  );
+  animation: ${glowBreathe} 4.5s ease-in-out 1.95s infinite;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -30% 0 0;
+    background: radial-gradient(
+      ellipse 70% 100% at 50% 100%,
+      rgba(168, 214, 112, 0.9) 0%,
+      rgba(198, 232, 161, 0) 72%
+    );
+    transform-origin: 50% 100%;
+    opacity: 0;
+  }
+
+  ${({ $swell }) =>
+    $swell &&
+    css`
+      &::after {
+        animation: ${glowSwell} 2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+      }
+    `}
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+
+    &::after {
+      animation: none;
+    }
+  }
+`;
+
+function BottomGlow({ $modal, $swell }) {
+  return (
+    <GlowClip $modal={$modal} aria-hidden="true">
+      <GlowTravel>
+        <GlowWash $swell={$swell} />
+      </GlowTravel>
+    </GlowClip>
+  );
+}
 
 /**
  * The action grows into place with the ready moment. Height stays collapsed
@@ -190,56 +297,11 @@ const BrandMark = styled.div`
   }
 `;
 
-/**
- * Step progress pinned to the viewport edge, 8px.
- * The fill bridges web Matcha into Flora’s in-product success green as it grows.
- */
-const SetupProgress = styled(Progress)`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 5;
-  margin: 0;
-
-  &&,
-  && > div,
-  && > div > div {
-    height: 8px;
-    border-radius: 0;
-  }
-
-  && {
-    background-color: ${({ theme }) => tone(theme, "successSoft")};
-  }
-
-  /* The indicator is the direct child. Its gradient is viewport-wide, so the
-     visible fill starts as web Matcha and reaches Flora success as it fills. */
-  && > div {
-    background-color: transparent;
-    background-image: linear-gradient(
-      90deg,
-      ${({ theme }) => tone(theme, "matcha")} 0%,
-      ${({ theme }) => tone(theme, "successEmphasis")} 100%
-    );
-    background-size: 100vw 8px;
-    background-repeat: no-repeat;
-    background-position: left center;
-    transition: width 0.6s ease-out;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    && > div > div {
-      transition: none;
-    }
-  }
-`;
-
 const BackButton = styled(IconButton)`
   position: absolute !important;
   z-index: 3;
-  top: ${({ $modal }) => ($modal ? "12px" : "16px")};
-  left: ${({ $modal }) => ($modal ? "12px" : "24px")};
+  top: ${({ $modal }) => ($modal ? "12px" : "31px")};
+  left: ${({ $modal }) => ($modal ? "12px" : "23px")};
 `;
 
 const Stage = styled.div`
@@ -418,13 +480,12 @@ const LeadLine = styled.p`
   }
 `;
 
-/** Field + helper — Figma gap 12. */
+/** Website field — Flora Field owns label→input spacing (Figma 8). */
 const WebsiteEnter = styled.div`
   width: 100%;
   display: ${({ $show }) => ($show ? "flex" : "none")};
   flex-direction: column;
   align-items: stretch;
-  gap: 12px;
   text-align: left;
   pointer-events: ${({ $show }) => ($show ? "auto" : "none")};
   animation: ${({ $show }) => ($show ? welcomeLift : "none")} 0.75s
@@ -436,20 +497,13 @@ const WebsiteEnter = styled.div`
   }
 `;
 
-const FieldHint = styled.p`
-  margin: 0;
-  width: 100%;
-  ${type.md}
-  color: ${({ theme }) => tone(theme, "bodyFg")};
-`;
-
-/** Continue + secondary — Figma gap 8. */
+/** Continue + secondary — Figma gap 12. */
 const DecisionBlock = styled.div`
   width: 100%;
   display: ${({ $show }) => ($show ? "flex" : "none")};
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   animation: ${({ $show }) => ($show ? welcomeLift : "none")} 0.75s
     cubic-bezier(0.16, 1, 0.3, 1) 0.96s both;
 
@@ -555,21 +609,30 @@ const ActionFooter = styled.div`
   box-sizing: border-box;
 `;
 
-/** Retail-only beat between Continue and the industry confirm. */
-const RETAIL_CHECK_MS = 2200;
+/** Hold on “Checking your website” long enough to feel like a real scan. */
+const WEBSITE_CHECK_MS = 5000;
 
 const CheckingScene = styled.div`
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 24px;
   text-align: center;
   animation: ${cascadeIn} 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
+`;
+
+const CheckingBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 480px;
+  width: 100%;
 `;
 
 const CheckingStatus = styled.div`
@@ -590,57 +653,102 @@ const CheckingSub = styled.p`
   color: ${({ theme }) => tone(theme, "bodyFg")};
 `;
 
+const CheckingHost = styled.span`
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: from-font;
+`;
+
+/** No-website path — Figma 3510:23406. */
+const ManualScene = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+  animation: ${cascadeIn} 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const ManualIntro = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 17px;
+  width: 100%;
+  text-align: center;
+`;
+
+const ManualTitle = styled.h1`
+  margin: 0;
+  ${type.h1}
+  color: ${({ theme }) => tone(theme, "titleFg")};
+`;
+
+const ManualLead = styled.p`
+  margin: 0;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, "titleFg")};
+`;
+
+const ManualField = styled(Field)`
+  width: 100%;
+  text-align: left;
+`;
+
+const ManualTextarea = styled(Textarea)`
+  min-height: 120px;
+  resize: vertical;
+`;
+
+const ManualActions = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+`;
+
 /**
- * Retail industry confirm. One reading column (finding → question → actions)
- * with the photo in the side column, inside the same frame as personalization.
+ * Retail industry confirm (Figma 3520:31790) — photo left, decision copy right.
  */
 const RetailCopy = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 21px;
   min-width: 0;
-  max-width: 560px;
+  max-width: 481px;
+  padding-top: 48px;
+
+  @media (max-width: 640px) {
+    padding-top: 0;
+  }
 `;
 
 const RetailFinding = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
-`;
-
-const RetailEyebrow = styled.p`
-  margin: 0;
-  ${type.md}
-  color: ${({ theme }) => tone(theme, "labelFg")};
+  gap: 12px;
 `;
 
 const RetailHeadline = styled.h1`
   margin: 0;
-  ${type.h1}
+  ${type.xl}
   color: ${({ theme }) => tone(theme, "titleFg")};
   text-wrap: balance;
 `;
 
-const RetailAccent = styled.span`
-  color: ${({ theme }) => tone(theme, "retailAccent")};
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 2px;
-`;
-
-const RetailDecisionCopy = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 32px;
-  padding-top: 32px;
-  border-top: 1px solid ${({ theme }) => tone(theme, "borderSubtle")};
-`;
-
 const RetailPhoto = styled.div`
   width: 100%;
-  aspect-ratio: 336 / 218;
-  max-height: 218px;
-  border-radius: 12px;
+  aspect-ratio: 336 / 266;
+  max-height: 266px;
+  border-radius: 16px;
   overflow: hidden;
   background: ${({ theme }) => tone(theme, "recessed")};
 
@@ -652,15 +760,9 @@ const RetailPhoto = styled.div`
     object-position: center top;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 640px) {
     display: none;
   }
-`;
-
-const RetailQuestion = styled.h2`
-  margin: 0;
-  ${type.xl}
-  color: ${({ theme }) => tone(theme, "titleFg")};
 `;
 
 const RetailBody = styled.p`
@@ -674,8 +776,7 @@ const RetailActions = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 18px;
 `;
 
 /** Review only: profile on the left, personalization status on the right. */
@@ -719,11 +820,11 @@ function StatusSpinner({
 /**
  * One real-time story for the customizing beat (ms from setup start).
  * The first row is already loading when the screen opens; the site snapshot
- * lands shortly after, while knowledge is still in progress.
+ * waits ~2s (scrape time) with an empty side column — no loading screen.
  */
 const BUILD_TIMELINE = {
-  snapshot: 1200,
-  identity: 1200,
+  snapshot: 2000,
+  identity: 2000,
   industry: 1800,
   about: 1800,
   knowledge: { start: 0, artifacts: [2400, 3800, 5200], done: 6000 },
@@ -747,18 +848,6 @@ const buildTimelineFor = (retail) =>
   retail ? RETAIL_BUILD_TIMELINE : BUILD_TIMELINE;
 
 const BUILD_DONE_MS = Number.MAX_SAFE_INTEGER;
-
-/**
- * Three fixed beats. The bar holds still on each screen and jumps once when the beat changes:
- * 1. Website entry — one third
- * 2. Customizing the trial, including the retail confirm — two thirds
- * 3. Here's what we know — full
- */
-function setupProgress(step) {
-  if (step === "review") return 1;
-  if (step === "generating" || step === "industry-confirm") return 2 / 3;
-  return 1 / 3;
-}
 
 const scanSweep = keyframes`
   from { transform: translateY(-100%); }
@@ -1734,7 +1823,10 @@ const PersonalizeSub = styled.p`
  */
 const PersonalizeColumns = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 336px);
+  grid-template-columns: ${({ $photoLead }) =>
+    $photoLead
+      ? "minmax(240px, 336px) minmax(0, 1fr)"
+      : "minmax(0, 1fr) minmax(240px, 336px)"};
   gap: clamp(24px, 4vw, 60px);
   align-items: start;
   width: 100%;
@@ -1905,20 +1997,26 @@ export function OnboardingFlow({
   const hasSuggestedUrl = Boolean(
     resolvedSuggestedUrl && normalizeUrl(resolvedSuggestedUrl),
   );
+  // welcome | manual-business | checking | industry-confirm | generating | review
   const [step, setStep] = useState(storyboard?.step || "welcome");
-  // welcome | checking + industry-confirm (retail sites) | generating | review
   const [showSubline, setShowSubline] = useState(
     freeze ? Boolean(storyboard?.showSubline) : false,
   );
   const [showWebsite, setShowWebsite] = useState(
     freeze ? Boolean(storyboard?.showWebsite) : true,
   );
-  const [websiteUrl, setWebsiteUrl] = useState(
-    hasSuggestedUrl ? normalizeUrl(resolvedSuggestedUrl) : DEMO_SUGGESTED_URL,
-  );
-  const [retailAccepted, setRetailAccepted] = useState(
-    freeze && isRetailFlow && storyboard?.step === "review" ? true : null,
-  );
+  const [websiteUrl, setWebsiteUrl] = useState(() => {
+    const host = normalizeUrl(resolvedSuggestedUrl || DEMO_SUGGESTED_URL);
+    return host ? `https://${host}` : "";
+  });
+  const [retailAccepted, setRetailAccepted] = useState(() => {
+    if (!freeze || !isRetailFlow) return null;
+    // Storyboard: retail checklist only after the industry fork is decided.
+    if (storyboard?.step === "generating" || storyboard?.step === "review") {
+      return true;
+    }
+    return null;
+  });
   /** Elapsed ms on the customizing beat; drives BUILD_TIMELINE. */
   const [buildMs, setBuildMs] = useState(
     typeof storyboard?.buildMs === "number" ? storyboard.buildMs : 0,
@@ -1952,6 +2050,11 @@ export function OnboardingFlow({
     };
   }, [websiteUrl, isRetailFlow]);
   const [description, setDescription] = useState(profile.description);
+  const [manualDescription, setManualDescription] = useState(
+    typeof storyboard?.manualDescription === "string"
+      ? storyboard.manualDescription
+      : "",
+  );
   const firstName = profile.userName === "there" ? null : profile.userName;
   const retailSetup = Boolean(retailAccepted);
   const timeline = buildTimelineFor(retailSetup);
@@ -2011,7 +2114,7 @@ export function OnboardingFlow({
       setBuildMs(0);
       setAllowScan(true);
       setStep("generating");
-    }, prefersReduced ? 600 : RETAIL_CHECK_MS);
+    }, prefersReduced ? 600 : WEBSITE_CHECK_MS);
     return () => window.clearTimeout(t);
   }, [step, freeze, profile.isRetail]);
 
@@ -2028,6 +2131,10 @@ export function OnboardingFlow({
       setHoldBuild(true);
       setBuildMs(BUILD_DONE_MS);
       setStep("generating");
+      return;
+    }
+    if (step === "manual-business") {
+      setStep("welcome");
       return;
     }
     if (
@@ -2053,6 +2160,20 @@ export function OnboardingFlow({
     setStep("checking");
   };
 
+  const openManualBusiness = () => {
+    setManualDescription("");
+    setStep("manual-business");
+  };
+
+  const startFromManualBusiness = () => {
+    const next = manualDescription.trim();
+    if (!next) return;
+    setWebsiteUrl("");
+    setDescription(next);
+    setRetailAccepted(null);
+    beginWorkspaceSetup();
+  };
+
   const confirmRetail = () => {
     setRetailAccepted(true);
     beginWorkspaceSetup();
@@ -2072,31 +2193,14 @@ export function OnboardingFlow({
     });
   };
 
-  const skipWelcomeSetup = () => {
-    onComplete?.({
-      ...profile,
-      description,
-      retailAccepted: null,
-      flow: isRetailFlow ? "retail" : "default",
-      skippedSetup: true,
-    });
-  };
-
   const onWelcome = step === "welcome";
+  const onManualBusiness = step === "manual-business";
   const onIndustryFork = step === "industry-confirm";
   const showSetupFeed = step === "generating" || step === "review";
   const pinnedLayout = !isModal && (onIndustryFork || showSetupFeed);
   const buildT = step === "review" ? BUILD_DONE_MS : buildMs;
-  const progressPct = Math.round(setupProgress(step) * 100);
-  const progressStep =
-    step === "industry-confirm"
-      ? "Industry"
-      : step === "generating"
-        ? "Customizing"
-        : step === "review"
-          ? "Review"
-          : "Website";
   const siteInputId = isModal ? "v12-1-site" : "v12-site";
+  const manualInputId = isModal ? "v12-1-manual" : "v12-manual";
 
   const flowUi = (
     <Page
@@ -2106,14 +2210,7 @@ export function OnboardingFlow({
       aria-modal={isModal ? true : undefined}
       aria-labelledby={isModal ? "v12-onboarding-title" : undefined}
     >
-      {!onWelcome ? (
-        <SetupProgress
-          value={progressPct}
-          size="small"
-          aria-label="Setup progress"
-          aria-valuetext={`${progressStep}, ${progressPct}%`}
-        />
-      ) : null}
+      <BottomGlow $modal={isModal} $swell={step === "review"} />
       {step !== "welcome" ? (
         <BackButton
           $modal={isModal}
@@ -2124,15 +2221,9 @@ export function OnboardingFlow({
           <ChevronLeftIcon />
         </BackButton>
       ) : null}
-      {/* Industry + personalization embed their own mark; other mid-flow steps use this. */}
-      {!onWelcome && !showSetupFeed && !onIndustryFork ? (
-        <BrandMark $modal={isModal}>
-          <ZendeskIcon role="img" aria-label="Zendesk" />
-        </BrandMark>
-      ) : null}
 
       <Stage
-        $welcome={onWelcome}
+        $welcome={onWelcome || onManualBusiness}
         $modal={isModal}
         $personalize={pinnedLayout}
         $wide={onIndustryFork}
@@ -2170,12 +2261,16 @@ export function OnboardingFlow({
 
               <WebsiteEnter $show={showWebsite}>
                 <Field>
-                  <Field.Label htmlFor={siteInputId}>Your website</Field.Label>
+                  <Field.Label htmlFor={siteInputId}>
+                    {hasSuggestedUrl
+                      ? "Found this website, is this right?"
+                      : "Your website"}
+                  </Field.Label>
                   <Input
                     id={siteInputId}
                     value={websiteUrl}
                     onChange={(e) => setWebsiteUrl(e.target.value)}
-                    placeholder="swiftfinance.io"
+                    placeholder="https://swiftfinance.io"
                     autoFocus={showWebsite}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && normalizeUrl(websiteUrl)) {
@@ -2184,12 +2279,6 @@ export function OnboardingFlow({
                     }}
                   />
                 </Field>
-                {hasSuggestedUrl ? (
-                  <FieldHint>
-                    We found this website from your sign-up details, but you can
-                    edit it.
-                  </FieldHint>
-                ) : null}
               </WebsiteEnter>
 
               <DecisionBlock $show={showWebsite}>
@@ -2202,7 +2291,7 @@ export function OnboardingFlow({
                   Continue
                 </Button>
                 <SkipLink>
-                  <Button isBasic onClick={skipWelcomeSetup}>
+                  <Button isBasic onClick={openManualBusiness}>
                     I don&rsquo;t have a website
                   </Button>
                 </SkipLink>
@@ -2211,17 +2300,67 @@ export function OnboardingFlow({
           </WelcomeScene>
         )}
 
+        {step === "manual-business" && (
+          <ManualScene>
+            <BrandMark>
+              <ZendeskIcon role="img" aria-label="Zendesk" />
+            </BrandMark>
+            <ManualIntro>
+              <ManualTitle id="v12-onboarding-title">
+                Tell us about your business
+              </ManualTitle>
+              <ManualLead>
+                We&rsquo;ll use this to set up your trial and help your AI agent
+                answer customers.
+              </ManualLead>
+            </ManualIntro>
+            <ManualField>
+              <Field.Label htmlFor={manualInputId}>
+                Tell us about your business and frequently asked questions
+              </Field.Label>
+              <ManualTextarea
+                id={manualInputId}
+                value={manualDescription}
+                onChange={(e) => setManualDescription(e.target.value)}
+                placeholder={BUSINESS_DESCRIPTION_PLACEHOLDER}
+                minRows={4}
+                autoFocus
+              />
+            </ManualField>
+            <ManualActions>
+              <Button
+                isPrimary
+                isStretched
+                disabled={!manualDescription.trim()}
+                onClick={startFromManualBusiness}
+              >
+                Next
+              </Button>
+              <Button isBasic onClick={() => setStep("welcome")}>
+                Cancel
+              </Button>
+            </ManualActions>
+          </ManualScene>
+        )}
+
         {step === "checking" && (
           <CheckingScene role="status" aria-live="polite">
-            <CheckingStatus>
-              <Spinner size="22px" delayMS={0} />
-              <CheckingTitle id="v12-onboarding-title">
-                Checking your website
-              </CheckingTitle>
-            </CheckingStatus>
-            <CheckingSub>
-              Reading {normalizeUrl(websiteUrl)} to see what your business does.
-            </CheckingSub>
+            <BrandMark>
+              <ZendeskIcon role="img" aria-label="Zendesk" />
+            </BrandMark>
+            <CheckingBody>
+              <CheckingStatus>
+                <Spinner size="24px" delayMS={0} />
+                <CheckingTitle id="v12-onboarding-title">
+                  Checking your website
+                </CheckingTitle>
+              </CheckingStatus>
+              <CheckingSub>
+                Reading{" "}
+                <CheckingHost>{normalizeUrl(websiteUrl)}</CheckingHost> to see
+                what your business does.
+              </CheckingSub>
+            </CheckingBody>
           </CheckingScene>
         )}
 
@@ -2233,40 +2372,36 @@ export function OnboardingFlow({
               </BrandMark>
 
               <PinnedBody>
-                <PersonalizeColumns $retail>
-                  <RetailCopy>
-                    <RetailFinding>
-                      <RetailEyebrow>Based on your website</RetailEyebrow>
-                      <RetailHeadline id="v12-onboarding-title">
-                        Your business is in <RetailAccent>retail</RetailAccent>.
-                      </RetailHeadline>
-                    </RetailFinding>
-
-                    <RetailDecisionCopy>
-                      <RetailQuestion>Does that sound right?</RetailQuestion>
-                      <RetailBody>
-                        If so, Zendesk can automate returns, order tracking, and
-                        other common requests.
-                      </RetailBody>
-                      <RetailActions>
-                        <Button isPrimary onClick={confirmRetail}>
-                          Yes, set up for retail
-                        </Button>
-                        <Button isBasic onClick={skipRetailSetup}>
-                          No, skip retail setup
-                        </Button>
-                      </RetailActions>
-                    </RetailDecisionCopy>
-                  </RetailCopy>
-
+                <PersonalizeColumns $photoLead>
                   <RetailPhoto>
                     <img
                       src={retailConfirmPhoto}
                       alt=""
                       width={336}
-                      height={218}
+                      height={266}
                     />
                   </RetailPhoto>
+
+                  <RetailCopy>
+                    <RetailFinding>
+                      <RetailHeadline id="v12-onboarding-title">
+                        Based on your website, your business is in retail. Does
+                        that sound right?
+                      </RetailHeadline>
+                      <RetailBody>
+                        If so, Zendesk can automate returns, order tracking, and
+                        other common requests.
+                      </RetailBody>
+                    </RetailFinding>
+                    <RetailActions>
+                      <Button isPrimary onClick={confirmRetail}>
+                        Set up for retail
+                      </Button>
+                      <Button isBasic onClick={skipRetailSetup}>
+                        Skip customization
+                      </Button>
+                    </RetailActions>
+                  </RetailCopy>
                 </PersonalizeColumns>
               </PinnedBody>
             </PersonalizeFrame>

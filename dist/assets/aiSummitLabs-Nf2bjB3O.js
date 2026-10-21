@@ -1,1 +1,0 @@
-import{D as e,a as t,k as n}from"./StyledButton-BWdti6YB.js";import{a as r,t as i}from"./PrototypeToolsGate-D67Xtsp9.js";import{n as a,t as o}from"./RetailLabsApp-N1_xsfMU.js";var s=n(e(),1),c=r(),l=t();a(.5),(0,c.createRoot)(document.getElementById(`root`)).render((0,l.jsxs)(s.StrictMode,{children:[(0,l.jsx)(o,{initialScreen:`launchpad`}),(0,l.jsx)(i,{})]}));

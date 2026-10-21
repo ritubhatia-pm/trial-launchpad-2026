@@ -6,7 +6,6 @@ import {
   Field,
   IconButton,
   Input,
-  Progress,
   Skeleton,
   Spinner,
   Tag,
@@ -73,6 +72,102 @@ const cascadeIn = keyframes`
     transform: translateY(0);
   }
 `;
+
+const glowEnter = keyframes`
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+`;
+
+const glowBreathe = keyframes`
+  0%, 100% { opacity: 0.85; transform: scale(1, 1); }
+  50% { opacity: 1; transform: scale(1.04, 1.18); }
+`;
+
+const glowSwell = keyframes`
+  0% { opacity: 0; transform: scaleY(0.9); }
+  35% { opacity: 1; transform: scaleY(1.12); }
+  100% { opacity: 0; transform: scaleY(1); }
+`;
+
+const GlowClip = styled.div`
+  position: ${({ $modal }) => ($modal ? 'absolute' : 'fixed')};
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 100%;
+  height: ${({ $modal }) => ($modal ? '42%' : '46vh')};
+  min-height: ${({ $modal }) => ($modal ? '0' : '240px')};
+  max-height: ${({ $modal }) => ($modal ? 'none' : '460px')};
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+`;
+
+const GlowTravel = styled.div`
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  animation: ${glowEnter} 1.6s cubic-bezier(0.45, 0.05, 0.2, 1) 0.35s forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+    animation: none;
+  }
+`;
+
+const GlowWash = styled.div`
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  background: linear-gradient(
+    to top,
+    rgba(168, 214, 112, 0.95) 0%,
+    rgba(198, 232, 161, 0.62) 28%,
+    rgba(232, 245, 214, 0.28) 58%,
+    rgba(244, 245, 245, 0) 100%
+  );
+  animation: ${glowBreathe} 4.5s ease-in-out 1.95s infinite;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -30% 0 0;
+    background: radial-gradient(
+      ellipse 70% 100% at 50% 100%,
+      rgba(168, 214, 112, 0.9) 0%,
+      rgba(198, 232, 161, 0) 72%
+    );
+    transform-origin: 50% 100%;
+    opacity: 0;
+  }
+
+  ${({ $swell }) =>
+    $swell &&
+    css`
+      &::after {
+        animation: ${glowSwell} 2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+      }
+    `}
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+
+    &::after {
+      animation: none;
+    }
+  }
+`;
+
+function BottomGlow({ $modal, $swell }) {
+  return (
+    <GlowClip $modal={$modal} aria-hidden="true">
+      <GlowTravel>
+        <GlowWash $swell={$swell} />
+      </GlowTravel>
+    </GlowClip>
+  );
+}
 
 /**
  * The action grows into place with the ready moment. Height stays collapsed
@@ -182,49 +277,6 @@ const BrandMark = styled.div`
     width: 52px;
     height: 52px;
     display: block;
-  }
-`;
-
-/**
- * Step progress pinned to the viewport edge, 8px.
- * The fill bridges web Matcha into Flora’s in-product success green as it grows.
- */
-const SetupProgress = styled(Progress)`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 5;
-  margin: 0;
-
-  &&,
-  && > div,
-  && > div > div {
-    height: 8px;
-    border-radius: 0;
-  }
-
-  && {
-    background-color: ${({ theme }) => tone(theme, 'successSoft')};
-  }
-
-  && > div {
-    background-color: transparent;
-    background-image: linear-gradient(
-      90deg,
-      ${({ theme }) => tone(theme, 'matcha')} 0%,
-      ${({ theme }) => tone(theme, 'successEmphasis')} 100%
-    );
-    background-size: 100vw 8px;
-    background-repeat: no-repeat;
-    background-position: left center;
-    transition: width 0.6s ease-out;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    && > div > div {
-      transition: none;
-    }
   }
 `;
 
@@ -760,12 +812,6 @@ const BUILD_DONE_MS = Number.MAX_SAFE_INTEGER;
  * 2. Customizing the trial, including the retail confirm — two thirds
  * 3. Here's what we know — full
  */
-function setupProgress(step) {
-  if (step === 'review') return 1;
-  if (step === 'generating' || step === 'industry-confirm') return 2 / 3;
-  return 1 / 3;
-}
-
 const scanSweep = keyframes`
   from { transform: translateY(-100%); }
   to { transform: translateY(260%); }
@@ -1941,15 +1987,6 @@ export function OnboardingFlow({
   const onIndustryFork = step === 'industry-confirm';
   const showSetupFeed = step === 'generating' || step === 'review';
   const buildT = step === 'review' ? BUILD_DONE_MS : buildMs;
-  const progressPct = Math.round(setupProgress(step) * 100);
-  const progressStep =
-    step === 'industry-confirm'
-      ? 'Industry'
-      : step === 'generating'
-        ? 'Customizing'
-        : step === 'review'
-          ? 'Review'
-          : 'Website';
   const siteInputId = isModal ? 'v12-nl-site' : 'v12-nl-site';
 
   const flowUi = (
@@ -1960,14 +1997,7 @@ export function OnboardingFlow({
       aria-modal={isModal ? true : undefined}
       aria-labelledby={isModal ? 'v12-nl-onboarding-title' : undefined}
     >
-      {!onWelcome ? (
-        <SetupProgress
-          value={progressPct}
-          size="small"
-          aria-label="Setup progress"
-          aria-valuetext={`${progressStep}, ${progressPct}%`}
-        />
-      ) : null}
+      <BottomGlow $modal={isModal} $swell={step === 'review'} />
       {step !== 'welcome' ? (
         <BackButton $modal={isModal} onClick={goBack} aria-label="Back" size="small">
           <ChevronLeftIcon />

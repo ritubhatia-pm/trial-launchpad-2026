@@ -43,6 +43,24 @@ export const V12_STORYBOARD_FRAMES = [
       showWebsite: true,
     },
   },
+  {
+    id: '04a-manual-business',
+    label: '04a — No website · tell us about your business',
+    stage: 'onboarding',
+    onboarding: { step: 'manual-business' },
+  },
+  {
+    id: '04b-checking',
+    label: '04b — Checking your website',
+    stage: 'onboarding',
+    onboarding: { step: 'checking' },
+  },
+  {
+    id: '04c-industry-confirm',
+    label: '04c — Retail industry confirm',
+    stage: 'onboarding',
+    onboarding: { step: 'industry-confirm' },
+  },
   /* Setup frames freeze `buildMs` on BUILD_TIMELINE in OnboardingFlow. */
   {
     id: '05-setup-skeleton-loading-1',
@@ -54,7 +72,7 @@ export const V12_STORYBOARD_FRAMES = [
     id: '06-setup-snapshot',
     label: '06 — Setup · snapshot captured, reading pages',
     stage: 'onboarding',
-    onboarding: { step: 'generating', buildMs: 1600 },
+    onboarding: { step: 'generating', buildMs: 2200 },
   },
   {
     id: '07-setup-snapshot-overlay',
@@ -75,10 +93,28 @@ export const V12_STORYBOARD_FRAMES = [
     onboarding: { step: 'generating', buildMs: 10000 },
   },
   {
+    id: '09b-retail-skills-loading',
+    label: '09b — Retail · installing skills',
+    stage: 'onboarding',
+    onboarding: { step: 'generating', buildMs: 13200 },
+  },
+  {
+    id: '09c-retail-skills-ready',
+    label: '09c — Retail · skills installed',
+    stage: 'onboarding',
+    onboarding: { step: 'generating', buildMs: 15600 },
+  },
+  {
     id: '10-setup-cards-3',
     label: '10 — Setup · writing the first ticket',
     stage: 'onboarding',
     onboarding: { step: 'generating', buildMs: 16500 },
+  },
+  {
+    id: '10b-retail-ticket',
+    label: '10b — Retail · writing the first ticket',
+    stage: 'onboarding',
+    onboarding: { step: 'generating', buildMs: 20000 },
   },
   {
     id: '11-review',

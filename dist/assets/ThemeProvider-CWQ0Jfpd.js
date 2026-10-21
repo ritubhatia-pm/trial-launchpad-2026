@@ -1,0 +1,1 @@
+import{D as e,M as t,b as n,j as r}from"./PrototypeToolsGate-Czi97Swa.js";var i=t(r()),a=({theme:t=n,...r})=>i.createElement(e,Object.assign({theme:t},r));export{a as t};
