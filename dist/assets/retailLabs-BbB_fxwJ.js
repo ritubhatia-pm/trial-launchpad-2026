@@ -1,1 +1,0 @@
-import{M as e,j as t,k as n,s as r,t as i}from"./PrototypeToolsGate-Czi97Swa.js";import{t as a}from"./RetailLabsApp-BZxka58b.js";var o=e(t(),1),s=n(),c=r();(0,s.createRoot)(document.getElementById(`root`)).render((0,c.jsxs)(o.StrictMode,{children:[(0,c.jsx)(a,{}),(0,c.jsx)(i,{})]}));

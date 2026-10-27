@@ -316,7 +316,7 @@ const AskInput = styled(Input)`
 
 const ChatFooter = styled(Modal.Footer)`
   && {
-    justify-content: flex-end;
+    justify-content: space-between;
     flex-shrink: 0;
     margin-top: 0;
     padding: 16px 24px;
@@ -452,8 +452,11 @@ export function AgentChatDock({ profile, onClose, onDone, entrance = false }) {
       </ChatBody>
       <ChatFooter>
         <Modal.FooterItem>
+          <Button isLink>Customize tone and voice</Button>
+        </Modal.FooterItem>
+        <Modal.FooterItem>
           <Button isPill onClick={onDone || onClose}>
-            I&rsquo;m done for now
+            Done
           </Button>
         </Modal.FooterItem>
       </ChatFooter>

@@ -1,0 +1,1 @@
+import{D as e,O as t}from"./PrototypeToolsGate-D5sd0Nqk.js";import{t as n}from"./Tag-xjET56My.js";var r=t(e()),i=(0,r.forwardRef)(({isEmphasis:e=!1,isPill:t=!0,...i},a)=>{let o={$isEmphasis:e};return r.createElement(n,{ref:a,isPill:t,...i,...o})});i.displayName=`Tag`;var a=i;a.Avatar=n.Avatar,a.Close=n.Close;export{a as t};

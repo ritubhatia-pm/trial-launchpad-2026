@@ -13,23 +13,30 @@ import {
 } from "@zendesk-ui/react-components";
 import ZendeskIcon from "@zendesk-ui/assets/icons/20px/logo-zendesk-fill.svg?react";
 import SparkleFillIcon from "@zendesk-ui/assets/icons/20px/sparkle-fill.svg?react";
+import CircleCheckFillIcon from "@zendesk-ui/assets/icons/20px/circle-check-fill.svg?react";
 import ChevronLeftIcon from "@zendesk-ui/assets/icons/20px/chevron-horizontal-fill.svg?react";
-import CheckSmIcon from "@zendeskgarden/svg-icons/src/16/check-sm-stroke.svg?react";
 import {
   buildDomainProfile,
+  buildDescriptionProfile,
   RETAIL_DEMO_URL,
   RETAIL_SKILLS,
 } from "./domainProfile";
 import { getStoryboardFrameFromSearch } from "./storyboardFrames";
 import { tone, type } from "./flora";
 import retailConfirmPhoto from "./assets/retail-confirm.jpg";
+import {
+  BrandSidePreview,
+  BusinessLogo,
+  getSidePreviewMode,
+  resolveSidePreviewVariant,
+} from "./BrandSidePreview";
 
 /** Demo signup may prefill a URL; empty = ask, don’t pretend we found one. */
 const DEMO_SUGGESTED_URL = "https://swiftfinance.io";
 
 /** Placeholder for the no-website business description (Figma 3510:23406). */
 const BUSINESS_DESCRIPTION_PLACEHOLDER =
-  "For example: BrightBloom is a small plant shop based in Portland, Oregon. We sell indoor plants, pots, and care kits online and in our store. Popular items include the Starter Succulent Set and Ceramic Planter Duo. We’re open Tuesday–Sunday, 10am–6pm. Customers can return unused products within 30 days for store credit, an exchange, or a refund. We also offer local delivery within 10 miles.";
+  "For example: BrightBloom is a small plant shop based in Portland, Oregon. We sell indoor plants, pots, and care kits online and in our store. Popular items include the Starter Succulent Set and Ceramic Planter Duo. We\u2019re open Tuesday\u2013Sunday, 10am\u20136pm.";
 
 const fadeOnly = keyframes`
   from { opacity: 0; }
@@ -342,7 +349,7 @@ const Stage = styled.div`
   }
 `;
 
-/** Screen 1 — welcome title + form; 640px so longer names fit the H1. */
+/** Screen 1 — welcome title + form. Figma 3482:32129 is a 480px column. */
 const WelcomeScene = styled.div`
   position: relative;
   width: 100%;
@@ -362,7 +369,7 @@ const TeaserBlock = styled.div`
   align-items: center;
   box-sizing: border-box;
   width: 100%;
-  max-width: 640px;
+  max-width: 480px;
   margin: 0 auto;
   padding: 0;
   gap: 20px;
@@ -398,7 +405,7 @@ const TeaserTitle = styled.h1`
   align-items: center;
 `;
 
-/** Fixed break: “Welcome to your” / “trial, {name}”. Extra-long names wrap on line 2. */
+/** Figma 3482:32129 — “Welcome to your trial,” / “{name}”. */
 const TitleLine = styled.span`
   display: block;
   max-width: 100%;
@@ -826,9 +833,11 @@ const BUILD_TIMELINE = {
   identity: 2000,
   industry: 1800,
   about: 1800,
-  knowledge: { start: 0, artifacts: [2400, 3800, 5200], done: 6000 },
+  /** Figma 3637:5950 → 3637:5847: reading the site (or learning the
+   * description) is its own first row, ahead of building the agent. */
+  crawl: { start: 0, artifacts: [], done: 6000 },
   agent: { start: 6600, artifacts: [9600, 10800], done: 11400 },
-  views: { start: 12000, artifacts: [], done: 14400 },
+  knowledge: { start: 12000, artifacts: [], done: 14400 },
   ticket: { start: 15000, artifacts: [], done: 18000 },
   /** A short breath after the last row, then the ready moment and the button. */
   review: 18600,
@@ -837,6 +846,8 @@ const BUILD_TIMELINE = {
 /** Figma 8923:547 / 8919:1397: knowledge → agent → skills → views → ticket. */
 const RETAIL_BUILD_TIMELINE = {
   ...BUILD_TIMELINE,
+  /** Retail keeps its original first row — no separate crawl step. */
+  knowledge: { start: 0, artifacts: [2400, 3800, 5200], done: 6000 },
   skills: { start: 12000, artifacts: [13200, 14000, 14800], done: 15400 },
   views: { start: 16000, artifacts: [], done: 18400 },
   ticket: { start: 19000, artifacts: [], done: 22000 },
@@ -983,30 +994,6 @@ const LogoSlot = styled(RevealSlot)`
   box-shadow: 0 4px 16px rgba(10, 13, 14, 0.18);
   background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(8px);
-`;
-
-const BusinessLogo = styled.span`
-  position: relative;
-  width: ${({ $size = 48 }) => `${$size}px`};
-  height: ${({ $size = 48 }) => `${$size}px`};
-  border-radius: 12px;
-  overflow: hidden;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  background: ${({ theme, $accent }) => $accent || tone(theme, "emphasis")};
-  color: ${({ theme }) => tone(theme, "onEmphasis")};
-  ${type.lg}
-  font-weight: 600;
-
-  img {
-    width: ${({ $logoScale = 1 }) => `${$logoScale * 100}%`};
-    height: ${({ $logoScale = 1 }) => `${$logoScale * 100}%`};
-    max-width: none;
-    object-fit: cover;
-    display: block;
-  }
 `;
 
 const BusinessName = styled.h2`
@@ -1191,8 +1178,8 @@ const PersonalPanel = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 32px;
-  border-radius: ${({ theme }) => theme.borderRadii.xl};
+  padding: 20px;
+  border-radius: 16px;
   background: ${({ theme }) => tone(theme, "surface")};
   border: 1px solid ${({ theme }) => tone(theme, "border")};
   text-align: left;
@@ -1201,8 +1188,10 @@ const PersonalPanel = styled.div`
   ${({ $standalone }) =>
     $standalone &&
     css`
-      flex: 1 1 0;
+      flex: 0 0 auto;
       min-width: 0;
+      height: auto;
+      box-sizing: border-box;
     `}
   ${({ $complete }) =>
     $complete &&
@@ -1324,19 +1313,20 @@ const PanelCount = styled.span`
 const PersonalList = styled.ul`
   display: flex;
   flex-direction: column;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
   width: 100%;
 `;
 
-/** Figma setup item: 20px check + 14px gap, 16px vertical padding. */
+/** Figma personalization row: 20px mark, 12px gap, 12px padding. */
 const PersonalRow = styled.li`
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
-  column-gap: 14px;
-  align-items: start;
-  padding: 16px 0;
+  column-gap: 12px;
+  align-items: center;
+  padding: 12px;
   background: transparent;
   border-bottom: 1px solid ${({ theme }) => tone(theme, "borderSubtle")};
 
@@ -1354,6 +1344,7 @@ const RowBody = styled.div`
 
 const RowTitle = styled.span`
   ${type.md}
+  font-weight: ${({ $state }) => ($state === "done" ? 600 : 400)};
   color: ${({ theme, $state }) =>
     $state === "pending" ? tone(theme, "mutedFg") : tone(theme, "titleFg")};
   overflow-wrap: anywhere;
@@ -1436,11 +1427,11 @@ const RowMark = styled.span`
 `;
 
 const RowPending = styled.span`
-  width: 14px;
-  height: 14px;
+  width: 20px;
+  height: 20px;
   box-sizing: border-box;
   border-radius: 50%;
-  border: 1.5px solid ${({ theme }) => tone(theme, "border")};
+  border: 1.5px solid ${({ theme }) => tone(theme, "mutedFg")};
 `;
 
 const ArtifactList = styled.ul`
@@ -1556,36 +1547,44 @@ function buildPersonalItems(profile, retail = false) {
       },
     ];
   }
+  /* Figma 3637:5950 / 3637:6849 — no-domain path learns from the pasted
+     description instead of crawling a site. */
+  const crawlCopy = profile.fromDescription
+    ? {
+        waiting: "Learning about your business.",
+        loading: "Learning about your business.",
+        done: "Learned about your business.",
+      }
+    : {
+        waiting: `Reading pages from ${host}\u2026`,
+        loading: `Reading pages from ${host}\u2026`,
+        done: `Read pages from ${host}.`,
+      };
   return [
     {
-      id: "knowledge",
-      waiting: `Creating help articles from ${host}`,
-      loading: `Creating help articles from ${host}`,
-      done: `Created help articles from ${host}`,
-      hostParts: { done: ["Created help articles from", ""] },
+      id: "crawl",
+      ...crawlCopy,
       artifacts: [],
     },
     {
       id: "agent",
-      waiting: "Building an AI agent that knows your business",
-      loading: "Building an AI agent that knows your business",
-      done: "Built an AI agent that knows your business",
-      linkHost: false,
+      waiting: "Building an AI agent that knows your business.",
+      loading: "Building an AI agent that knows your business\u2026",
+      done: "Built an AI agent that knows your business.",
       artifacts: [],
     },
     {
-      id: "views",
-      waiting: "Giving you relevant views and custom fields",
-      loading: "Giving you relevant views and custom fields",
-      done: "Gave you relevant views and custom fields",
+      id: "knowledge",
+      waiting: "Writing articles for a knowledge base.",
+      loading: "Writing articles for a knowledge base\u2026",
+      done: "Wrote articles for a knowledge base.",
       artifacts: [],
     },
     {
       id: "ticket",
-      waiting: "Creating a sample ticket",
-      loading: "Creating a sample ticket",
-      done: "Created a sample ticket",
-      linkHost: false,
+      waiting: "Creating a sample ticket.",
+      loading: "Creating a sample ticket\u2026",
+      done: "Created a sample ticket.",
       artifacts: [],
     },
   ];
@@ -1649,11 +1648,19 @@ const SkillTag = styled(Tag)`
   }
 `;
 
-/** CTA under checklist — spacing comes from PersonalPanel gap (Figma 20px). */
+/** CTA sits under the checklist, aligned to its right edge (Figma 3637:5847). */
 const PanelCta = styled.div`
-  margin-top: 0;
+  align-self: flex-end;
   width: fit-content;
   max-width: 100%;
+`;
+
+const LeftColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  width: 100%;
 `;
 
 function PersonalizationPanel({
@@ -1662,7 +1669,6 @@ function PersonalizationPanel({
   standalone = false,
   complete = false,
   retail = false,
-  onContinue,
 }) {
   const timeline = buildTimelineFor(retail);
   const host = profile.host || "your website";
@@ -1686,11 +1692,11 @@ function PersonalizationPanel({
                     key={complete ? "confirmed" : "done"}
                     $confirmDelay={complete ? 180 + index * 110 : undefined}
                   >
-                    <CheckSmIcon aria-label="Done" />
+                    <CircleCheckFillIcon aria-label="Done" />
                   </DoneCheck>
                 ) : state === "loading" ? (
                   <StatusSpinner
-                    size={16}
+                    size={20}
                     color="foreground.subtle"
                     label={item.loading}
                   />
@@ -1730,15 +1736,6 @@ function PersonalizationPanel({
           );
         })}
       </PersonalList>
-      {complete && onContinue ? (
-        <PanelCta>
-          <Actions $reveal>
-            <Button isPrimary onClick={onContinue}>
-              Test your AI agent
-            </Button>
-          </Actions>
-        </PanelCta>
-      ) : null}
     </PersonalPanel>
   );
 }
@@ -1783,25 +1780,25 @@ const PinnedBody = styled.div`
 const PersonalizeIntro = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
   width: 100%;
 `;
 
 const PersonalizeHeading = styled.h1`
   margin: 0;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  ${type.display}
+  ${type.xl}
   color: ${({ theme }) => tone(theme, "titleFg")};
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 30px;
+    height: 30px;
     flex-shrink: 0;
-    margin-top: 6px;
-    color: ${({ theme }) => tone(theme, "setup")};
+    color: ${({ theme, $done }) =>
+      $done ? tone(theme, "success") : tone(theme, "setup")};
   }
 
   span {
@@ -1817,121 +1814,37 @@ const PersonalizeSub = styled.p`
 `;
 
 /**
- * Main column + side column. The side column is always reserved, so the
- * checklist keeps its width when the site preview arrives.
+ * Main column + optional side column. Side width stays reserved for identity /
+ * snapshot so the checklist does not jump when the panel arrives.
  */
 const PersonalizeColumns = styled.div`
   display: grid;
-  grid-template-columns: ${({ $photoLead }) =>
+  grid-template-columns: ${({ $photoLead, $wide }) =>
     $photoLead
       ? "minmax(240px, 336px) minmax(0, 1fr)"
-      : "minmax(0, 1fr) minmax(240px, 336px)"};
-  gap: clamp(24px, 4vw, 60px);
+      : $wide
+        ? "minmax(0, 510px) 335px"
+        : "minmax(0, 510px) 319px"};
+  gap: ${({ $photoLead }) => ($photoLead ? "clamp(24px, 4vw, 60px)" : "40px")};
   align-items: start;
+  justify-content: center;
   width: 100%;
+
+  > * {
+    min-width: 0;
+    height: auto;
+  }
 
   /* Phones only: two columns cannot fit a readable checklist. */
   @media (max-width: 640px) {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
+
+    > * {
+      height: auto;
+    }
   }
 `;
-
-const BrandPreview = styled.aside`
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: ${({ $retail }) => ($retail ? "20px" : "16px")};
-  min-width: 0;
-  width: 100%;
-  animation: ${cascadeIn} 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-`;
-
-const BrandPreviewIdentity = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 12px;
-`;
-
-const BrandPreviewCopy = styled.div`
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-`;
-
-const BrandPreviewName = styled.p`
-  margin: 0;
-  ${type.lg}
-  color: ${({ theme }) => tone(theme, "titleFg")};
-`;
-
-const BrandPreviewHost = styled.p`
-  margin: 0;
-  ${type.md}
-  color: ${({ theme }) => tone(theme, "bodyFg")};
-`;
-
-const BrandPreviewShot = styled.div`
-  width: 100%;
-  border-radius: 12px;
-  overflow: hidden;
-  background: ${({ theme }) => tone(theme, "recessed")};
-  border: 1px solid ${({ theme }) => tone(theme, "border")};
-  aspect-ratio: ${({ $retail }) => ($retail ? "336 / 218" : "16 / 10")};
-  max-height: ${({ $retail }) => ($retail ? "218px" : "196px")};
-
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-  }
-`;
-
-function BrandSidePreview({
-  profile,
-  logoSrc,
-  brandTheme,
-  crawlSrc,
-  t,
-  retail = false,
-}) {
-  const websiteRead =
-    t >= Math.max(BUILD_TIMELINE.identity, BUILD_TIMELINE.snapshot);
-  const host =
-    retail && profile.host && profile.industry
-      ? `${profile.host} \u00b7 ${profile.industry}`
-      : profile.host || "";
-  if (!websiteRead) return null;
-
-  return (
-    <BrandPreview $retail={retail}>
-      <BrandPreviewIdentity>
-        <BusinessLogo
-          $accent={brandTheme?.accent}
-          $logoScale={brandTheme?.logoScale ?? 1}
-          aria-hidden="true"
-        >
-          {logoSrc ? <img src={logoSrc} alt="" /> : profile.logoInitial}
-        </BusinessLogo>
-        <BrandPreviewCopy>
-          <BrandPreviewName>{profile.brand}</BrandPreviewName>
-          {host ? <BrandPreviewHost>{host}</BrandPreviewHost> : null}
-        </BrandPreviewCopy>
-      </BrandPreviewIdentity>
-      <BrandPreviewShot $retail={retail}>
-        {crawlSrc ? (
-          <img src={crawlSrc} alt={`${profile.host || "Website"} homepage`} />
-        ) : null}
-      </BrandPreviewShot>
-    </BrandPreview>
-  );
-}
 
 function normalizeUrl(raw) {
   return String(raw)
@@ -1943,8 +1856,8 @@ function normalizeUrl(raw) {
 
 /** Static title — two lines like the frame; soft word entrance only. */
 function WelcomeTitle({ firstName, id }) {
-  const line1 = ["Welcome", "to", "your"];
-  const line2 = firstName ? ["trial,", firstName] : ["trial"];
+  const line1 = ["Welcome", "to", "your", "trial,"];
+  const line2 = firstName ? [firstName] : [];
 
   let delay = 420;
   const renderWords = (words) =>
@@ -1962,7 +1875,7 @@ function WelcomeTitle({ firstName, id }) {
   return (
     <TeaserTitle id={id}>
       <TitleLine>{renderWords(line1)}</TitleLine>
-      <TitleLine>{renderWords(line2)}</TitleLine>
+      {line2.length ? <TitleLine>{renderWords(line2)}</TitleLine> : null}
     </TeaserTitle>
   );
 }
@@ -1986,6 +1899,10 @@ export function OnboardingFlow({
       ? getStoryboardFrameFromSearch(window.location.search)?.onboarding
       : null;
   const freeze = Boolean(storyboard);
+  const sidePreviewMode = getSidePreviewMode(
+    typeof window !== "undefined" ? window.location.search : "",
+    storyboard?.sidePreview,
+  );
   const resolvedSuggestedUrl =
     suggestedWebsiteUrl !== undefined
       ? suggestedWebsiteUrl
@@ -2005,6 +1922,7 @@ export function OnboardingFlow({
     freeze ? Boolean(storyboard?.showWebsite) : true,
   );
   const [websiteUrl, setWebsiteUrl] = useState(() => {
+    if (storyboard?.fromDescription) return "";
     const host = normalizeUrl(resolvedSuggestedUrl || DEMO_SUGGESTED_URL);
     return host ? `https://${host}` : "";
   });
@@ -2031,6 +1949,11 @@ export function OnboardingFlow({
   const [allowScan, setAllowScan] = useState(true);
   const welcomeIntroDone = useRef(freeze || Boolean(storyboard?.showWebsite));
 
+  const [description, setDescription] = useState(
+    typeof storyboard?.businessDescription === "string"
+      ? storyboard.businessDescription
+      : "",
+  );
   const profile = useMemo(() => {
     const host = normalizeUrl(websiteUrl);
     if (host) {
@@ -2039,6 +1962,9 @@ export function OnboardingFlow({
       if (isRetailFlow) return { ...next, isRetail: true, industry: "Retail" };
       return next;
     }
+    if (description.trim()) {
+      return buildDescriptionProfile(description);
+    }
     // No URL yet — keep welcome copy generic (don’t invent a brand).
     return {
       ...buildDomainProfile("example.com"),
@@ -2046,9 +1972,9 @@ export function OnboardingFlow({
       userName: "there",
       host: "",
       isRetail: isRetailFlow,
+      fromDescription: false,
     };
-  }, [websiteUrl, isRetailFlow]);
-  const [description, setDescription] = useState(profile.description);
+  }, [websiteUrl, isRetailFlow, description]);
   const [manualDescription, setManualDescription] = useState(
     typeof storyboard?.manualDescription === "string"
       ? storyboard.manualDescription
@@ -2151,12 +2077,18 @@ export function OnboardingFlow({
   const startGenerating = () => {
     const host = normalizeUrl(websiteUrl);
     if (!host) return;
+    const nextProfile = buildDomainProfile(host);
     setWebsiteUrl(host);
-    setDescription(buildDomainProfile(host).description);
+    setDescription(nextProfile.description);
     setRetailAccepted(null);
     setBuildMs(0);
     setAllowScan(true);
-    setStep("checking");
+    resumeFromRef.current = 0;
+    setHoldBuild(false);
+    /* Figma 3637:5950 — no separate "Checking your website" interstitial;
+       the first personalization row ("Reading pages from…") carries that
+       beat instead. Retail still forks to the industry confirm first. */
+    setStep(nextProfile.isRetail || isRetailFlow ? "industry-confirm" : "generating");
   };
 
   const openManualBusiness = () => {
@@ -2239,9 +2171,9 @@ export function OnboardingFlow({
                 <WelcomeTitle id="v12-onboarding-title" firstName={firstName} />
                 {showWebsite ? (
                   <LeadLine $show>
-                    Just add your website and we&rsquo;ll customize your Trial
-                    with an Agent, knowledge, and tickets that are personal to
-                    your business.
+                    Just add your website to automatically customize your trial
+                    with an AI agent, knowledge articles, and sample tickets
+                    for businesses like yours.
                   </LeadLine>
                 ) : null}
                 {showSubline && !showWebsite ? (
@@ -2262,7 +2194,7 @@ export function OnboardingFlow({
                 <Field>
                   <Field.Label htmlFor={siteInputId}>
                     {hasSuggestedUrl
-                      ? "Found this website, is this right?"
+                      ? "Enter your website"
                       : "Your website"}
                   </Field.Label>
                   <Input
@@ -2291,7 +2223,7 @@ export function OnboardingFlow({
                 </Button>
                 <SkipLink>
                   <Button isBasic onClick={openManualBusiness}>
-                    I don&rsquo;t have a website
+                    Continue without a website
                   </Button>
                 </SkipLink>
               </DecisionBlock>
@@ -2315,7 +2247,7 @@ export function OnboardingFlow({
             </ManualIntro>
             <ManualField>
               <Field.Label htmlFor={manualInputId}>
-                Tell us about your business and frequently asked questions
+                Enter 3-5 sentences about what your business does.
               </Field.Label>
               <ManualTextarea
                 id={manualInputId}
@@ -2336,7 +2268,7 @@ export function OnboardingFlow({
                 Next
               </Button>
               <Button isBasic onClick={() => setStep("welcome")}>
-                Cancel
+                Go back
               </Button>
             </ManualActions>
           </ManualScene>
@@ -2418,8 +2350,10 @@ export function OnboardingFlow({
                 <PersonalizeIntro>
                   {retailSetup ? (
                     <>
-                      <PersonalizeHeading id="v12-onboarding-title">
-                        {step === "review" ? null : (
+                      <PersonalizeHeading id="v12-onboarding-title" $done={step === "review"}>
+                        {step === "review" ? (
+                          <CircleCheckFillIcon aria-hidden="true" />
+                        ) : (
                           <SparkleFillIcon aria-hidden="true" />
                         )}
                         <span>
@@ -2433,48 +2367,65 @@ export function OnboardingFlow({
                       <PersonalizeSub $subtle>
                         {step === "review"
                           ? "See how Zendesk delivers faster resolutions and better outcomes."
-                          : "This takes about a minute. Everything comes from your website."}
+                          : "It\u2019ll take a minute to get content from your website."}
                       </PersonalizeSub>
                     </>
                   ) : (
                     <>
-                      <PersonalizeHeading id="v12-onboarding-title">
-                        <SparkleFillIcon aria-hidden="true" />
+                      <PersonalizeHeading id="v12-onboarding-title" $done={step === "review"}>
+                        {step === "review" ? (
+                          <CircleCheckFillIcon aria-hidden="true" />
+                        ) : (
+                          <SparkleFillIcon aria-hidden="true" />
+                        )}
                         <span>
                           {step === "review"
-                            ? profile.brand
-                              ? `Your trial is ready for ${profile.brand}`
-                              : "Your trial is ready"
+                            ? "Your trial is ready"
                             : "Customizing your trial"}
                         </span>
                       </PersonalizeHeading>
                       <PersonalizeSub>
                         {step === "review"
                           ? "See how Zendesk delivers faster resolutions and better outcomes."
-                          : "This takes about a minute. Everything comes from your website."}
+                          : profile.fromDescription
+                            ? "This takes about a minute. Everything is based on your description."
+                            : "It\u2019ll take a minute to get content from your website."}
                       </PersonalizeSub>
                     </>
                   )}
                 </PersonalizeIntro>
 
-                <PersonalizeColumns $retail={retailSetup}>
-                  <PersonalizationPanel
-                    profile={profile}
-                    t={buildT}
-                    standalone
-                    complete={step === "review"}
-                    retail={retailSetup}
-                    onContinue={
-                      step === "review" ? finishOnboarding : undefined
-                    }
-                  />
+                <PersonalizeColumns
+                  $retail={retailSetup}
+                  $wide={Boolean(profile.fromDescription)}
+                >
+                  <LeftColumn>
+                    <PersonalizationPanel
+                      profile={profile}
+                      t={buildT}
+                      standalone
+                      complete={step === "review"}
+                      retail={retailSetup}
+                    />
+                    {step === "review" ? (
+                      <PanelCta>
+                        <Button isPrimary onClick={finishOnboarding}>
+                          Test your AI agent
+                        </Button>
+                      </PanelCta>
+                    ) : null}
+                  </LeftColumn>
                   <BrandSidePreview
                     profile={profile}
                     logoSrc={logoSrc}
+                    faviconSrc={logoSrc}
                     brandTheme={brandTheme}
-                    crawlSrc={crawlSrc}
-                    t={buildT}
                     retail={retailSetup}
+                    variant={resolveSidePreviewVariant(sidePreviewMode, profile)}
+                    ready={
+                      buildT >=
+                      Math.max(BUILD_TIMELINE.identity, BUILD_TIMELINE.snapshot)
+                    }
                   />
                 </PersonalizeColumns>
               </PinnedBody>

@@ -70,15 +70,23 @@ export const V12_STORYBOARD_FRAMES = [
   },
   {
     id: '06-setup-snapshot',
-    label: '06 — Setup · snapshot captured, reading pages',
+    label: '06 — Setup · side card revealed',
     stage: 'onboarding',
-    onboarding: { step: 'generating', buildMs: 2200 },
+    onboarding: {
+      step: 'generating',
+      buildMs: 3200,
+      sidePreview: 'wash-tags',
+    },
   },
   {
     id: '07-setup-snapshot-overlay',
     label: '07 — Setup · company identified',
     stage: 'onboarding',
-    onboarding: { step: 'generating', buildMs: 3200 },
+    onboarding: {
+      step: 'generating',
+      buildMs: 3200,
+      sidePreview: 'wash-tags',
+    },
   },
   {
     id: '08-setup-card-1-loading-2',
@@ -115,6 +123,42 @@ export const V12_STORYBOARD_FRAMES = [
     label: '10b — Retail · writing the first ticket',
     stage: 'onboarding',
     onboarding: { step: 'generating', buildMs: 20000 },
+  },
+  {
+    id: '05d-desc-skeleton',
+    label: '05d — No website · loading',
+    stage: 'onboarding',
+    onboarding: {
+      step: 'generating',
+      buildMs: 400,
+      fromDescription: true,
+      businessDescription:
+        'Clayfolk is a small pottery brand based in Denver, Colorado, making colorful planters and home goods by hand.',
+    },
+  },
+  {
+    id: '06d-desc-card',
+    label: '06d — No website · card revealed',
+    stage: 'onboarding',
+    onboarding: {
+      step: 'generating',
+      buildMs: 3200,
+      fromDescription: true,
+      businessDescription:
+        'Clayfolk is a small pottery brand based in Denver, Colorado, making colorful planters and home goods by hand.',
+    },
+  },
+  {
+    id: '09d-desc-progress',
+    label: '09d — No website · learned, building the agent',
+    stage: 'onboarding',
+    onboarding: {
+      step: 'generating',
+      buildMs: 8000,
+      fromDescription: true,
+      businessDescription:
+        'Clayfolk is a small pottery brand based in Denver, Colorado, making colorful planters and home goods by hand.',
+    },
   },
   {
     id: '11-review',

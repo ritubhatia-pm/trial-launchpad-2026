@@ -626,3 +626,70 @@ export function buildDomainProfile(websiteUrl = 'swiftfinance.io') {
     brandTheme: isCoffee ? COFFEE_BRAND_THEME : null,
   };
 }
+
+/**
+ * Enrichment when the trialist pastes a business description instead of a URL.
+ * No host, logo asset, or brand color — only what we can infer from the text.
+ */
+export function buildDescriptionProfile(rawDescription = '') {
+  const description = String(rawDescription).trim();
+  const brandMatch = description.match(
+    /^([A-Z][A-Za-z0-9&'’.-]*(?:\s+[A-Z][A-Za-z0-9&'’.-]*){0,3})\s+(?:is|are|helps|provides|sells|offers)\b/,
+  );
+  const brand = brandMatch?.[1]?.trim() || 'BrightBloom';
+  const pottery = /clayfolk|pottery|planter/i.test(description);
+  const industry = pottery
+    ? 'Interior'
+    : /plant|garden|florist|succulent/i.test(description)
+      ? 'Retail · Plants & garden'
+      : /coffee|cafe/i.test(description)
+        ? 'Food & Beverage'
+        : 'Business services';
+  const location = description.match(
+    /\bin\s+([A-Z][A-Za-z.\s]+?)(?:,|\.|$)/,
+  )?.[1]?.trim();
+  const tags = pottery
+    ? ['Interior', 'Planters & home goods', 'Handmade pottery']
+    : [
+        industry,
+        location || null,
+        /online|store|shop/i.test(description) ? 'Online & in-store' : null,
+        /return|refund|exchange/i.test(description) ? 'Returns' : null,
+        /delivery/i.test(description) ? 'Local delivery' : null,
+      ].filter(Boolean);
+
+  return {
+    brand,
+    host: '',
+    industry,
+    subIndustry: location || '',
+    description:
+      description ||
+      'BrightBloom is a small plant shop based in Portland, Oregon. We sell indoor plants, pots, and care kits online and in our store.',
+    tags,
+    supportEmail: '',
+    overviewTitle: `Welcome to ${brand}`,
+    overviewBody: `We’ll personalize your trial from what you told us about ${brand}.`,
+    articles: [
+      { title: 'Store hours & location', sub: 'Just drafted' },
+      { title: 'Returns & exchanges', sub: 'Just drafted' },
+      { title: 'Delivery options', sub: 'Just drafted' },
+    ],
+    setupBeats: SETUP_PHASES,
+    ticketSubject: 'Question about my order',
+    ticketReply: 'Thanks for reaching out. I can help with products, orders, and returns.',
+    ticketFrom: 'Sample · just now',
+    agentName: `${brand} AI agent`,
+    dockTitle: 'Ask your AI agent questions',
+    agentSub: 'Grounded in your description',
+    agentGreeting: `Hi there. Questions about ${brand}? I can help.`,
+    intents: ['Answer common questions', 'Help with orders', 'Escalate to a human'],
+    sources: ['Business description'],
+    suggestedQuestions: ['What are your hours?', 'Do you deliver?', 'How do returns work?'],
+    coverHint: 'From your description',
+    logoInitial: brand.trim().charAt(0).toUpperCase() || 'B',
+    brandTheme: null,
+    fromDescription: true,
+    isRetail: /plant|shop|store|retail/i.test(description),
+  };
+}

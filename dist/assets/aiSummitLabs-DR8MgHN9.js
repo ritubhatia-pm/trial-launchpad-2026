@@ -1,1 +1,0 @@
-import{M as e,j as t,k as n,s as r,t as i}from"./PrototypeToolsGate-Czi97Swa.js";import{n as a,t as o}from"./RetailLabsApp-BZxka58b.js";var s=e(t(),1),c=n(),l=r();a(.5),(0,c.createRoot)(document.getElementById(`root`)).render((0,l.jsxs)(s.StrictMode,{children:[(0,l.jsx)(o,{initialScreen:`launchpad`}),(0,l.jsx)(i,{})]}));

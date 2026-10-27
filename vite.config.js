@@ -31,6 +31,7 @@ export default defineConfig({
         v12Failure: resolve(__dirname, 'v12/failure/index.html'),
         v12RetailFailure: resolve(__dirname, 'v12/retail/failure/index.html'),
         v12Newlayout: resolve(__dirname, 'v12/newlayout/index.html'),
+        v12SidePreview: resolve(__dirname, 'v12/side-preview/index.html'),
         v01Tg: resolve(__dirname, 'v01-tg/index.html'),
         v01TgRetail: resolve(__dirname, 'v01-tg/retail/index.html'),
         retailLabs: resolve(__dirname, 'retail-labs/index.html'),
