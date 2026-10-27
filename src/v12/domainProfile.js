@@ -441,6 +441,11 @@ function buildSwiftFinanceProfile(host) {
       { title: 'Lender dashboard overview', sub: 'Just drafted' },
       { title: 'Onboarding developers & borrowers', sub: 'Just drafted' },
     ],
+    pages: [
+      'https://swiftfinance.io',
+      'https://swiftfinance.io/draw-requests',
+      'https://swiftfinance.io/lenders',
+    ],
     setupBeats: SETUP_PHASES,
     ticketSubject: 'Draw #6 still pending inspection',
     ticketReply: 'Thanks for reaching out. I can help with draw requests, inspections, and approvals.',
@@ -604,6 +609,11 @@ export function buildDomainProfile(websiteUrl = 'swiftfinance.io') {
           { title: 'Getting started with support', sub: 'Just drafted' },
           { title: 'Contact & hours', sub: 'Just drafted' },
         ],
+    pages: [
+      `https://${host}`,
+      `https://${host}/product`,
+      `https://${host}/help`,
+    ],
     setupBeats: SETUP_PHASES.map((beat) =>
       beat.short === 'Crawl'
         ? { ...beat, activity: `Opening ${host}`, detail: `Web crawler is reading ${host}` }

@@ -2446,39 +2446,43 @@ Joe the Coffee Guy`,hn=r.span`
   }
 `;function da({children:e,icon:t,...n}){return(0,R.jsxs)(ua,{type:`button`,onMouseMove:e=>{let t=e.currentTarget.getBoundingClientRect(),n=(e.clientX-t.left)/t.width*100,r=(e.clientY-t.top)/t.height*100;e.currentTarget.style.setProperty(`--glow-x`,`${n}%`),e.currentTarget.style.setProperty(`--glow-y`,`${r}%`)},...n,children:[t&&(0,R.jsx)(t,{"aria-hidden":`true`}),e]})}var fa=r.header`
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 16px;
-  margin-bottom: 20px;
-`,pa=r.div`
-  display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 24px;
+  margin-bottom: 20px;
 
   @media (max-width: 768px) {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    align-items: stretch;
+    gap: 12px;
   }
-`,ma=r.div`
+`,pa=r.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
-`,ha=r.div`
+  flex: 1 1 auto;
+`,ma=r.div`
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
-  width: 100%;
-`,ga=r.div`
+  flex: 0 0 220px;
+  width: 220px;
+  max-width: 100%;
+
+  @media (max-width: 768px) {
+    flex-basis: auto;
+    width: 100%;
+    align-items: stretch;
+  }
+`,ha=r.div`
   width: 100%;
   height: 12px;
   background: rgba(100, 104, 100, 0.16);
   border-radius: 6px;
   overflow: hidden;
-`,_a=r.div`
+`,ga=r.div`
   height: 100%;
   background: ${Y.successFg};
   border-radius: 6px;
@@ -2487,7 +2491,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-`,va=r(I)`
+`,_a=r(I)`
   && {
     margin: 0;
     color: ${Y.descFg};
@@ -2496,7 +2500,7 @@ Joe the Coffee Guy`,hn=r.span`
     letter-spacing: -0.0004px;
     white-space: nowrap;
   }
-`,ya=r.div`
+`,va=r.div`
   display: flex;
   align-items: stretch;
   gap: 0;
@@ -2510,7 +2514,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (max-width: 1024px) {
     flex-direction: column;
   }
-`,ba=r.div`
+`,ya=r.div`
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
@@ -2524,7 +2528,7 @@ Joe the Coffee Guy`,hn=r.span`
     flex: none;
     width: 100%;
   }
-`,xa=r.ul`
+`,ba=r.ul`
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -2533,7 +2537,7 @@ Joe the Coffee Guy`,hn=r.span`
   margin: 0;
   padding: 0;
   list-style: none;
-`,Sa=r.div`
+`,xa=r.div`
   position: absolute;
   left: 0;
   width: ${Vi};
@@ -2558,7 +2562,7 @@ Joe the Coffee Guy`,hn=r.span`
     transition: none;
     animation: none !important;
   }
-`,Ca=r.li`
+`,Sa=r.li`
   display: flex;
   flex-direction: column;
   gap: ${({$open:e})=>e?`32px`:`0`};
@@ -2600,7 +2604,7 @@ Joe the Coffee Guy`,hn=r.span`
     padding-bottom: ${({$open:e})=>e?`20px`:`8px`};
     min-height: auto;
   }
-`,wa=r.div`
+`,Ca=r.div`
   position: absolute;
   left: 0;
   top: ${({$top:e,$height:t})=>e+t/2}px;
@@ -2617,7 +2621,7 @@ Joe the Coffee Guy`,hn=r.span`
     height: 100%;
     max-width: none;
   }
-`,Ta=r.div`
+`,wa=r.div`
   position: absolute;
   left: 0;
   top: 50%;
@@ -2633,7 +2637,7 @@ Joe the Coffee Guy`,hn=r.span`
     height: 100%;
     max-width: none;
   }
-`,Ea=r.button`
+`,Ta=r.button`
   display: inline-flex;
   align-items: center;
   padding: 0;
@@ -2654,7 +2658,7 @@ Joe the Coffee Guy`,hn=r.span`
   &:hover {
     color: #305aa8;
   }
-`,Da=r.div`
+`,Ea=r.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -2670,7 +2674,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`,Oa=r.div`
+`,Da=r.div`
   display: grid;
   grid-template-rows: ${({$open:e})=>e?`1fr`:`0fr`};
   transition: grid-template-rows ${Z}ms ${X};
@@ -2678,7 +2682,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-`,ka=r.div`
+`,Oa=r.div`
   overflow: hidden;
   min-height: 0;
   display: flex;
@@ -2689,7 +2693,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (max-width: 480px) {
     gap: 16px;
   }
-`,Aa=r.div`
+`,ka=r.div`
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -2720,7 +2724,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`,ja=r.span`
+`,Aa=r.span`
   display: inline-flex;
   transition: transform ${Z}ms ${X};
   transform: rotate(${({$open:e})=>e?`180deg`:`0deg`});
@@ -2728,7 +2732,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-`,Ma=r.div`
+`,ja=r.div`
   display: flex;
   flex-direction: row;
   align-items: ${({$open:e})=>e?`flex-start`:`center`};
@@ -2739,7 +2743,7 @@ Joe the Coffee Guy`,hn=r.span`
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     `}
-`,Na=r.div`
+`,Ma=r.div`
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
@@ -2749,7 +2753,7 @@ Joe the Coffee Guy`,hn=r.span`
   padding-top: ${({$open:e})=>e?`8px`:`0`};
   pointer-events: none;
   justify-content: center;
-`,Pa=r.button`
+`,Na=r.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2784,7 +2788,7 @@ Joe the Coffee Guy`,hn=r.span`
     animation: none;
     transition: none;
   }
-`,Fa=r.button`
+`,Pa=r.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2815,7 +2819,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-`,Ia=r.button`
+`,Fa=r.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2841,15 +2845,15 @@ Joe the Coffee Guy`,hn=r.span`
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-`,La=r(Ia)`
+`,Ia=r(Fa)`
   height: 40px;
   padding: 10px 16px;
   background: ${Y.emphasis};
   color: ${J.white};
-`,Ra=r(Ia)`
+`,La=r(Fa)`
   background: transparent;
   color: ${Y.emphasis};
-`,za=r.button`
+`,Ra=r.button`
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2872,19 +2876,19 @@ Joe the Coffee Guy`,hn=r.span`
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-`,Ba=r.span`
+`,za=r.span`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-`,Va=r.span`
+`,Ba=r.span`
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
   letter-spacing: -0.154px;
   color: ${Y.emphasis};
   white-space: nowrap;
-`,Ha=r.span`
+`,Va=r.span`
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
@@ -2895,7 +2899,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (max-width: 480px) {
     display: none;
   }
-`,Ua=r.span`
+`,Ha=r.span`
   display: none;
 
   @media (max-width: 480px) {
@@ -2909,7 +2913,7 @@ Joe the Coffee Guy`,hn=r.span`
     text-align: center;
     color: ${Y.eyebrowFg};
   }
-`,Wa=r.span`
+`,Ua=r.span`
   display: block;
   max-width: 148px;
   font-size: 12px;
@@ -2922,7 +2926,7 @@ Joe the Coffee Guy`,hn=r.span`
   & > span {
     white-space: nowrap;
   }
-`;function Ga(e){let t=e.match(/^(.*\.)([^.]+\.[^.]+)$/);return t?(0,R.jsxs)(R.Fragment,{children:[(0,R.jsx)(`span`,{children:t[1]}),(0,R.jsx)(`wbr`,{}),(0,R.jsx)(`span`,{children:t[2]})]}):e}var Ka=c`
+`;function Wa(e){let t=e.match(/^(.*\.)([^.]+\.[^.]+)$/);return t?(0,R.jsxs)(R.Fragment,{children:[(0,R.jsx)(`span`,{children:t[1]}),(0,R.jsx)(`wbr`,{}),(0,R.jsx)(`span`,{children:t[2]})]}):e}var Ga=c`
   from {
     opacity: 0;
     transform: translateX(16px);
@@ -2931,7 +2935,7 @@ Joe the Coffee Guy`,hn=r.span`
     opacity: 1;
     transform: translateX(0);
   }
-`,qa=c`
+`,Ka=c`
   from {
     opacity: 1;
     transform: translateX(0);
@@ -2940,7 +2944,7 @@ Joe the Coffee Guy`,hn=r.span`
     opacity: 0;
     transform: translateX(16px);
   }
-`,Ja=r.div`
+`,qa=r.div`
   position: fixed;
   top: 24px;
   right: 24px;
@@ -2955,15 +2959,15 @@ Joe the Coffee Guy`,hn=r.span`
   background: ${J.white};
   box-shadow: 0 16px 12px rgba(12, 12, 13, 0.16);
   animation: ${({$closing:e})=>e?s`
-          ${qa} 0.22s ease-in both
+          ${Ka} 0.22s ease-in both
         `:s`
-          ${Ka} 0.3s cubic-bezier(0.16, 1, 0.3, 1) both
+          ${Ga} 0.3s cubic-bezier(0.16, 1, 0.3, 1) both
         `};
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`,Ya=r.span`
+`,Ja=r.span`
   display: inline-flex;
   flex-shrink: 0;
   color: ${Y.successFg};
@@ -2972,24 +2976,24 @@ Joe the Coffee Guy`,hn=r.span`
     width: 20px;
     height: 20px;
   }
-`,Xa=r.div`
+`,Ya=r.div`
   flex: 1 1 0;
   min-width: 0;
-`,Za=r.p`
+`,Xa=r.p`
   margin: 0;
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
   color: ${Y.successFg};
-`,Qa=r.p`
+`,Za=r.p`
   margin: 0;
   font-size: 14px;
   line-height: 20px;
   font-weight: 400;
   letter-spacing: -0.154px;
   color: ${Y.emphasis};
-`,$a=r.button`
+`,Qa=r.button`
   position: absolute;
   top: 7px;
   right: 7px;
@@ -3014,7 +3018,7 @@ Joe the Coffee Guy`,hn=r.span`
     width: 14px;
     height: 14px;
   }
-`,eo=3200,to=220;function no({onDismiss:e}){let[t,n]=(0,L.useState)(!1);return(0,L.useEffect)(()=>{let e=window.setTimeout(()=>n(!0),eo);return()=>window.clearTimeout(e)},[]),(0,L.useEffect)(()=>{if(!t)return;let n=window.setTimeout(e,to);return()=>window.clearTimeout(n)},[t,e]),(0,R.jsxs)(Ja,{$closing:t,role:`status`,"aria-live":`polite`,children:[(0,R.jsx)(Ya,{"aria-hidden":`true`,children:(0,R.jsx)(E,{})}),(0,R.jsxs)(Xa,{children:[(0,R.jsx)(Za,{children:`Copied email to clipboard`}),(0,R.jsx)(Qa,{children:`Send an email to see how your support is shaping up`})]}),(0,R.jsx)($a,{type:`button`,"aria-label":`Dismiss`,onClick:()=>n(!0),children:(0,R.jsx)(k,{})})]})}var ro={primary:La,basic:Ra};function io(e){let t={"data-accordion-action":!0,"data-variant":e.variant};if(e.variant===`purple-glow`)return(0,R.jsx)(da,{icon:e.icon,...t,children:e.label},e.label);if(e.variant===`copilot-prompt`)return(0,R.jsx)(la,{icon:e.icon,...t,children:e.label},e.label);if(e.variant===`share-email`)return(0,R.jsxs)(za,{type:`button`,onClick:e.onClick,...t,children:[(0,R.jsx)(ge,{"aria-hidden":`true`}),(0,R.jsxs)(Ba,{children:[(0,R.jsx)(Va,{children:e.label}),(0,R.jsx)(Ha,{children:e.sublabel})]})]},e.label);let n=ro[e.variant];if(!n)return null;let r=e.icon,i=e.iconEnd;return(0,R.jsxs)(n,{type:`button`,onClick:e.onClick,...t,children:[r&&(0,R.jsx)(r,{"aria-hidden":`true`}),e.label,i&&(0,R.jsx)(i,{"aria-hidden":`true`})]},e.label)}function ao(e){return(0,R.jsx)(co,{children:e.map(e=>(0,R.jsxs)(lo,{children:[(0,R.jsx)(uo,{children:e.heading}),io({...e,sublabel:void 0}),e.sublabel&&(0,R.jsx)(Wa,{children:Ga(e.sublabel)})]},e.heading))})}function oo(e){let t=e.find(e=>e.column===`admin`),n=e.find(e=>e.column===`team`);return(0,R.jsxs)(co,{children:[t&&(0,R.jsxs)(lo,{children:[(0,R.jsx)(uo,{children:`For admins like you`}),io(t)]}),n&&(0,R.jsxs)(lo,{children:[(0,R.jsx)(uo,{children:`For your team`}),io(n)]})]})}var so=(0,L.forwardRef)(function({taskId:e,open:t,done:n,wiping:r,hidden:i=!1,title:a,description:o,actions:s=[],actionsLayout:c,onToggle:u,onToggleDone:d},f){let p=e=>{(e.key===`Enter`||e.key===` `)&&(e.preventDefault(),u())},m=(0,R.jsxs)(Na,{"data-accordion-chrome":!0,$open:t,children:[t?(0,R.jsx)(M,{tag:`h3`,isBold:!0,style:{margin:0,color:`#293239`,fontSize:`18px`,lineHeight:`24px`,letterSpacing:`-0.45px`},children:a}):(0,R.jsx)(F,{tag:`h3`,style:{margin:0,color:Y.eyebrowFg,fontWeight:400,fontSize:`14px`,lineHeight:`20px`,letterSpacing:`-0.154px`},children:a}),t&&(0,R.jsx)(I,{style:{margin:0,color:Y.descFg,fontSize:`14px`,lineHeight:`20px`,letterSpacing:`-0.154px`},children:o})]});return(0,R.jsxs)(Ca,{ref:f,"data-v7-accordion-item":!0,"data-task-id":e,$open:t,$done:n,$wiping:r,$hidden:i,children:[t&&(0,R.jsx)(Ta,{"data-row-glow":!0,"aria-hidden":`true`,children:(0,R.jsx)(`img`,{src:n?`data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='280'%20height='280'%20viewBox='0%200%20280%20280'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='AI/Glow'%20opacity='0.5'%20filter='url(%23filter0_f_0_246)'%3e%3ccircle%20cx='140'%20cy='140'%20r='108'%20fill='url(%23paint0_radial_0_246)'/%3e%3c/g%3e%3cdefs%3e%3cfilter%20id='filter0_f_0_246'%20x='0'%20y='0'%20width='280'%20height='280'%20filterUnits='userSpaceOnUse'%20color-interpolation-filters='sRGB'%3e%3cfeFlood%20flood-opacity='0'%20result='BackgroundImageFix'/%3e%3cfeBlend%20mode='normal'%20in='SourceGraphic'%20in2='BackgroundImageFix'%20result='shape'/%3e%3cfeGaussianBlur%20stdDeviation='16'%20result='effect1_foregroundBlur_0_246'/%3e%3c/filter%3e%3cradialGradient%20id='paint0_radial_0_246'%20cx='0'%20cy='0'%20r='1'%20gradientUnits='userSpaceOnUse'%20gradientTransform='translate(140%20140)%20rotate(-90)%20scale(108)'%3e%3cstop%20stop-color='%23C6E8A1'/%3e%3cstop%20offset='1'%20stop-color='%23EFF9E6'/%3e%3c/radialGradient%3e%3c/defs%3e%3c/svg%3e`:`data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='280'%20height='280'%20viewBox='0%200%20280%20280'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='AI/Glow'%20opacity='0.5'%20filter='url(%23filter0_f_0_108)'%3e%3ccircle%20cx='140'%20cy='140'%20r='108'%20fill='url(%23paint0_radial_0_108)'/%3e%3c/g%3e%3cdefs%3e%3cfilter%20id='filter0_f_0_108'%20x='0'%20y='0'%20width='280'%20height='280'%20filterUnits='userSpaceOnUse'%20color-interpolation-filters='sRGB'%3e%3cfeFlood%20flood-opacity='0'%20result='BackgroundImageFix'/%3e%3cfeBlend%20mode='normal'%20in='SourceGraphic'%20in2='BackgroundImageFix'%20result='shape'/%3e%3cfeGaussianBlur%20stdDeviation='16'%20result='effect1_foregroundBlur_0_108'/%3e%3c/filter%3e%3cradialGradient%20id='paint0_radial_0_108'%20cx='0'%20cy='0'%20r='1'%20gradientUnits='userSpaceOnUse'%20gradientTransform='translate(140%20140)%20rotate(-90)%20scale(108)'%3e%3cstop%20stop-color='%23406CC4'%20stop-opacity='0.32'/%3e%3cstop%20offset='1'%20stop-color='%23406CC4'%20stop-opacity='0.08'/%3e%3c/radialGradient%3e%3c/defs%3e%3c/svg%3e`,alt:``})}),(0,R.jsxs)(Ma,{"data-accordion-chrome":!0,$open:t,$interactive:!t,role:t?void 0:`button`,tabIndex:t?void 0:0,onClick:t?void 0:u,onKeyDown:t?void 0:p,"aria-expanded":t?void 0:!1,children:[(0,R.jsx)(Pa,{type:`button`,"data-accordion-control":!0,$done:n,onClick:e=>{e.stopPropagation(),n?t?d(e):u():d(e)},"aria-label":n?t?`Mark as not done`:`Expand`:`Mark as done`,children:n?(0,R.jsx)(pe,{"aria-hidden":`true`}):(0,R.jsx)(ve,{"aria-hidden":`true`})}),m,(0,R.jsx)(Fa,{type:`button`,"data-accordion-control":!0,onClick:e=>{e.stopPropagation(),u()},"aria-expanded":t,"aria-label":t?`Collapse`:`Expand`,children:(0,R.jsx)(ja,{$open:t,"aria-hidden":`true`,children:(0,R.jsx)(l,{})})})]}),(0,R.jsx)(Oa,{$open:t,children:(0,R.jsxs)(ka,{children:[t&&s.length>0&&(0,R.jsxs)(Aa,{children:[c===`copilot-columns`?oo(s):c===`headed-columns`?ao(s):s.map(e=>io(e)),c!==`headed-columns`&&s.filter(e=>e.variant===`share-email`&&e.sublabel).map(e=>(0,R.jsx)(Ua,{children:e.sublabel},e.sublabel))]}),t&&(0,R.jsx)(Da,{children:(0,R.jsx)(Ea,{type:`button`,onClick:d,children:n?`Mark as not done`:`Mark as done`})})]})})]})}),co=r.div`
+`,$a=3200,eo=220;function to({onDismiss:e}){let[t,n]=(0,L.useState)(!1);return(0,L.useEffect)(()=>{let e=window.setTimeout(()=>n(!0),$a);return()=>window.clearTimeout(e)},[]),(0,L.useEffect)(()=>{if(!t)return;let n=window.setTimeout(e,eo);return()=>window.clearTimeout(n)},[t,e]),(0,R.jsxs)(qa,{$closing:t,role:`status`,"aria-live":`polite`,children:[(0,R.jsx)(Ja,{"aria-hidden":`true`,children:(0,R.jsx)(E,{})}),(0,R.jsxs)(Ya,{children:[(0,R.jsx)(Xa,{children:`Copied email to clipboard`}),(0,R.jsx)(Za,{children:`Send an email to see how your support is shaping up`})]}),(0,R.jsx)(Qa,{type:`button`,"aria-label":`Dismiss`,onClick:()=>n(!0),children:(0,R.jsx)(k,{})})]})}var no={primary:Ia,basic:La};function ro(e){let t={"data-accordion-action":!0,"data-variant":e.variant};if(e.variant===`purple-glow`)return(0,R.jsx)(da,{icon:e.icon,...t,children:e.label},e.label);if(e.variant===`copilot-prompt`)return(0,R.jsx)(la,{icon:e.icon,...t,children:e.label},e.label);if(e.variant===`share-email`)return(0,R.jsxs)(Ra,{type:`button`,onClick:e.onClick,...t,children:[(0,R.jsx)(ge,{"aria-hidden":`true`}),(0,R.jsxs)(za,{children:[(0,R.jsx)(Ba,{children:e.label}),(0,R.jsx)(Va,{children:e.sublabel})]})]},e.label);let n=no[e.variant];if(!n)return null;let r=e.icon,i=e.iconEnd;return(0,R.jsxs)(n,{type:`button`,onClick:e.onClick,...t,children:[r&&(0,R.jsx)(r,{"aria-hidden":`true`}),e.label,i&&(0,R.jsx)(i,{"aria-hidden":`true`})]},e.label)}function io(e){return(0,R.jsx)(so,{children:e.map(e=>(0,R.jsxs)(co,{children:[(0,R.jsx)(lo,{children:e.heading}),ro({...e,sublabel:void 0}),e.sublabel&&(0,R.jsx)(Ua,{children:Wa(e.sublabel)})]},e.heading))})}function ao(e){let t=e.find(e=>e.column===`admin`),n=e.find(e=>e.column===`team`);return(0,R.jsxs)(so,{children:[t&&(0,R.jsxs)(co,{children:[(0,R.jsx)(lo,{children:`For admins like you`}),ro(t)]}),n&&(0,R.jsxs)(co,{children:[(0,R.jsx)(lo,{children:`For your team`}),ro(n)]})]})}var oo=(0,L.forwardRef)(function({taskId:e,open:t,done:n,wiping:r,hidden:i=!1,title:a,description:o,actions:s=[],actionsLayout:c,onToggle:u,onToggleDone:d},f){let p=e=>{(e.key===`Enter`||e.key===` `)&&(e.preventDefault(),u())},m=(0,R.jsxs)(Ma,{"data-accordion-chrome":!0,$open:t,children:[t?(0,R.jsx)(M,{tag:`h3`,isBold:!0,style:{margin:0,color:`#293239`,fontSize:`18px`,lineHeight:`24px`,letterSpacing:`-0.45px`},children:a}):(0,R.jsx)(F,{tag:`h3`,style:{margin:0,color:Y.eyebrowFg,fontWeight:400,fontSize:`14px`,lineHeight:`20px`,letterSpacing:`-0.154px`},children:a}),t&&(0,R.jsx)(I,{style:{margin:0,color:Y.descFg,fontSize:`14px`,lineHeight:`20px`,letterSpacing:`-0.154px`},children:o})]});return(0,R.jsxs)(Sa,{ref:f,"data-v7-accordion-item":!0,"data-task-id":e,$open:t,$done:n,$wiping:r,$hidden:i,children:[t&&(0,R.jsx)(wa,{"data-row-glow":!0,"aria-hidden":`true`,children:(0,R.jsx)(`img`,{src:n?`data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='280'%20height='280'%20viewBox='0%200%20280%20280'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='AI/Glow'%20opacity='0.5'%20filter='url(%23filter0_f_0_246)'%3e%3ccircle%20cx='140'%20cy='140'%20r='108'%20fill='url(%23paint0_radial_0_246)'/%3e%3c/g%3e%3cdefs%3e%3cfilter%20id='filter0_f_0_246'%20x='0'%20y='0'%20width='280'%20height='280'%20filterUnits='userSpaceOnUse'%20color-interpolation-filters='sRGB'%3e%3cfeFlood%20flood-opacity='0'%20result='BackgroundImageFix'/%3e%3cfeBlend%20mode='normal'%20in='SourceGraphic'%20in2='BackgroundImageFix'%20result='shape'/%3e%3cfeGaussianBlur%20stdDeviation='16'%20result='effect1_foregroundBlur_0_246'/%3e%3c/filter%3e%3cradialGradient%20id='paint0_radial_0_246'%20cx='0'%20cy='0'%20r='1'%20gradientUnits='userSpaceOnUse'%20gradientTransform='translate(140%20140)%20rotate(-90)%20scale(108)'%3e%3cstop%20stop-color='%23C6E8A1'/%3e%3cstop%20offset='1'%20stop-color='%23EFF9E6'/%3e%3c/radialGradient%3e%3c/defs%3e%3c/svg%3e`:`data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='280'%20height='280'%20viewBox='0%200%20280%20280'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='AI/Glow'%20opacity='0.5'%20filter='url(%23filter0_f_0_108)'%3e%3ccircle%20cx='140'%20cy='140'%20r='108'%20fill='url(%23paint0_radial_0_108)'/%3e%3c/g%3e%3cdefs%3e%3cfilter%20id='filter0_f_0_108'%20x='0'%20y='0'%20width='280'%20height='280'%20filterUnits='userSpaceOnUse'%20color-interpolation-filters='sRGB'%3e%3cfeFlood%20flood-opacity='0'%20result='BackgroundImageFix'/%3e%3cfeBlend%20mode='normal'%20in='SourceGraphic'%20in2='BackgroundImageFix'%20result='shape'/%3e%3cfeGaussianBlur%20stdDeviation='16'%20result='effect1_foregroundBlur_0_108'/%3e%3c/filter%3e%3cradialGradient%20id='paint0_radial_0_108'%20cx='0'%20cy='0'%20r='1'%20gradientUnits='userSpaceOnUse'%20gradientTransform='translate(140%20140)%20rotate(-90)%20scale(108)'%3e%3cstop%20stop-color='%23406CC4'%20stop-opacity='0.32'/%3e%3cstop%20offset='1'%20stop-color='%23406CC4'%20stop-opacity='0.08'/%3e%3c/radialGradient%3e%3c/defs%3e%3c/svg%3e`,alt:``})}),(0,R.jsxs)(ja,{"data-accordion-chrome":!0,$open:t,$interactive:!t,role:t?void 0:`button`,tabIndex:t?void 0:0,onClick:t?void 0:u,onKeyDown:t?void 0:p,"aria-expanded":t?void 0:!1,children:[(0,R.jsx)(Na,{type:`button`,"data-accordion-control":!0,$done:n,onClick:e=>{e.stopPropagation(),n?t?d(e):u():d(e)},"aria-label":n?t?`Mark as not done`:`Expand`:`Mark as done`,children:n?(0,R.jsx)(pe,{"aria-hidden":`true`}):(0,R.jsx)(ve,{"aria-hidden":`true`})}),m,(0,R.jsx)(Pa,{type:`button`,"data-accordion-control":!0,onClick:e=>{e.stopPropagation(),u()},"aria-expanded":t,"aria-label":t?`Collapse`:`Expand`,children:(0,R.jsx)(Aa,{$open:t,"aria-hidden":`true`,children:(0,R.jsx)(l,{})})})]}),(0,R.jsx)(Da,{$open:t,children:(0,R.jsxs)(Oa,{children:[t&&s.length>0&&(0,R.jsxs)(ka,{children:[c===`copilot-columns`?ao(s):c===`headed-columns`?io(s):s.map(e=>ro(e)),c!==`headed-columns`&&s.filter(e=>e.variant===`share-email`&&e.sublabel).map(e=>(0,R.jsx)(Ha,{children:e.sublabel},e.sublabel))]}),t&&(0,R.jsx)(Ea,{children:(0,R.jsx)(Ta,{type:`button`,onClick:d,children:n?`Mark as not done`:`Mark as done`})})]})})]})}),so=r.div`
   display: grid;
   grid-template-columns: repeat(2, max-content);
   gap: 32px;
@@ -3025,7 +3029,7 @@ Joe the Coffee Guy`,hn=r.span`
     justify-content: space-evenly;
     gap: 8px;
   }
-`,lo=r.div`
+`,co=r.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -3040,13 +3044,13 @@ Joe the Coffee Guy`,hn=r.span`
       padding-right: 10px;
     }
   }
-`,uo=r.span`
+`,lo=r.span`
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
   color: ${Y.emphasis};
-`,fo=r.aside`
+`,uo=r.aside`
   position: relative;
   flex: 0 0 ${Bi}px;
   width: ${Bi}px;
@@ -3071,7 +3075,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (max-width: 640px) {
     display: ${({$fixedSide:e})=>e?`block`:`none`};
   }
-`,po=r.div`
+`,fo=r.div`
   position: absolute;
   inset: 0;
   background: ${({$color:e})=>e};
@@ -3080,7 +3084,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-`,mo=r.div`
+`,po=r.div`
   position: relative;
   z-index: 1;
   display: flex;
@@ -3089,7 +3093,7 @@ Joe the Coffee Guy`,hn=r.span`
   width: 100%;
   height: 100%;
   min-height: 200px;
-`,ho=r.img`
+`,mo=r.img`
   position: ${({$layered:e})=>e?`absolute`:`relative`};
   display: block;
   max-height: 100%;
@@ -3107,7 +3111,7 @@ Joe the Coffee Guy`,hn=r.span`
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`;function go(e,t){return e&&t?Y.green100:Y.blue200}var _o=[`What can copilot do?`,`Help me get started`],vo={"ai-agent":ne,knowledge:de,copilot:P,default:be},yo={"ai-agent":ue,knowledge:N,copilot:se},bo=`support@joescoffee.zendesk.com`;function xo(e,{agentReady:t=!1,viewLabel:n=null}={}){return n?[{label:n,icon:ye,variant:`primary`}]:e?[{label:`Ask AI agent customer questions`,icon:ye,variant:`primary`}]:t?[{label:`Check out your agent`,icon:ye,variant:`primary`}]:[{label:`Create an AI agent`,icon:ye,variant:`primary`}]}function So(e){return e?`Ask your AI agent a few questions and see how it handles them.`:`Deliver instant, 24/7 answers to common requests. Get started in a few clicks—no training or scripting needed.`}function Co(e,t=!1){return e.id===`ai-agent`?So(t):e.description}var wo=[{id:`ai-agent`,title:`Let AI take the easy ones`,description:`Deliver instant, 24/7 answers to common requests. Get started in a few clicks—no training or scripting needed.`,actions:[{label:`Create an AI agent`,icon:ye,variant:`primary`}]},{id:`knowledge`,title:`Power your AI agent`,description:`The more content you add, the more your AI agent can answer.`,actions:[{label:`Review knowledge`,icon:_e,variant:`primary`},{label:`Add knowledge`,variant:`basic`}]},{id:`ticket`,title:`Try a real ticket`,description:`Connect your email, or start with one we made for you.`,layout:`headed-columns`,actions:[{heading:`Already have one`,label:`Connect email`,icon:me,variant:`primary`},{heading:`Need one now`,label:`Copy address`,sublabel:bo,variant:`share-email`}]},{id:`team`,title:`Bring in your team`,description:`Invite your teammates to jump in and try it for themselves.`,actions:[{label:`Invite team`,icon:he,variant:`primary`}]}];function To(e){if(!e?.length)return wo;let t=[...wo];return e.forEach(({after:e,task:n})=>{let r=t.findIndex(t=>t.id===e);t.splice(r===-1?t.length:r+1,0,n)}),t}function Eo(e){return e?wo.findIndex(t=>t.id===e):-1}function Do(e){return e===`knowledge`}function Oo(e){return e===`copilot`}var Q=`idle`;function ko(e,t){return e&&t?t:Q}function Ao(e){return e===Q?xe:vo[e]||vo.default}function jo(e,t){if(!e)return{openRowGradient:null,aiGlowOpen:null};let n=e.getBoundingClientRect(),r=null,i=null;if(t){let a=e.querySelector(`[data-v7-accordion-item][data-task-id="${t}"]`);if(a){let e=a.getBoundingClientRect(),t=e.top-n.top,o=e.height;r={top:t,height:o},i={top:t,height:o}}}return{openRowGradient:r,aiGlowOpen:i}}function Mo({aiGlowOpen:e,openRowDone:t}){return e?(0,R.jsx)(wa,{$top:e.top,$height:e.height,"aria-hidden":`true`,children:(0,R.jsx)(`img`,{src:t?Se:Ce,alt:``})}):null}function No({taskId:e,active:t,done:n,forceDirection:r,fixedSide:i=!1,revealMs:a}){let o=ko(t,e),s=(0,L.useRef)(o),c=(0,L.useRef)(!0),l=a??Z,u=typeof a==`number`,[d,f]=(0,L.useState)(!1),[p,m]=(0,L.useState)({outgoingVisualKey:null,incomingVisualKey:o,direction:1,animateEnter:u});(0,L.useEffect)(()=>{f(!0)},[]),(0,L.useLayoutEffect)(()=>{if(c.current){c.current=!1,s.current=o;return}let e=s.current;if(e===o)return;let t=Eo(e===Q?null:e),n=Eo(o===Q?null:o),i=1;r===1||r===-1?i=r:t<0&&n>=0?i=1:n<0&&t>=0?i=-1:n>t?i=1:n<t&&(i=-1),m({outgoingVisualKey:e||null,incomingVisualKey:o,direction:i,animateEnter:e===Q});let a=window.setTimeout(()=>{m({outgoingVisualKey:null,incomingVisualKey:o,direction:1,animateEnter:!1}),s.current=o},l);return()=>window.clearTimeout(a)},[o,r,l]);let h=go(t,n),g=p.incomingVisualKey??o,_=g===Q,v=Do(g),y=Oo(g),b=u?Ki:p.direction>0?Ji:Yi,x=u?qi:p.direction>0?Xi:Zi;return(0,R.jsxs)(fo,{$fixedSide:i,"aria-label":`Task preview`,children:[(0,R.jsx)(po,{$color:h,$animate:d}),(0,R.jsxs)(mo,{children:[p.outgoingVisualKey&&(0,R.jsx)(ho,{$layered:!0,$idleVisual:p.outgoingVisualKey===Q,$copilotVisual:Oo(p.outgoingVisualKey),$knowledgeVisual:Do(p.outgoingVisualKey),$animation:x,$duration:u?l:void 0,src:Ao(p.outgoingVisualKey),alt:``}),g&&(0,R.jsx)(ho,{$layered:!!p.outgoingVisualKey,$idleVisual:_,$copilotVisual:y,$knowledgeVisual:v,$animation:p.outgoingVisualKey||p.animateEnter?b:void 0,$duration:u?l:void 0,src:Ao(g),alt:_?``:yo[g]??``})]})]})}function Po(){let e=wo[0];return(0,R.jsx)(xa,{children:(0,R.jsx)(so,{taskId:e.id,open:!1,done:!0,wiping:!1,title:e.title,description:Co(e,!0),actions:[],onToggle:()=>{},onToggleDone:()=>{}})})}function Fo({dropInKey:e=0,topSectionReady:t=!0,firstSlotRef:n,welcomeActive:r=!1,initialModal:i=null,hideCopilot:a=!1,afterHeader:o=null,essentialsSectionTitle:s=`Set up your trial essentials`,essentialsHeading:c,onAllDone:l=null,profile:u=null,initialDone:d=null,agentViewLabel:f=null,onViewAgent:p=null,extraTasks:m=null}){let h=(0,L.useMemo)(()=>To(m),[m]),g=h.length,_=u?.launchpad,v=_?.supportEmail||bo,y=e>(0,L.useRef)(e).current,b=r&&!y&&!d,[x,S]=(0,L.useState)(()=>d?h.find(e=>!d.includes(e.id))?.id??null:r?null:h[0].id),[C,w]=(0,L.useState)(()=>d?Object.fromEntries(d.map(e=>[e,!0])):{}),[T,E]=(0,L.useState)(null),[D,O]=(0,L.useState)(i===`ask-agent`?`ask-agent`:null),[k,ee]=(0,L.useState)(!1),te=(0,L.useRef)(C),A=(0,L.useRef)(0),j=(0,L.useRef)(null),[ne,re]=(0,L.useState)(null),[ie,ae]=(0,L.useState)(null),N=(0,L.useCallback)(e=>e===`ai-agent`?y||!!C[`ai-agent`]:!!C[e],[y,C]),P=(0,L.useCallback)(()=>{let e=j.current,{openRowGradient:t,aiGlowOpen:n}=jo(e,x);re(t),ae(n)},[x]);(0,L.useEffect)(()=>{te.current=C},[C]),(0,L.useEffect)(()=>()=>window.clearTimeout(A.current),[]),(0,L.useEffect)(()=>{if(!T)return;let e=window.setTimeout(()=>E(null),Li);return()=>window.clearTimeout(e)},[T]),(0,L.useEffect)(()=>{y&&t&&(w(e=>({...e,"ai-agent":!0})),S(`knowledge`))},[y,t]);let oe=x?N(x):!1,se=e=>{S(t=>t===e?null:e)},ce=(e,t)=>{t.stopPropagation(),C[e]?(window.clearTimeout(A.current),E(null),w(t=>({...t,[e]:!1})),S(e)):(E(e),w(t=>({...t,[e]:!0})),window.clearTimeout(A.current),A.current=window.setTimeout(()=>{let t=te.current,n=h.findIndex(t=>t.id===e),r=[...h.slice(n+1),...h.slice(0,n)].find(e=>!t[e.id]);r&&S(r.id)},Ri))},le=h.reduce((e,t)=>t.id===`ai-agent`?e+(y||C[`ai-agent`]?1:0):e+ +!!C[t.id],0),ue=le===g,[I,de]=(0,L.useState)(!1),[fe,pe]=(0,L.useState)(!1),[me,he]=(0,L.useState)(!1),ge=(0,L.useRef)(!1);(0,L.useEffect)(()=>{ue&&!ge.current&&(ge.current=!0,l?l():de(!0))},[ue,l]);let _e=(0,L.useCallback)(()=>{de(!1),pe(!0)},[]),ve=(0,L.useCallback)(()=>{de(!1),he(!0)},[]),ye=(0,L.useCallback)(()=>{pe(!1),de(!0)},[]),be=(0,L.useCallback)(()=>{pe(!1),he(!0)},[]);(0,L.useLayoutEffect)(()=>{P();let e=j.current;if(!e)return;let t=x?e.querySelector(`[data-v7-accordion-item][data-task-id="${x}"]`):null,n=new ResizeObserver(P);return n.observe(e),t&&n.observe(t),window.addEventListener(`resize`,P),()=>{n.disconnect(),window.removeEventListener(`resize`,P)}},[x,P,y,t,T,C]);let xe=(0,L.useCallback)(async()=>{try{await navigator.clipboard.writeText(v)}catch{let e=document.createElement(`textarea`);e.value=v,e.setAttribute(`readonly`,``),e.style.position=`fixed`,e.style.opacity=`0`,document.body.appendChild(e),e.select(),document.execCommand(`copy`),document.body.removeChild(e)}ee(!0)},[v]),Se=(0,L.useCallback)(()=>ee(!1),[]),Ce=(e,t=!1,{agentReady:n=!1}={})=>(e.id===`ai-agent`?xo(t,{agentReady:n,viewLabel:f}):e.actions).map(t=>e.id===`ai-agent`?{...t,onClick:p||(()=>O(`ask-agent`))}:e.id===`knowledge`&&t.label===`Add knowledge`?{...t,onClick:()=>O(`add`)}:e.id===`knowledge`&&t.label===`Review knowledge`?{...t,onClick:()=>O(`articles`)}:e.id===`copilot`&&t.label===`See a ticket`?{...t,onClick:()=>O(`example-ticket`)}:e.id===`ticket`&&t.label===`Connect external email`?{...t,onClick:()=>O(`connect-email`)}:e.id===`ticket`&&t.variant===`share-email`?{...t,sublabel:v,onClick:xe}:e.id===`team`&&t.label===`Invite team`?{...t,onClick:()=>O(`invite-team`)}:t),we=e=>{let r=e.id===`ai-agent`;if(r&&b)return(0,R.jsx)(so,{taskId:e.id,open:x===e.id,done:!1,wiping:!1,title:e.title,description:Co(e,!1),actions:Ce(e,!1,{agentReady:!0}),actionsLayout:e.layout,onToggle:()=>se(e.id),onToggleDone:t=>ce(e.id,t)},e.id);if(r&&y)return(0,R.jsx)(so,{taskId:e.id,ref:n,hidden:!t,open:x===e.id,done:!0,wiping:!1,title:e.title,description:Co(e,!0),actions:Ce(e,!0),actionsLayout:e.layout,onToggle:()=>se(e.id),onToggleDone:t=>ce(e.id,t)},e.id);let i=!b&&x===e.id,a=e.id===`ai-agent`?N(`ai-agent`):!!C[e.id];return(0,R.jsx)(so,{taskId:e.id,open:i,done:a,wiping:T===e.id,title:e.title,description:Co(e,a),actions:Ce(e,a),actionsLayout:e.layout,onToggle:()=>se(e.id),onToggleDone:t=>ce(e.id,t)},e.id)},z=b&&x===`ai-agent`,B=z?`ai-agent`:x,Ee=z||!b&&!!x,De=z?!1:B?N(B):!1;return me?(0,R.jsx)(ms,{}):(0,R.jsxs)($i,{"aria-labelledby":`launchpad-heading`,children:[(0,R.jsx)(Hi,{}),(0,R.jsx)(zo,{}),o,!a&&(0,R.jsx)(Bo,{}),(0,R.jsxs)(`section`,{"aria-labelledby":`essentials-heading`,children:[(0,R.jsxs)(fa,{children:[(0,R.jsxs)(pa,{children:[(0,R.jsxs)(ma,{children:[(0,R.jsx)(M,{id:`essentials-heading`,tag:`h2`,style:{margin:0,color:Y.defaultFg},children:c??s}),(0,R.jsx)(F,{style:{margin:0,color:Y.descFg},children:`We've started your trial with content from your website. Keep going to see more.`})]}),(0,R.jsxs)(va,{children:[le,` of `,g,` completed`]})]}),(0,R.jsx)(ha,{children:(0,R.jsx)(ga,{role:`meter`,"aria-label":`Trial essentials completed`,"aria-valuemin":0,"aria-valuemax":g,"aria-valuenow":le,children:(0,R.jsx)(_a,{style:{width:`${le/g*100}%`}})})})]}),(0,R.jsxs)(ya,{children:[(0,R.jsxs)(ba,{ref:j,children:[(0,R.jsx)(Mo,{aiGlowOpen:ie,openRowDone:oe}),ne&&T===x&&(0,R.jsx)(Sa,{$top:ne.top,$height:ne.height,$done:!1,$wiping:!0,"aria-hidden":`true`}),(0,R.jsx)(xa,{"data-v7-accordion":!0,children:h.map(e=>we(e))})]}),(0,R.jsx)(No,{taskId:B,active:Ee,done:De})]})]}),D===`articles`&&(0,R.jsx)(Jt,{variant:`knowledge`,includeCrawlerFirst:!0,articles:_?.articles,onClose:()=>O(null),onResolved:()=>O(null)}),D===`add`&&(0,R.jsx)(tr,{onClose:()=>O(null)}),D===`ask-agent`&&(0,R.jsx)(bn,{profile:u,onClose:()=>O(null)}),D===`example-ticket`&&(0,R.jsx)(yn,{ticket:_?.ticket,onClose:()=>O(null)}),D===`connect-email`&&(0,R.jsx)(kn,{onClose:()=>O(null)}),D===`invite-team`&&(0,R.jsx)(Rn,{onClose:()=>O(null)}),I&&!fe&&(0,R.jsx)(fi,{onSeePlans:_e,onKeepExploring:ve,onClose:()=>de(!1)}),fe&&(0,R.jsx)(Ni,{brand:u?.brand,onNotNow:be,onClose:ye}),k&&(0,Te.createPortal)((0,R.jsx)(no,{onDismiss:Se}),document.body)]})}var Io=()=>Object.fromEntries(wo.map(e=>[e.id,!0]));function Lo(){let[e,t]=(0,L.useState)(null),[n,r]=(0,L.useState)(Io),[i,a]=(0,L.useState)(null),[o,s]=(0,L.useState)(null),[c,l]=(0,L.useState)(!1),u=(0,L.useRef)(null),[d,f]=(0,L.useState)(null),[p,m]=(0,L.useState)(null),h=(0,L.useCallback)(()=>{let t=u.current,{openRowGradient:n,aiGlowOpen:r}=jo(t,e);f(n),m(r)},[e]),g=e?!!n[e]:!1;(0,L.useEffect)(()=>{if(!i)return;let e=window.setTimeout(()=>a(null),Li);return()=>window.clearTimeout(e)},[i]),(0,L.useLayoutEffect)(()=>{h();let t=u.current;if(!t)return;let n=e?t.querySelector(`[data-v7-accordion-item][data-task-id="${e}"]`):null,r=new ResizeObserver(h);return r.observe(t),n&&r.observe(n),window.addEventListener(`resize`,h),()=>{r.disconnect(),window.removeEventListener(`resize`,h)}},[e,h,i,n]);let _=e=>{t(t=>t===e?null:e)},v=(e,i)=>{i.stopPropagation(),n[e]?(a(null),r(t=>({...t,[e]:!1})),t(e)):(a(e),r(t=>({...t,[e]:!0})))},y=(0,L.useCallback)(async()=>{try{await navigator.clipboard.writeText(bo)}catch{let e=document.createElement(`textarea`);e.value=bo,e.setAttribute(`readonly`,``),e.style.position=`fixed`,e.style.opacity=`0`,document.body.appendChild(e),e.select(),document.execCommand(`copy`),document.body.removeChild(e)}l(!0)},[]),b=(0,L.useCallback)(()=>l(!1),[]),x=(e,t=!1)=>(e.id===`ai-agent`?xo(t):e.actions).map(t=>e.id===`ai-agent`&&(t.label===`Create an AI agent`||t.label===`Check out your agent`||t.label===`Ask AI agent customer questions`)?{...t,onClick:()=>s(`ask-agent`)}:e.id===`knowledge`&&t.label===`Add knowledge`?{...t,onClick:()=>s(`add`)}:e.id===`knowledge`&&t.label===`Review knowledge`?{...t,onClick:()=>s(`articles`)}:e.id===`copilot`&&t.label===`See a ticket`?{...t,onClick:()=>s(`example-ticket`)}:e.id===`ticket`&&t.label===`Connect external email`?{...t,onClick:()=>s(`connect-email`)}:e.id===`ticket`&&t.variant===`share-email`?{...t,onClick:y}:e.id===`team`&&t.label===`Invite team`?{...t,onClick:()=>s(`invite-team`)}:t);return(0,R.jsxs)(R.Fragment,{children:[(0,R.jsx)(Hi,{}),(0,R.jsxs)(ya,{children:[(0,R.jsxs)(ba,{ref:u,children:[(0,R.jsx)(Mo,{aiGlowOpen:p,openRowDone:g}),d&&i===e&&(0,R.jsx)(Sa,{$top:d.top,$height:d.height,$done:!1,$wiping:!0,"aria-hidden":`true`}),(0,R.jsx)(xa,{"data-v7-accordion":!0,children:wo.map(t=>{let r=!!n[t.id];return(0,R.jsx)(so,{taskId:t.id,open:e===t.id,done:r,wiping:i===t.id,title:t.title,description:Co(t,r),actions:x(t,r),actionsLayout:t.layout,onToggle:()=>_(t.id),onToggleDone:e=>v(t.id,e)},t.id)})})]}),(0,R.jsx)(No,{taskId:e,active:!!e,done:e?!!n[e]:!1})]}),o===`articles`&&(0,R.jsx)(Jt,{variant:`knowledge`,includeCrawlerFirst:!0,onClose:()=>s(null),onResolved:()=>s(null)}),o===`add`&&(0,R.jsx)(tr,{onClose:()=>s(null)}),o===`ask-agent`&&(0,R.jsx)(bn,{onClose:()=>s(null)}),o===`example-ticket`&&(0,R.jsx)(yn,{onClose:()=>s(null)}),o===`connect-email`&&(0,R.jsx)(kn,{onClose:()=>s(null)}),o===`invite-team`&&(0,R.jsx)(Rn,{onClose:()=>s(null)}),c&&(0,Te.createPortal)((0,R.jsx)(no,{onDismiss:b}),document.body)]})}var Ro=$i;function zo(){return(0,R.jsxs)(ea,{children:[(0,R.jsx)(I,{style:{margin:0,color:Y.eyebrowFg},children:`Launchpad`}),(0,R.jsx)(re,{id:`launchpad-heading`,tag:`h1`,style:{margin:0,fontSize:`clamp(22px, 5vw, 26px)`,lineHeight:`1.25`,color:Y.defaultFg},children:`Unlock the full potential of Zendesk`})]})}function Bo(){return(0,R.jsxs)(ta,{children:[(0,R.jsxs)(na,{children:[(0,R.jsx)(M,{tag:`h2`,style:{margin:0,color:Y.defaultFg},children:`Get help from admin copilot`}),(0,R.jsx)(ra,{"aria-hidden":`true`})]}),(0,R.jsx)(ia,{children:_o.map(e=>(0,R.jsx)(`li`,{children:(0,R.jsx)(sa,{children:e})},e))})]})}var Vo=i,$={defaultFg:`#2f3941`,descFg:`#68737d`,eyebrowFg:`#646864`,cardBorder:`#dcdcda`,linkFg:`#406cc4`,emphasis:`#2f3130`,placeholderFg:`#eae9e8`,visualBorder:`#d8dcde`,green100:`#f0f3e3`},Ho=1800,Uo=110,Wo=`cubic-bezier(0.16, 1, 0.3, 1)`,Go=392,Ko=c`
+`;function ho(e,t){return e&&t?Y.green100:Y.blue200}var go=[`What can copilot do?`,`Help me get started`],_o={"ai-agent":ne,knowledge:de,copilot:P,default:be},vo={"ai-agent":ue,knowledge:N,copilot:se},yo=`support@joescoffee.zendesk.com`;function bo(e,{agentReady:t=!1,viewLabel:n=null}={}){return n?[{label:n,icon:ye,variant:`primary`}]:e?[{label:`Ask AI agent customer questions`,icon:ye,variant:`primary`}]:t?[{label:`Check out your agent`,icon:ye,variant:`primary`}]:[{label:`Create an AI agent`,icon:ye,variant:`primary`}]}function xo(e){return e?`Ask your AI agent a few questions and see how it handles them.`:`Deliver instant, 24/7 answers to common requests. Get started in a few clicks—no training or scripting needed.`}function So(e,t=!1){return e.id===`ai-agent`?xo(t):e.description}var Co=[{id:`ai-agent`,title:`Let AI take the easy ones`,description:`Deliver instant, 24/7 answers to common requests. Get started in a few clicks—no training or scripting needed.`,actions:[{label:`Create an AI agent`,icon:ye,variant:`primary`}]},{id:`knowledge`,title:`Power your AI agent`,description:`The more content you add, the more your AI agent can answer.`,actions:[{label:`Review knowledge`,icon:_e,variant:`primary`},{label:`Add knowledge`,variant:`basic`}]},{id:`ticket`,title:`Try a real ticket`,description:`Connect your email, or start with one we made for you.`,layout:`headed-columns`,actions:[{heading:`Already have one`,label:`Connect email`,icon:me,variant:`primary`},{heading:`Need one now`,label:`Copy address`,sublabel:yo,variant:`share-email`}]},{id:`team`,title:`Bring in your team`,description:`Invite your teammates to jump in and try it for themselves.`,actions:[{label:`Invite team`,icon:he,variant:`primary`}]}];function wo(e){if(!e?.length)return Co;let t=[...Co];return e.forEach(({after:e,task:n})=>{let r=t.findIndex(t=>t.id===e);t.splice(r===-1?t.length:r+1,0,n)}),t}function To(e){return e?Co.findIndex(t=>t.id===e):-1}function Eo(e){return e===`knowledge`}function Do(e){return e===`copilot`}var Q=`idle`;function Oo(e,t){return e&&t?t:Q}function ko(e){return e===Q?xe:_o[e]||_o.default}function Ao(e,t){if(!e)return{openRowGradient:null,aiGlowOpen:null};let n=e.getBoundingClientRect(),r=null,i=null;if(t){let a=e.querySelector(`[data-v7-accordion-item][data-task-id="${t}"]`);if(a){let e=a.getBoundingClientRect(),t=e.top-n.top,o=e.height;r={top:t,height:o},i={top:t,height:o}}}return{openRowGradient:r,aiGlowOpen:i}}function jo({aiGlowOpen:e,openRowDone:t}){return e?(0,R.jsx)(Ca,{$top:e.top,$height:e.height,"aria-hidden":`true`,children:(0,R.jsx)(`img`,{src:t?Se:Ce,alt:``})}):null}function Mo({taskId:e,active:t,done:n,forceDirection:r,fixedSide:i=!1,revealMs:a}){let o=Oo(t,e),s=(0,L.useRef)(o),c=(0,L.useRef)(!0),l=a??Z,u=typeof a==`number`,[d,f]=(0,L.useState)(!1),[p,m]=(0,L.useState)({outgoingVisualKey:null,incomingVisualKey:o,direction:1,animateEnter:u});(0,L.useEffect)(()=>{f(!0)},[]),(0,L.useLayoutEffect)(()=>{if(c.current){c.current=!1,s.current=o;return}let e=s.current;if(e===o)return;let t=To(e===Q?null:e),n=To(o===Q?null:o),i=1;r===1||r===-1?i=r:t<0&&n>=0?i=1:n<0&&t>=0?i=-1:n>t?i=1:n<t&&(i=-1),m({outgoingVisualKey:e||null,incomingVisualKey:o,direction:i,animateEnter:e===Q});let a=window.setTimeout(()=>{m({outgoingVisualKey:null,incomingVisualKey:o,direction:1,animateEnter:!1}),s.current=o},l);return()=>window.clearTimeout(a)},[o,r,l]);let h=ho(t,n),g=p.incomingVisualKey??o,_=g===Q,v=Eo(g),y=Do(g),b=u?Ki:p.direction>0?Ji:Yi,x=u?qi:p.direction>0?Xi:Zi;return(0,R.jsxs)(uo,{$fixedSide:i,"aria-label":`Task preview`,children:[(0,R.jsx)(fo,{$color:h,$animate:d}),(0,R.jsxs)(po,{children:[p.outgoingVisualKey&&(0,R.jsx)(mo,{$layered:!0,$idleVisual:p.outgoingVisualKey===Q,$copilotVisual:Do(p.outgoingVisualKey),$knowledgeVisual:Eo(p.outgoingVisualKey),$animation:x,$duration:u?l:void 0,src:ko(p.outgoingVisualKey),alt:``}),g&&(0,R.jsx)(mo,{$layered:!!p.outgoingVisualKey,$idleVisual:_,$copilotVisual:y,$knowledgeVisual:v,$animation:p.outgoingVisualKey||p.animateEnter?b:void 0,$duration:u?l:void 0,src:ko(g),alt:_?``:vo[g]??``})]})]})}function No(){let e=Co[0];return(0,R.jsx)(ba,{children:(0,R.jsx)(oo,{taskId:e.id,open:!1,done:!0,wiping:!1,title:e.title,description:So(e,!0),actions:[],onToggle:()=>{},onToggleDone:()=>{}})})}function Po({dropInKey:e=0,topSectionReady:t=!0,firstSlotRef:n,welcomeActive:r=!1,initialModal:i=null,hideCopilot:a=!1,afterHeader:o=null,essentialsSectionTitle:s=`Set up your trial essentials`,essentialsHeading:c,onAllDone:l=null,profile:u=null,initialDone:d=null,agentViewLabel:f=null,onViewAgent:p=null,extraTasks:m=null}){let h=(0,L.useMemo)(()=>wo(m),[m]),g=h.length,_=u?.launchpad,v=_?.supportEmail||yo,y=e>(0,L.useRef)(e).current,b=r&&!y&&!d,[x,S]=(0,L.useState)(()=>d?h.find(e=>!d.includes(e.id))?.id??null:r?null:h[0].id),[C,w]=(0,L.useState)(()=>d?Object.fromEntries(d.map(e=>[e,!0])):{}),[T,E]=(0,L.useState)(null),[D,O]=(0,L.useState)(i===`ask-agent`?`ask-agent`:null),[k,ee]=(0,L.useState)(!1),te=(0,L.useRef)(C),A=(0,L.useRef)(0),j=(0,L.useRef)(null),[ne,re]=(0,L.useState)(null),[ie,ae]=(0,L.useState)(null),N=(0,L.useCallback)(e=>e===`ai-agent`?y||!!C[`ai-agent`]:!!C[e],[y,C]),P=(0,L.useCallback)(()=>{let e=j.current,{openRowGradient:t,aiGlowOpen:n}=Ao(e,x);re(t),ae(n)},[x]);(0,L.useEffect)(()=>{te.current=C},[C]),(0,L.useEffect)(()=>()=>window.clearTimeout(A.current),[]),(0,L.useEffect)(()=>{if(!T)return;let e=window.setTimeout(()=>E(null),Li);return()=>window.clearTimeout(e)},[T]),(0,L.useEffect)(()=>{y&&t&&(w(e=>({...e,"ai-agent":!0})),S(`knowledge`))},[y,t]);let oe=x?N(x):!1,se=e=>{S(t=>t===e?null:e)},ce=(e,t)=>{t.stopPropagation(),C[e]?(window.clearTimeout(A.current),E(null),w(t=>({...t,[e]:!1})),S(e)):(E(e),w(t=>({...t,[e]:!0})),window.clearTimeout(A.current),A.current=window.setTimeout(()=>{let t=te.current,n=h.findIndex(t=>t.id===e),r=[...h.slice(n+1),...h.slice(0,n)].find(e=>!t[e.id]);r&&S(r.id)},Ri))},le=h.reduce((e,t)=>t.id===`ai-agent`?e+(y||C[`ai-agent`]?1:0):e+ +!!C[t.id],0),ue=le===g,[I,de]=(0,L.useState)(!1),[fe,pe]=(0,L.useState)(!1),[me,he]=(0,L.useState)(!1),ge=(0,L.useRef)(!1);(0,L.useEffect)(()=>{ue&&!ge.current&&(ge.current=!0,l?l():de(!0))},[ue,l]);let _e=(0,L.useCallback)(()=>{de(!1),pe(!0)},[]),ve=(0,L.useCallback)(()=>{de(!1),he(!0)},[]),ye=(0,L.useCallback)(()=>{pe(!1),de(!0)},[]),be=(0,L.useCallback)(()=>{pe(!1),he(!0)},[]);(0,L.useLayoutEffect)(()=>{P();let e=j.current;if(!e)return;let t=x?e.querySelector(`[data-v7-accordion-item][data-task-id="${x}"]`):null,n=new ResizeObserver(P);return n.observe(e),t&&n.observe(t),window.addEventListener(`resize`,P),()=>{n.disconnect(),window.removeEventListener(`resize`,P)}},[x,P,y,t,T,C]);let xe=(0,L.useCallback)(async()=>{try{await navigator.clipboard.writeText(v)}catch{let e=document.createElement(`textarea`);e.value=v,e.setAttribute(`readonly`,``),e.style.position=`fixed`,e.style.opacity=`0`,document.body.appendChild(e),e.select(),document.execCommand(`copy`),document.body.removeChild(e)}ee(!0)},[v]),Se=(0,L.useCallback)(()=>ee(!1),[]),Ce=(e,t=!1,{agentReady:n=!1}={})=>(e.id===`ai-agent`?bo(t,{agentReady:n,viewLabel:f}):e.actions).map(t=>e.id===`ai-agent`?{...t,onClick:p||(()=>O(`ask-agent`))}:e.id===`knowledge`&&t.label===`Add knowledge`?{...t,onClick:()=>O(`add`)}:e.id===`knowledge`&&t.label===`Review knowledge`?{...t,onClick:()=>O(`articles`)}:e.id===`copilot`&&t.label===`See a ticket`?{...t,onClick:()=>O(`example-ticket`)}:e.id===`ticket`&&t.label===`Connect external email`?{...t,onClick:()=>O(`connect-email`)}:e.id===`ticket`&&t.variant===`share-email`?{...t,sublabel:v,onClick:xe}:e.id===`team`&&t.label===`Invite team`?{...t,onClick:()=>O(`invite-team`)}:t),we=e=>{let r=e.id===`ai-agent`;if(r&&b)return(0,R.jsx)(oo,{taskId:e.id,open:x===e.id,done:!1,wiping:!1,title:e.title,description:So(e,!1),actions:Ce(e,!1,{agentReady:!0}),actionsLayout:e.layout,onToggle:()=>se(e.id),onToggleDone:t=>ce(e.id,t)},e.id);if(r&&y)return(0,R.jsx)(oo,{taskId:e.id,ref:n,hidden:!t,open:x===e.id,done:!0,wiping:!1,title:e.title,description:So(e,!0),actions:Ce(e,!0),actionsLayout:e.layout,onToggle:()=>se(e.id),onToggleDone:t=>ce(e.id,t)},e.id);let i=!b&&x===e.id,a=e.id===`ai-agent`?N(`ai-agent`):!!C[e.id];return(0,R.jsx)(oo,{taskId:e.id,open:i,done:a,wiping:T===e.id,title:e.title,description:So(e,a),actions:Ce(e,a),actionsLayout:e.layout,onToggle:()=>se(e.id),onToggleDone:t=>ce(e.id,t)},e.id)},z=b&&x===`ai-agent`,B=z?`ai-agent`:x,Ee=z||!b&&!!x,De=z?!1:B?N(B):!1;return me?(0,R.jsx)(ps,{}):(0,R.jsxs)($i,{"aria-labelledby":`launchpad-heading`,children:[(0,R.jsx)(Hi,{}),(0,R.jsx)(Ro,{}),o,!a&&(0,R.jsx)(zo,{}),(0,R.jsxs)(`section`,{"aria-labelledby":`essentials-heading`,children:[(0,R.jsxs)(fa,{children:[(0,R.jsxs)(pa,{children:[(0,R.jsx)(M,{id:`essentials-heading`,tag:`h2`,style:{margin:0,color:Y.defaultFg},children:c??s}),(0,R.jsx)(F,{style:{margin:0,color:Y.descFg},children:`Follow the path from your first AI answer to your whole team resolving faster.`})]}),(0,R.jsxs)(ma,{children:[(0,R.jsxs)(_a,{children:[le,` of `,g,` completed`]}),(0,R.jsx)(ha,{role:`meter`,"aria-label":`Trial essentials completed`,"aria-valuemin":0,"aria-valuemax":g,"aria-valuenow":le,children:(0,R.jsx)(ga,{style:{width:`${le/g*100}%`}})})]})]}),(0,R.jsxs)(va,{children:[(0,R.jsxs)(ya,{ref:j,children:[(0,R.jsx)(jo,{aiGlowOpen:ie,openRowDone:oe}),ne&&T===x&&(0,R.jsx)(xa,{$top:ne.top,$height:ne.height,$done:!1,$wiping:!0,"aria-hidden":`true`}),(0,R.jsx)(ba,{"data-v7-accordion":!0,children:h.map(e=>we(e))})]}),(0,R.jsx)(Mo,{taskId:B,active:Ee,done:De})]})]}),D===`articles`&&(0,R.jsx)(Jt,{variant:`knowledge`,includeCrawlerFirst:!0,articles:_?.articles,onClose:()=>O(null),onResolved:()=>O(null)}),D===`add`&&(0,R.jsx)(tr,{onClose:()=>O(null)}),D===`ask-agent`&&(0,R.jsx)(bn,{profile:u,onClose:()=>O(null)}),D===`example-ticket`&&(0,R.jsx)(yn,{ticket:_?.ticket,onClose:()=>O(null)}),D===`connect-email`&&(0,R.jsx)(kn,{onClose:()=>O(null)}),D===`invite-team`&&(0,R.jsx)(Rn,{onClose:()=>O(null)}),I&&!fe&&(0,R.jsx)(fi,{onSeePlans:_e,onKeepExploring:ve,onClose:()=>de(!1)}),fe&&(0,R.jsx)(Ni,{brand:u?.brand,onNotNow:be,onClose:ye}),k&&(0,Te.createPortal)((0,R.jsx)(to,{onDismiss:Se}),document.body)]})}var Fo=()=>Object.fromEntries(Co.map(e=>[e.id,!0]));function Io(){let[e,t]=(0,L.useState)(null),[n,r]=(0,L.useState)(Fo),[i,a]=(0,L.useState)(null),[o,s]=(0,L.useState)(null),[c,l]=(0,L.useState)(!1),u=(0,L.useRef)(null),[d,f]=(0,L.useState)(null),[p,m]=(0,L.useState)(null),h=(0,L.useCallback)(()=>{let t=u.current,{openRowGradient:n,aiGlowOpen:r}=Ao(t,e);f(n),m(r)},[e]),g=e?!!n[e]:!1;(0,L.useEffect)(()=>{if(!i)return;let e=window.setTimeout(()=>a(null),Li);return()=>window.clearTimeout(e)},[i]),(0,L.useLayoutEffect)(()=>{h();let t=u.current;if(!t)return;let n=e?t.querySelector(`[data-v7-accordion-item][data-task-id="${e}"]`):null,r=new ResizeObserver(h);return r.observe(t),n&&r.observe(n),window.addEventListener(`resize`,h),()=>{r.disconnect(),window.removeEventListener(`resize`,h)}},[e,h,i,n]);let _=e=>{t(t=>t===e?null:e)},v=(e,i)=>{i.stopPropagation(),n[e]?(a(null),r(t=>({...t,[e]:!1})),t(e)):(a(e),r(t=>({...t,[e]:!0})))},y=(0,L.useCallback)(async()=>{try{await navigator.clipboard.writeText(yo)}catch{let e=document.createElement(`textarea`);e.value=yo,e.setAttribute(`readonly`,``),e.style.position=`fixed`,e.style.opacity=`0`,document.body.appendChild(e),e.select(),document.execCommand(`copy`),document.body.removeChild(e)}l(!0)},[]),b=(0,L.useCallback)(()=>l(!1),[]),x=(e,t=!1)=>(e.id===`ai-agent`?bo(t):e.actions).map(t=>e.id===`ai-agent`&&(t.label===`Create an AI agent`||t.label===`Check out your agent`||t.label===`Ask AI agent customer questions`)?{...t,onClick:()=>s(`ask-agent`)}:e.id===`knowledge`&&t.label===`Add knowledge`?{...t,onClick:()=>s(`add`)}:e.id===`knowledge`&&t.label===`Review knowledge`?{...t,onClick:()=>s(`articles`)}:e.id===`copilot`&&t.label===`See a ticket`?{...t,onClick:()=>s(`example-ticket`)}:e.id===`ticket`&&t.label===`Connect external email`?{...t,onClick:()=>s(`connect-email`)}:e.id===`ticket`&&t.variant===`share-email`?{...t,onClick:y}:e.id===`team`&&t.label===`Invite team`?{...t,onClick:()=>s(`invite-team`)}:t);return(0,R.jsxs)(R.Fragment,{children:[(0,R.jsx)(Hi,{}),(0,R.jsxs)(va,{children:[(0,R.jsxs)(ya,{ref:u,children:[(0,R.jsx)(jo,{aiGlowOpen:p,openRowDone:g}),d&&i===e&&(0,R.jsx)(xa,{$top:d.top,$height:d.height,$done:!1,$wiping:!0,"aria-hidden":`true`}),(0,R.jsx)(ba,{"data-v7-accordion":!0,children:Co.map(t=>{let r=!!n[t.id];return(0,R.jsx)(oo,{taskId:t.id,open:e===t.id,done:r,wiping:i===t.id,title:t.title,description:So(t,r),actions:x(t,r),actionsLayout:t.layout,onToggle:()=>_(t.id),onToggleDone:e=>v(t.id,e)},t.id)})})]}),(0,R.jsx)(Mo,{taskId:e,active:!!e,done:e?!!n[e]:!1})]}),o===`articles`&&(0,R.jsx)(Jt,{variant:`knowledge`,includeCrawlerFirst:!0,onClose:()=>s(null),onResolved:()=>s(null)}),o===`add`&&(0,R.jsx)(tr,{onClose:()=>s(null)}),o===`ask-agent`&&(0,R.jsx)(bn,{onClose:()=>s(null)}),o===`example-ticket`&&(0,R.jsx)(yn,{onClose:()=>s(null)}),o===`connect-email`&&(0,R.jsx)(kn,{onClose:()=>s(null)}),o===`invite-team`&&(0,R.jsx)(Rn,{onClose:()=>s(null)}),c&&(0,Te.createPortal)((0,R.jsx)(to,{onDismiss:b}),document.body)]})}var Lo=$i;function Ro(){return(0,R.jsxs)(ea,{children:[(0,R.jsx)(I,{style:{margin:0,color:Y.eyebrowFg},children:`Launchpad`}),(0,R.jsx)(re,{id:`launchpad-heading`,tag:`h1`,style:{margin:0,fontSize:`clamp(22px, 5vw, 26px)`,lineHeight:`1.25`,color:Y.defaultFg},children:`Unlock the full potential of Zendesk`})]})}function zo(){return(0,R.jsxs)(ta,{children:[(0,R.jsxs)(na,{children:[(0,R.jsx)(M,{tag:`h2`,style:{margin:0,color:Y.defaultFg},children:`Get help from admin copilot`}),(0,R.jsx)(ra,{"aria-hidden":`true`})]}),(0,R.jsx)(ia,{children:go.map(e=>(0,R.jsx)(`li`,{children:(0,R.jsx)(sa,{children:e})},e))})]})}var Bo=i,$={defaultFg:`#2f3941`,descFg:`#68737d`,eyebrowFg:`#646864`,cardBorder:`#dcdcda`,linkFg:`#406cc4`,emphasis:`#2f3130`,placeholderFg:`#eae9e8`,visualBorder:`#d8dcde`,green100:`#f0f3e3`},Vo=1800,Ho=110,Uo=`cubic-bezier(0.16, 1, 0.3, 1)`,Wo=392,Go=c`
   from {
     opacity: 0;
     transform: translateY(16px);
@@ -3116,37 +3120,37 @@ Joe the Coffee Guy`,hn=r.span`
     opacity: 1;
     transform: translateY(0);
   }
-`,qo=r.section`
-  animation: ${Ko} 0.55s ${Wo} both;
-  animation-delay: ${({$index:e=0})=>e*Uo}ms;
+`,Ko=r.section`
+  animation: ${Go} 0.55s ${Uo} both;
+  animation-delay: ${({$index:e=0})=>e*Ho}ms;
   will-change: transform, opacity;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`,Jo=r.div`
+`,qo=r.div`
   display: flex;
   flex-direction: column;
   gap: 48px;
-`,Yo=r.div`
+`,Jo=r.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
-`,Xo=r.div`
+`,Yo=r.div`
   display: flex;
   align-items: center;
   gap: 20px;
   padding: 32px 40px;
   border: 1px solid ${$.cardBorder};
   border-radius: 16px;
-  background: ${Vo.white};
+  background: ${Bo.white};
 
   @media (max-width: 640px) {
     flex-direction: column;
     align-items: flex-start;
     padding: 24px;
   }
-`,Zo=r.div`
+`,Xo=r.div`
   flex-shrink: 0;
   width: 130px;
   height: 111px;
@@ -3156,12 +3160,12 @@ Joe the Coffee Guy`,hn=r.span`
     width: 100%;
     height: 100%;
   }
-`,Qo=r.div`
+`,Zo=r.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
-`,$o=r.div`
+`,Qo=r.div`
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -3172,15 +3176,15 @@ Joe the Coffee Guy`,hn=r.span`
     flex-direction: column;
     gap: 8px;
   }
-`,es=r.div`
+`,$o=r.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
-`,ts=r.div`
+`,es=r.div`
   display: flex;
   border-bottom: 1px solid ${$.cardBorder};
-`,ns=r.button`
+`,ts=r.button`
   position: relative;
   padding: 10px 28px 9px;
   border: none;
@@ -3199,19 +3203,19 @@ Joe the Coffee Guy`,hn=r.span`
   &:hover {
     color: ${$.defaultFg};
   }
-`,rs=r.div`
+`,ns=r.div`
   display: flex;
   align-items: stretch;
   gap: 0;
   width: 100%;
-  background: ${Vo.white};
+  background: ${Bo.white};
   border-radius: 16px;
   overflow: hidden;
 
   @media (max-width: 1024px) {
     flex-direction: column;
   }
-`,is=r.div`
+`,rs=r.div`
   flex: 1 1 0;
   min-width: 0;
   display: flex;
@@ -3219,7 +3223,7 @@ Joe the Coffee Guy`,hn=r.span`
   border: 1px solid ${$.cardBorder};
   border-right: none;
   border-radius: 16px 0 0 16px;
-  background: ${Vo.white};
+  background: ${Bo.white};
   overflow: hidden;
 
   @media (max-width: 1024px) {
@@ -3227,7 +3231,7 @@ Joe the Coffee Guy`,hn=r.span`
     border-right: 1px solid ${$.cardBorder};
     border-bottom: none;
   }
-`,as=r.div`
+`,is=r.div`
   display: flex;
   align-items: center;
   gap: 12px;
@@ -3237,14 +3241,14 @@ Joe the Coffee Guy`,hn=r.span`
   &:last-child {
     border-bottom: none;
   }
-`,os=r.div`
+`,as=r.div`
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
   max-width: 690px;
-`,ss=r(I)`
+`,os=r(I)`
   && {
     margin: 0;
     color: ${$.placeholderFg};
@@ -3252,7 +3256,7 @@ Joe the Coffee Guy`,hn=r.span`
     line-height: 16px;
     letter-spacing: -0.0004px;
   }
-`,cs=r.button`
+`,ss=r.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3264,7 +3268,7 @@ Joe the Coffee Guy`,hn=r.span`
   border: none;
   border-radius: 99px;
   background: transparent;
-  color: ${Vo.grey[600]};
+  color: ${Bo.grey[600]};
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 0.15s ease;
@@ -3277,10 +3281,10 @@ Joe the Coffee Guy`,hn=r.span`
   &:hover {
     background: rgba(10, 13, 14, 0.06);
   }
-`,ls=r.div`
-  flex: 0 0 ${Go}px;
-  width: ${Go}px;
-  min-width: ${Go}px;
+`,cs=r.div`
+  flex: 0 0 ${Wo}px;
+  width: ${Wo}px;
+  min-width: ${Wo}px;
   align-self: stretch;
   display: flex;
   align-items: center;
@@ -3316,4 +3320,4 @@ Joe the Coffee Guy`,hn=r.span`
   @media (max-width: 640px) {
     display: none;
   }
-`,us=[`{More stuff}`,`Trial essentials`];us[0];var ds=us[1],fs=[{id:`copilot`,title:`Keep talking to admin copilot`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`workflows`,title:`Personalize workflows`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`channels`,title:`Explore channels`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`help-center`,title:`Customize your help center`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`ai-tools`,title:`More AI tools`,subtitle:`The more content you add, the more your AI agent can answer.`}];function ps(){let[e,t]=(0,L.useState)(us[0]);return(0,R.jsxs)(Ro,{"aria-label":`Launchpad`,children:[(0,R.jsx)(qo,{$index:0,children:(0,R.jsx)(zo,{})}),(0,R.jsxs)(Jo,{children:[(0,R.jsx)(qo,{$index:1,children:(0,R.jsx)(Bo,{})}),(0,R.jsx)(qo,{$index:2,children:(0,R.jsxs)(Yo,{children:[(0,R.jsx)(M,{tag:`h2`,style:{margin:0,color:$.defaultFg},children:`Team performance`}),(0,R.jsxs)(Xo,{children:[(0,R.jsx)(Zo,{children:(0,R.jsx)(oe,{"aria-hidden":`true`})}),(0,R.jsxs)(Qo,{children:[(0,R.jsx)(F,{isBold:!0,style:{margin:0,color:$.emphasis,fontSize:`18px`,lineHeight:`24px`},children:`When you start solving tickets, you’ll see performance metrics here`}),(0,R.jsx)(F,{style:{margin:0,color:$.descFg},children:`Track first-reply time, resolution speed, and one-touch rates to identify bottlenecks and improve team performance.`})]})]})]})}),(0,R.jsx)(qo,{$index:3,children:(0,R.jsxs)(Yo,{children:[(0,R.jsx)($o,{children:(0,R.jsxs)(es,{children:[(0,R.jsx)(M,{tag:`h2`,style:{margin:0,color:$.defaultFg},children:`Keep exploring`}),(0,R.jsx)(I,{style:{margin:0,color:$.descFg},children:`Get the most out of your x-day trial`})]})}),(0,R.jsx)(ts,{role:`tablist`,children:us.map(n=>(0,R.jsx)(ns,{type:`button`,role:`tab`,"aria-selected":e===n,$active:e===n,onClick:()=>t(n),children:n},n))}),e===ds?(0,R.jsx)(Lo,{}):(0,R.jsxs)(rs,{children:[(0,R.jsx)(is,{children:fs.map(e=>(0,R.jsxs)(as,{children:[(0,R.jsxs)(os,{children:[(0,R.jsx)(F,{style:{margin:0,color:$.defaultFg},children:e.title}),(0,R.jsx)(ss,{children:e.subtitle})]}),(0,R.jsx)(cs,{type:`button`,"aria-label":`Expand ${e.title}`,children:(0,R.jsx)(l,{"aria-hidden":`true`})})]},e.id))}),(0,R.jsx)(ls,{"aria-hidden":`true`,children:(0,R.jsx)(`img`,{src:be,alt:``})})]})]})})]})]})}function ms(){let[e,t]=(0,L.useState)(!1);return(0,L.useEffect)(()=>{let e=window.setTimeout(()=>t(!0),Ho);return()=>window.clearTimeout(e)},[]),e?(0,R.jsx)(ps,{}):(0,R.jsx)(le,{})}export{ti as i,Po as n,Fo as r,ms as t};
+`,ls=[`{More stuff}`,`Trial essentials`];ls[0];var us=ls[1],ds=[{id:`copilot`,title:`Keep talking to admin copilot`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`workflows`,title:`Personalize workflows`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`channels`,title:`Explore channels`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`help-center`,title:`Customize your help center`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`ai-tools`,title:`More AI tools`,subtitle:`The more content you add, the more your AI agent can answer.`}];function fs(){let[e,t]=(0,L.useState)(ls[0]);return(0,R.jsxs)(Lo,{"aria-label":`Launchpad`,children:[(0,R.jsx)(Ko,{$index:0,children:(0,R.jsx)(Ro,{})}),(0,R.jsxs)(qo,{children:[(0,R.jsx)(Ko,{$index:1,children:(0,R.jsx)(zo,{})}),(0,R.jsx)(Ko,{$index:2,children:(0,R.jsxs)(Jo,{children:[(0,R.jsx)(M,{tag:`h2`,style:{margin:0,color:$.defaultFg},children:`Team performance`}),(0,R.jsxs)(Yo,{children:[(0,R.jsx)(Xo,{children:(0,R.jsx)(oe,{"aria-hidden":`true`})}),(0,R.jsxs)(Zo,{children:[(0,R.jsx)(F,{isBold:!0,style:{margin:0,color:$.emphasis,fontSize:`18px`,lineHeight:`24px`},children:`When you start solving tickets, you’ll see performance metrics here`}),(0,R.jsx)(F,{style:{margin:0,color:$.descFg},children:`Track first-reply time, resolution speed, and one-touch rates to identify bottlenecks and improve team performance.`})]})]})]})}),(0,R.jsx)(Ko,{$index:3,children:(0,R.jsxs)(Jo,{children:[(0,R.jsx)(Qo,{children:(0,R.jsxs)($o,{children:[(0,R.jsx)(M,{tag:`h2`,style:{margin:0,color:$.defaultFg},children:`Keep exploring`}),(0,R.jsx)(I,{style:{margin:0,color:$.descFg},children:`Get the most out of your x-day trial`})]})}),(0,R.jsx)(es,{role:`tablist`,children:ls.map(n=>(0,R.jsx)(ts,{type:`button`,role:`tab`,"aria-selected":e===n,$active:e===n,onClick:()=>t(n),children:n},n))}),e===us?(0,R.jsx)(Io,{}):(0,R.jsxs)(ns,{children:[(0,R.jsx)(rs,{children:ds.map(e=>(0,R.jsxs)(is,{children:[(0,R.jsxs)(as,{children:[(0,R.jsx)(F,{style:{margin:0,color:$.defaultFg},children:e.title}),(0,R.jsx)(os,{children:e.subtitle})]}),(0,R.jsx)(ss,{type:`button`,"aria-label":`Expand ${e.title}`,children:(0,R.jsx)(l,{"aria-hidden":`true`})})]},e.id))}),(0,R.jsx)(cs,{"aria-hidden":`true`,children:(0,R.jsx)(`img`,{src:be,alt:``})})]})]})})]})]})}function ps(){let[e,t]=(0,L.useState)(!1);return(0,L.useEffect)(()=>{let e=window.setTimeout(()=>t(!0),Vo);return()=>window.clearTimeout(e)},[]),e?(0,R.jsx)(fs,{}):(0,R.jsx)(le,{})}export{ti as i,No as n,Po as r,ps as t};

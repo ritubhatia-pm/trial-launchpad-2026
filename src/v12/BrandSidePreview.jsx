@@ -70,6 +70,41 @@ const cascadeIn = keyframes`
   }
 `;
 
+const FadeIn = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ $gap = 0 }) => `${$gap}px`};
+  min-width: 0;
+  animation: ${cascadeIn} 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const ALL_REVEALED = {
+  wash: true,
+  logo: true,
+  identity: true,
+  blurb: true,
+  tags: true,
+};
+
+const NONE_REVEALED = {
+  wash: false,
+  logo: false,
+  identity: false,
+  blurb: false,
+  tags: false,
+};
+
+function normalizeReveal(ready, reveal) {
+  if (reveal) {
+    return { ...NONE_REVEALED, ...reveal };
+  }
+  return ready ? ALL_REVEALED : NONE_REVEALED;
+}
+
 export const BusinessLogo = styled.span`
   position: relative;
   width: ${({ $size = 48 }) => `${$size}px`};
@@ -108,8 +143,8 @@ const BrandPreview = styled.aside`
   flex-direction: column;
   min-width: 0;
   width: 100%;
-  height: auto;
-  align-self: start;
+  height: 100%;
+  align-self: stretch;
   ${({ $animate }) =>
     $animate &&
     css`
@@ -124,8 +159,8 @@ const BrandPreview = styled.aside`
 const Shell = styled.div`
   box-sizing: border-box;
   width: 100%;
-  height: auto;
-  flex: 0 0 auto;
+  height: 100%;
+  flex: 1 1 auto;
   border-radius: ${({ $radius = 16 }) => `${$radius}px`};
   background: ${({ theme }) => tone(theme, "surface")};
   border: ${({ $plain, theme }) =>
@@ -150,7 +185,7 @@ const Shell = styled.div`
 const Mount = styled.div`
   box-sizing: border-box;
   width: 100%;
-  height: auto;
+  height: 100%;
   min-height: 257px;
   padding: 8px;
   border-radius: 24px;
@@ -175,6 +210,11 @@ const Disclaimer = styled.p`
   letter-spacing: -0.0004em;
   color: ${({ theme }) => tone(theme, "bodyFg")};
   opacity: ${({ $visible }) => ($visible ? 1 : 0)};
+  ${({ $pin }) =>
+    $pin &&
+    css`
+      margin-top: auto;
+    `}
 `;
 
 const Body = styled.div`
@@ -482,72 +522,11 @@ export function BrandSidePreview({
   retail = false,
   variant = "identity-blurb",
   ready = true,
+  /** Staged reveal for wash-tags / desc-plain (crawl → enrich → LLM). */
+  reveal,
   animate = true,
 }) {
-  if (!ready) {
-    const isDescPlain = variant === "desc-plain";
-    /* Figma 3637:5950 (website) / 3637:6849 (no-website) — skeleton shell,
-       sized to match the eventual card so nothing jumps when it resolves. */
-    const skeleton = isDescPlain ? (
-      <Body $gap={16} $pad="12px" $spread>
-        <Bone style={{ width: 100, height: 24, borderRadius: 4 }} />
-        <Copy>
-          <Bone style={{ width: "100%", height: 16, borderRadius: 4 }} />
-          <Bone style={{ width: "100%", height: 16, borderRadius: 4 }} />
-          <Bone style={{ width: "100%", height: 16, borderRadius: 4 }} />
-        </Copy>
-        <TagRow>
-          <Bone style={{ width: 100, height: 20, borderRadius: 999 }} />
-          <Bone style={{ width: 100, height: 20, borderRadius: 999 }} />
-          <Bone style={{ width: 100, height: 20, borderRadius: 999 }} />
-        </TagRow>
-        <Disclaimer $visible={false} $italic>
-          AI-generated content from website.
-        </Disclaimer>
-      </Body>
-    ) : (
-      <>
-        <Wash $mode="none" $tall>
-          <OverlapLogo>
-            <Bone style={{ width: 52, height: 52, borderRadius: 16 }} />
-          </OverlapLogo>
-        </Wash>
-        <Body $gap={16} $pad="20px" $grow>
-          <Copy>
-            <Bone style={{ width: 100, height: 24, borderRadius: 4 }} />
-            <Bone style={{ width: 100, height: 16, borderRadius: 4 }} />
-          </Copy>
-          <Copy>
-            <Bone style={{ width: "100%", height: 16, borderRadius: 4 }} />
-            <Bone style={{ width: "100%", height: 16, borderRadius: 4 }} />
-            <Bone style={{ width: "100%", height: 16, borderRadius: 4 }} />
-          </Copy>
-          <TagRow>
-            <Bone style={{ width: 100, height: 20, borderRadius: 999 }} />
-            <Bone style={{ width: 100, height: 20, borderRadius: 999 }} />
-            <Bone style={{ width: 100, height: 20, borderRadius: 999 }} />
-          </TagRow>
-          <Disclaimer $visible={false}>
-            AI-generated content from website.
-          </Disclaimer>
-        </Body>
-      </>
-    );
-    return (
-      <BrandPreview $retail={retail} $animate={animate}>
-        {isDescPlain ? (
-          <Mount>
-            <Shell $plain $radius={16} $minHeight={240}>
-              {skeleton}
-            </Shell>
-          </Mount>
-        ) : (
-          <Shell $radius={24}>{skeleton}</Shell>
-        )}
-      </BrandPreview>
-    );
-  }
-
+  const stage = normalizeReveal(ready, reveal);
   const blurb = brandSideBlurb(profile);
   const favicon = faviconSrc || logoSrc;
   const soft = brandTheme?.accentSoft || brandTheme?.latte || "#EEF2FF";
@@ -555,6 +534,28 @@ export function BrandSidePreview({
   const tags = (profile.tags || [])
     .filter((t) => t && t !== profile.host)
     .slice(0, 3);
+  const tagList =
+    tags.length > 0 ? tags : profile.industry ? [profile.industry] : [];
+
+  /* Gallery / non-progressive variants still use a binary skeleton. */
+  if (
+    !reveal &&
+    !ready &&
+    variant !== "wash-tags" &&
+    variant !== "desc-plain"
+  ) {
+    return (
+      <BrandPreview $retail={retail} $animate={animate}>
+        <Shell>
+          <Body $gap={14} $pad="20px">
+            <Bone style={{ width: 120, height: 24, borderRadius: 4 }} />
+            <Bone style={{ width: "100%", height: 16, borderRadius: 4 }} />
+            <Bone style={{ width: "80%", height: 16, borderRadius: 4 }} />
+          </Body>
+        </Shell>
+      </BrandPreview>
+    );
+  }
 
   let inner = null;
 
@@ -606,39 +607,119 @@ export function BrandSidePreview({
       </>
     );
   } else if (variant === "wash-tags") {
-    /* Production default — Figma 3637:4974 / 3637:5847. Wash + overlapping
-       logo, identity, blurb, neutral enrichment tags, disclaimer. */
-    const tagList =
-      tags.length > 0
-        ? tags
-        : profile.industry
-          ? [profile.industry]
-          : [];
+    /* Production default — Figma 3637:4974 / 3637:5847.
+       Stages land in crawl order: wash → logo → name → blurb → tags. */
     inner = (
       <>
-        <Wash $soft={soft} $accent={accent} $mode="gradient" $tall>
+        <Wash
+          $soft={stage.wash ? soft : "#e8e7e6"}
+          $accent={accent}
+          $mode={stage.wash ? "gradient" : "soft"}
+          $tall
+        >
           <OverlapLogo>
-            <LogoMark
-              profile={profile}
-              logoSrc={logoSrc}
-              brandTheme={brandTheme}
-              size={52}
-              elevated
-            />
+            {stage.logo ? (
+              <FadeIn key="logo">
+                <LogoMark
+                  profile={profile}
+                  logoSrc={logoSrc}
+                  brandTheme={brandTheme}
+                  size={52}
+                  elevated
+                />
+              </FadeIn>
+            ) : (
+              <Bone style={{ width: 52, height: 52, borderRadius: 16 }} />
+            )}
           </OverlapLogo>
         </Wash>
         <Body $gap={16} $pad="20px" $grow>
           <Copy>
-            <Name>{profile.brand || "Your business"}</Name>
-            <DomainLine
-              host={profile.host}
-              faviconSrc={favicon}
-              showFavicon={false}
-              ink
-            />
+            {stage.identity ? (
+              <FadeIn key="identity" $gap={4}>
+                <Name>{profile.brand || "Your business"}</Name>
+                <DomainLine
+                  host={profile.host}
+                  faviconSrc={favicon}
+                  showFavicon={false}
+                  ink
+                />
+              </FadeIn>
+            ) : (
+              <>
+                <Bone style={{ width: 168, height: 24, borderRadius: 4 }} />
+                <Bone style={{ width: 108, height: 20, borderRadius: 4 }} />
+              </>
+            )}
           </Copy>
-          <Blurb $ink>{blurb}</Blurb>
-          {tagList.length ? (
+          {stage.blurb ? (
+            <FadeIn key="blurb">
+              <Blurb $ink>{blurb}</Blurb>
+            </FadeIn>
+          ) : (
+            <Copy style={{ gap: 6 }}>
+              <Bone style={{ width: "100%", height: 16, borderRadius: 4 }} />
+              <Bone style={{ width: "100%", height: 16, borderRadius: 4 }} />
+              <Bone style={{ width: "68%", height: 16, borderRadius: 4 }} />
+            </Copy>
+          )}
+          {stage.tags && tagList.length ? (
+            <FadeIn key="tags">
+              <TagRow>
+                {tagList.map((tag) => (
+                  <SoftTag key={tag} $neutral $pill>
+                    {tag}
+                  </SoftTag>
+                ))}
+              </TagRow>
+            </FadeIn>
+          ) : (
+            <TagRow>
+              <Bone style={{ width: 194, height: 20, borderRadius: 999 }} />
+              <Bone style={{ width: 147, height: 20, borderRadius: 999 }} />
+              <Bone style={{ width: 136, height: 20, borderRadius: 999 }} />
+            </TagRow>
+          )}
+          <Disclaimer $visible={stage.tags} $pin>
+            AI-generated content from website.
+          </Disclaimer>
+        </Body>
+      </>
+    );
+  } else if (variant === "desc-plain") {
+    /* Production default for description-only — Figma 3520:25160 /
+       3520:25190. Name → blurb → tags, no wash or logo. */
+    inner = (
+      <Body $gap={16} $pad="12px" $spread>
+        <Copy>
+          {stage.identity ? (
+            <FadeIn key="desc-name">
+              <Name>{profile.brand || "Your business"}</Name>
+            </FadeIn>
+          ) : (
+            <Bone style={{ width: 148, height: 24, borderRadius: 4 }} />
+          )}
+          {stage.blurb ? (
+            <FadeIn key="desc-blurb">
+              <Blurb $ink>{blurb}</Blurb>
+            </FadeIn>
+          ) : (
+            <>
+              <Bone
+                style={{
+                  width: "100%",
+                  height: 14,
+                  borderRadius: 4,
+                  marginTop: 8,
+                }}
+              />
+              <Bone style={{ width: "100%", height: 14, borderRadius: 4 }} />
+              <Bone style={{ width: "72%", height: 14, borderRadius: 4 }} />
+            </>
+          )}
+        </Copy>
+        {stage.tags && tagList.length ? (
+          <FadeIn key="desc-tags">
             <TagRow>
               {tagList.map((tag) => (
                 <SoftTag key={tag} $neutral $pill>
@@ -646,37 +727,15 @@ export function BrandSidePreview({
                 </SoftTag>
               ))}
             </TagRow>
-          ) : null}
-          <Disclaimer $visible>AI-generated content from website.</Disclaimer>
-        </Body>
-      </>
-    );
-  } else if (variant === "desc-plain") {
-    /* Production default for description-only — Figma 3520:25160 /
-       3520:25190. No logo/domain; name, blurb, tags, disclaimer, wrapped in
-       the Mount frame below since there is no wash to carry the card. */
-    const tagList =
-      tags.length > 0
-        ? tags
-        : profile.industry
-          ? [profile.industry]
-          : [];
-    inner = (
-      <Body $gap={16} $pad="12px" $spread>
-        <Copy>
-          <Name>{profile.brand || "Your business"}</Name>
-          <Blurb $ink>{blurb}</Blurb>
-        </Copy>
-        {tagList.length ? (
+          </FadeIn>
+        ) : (
           <TagRow>
-            {tagList.map((tag) => (
-              <SoftTag key={tag} $neutral $pill>
-                {tag}
-              </SoftTag>
-            ))}
+            <Bone style={{ width: 168, height: 20, borderRadius: 999 }} />
+            <Bone style={{ width: 140, height: 20, borderRadius: 999 }} />
+            <Bone style={{ width: 128, height: 20, borderRadius: 999 }} />
           </TagRow>
-        ) : null}
-        <Disclaimer $visible $italic>
+        )}
+        <Disclaimer $visible={stage.tags} $italic $pin>
           AI-generated content from website.
         </Disclaimer>
       </Body>

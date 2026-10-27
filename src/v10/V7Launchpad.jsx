@@ -480,22 +480,15 @@ function GlowPurpleButton({ children, icon: Icon, ...props }) {
 
 const SectionHeaderRow = styled.header`
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 16px;
-  margin-bottom: 20px;
-`;
-
-const SectionHeaderTop = styled.div`
-  display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 24px;
+  margin-bottom: 20px;
 
   @media (max-width: 768px) {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    align-items: stretch;
+    gap: 12px;
   }
 `;
 
@@ -504,6 +497,7 @@ const SectionHeaderLeft = styled.div`
   flex-direction: column;
   gap: 4px;
   min-width: 0;
+  flex: 1 1 auto;
 `;
 
 const ProgressWrap = styled.div`
@@ -511,7 +505,15 @@ const ProgressWrap = styled.div`
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
-  width: 100%;
+  flex: 0 0 220px;
+  width: 220px;
+  max-width: 100%;
+
+  @media (max-width: 768px) {
+    flex-basis: auto;
+    width: 100%;
+    align-items: stretch;
+  }
 `;
 
 const ProgressTrack = styled.div`
@@ -2230,20 +2232,18 @@ export function V7Launchpad({
 
       <section aria-labelledby="essentials-heading">
         <SectionHeaderRow>
-          <SectionHeaderTop>
-            <SectionHeaderLeft>
-              <LG id="essentials-heading" tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
-                {essentialsHeading ?? essentialsSectionTitle}
-              </LG>
-              <MD style={{ margin: 0, color: flora.descFg }}>
-                We've started your trial with content from your website. Keep going to see more.
-              </MD>
-            </SectionHeaderLeft>
+          <SectionHeaderLeft>
+            <LG id="essentials-heading" tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
+              {essentialsHeading ?? essentialsSectionTitle}
+            </LG>
+            <MD style={{ margin: 0, color: flora.descFg }}>
+              Follow the path from your first AI answer to your whole team resolving faster.
+            </MD>
+          </SectionHeaderLeft>
+          <ProgressWrap>
             <ProgressLabel>
               {completedCount} of {TOTAL_TASKS} completed
             </ProgressLabel>
-          </SectionHeaderTop>
-          <ProgressWrap>
             <ProgressTrack
               role="meter"
               aria-label="Trial essentials completed"

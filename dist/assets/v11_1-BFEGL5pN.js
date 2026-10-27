@@ -1,4 +1,4 @@
-import{D as e,O as t,S as n,T as r,b as i,g as a,n as o,t as s,y as c}from"./PrototypeToolsGate-D5sd0Nqk.js";import{t as l}from"./ThemeProvider-CKiqugW7.js";import{et as u,nt as d,rt as f,tt as p}from"./LaunchpadMainContent-Glb-C7CB.js";import{r as m}from"./V7PostTrialLaunchpad-D6yi1Bpx.js";import{n as h,r as g,t as _}from"./AgentFloater-C_H85xbm.js";var v=r(),y=t(e(),1),b=o(),x=c`
+import{D as e,O as t,S as n,T as r,b as i,g as a,n as o,t as s,y as c}from"./PrototypeToolsGate-D5sd0Nqk.js";import{t as l}from"./ThemeProvider-CKiqugW7.js";import{et as u,nt as d,rt as f,tt as p}from"./LaunchpadMainContent-Glb-C7CB.js";import{r as m}from"./V7PostTrialLaunchpad-Dc8727bR.js";import{n as h,r as g,t as _}from"./AgentFloater-BArLHj3j.js";var v=r(),y=t(e(),1),b=o(),x=c`
   0% {
     opacity: 1;
     transform: translate3d(0, -20px, 0) rotate(0deg) scale(1);

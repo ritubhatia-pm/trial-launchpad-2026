@@ -1,4 +1,4 @@
-import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./PrototypeToolsGate-D5sd0Nqk.js";import{r as l}from"./index.esm-C-B6B9TS.js";import{i as u,r as d,t as f}from"./chevron-horizontal-fill-BA3jB9IA.js";import{et as p,nt as m,rt as h,tt as g}from"./LaunchpadMainContent-Glb-C7CB.js";import{a as _,c as v,l as y,n as b,o as x,r as S,s as C,t as w}from"./circle-check-fill-h-izj65G.js";import{t as T}from"./Skeleton-B0pCxjs_.js";import{r as E}from"./V7PostTrialLaunchpad-D6yi1Bpx.js";import{t as D}from"./Button-_BdpLKhO.js";import{t as O}from"./ThemeProvider-CwnREAKC.js";import{t as k}from"./Tag-CDP_4eNt.js";import{a as ee,i as A,n as j,o as M,r as te,t as N}from"./flora-B3EIAPF_.js";import{a as ne,i as re,n as P,r as ie,t as F}from"./AgentFloater-deL_I6ty.js";import{n as ae,r as oe,t as se}from"./BrandSidePreview-BwCX805S.js";var ce=`forms.textarea`,I=`
+import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./PrototypeToolsGate-D5sd0Nqk.js";import{r as l}from"./index.esm-C-B6B9TS.js";import{i as u,r as d,t as f}from"./chevron-horizontal-fill-BA3jB9IA.js";import{et as p,nt as m,rt as h,tt as g}from"./LaunchpadMainContent-Glb-C7CB.js";import{a as _,c as v,l as y,n as b,o as x,r as S,s as C,t as w}from"./circle-check-fill-h-izj65G.js";import{t as T}from"./Skeleton-B0pCxjs_.js";import{r as E}from"./V7PostTrialLaunchpad-Dc8727bR.js";import{t as D}from"./Button-_BdpLKhO.js";import{t as O}from"./ThemeProvider-CwnREAKC.js";import{t as k}from"./Tag-CDP_4eNt.js";import{a as ee,i as A,n as j,o as M,r as te,t as N}from"./flora-D0MVwNYh.js";import{a as ne,i as re,n as P,r as ie,t as F}from"./AgentFloater-C1MNuxTT.js";import{n as ae,r as oe,t as se}from"./BrandSidePreview-B9bv2kCC.js";var ce=`forms.textarea`,I=`
   visibility: hidden;
   position: absolute;
   overflow: hidden;
@@ -594,10 +594,10 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   }
 `;var X=r(T)`
   display: block;
-`;function nt({size:e=16,color:t=`foreground.primary`,label:n=`Loading`,decorative:r=!1}){return(0,V.jsx)(_,{size:`${e}px`,color:t,role:r?void 0:`status`,"aria-label":r?void 0:n,"aria-hidden":r?!0:void 0})}var Z={snapshot:2e3,identity:2e3,industry:1800,about:1800,crawl:{start:0,artifacts:[],done:6e3},agent:{start:6600,artifacts:[9600,10800],done:11400},knowledge:{start:12e3,artifacts:[],done:14400},ticket:{start:15e3,artifacts:[],done:18e3},review:18600},rt={...Z,knowledge:{start:0,artifacts:[2400,3800,5200],done:6e3},skills:{start:12e3,artifacts:[13200,14e3,14800],done:15400},views:{start:16e3,artifacts:[],done:18400},ticket:{start:19e3,artifacts:[],done:22e3},review:22600},it=e=>e?rt:Z,Q=2**53-1,at=c`
+`;function nt({size:e=16,color:t=`foreground.primary`,label:n=`Loading`,decorative:r=!1}){return(0,V.jsx)(_,{size:`${e}px`,color:t,role:r?void 0:`status`,"aria-label":r?void 0:n,"aria-hidden":r?!0:void 0})}var Z={brand:{wash:5500,logo:8200,identity:10500,blurb:13800,tags:16200},brandDesc:{wash:0,logo:0,identity:2200,blurb:5500,tags:7800},snapshot:8200,identity:10500,industry:1800,about:1800,crawl:{start:0,artifacts:[2e3,4500,7500],done:9200},agent:{start:9800,artifacts:[],done:16e3},knowledge:{start:16500,artifacts:[19e3,22500,26e3],done:27500},ticket:{start:28200,artifacts:[],done:32e3},review:33e3},rt={...Z,knowledge:{start:0,artifacts:[3e3,5500,8e3],done:1e4},agent:{start:10800,artifacts:[],done:17e3},skills:{start:18e3,artifacts:[2e4,22e3,24e3],done:25500},views:{start:26500,artifacts:[],done:29500},ticket:{start:30500,artifacts:[],done:34e3},review:35e3};function it(e,t=Z,n=!1){let r=n&&t.brandDesc||t.brand;if(!r){let n=e>=Math.max(t.identity??0,t.snapshot??0);return{wash:n,logo:n,identity:n,blurb:n,tags:n}}return{wash:e>=r.wash,logo:e>=r.logo,identity:e>=r.identity,blurb:e>=r.blurb,tags:e>=r.tags}}var at=e=>e?rt:Z,Q=2**53-1,ot=c`
   from { transform: translateY(-100%); }
   to { transform: translateY(260%); }
-`,ot=c`
+`,st=c`
   0%,
   92% { opacity: 0.85; }
   100% { opacity: 0; }
@@ -658,8 +658,8 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
     ${({$scanning:e})=>e&&s`
         /* Two slower passes, then the band stays hidden. */
         animation:
-          ${at} 2.1s ease-in-out 2 forwards,
-          ${ot} 4.2s linear forwards;
+          ${ot} 2.1s ease-in-out 2 forwards,
+          ${st} 4.2s linear forwards;
       `}
   }
 
@@ -680,7 +680,7 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   color: ${({theme:e})=>N(e,`onEmphasis`)};
   box-shadow: 0 2px 8px rgba(10, 13, 14, 0.16);
   transition: none;
-`;var st=r.div`
+`;var ct=r.div`
   position: relative;
 
   > :not([data-bone]) {
@@ -698,14 +698,14 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
           top: 50%;
           transform: translateY(-50%);
         `}
-`,r(st)`
+`,r(ct)`
   width: 64px;
   height: 64px;
   border-radius: 16px;
   box-shadow: 0 4px 16px rgba(10, 13, 14, 0.18);
   background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(8px);
-`;var ct=r.h2`
+`;var lt=r.h2`
   margin: 16px 0 0;
   ${j.xxl}
   font-weight: 600;
@@ -728,31 +728,31 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 
-  ${ct} {
+  ${lt} {
     margin-top: 10px;
   }
-`;var lt=c`
+`;var ut=c`
   0% { box-shadow: 0 8px 24px rgba(10, 13, 14, 0.06), 0 0 0 0 var(--ack); }
   30% { box-shadow: 0 12px 32px rgba(10, 13, 14, 0.1), 0 0 0 5px var(--ack); }
   100% { box-shadow: 0 8px 24px rgba(10, 13, 14, 0.06), 0 0 0 14px transparent; }
-`,ut=c`
+`,dt=c`
   from { transform: translateX(-100%); }
   to { transform: translateX(100%); }
-`,dt=c`
+`,ft=c`
   0% { opacity: 0; transform: scale(0.6); }
   60% { opacity: 1; transform: scale(1.08); }
   100% { opacity: 1; transform: scale(1); }
-`,ft=c`
+`,pt=c`
   0% { transform: scale(1); }
   40% { transform: scale(1.28); }
   100% { transform: scale(1); }
-`,pt=c`
+`,mt=c`
   0% { opacity: 0.7; transform: scale(0.7); }
   100% { opacity: 0; transform: scale(2.4); }
-`,mt=c`
+`,ht=c`
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
-`,ht=r.div`
+`,gt=r.div`
   --ack: ${({theme:e})=>N(e,`successBorder`)};
   --sheen: ${({theme:e})=>N(e,`successSoft`)};
   position: relative;
@@ -761,8 +761,8 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   margin-top: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 20px;
+  gap: 0;
+  padding: 8px 0 0;
   border-radius: 16px;
   background: ${({theme:e})=>N(e,`surface`)};
   border: 1px solid ${({theme:e})=>N(e,`border`)};
@@ -772,11 +772,19 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   ${({$standalone:e})=>e&&s`
       flex: 0 0 auto;
       min-width: 0;
-      height: auto;
+      height: 100%;
+      grid-column: 1;
+      grid-row: 1;
       box-sizing: border-box;
+
+      @media (max-width: 640px) {
+        grid-column: auto;
+        grid-row: auto;
+        height: auto;
+      }
     `}
   ${({$complete:e})=>e&&s`
-      animation: ${lt} 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+      animation: ${ut} 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 
       &::after {
         content: "";
@@ -792,7 +800,7 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
         opacity: 0.7;
         mix-blend-mode: multiply;
         transform: translateX(-100%);
-        animation: ${ut} 1.1s cubic-bezier(0.45, 0, 0.2, 1) 0.45s both;
+        animation: ${dt} 1.1s cubic-bezier(0.45, 0, 0.2, 1) 0.45s both;
       }
     `}
 
@@ -807,7 +815,7 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
-  animation: ${dt} 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ${ft} 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   &::after {
     content: "";
@@ -816,7 +824,7 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
     border-radius: 50%;
     border: 2px solid ${({theme:e})=>N(e,`success`)};
     opacity: 0;
-    animation: ${pt} 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    animation: ${mt} 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -843,7 +851,7 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   display: contents;
 
   > * {
-    animation: ${mt} 0.35s ease-out both;
+    animation: ${ht} 0.35s ease-out both;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -851,12 +859,12 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
       animation: none;
     }
   }
-`;var gt=r.span`
+`;var _t=r.span`
   display: inline-flex;
   color: ${({theme:e})=>N(e,`success`)};
-  animation: ${dt} 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ${ft} 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   ${({$confirmDelay:e})=>e!==void 0&&s`
-      animation: ${ft} 0.45s cubic-bezier(0.22, 1, 0.36, 1)
+      animation: ${pt} 0.45s cubic-bezier(0.22, 1, 0.36, 1)
         ${e}ms both;
     `}
 
@@ -873,40 +881,41 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   ${j.sm}
   color: ${({theme:e})=>N(e,`labelFg`)};
   font-variant-numeric: tabular-nums;
-`;var _t=r.ul`
+`;var vt=r.ul`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
   margin: 0;
-  padding: 0;
+  padding: 8px 16px 8px;
   list-style: none;
   width: 100%;
-`,vt=r.li`
+`,yt=r.li`
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
-  column-gap: 12px;
-  align-items: center;
-  padding: 12px;
+  column-gap: 16px;
+  align-items: ${({$stacked:e})=>e?`start`:`center`};
+  padding: 16px 8px;
   background: transparent;
   border-bottom: 1px solid ${({theme:e})=>N(e,`borderSubtle`)};
 
   &:last-child {
     border-bottom: none;
   }
-`,yt=r.div`
+`,bt=r.div`
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-`,bt=r.span`
+  gap: 10px;
+  padding-top: ${({$stacked:e})=>e?`1px`:`0`};
+`,xt=r.span`
   ${j.md}
   font-weight: ${({$state:e})=>e===`done`?600:400};
   color: ${({theme:e,$state:t})=>t===`pending`?N(e,`mutedFg`):N(e,`titleFg`)};
   overflow-wrap: anywhere;
-`,xt=c`
+`,St=c`
   0% { background-position: 180% center; }
   100% { background-position: -180% center; }
-`,St=r.span`
+`,Ct=r.span`
   ${j.md}
   display: inline;
   overflow-wrap: anywhere;
@@ -925,7 +934,7 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: ${xt} 2.8s ease-in-out infinite;
+  animation: ${St} 2.8s ease-in-out infinite;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -933,7 +942,7 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
     color: ${({theme:e})=>N(e,`setup`)};
     -webkit-text-fill-color: ${({theme:e})=>N(e,`setup`)};
   }
-`,Ct=r.a`
+`,wt=r.a`
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -953,7 +962,7 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`;var wt=r.span`
+`;var Tt=r.span`
   width: 20px;
   height: 20px;
   display: inline-flex;
@@ -965,13 +974,77 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
     width: 20px;
     height: 20px;
   }
-`,Tt=r.span`
+`,Et=r.span`
   width: 20px;
   height: 20px;
   box-sizing: border-box;
   border-radius: 50%;
   border: 1.5px solid ${({theme:e})=>N(e,`mutedFg`)};
-`;r.ul`
+`,Dt=r.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+`,Ot=r.li`
+  display: flex;
+  align-items: center;
+  min-height: 20px;
+  ${j.sm}
+  line-height: 20px;
+`,kt=r.a`
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: ${({theme:e})=>N(e,`link`)};
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+`,At=r(X)`
+  height: 14px;
+  width: ${({$width:e=`68%`})=>e};
+  max-width: 100%;
+  border-radius: 4px;
+`,jt=r.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+`,Mt=r.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #eae9e8;
+  ${j.sm}
+  font-weight: 600;
+  line-height: 16px;
+  color: ${({theme:e})=>N(e,`titleFg`)};
+
+  span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+`,Nt=r.span`
+  flex-shrink: 0;
+  font-weight: 400;
+  color: ${({theme:e})=>N(e,`labelFg`)};
+`,Pt=r(X)`
+  height: 24px;
+  width: ${({$width:e})=>`${e}px`};
+  max-width: 100%;
+  border-radius: 999px;
+`,Ft=[`58%`,`78%`,`64%`];function It(e){return Math.min(260,Math.max(128,Math.round(String(e).length*7.2+52)))}r.ul`
   display: grid;
   grid-template-columns: ${({$columns:e})=>e>1?`repeat(${e}, minmax(0, 1fr))`:`minmax(0, 1fr)`};
   justify-items: start;
@@ -1020,44 +1093,39 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   border-radius: inherit;
 `,r.span`
   color: ${({theme:e})=>N(e,`labelFg`)};
-`;function Et(e,t=!1){let n=e.host||`your website`;return t?[{id:`knowledge`,waiting:`Adding ${n} as a knowledge source`,loading:`Adding ${n} as a knowledge source`,done:`Added ${n} as a knowledge source`,hostParts:{waiting:[`Adding`,`as a knowledge source`],done:[`Added`,`as a knowledge source`]},artifacts:[]},{id:`agent`,waiting:`Building an AI agent that knows your business`,loading:`Building an AI agent that knows your business`,done:`Built an AI agent that knows your business`,artifacts:[]},{id:`skills`,waiting:`Creating retail skills for your most common requests`,loading:`Creating retail skills for your most common requests`,done:`Created retail skills for your most common requests`,artifacts:(e.retailSkills||A).map(e=>e.replace(/[\u201c\u201d"]/g,``)),skillTags:!0},{id:`views`,waiting:`Giving you relevant views and custom fields`,loading:`Giving you relevant views and custom fields`,done:`Gave you relevant views and custom fields`,artifacts:[]},{id:`ticket`,waiting:`Creating a sample ticket`,loading:`Creating a sample ticket`,done:`Created a sample ticket`,artifacts:[]}]:[{id:`crawl`,...e.fromDescription?{waiting:`Learning about your business.`,loading:`Learning about your business.`,done:`Learned about your business.`}:{waiting:`Reading pages from ${n}\u2026`,loading:`Reading pages from ${n}\u2026`,done:`Read pages from ${n}.`},artifacts:[]},{id:`agent`,waiting:`Building an AI agent that knows your business.`,loading:`Building an AI agent that knows your business…`,done:`Built an AI agent that knows your business.`,artifacts:[]},{id:`knowledge`,waiting:`Writing articles for a knowledge base.`,loading:`Writing articles for a knowledge base…`,done:`Wrote articles for a knowledge base.`,artifacts:[]},{id:`ticket`,waiting:`Creating a sample ticket.`,loading:`Creating a sample ticket…`,done:`Created a sample ticket.`,artifacts:[]}]}function Dt(e,t,n,r=Z){let i=r[e];if(n>=i.done)return{state:`done`,revealed:t};if(n<i.start)return{state:`pending`,revealed:0};let a=i.artifacts.filter(e=>n>=e).length;return{state:`loading`,revealed:Math.min(a,t)}}function Ot(e,t){return t===`done`?e.done:t===`loading`?e.loading:e.waiting}function kt({host:e,parts:t}){let[n,r]=t;return(0,V.jsxs)(V.Fragment,{children:[n,` `,(0,V.jsx)(Ct,{href:`https://${e}`,target:`_blank`,rel:`noreferrer`,children:e}),r?` ${r}`:null]})}var At=[132,127,210],jt=r.div`
+`;function Lt(e,t=!1){let n=e.host||`your website`;if(t)return[{id:`knowledge`,waiting:`Adding ${n} as a knowledge source`,loading:`Adding ${n} as a knowledge source`,done:`Added ${n} as a knowledge source`,hostParts:{waiting:[`Adding`,`as a knowledge source`],done:[`Added`,`as a knowledge source`]},artifacts:[]},{id:`agent`,waiting:`Building an AI agent that knows your business`,loading:`Building an AI agent that knows your business`,done:`Built an AI agent that knows your business`,artifacts:[]},{id:`skills`,waiting:`Creating retail skills for your most common requests`,loading:`Creating retail skills for your most common requests`,done:`Created retail skills for your most common requests`,artifacts:(e.retailSkills||A).map(e=>e.replace(/[\u201c\u201d"]/g,``)),skillTags:!0},{id:`views`,waiting:`Giving you relevant views and custom fields`,loading:`Giving you relevant views and custom fields`,done:`Gave you relevant views and custom fields`,artifacts:[]},{id:`ticket`,waiting:`Creating a sample ticket`,loading:`Creating a sample ticket`,done:`Created a sample ticket`,artifacts:[]}];let r=e.fromDescription?{waiting:`Learning about your business.`,loading:`Learning about your business.`,done:`Learned about your business.`}:{waiting:`Reading pages from ${n}\u2026`,loading:`Reading pages from ${n}\u2026`,done:`Read pages from ${n}.`},i=e.fromDescription?[]:(e.pages||[]).slice(0,3).map(e=>{let t=String(e);return{text:t.replace(/^https?:\/\//,``).replace(/\/$/,``),href:/^https?:\/\//i.test(t)?t:`https://${t}`}});return[{id:`crawl`,...r,artifacts:[],details:i},{id:`agent`,waiting:`Building an AI agent that knows your business.`,loading:`Building an AI agent that knows your business…`,done:`Built an AI agent that knows your business.`,artifacts:[]},{id:`knowledge`,waiting:`Writing articles for a knowledge base.`,loading:`Writing articles for a knowledge base…`,done:`Wrote articles for a knowledge base.`,details:(e.articles||[]).slice(0,3).map(e=>({text:e.title,meta:/draft/i.test(e.sub||``)?`Draft`:e.sub||`Draft`})),artifacts:[]},{id:`ticket`,waiting:`Creating a sample ticket.`,loading:`Creating a sample ticket…`,done:`Created a sample ticket.`,artifacts:[]}]}function Rt(e,t,n,r=Z){let i=r[e];if(n>=i.done)return{state:`done`,revealed:t};if(n<i.start)return{state:`pending`,revealed:0};let a=i.artifacts.filter(e=>n>=e).length;return{state:`loading`,revealed:Math.min(a,t)}}function zt(e,t){return t===`done`?e.done:t===`loading`?e.loading:e.waiting}function Bt({host:e,parts:t}){let[n,r]=t;return(0,V.jsxs)(V.Fragment,{children:[n,` `,(0,V.jsx)(wt,{href:`https://${e}`,target:`_blank`,rel:`noreferrer`,children:e}),r?` ${r}`:null]})}var Vt=[132,127,210],Ht=r.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: ${({$done:e})=>e?`8px`:`10px`};
   /* 12px in Figma; RowBody already adds 2px. */
   margin-top: 10px;
-`,Mt=r.span`
+`,Ut=r.span`
   display: block;
   height: 24px;
   width: ${({$width:e})=>`${e}px`};
   max-width: 100%;
   border-radius: 50px;
   background: ${({theme:e})=>N(e,`skillPlaceholder`)};
-`,Nt=r(k)`
+`,Wt=r(k)`
   animation: ${q} 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`,Pt=r.div`
-  align-self: flex-end;
-  width: fit-content;
-  max-width: 100%;
-`,Ft=r.div`
+`,Gt=r.div`
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-  width: 100%;
-`;function It({profile:e,t=Q,standalone:n=!1,complete:r=!1,retail:i=!1}){let a=it(i),o=e.host||`your website`,s=Et(e,i).map(e=>({...e,...Dt(e.id,e.artifacts.length,t,a)}));return(0,V.jsx)(ht,{$standalone:n,$complete:r,children:(0,V.jsx)(_t,{children:s.map((e,t)=>{let{state:n}=e,i=Ot(e,n),a=e.hostParts?.[n===`done`?`done`:`waiting`]??null;return(0,V.jsxs)(vt,{$state:n,children:[(0,V.jsx)(wt,{children:n===`done`?(0,V.jsx)(gt,{$confirmDelay:r?180+t*110:void 0,children:(0,V.jsx)(w,{"aria-label":`Done`})},r?`confirmed`:`done`):n===`loading`?(0,V.jsx)(nt,{size:20,color:`foreground.subtle`,label:e.loading}):(0,V.jsx)(Tt,{"aria-hidden":`true`})}),(0,V.jsxs)(yt,{children:[n===`loading`?(0,V.jsx)(St,{role:`status`,"aria-label":i,children:i}):(0,V.jsx)(bt,{$state:n,children:a?(0,V.jsx)(kt,{host:o,parts:a}):i}),e.skillTags?(0,V.jsx)(jt,{$done:n===`done`,children:e.artifacts.map((t,n)=>n<e.revealed?(0,V.jsx)(Nt,{size:`large`,hue:`green`,children:(0,V.jsx)(`span`,{children:t})},t):(0,V.jsx)(Mt,{"aria-hidden":`true`,$width:At[n]??160},t))}):null]})]},e.id)})})})}var Lt=r.div`
+  justify-content: flex-end;
+`,Kt=r.div`
+  display: contents;
+`;function qt({profile:e,t=Q,standalone:n=!1,complete:r=!1,retail:i=!1}){let a=at(i),o=e.host||`your website`,s=Lt(e,i).map(e=>({...e,...Rt(e.id,e.details?.length||e.artifacts.length,t,a)}));return(0,V.jsx)(gt,{$standalone:n,$complete:r,children:(0,V.jsx)(vt,{children:s.map((e,t)=>{let{state:n}=e,i=zt(e,n),a=e.hostParts?.[n===`done`?`done`:`waiting`]??null,s=!!e.details?.length,c=s||e.skillTags;return(0,V.jsxs)(yt,{$state:n,$stacked:c,children:[(0,V.jsx)(Tt,{children:n===`done`?(0,V.jsx)(_t,{$confirmDelay:r?180+t*110:void 0,children:(0,V.jsx)(w,{"aria-label":`Done`})},r?`confirmed`:`done`):n===`loading`?(0,V.jsx)(nt,{size:20,color:`foreground.subtle`,label:e.loading}):(0,V.jsx)(Et,{"aria-hidden":`true`})}),(0,V.jsxs)(bt,{$stacked:c,children:[n===`loading`?(0,V.jsx)(Ct,{role:`status`,"aria-label":i,children:i}):(0,V.jsx)(xt,{$state:n,children:a?(0,V.jsx)(Bt,{host:o,parts:a}):i}),e.skillTags?(0,V.jsx)(Ht,{$done:n===`done`,children:e.artifacts.map((t,n)=>n<e.revealed?(0,V.jsx)(Wt,{size:`large`,hue:`green`,children:(0,V.jsx)(`span`,{children:t})},t):(0,V.jsx)(Ut,{"aria-hidden":`true`,$width:Vt[n]??160},t))}):null,s?e.details.some(e=>e.meta)?(0,V.jsx)(jt,{children:e.details.map((t,r)=>n!==`pending`&&r<e.revealed?(0,V.jsxs)(Mt,{children:[(0,V.jsx)(`span`,{children:t.text}),t.meta?(0,V.jsx)(Nt,{children:t.meta}):null]},t.text):(0,V.jsx)(Pt,{"aria-hidden":`true`,$width:It(t.text)},t.text))}):(0,V.jsx)(Dt,{children:e.details.map((t,r)=>(0,V.jsx)(Ot,{children:n!==`pending`&&r<e.revealed?(0,V.jsx)(kt,{href:t.href,target:`_blank`,rel:`noreferrer`,children:t.text}):(0,V.jsx)(At,{"aria-hidden":`true`,$width:Ft[r]??`68%`})},t.text))}):null]})]},e.id)})})})}var Jt=r.div`
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 28px;
   text-align: left;
-`,Rt=r.div`
+`,Yt=r.div`
   width: 100%;
   /* Retail shares the wide frame with the confirm screen. Swift’s shorter
      checklist uses one centered column, so the snapshot is not a side float. */
@@ -1066,7 +1134,7 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   flex-direction: column;
   align-items: stretch;
   gap: 28px;
-`,zt=r.div`
+`,Xt=r.div`
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -1076,12 +1144,12 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`,Bt=r.div`
+`,Zt=r.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
   width: 100%;
-`,Vt=r.h1`
+`,Qt=r.h1`
   margin: 0;
   display: flex;
   align-items: center;
@@ -1101,21 +1169,43 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
     min-width: 0;
     overflow-wrap: anywhere;
   }
-`,Ht=r.p`
+`,$t=r.p`
   margin: 0;
+  /* Clears the 30px heading mark and its 8px gap, so the line starts with the title. */
+  padding-left: 38px;
   ${j.md}
   color: ${({theme:e,$subtle:t})=>N(e,t?`labelFg`:`bodyFg`)};
-`,Ut=r.div`
+`,en=r.div`
   display: grid;
   grid-template-columns: ${({$photoLead:e,$wide:t})=>e?`minmax(240px, 336px) minmax(0, 1fr)`:t?`minmax(0, 510px) 335px`:`minmax(0, 510px) 319px`};
-  gap: ${({$photoLead:e})=>e?`clamp(24px, 4vw, 60px)`:`40px`};
-  align-items: start;
-  justify-content: center;
+  column-gap: ${({$photoLead:e})=>e?`clamp(24px, 4vw, 60px)`:`40px`};
+  row-gap: 16px;
+  align-items: stretch;
+  justify-content: start;
   width: 100%;
 
   > * {
     min-width: 0;
+  }
+
+  /* Checklist card and brand card share row 1; CTA (if any) is row 2. */
+  > ${gt} {
+    grid-column: 1;
+    grid-row: 1;
+    height: 100%;
+  }
+
+  > aside {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100%;
+  }
+
+  > ${Gt} {
+    grid-column: 1;
+    grid-row: 2;
     height: auto;
+    justify-self: end;
   }
 
   /* Phones only: two columns cannot fit a readable checklist. */
@@ -1123,11 +1213,16 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
 
-    > * {
+    > ${gt},
+    > aside,
+    > ${Gt} {
       height: auto;
+      grid-column: auto;
+      grid-row: auto;
+      justify-self: stretch;
     }
   }
-`;function $(e){return String(e).trim().replace(/^https?:\/\//i,``).replace(/^www\./i,``).split(`/`)[0]}function Wt({firstName:e,id:t}){let n=[`Welcome`,`to`,`your`,`trial,`],r=e?[e]:[],i=420,a=e=>e.map((t,n)=>{let r=i;return i+=70,(0,V.jsxs)(ke,{$delay:r,children:[t,n<e.length-1?`\xA0`:``]},`${t}-${n}`)});return(0,V.jsxs)(De,{id:t,children:[(0,V.jsx)(Oe,{children:a(n)}),r.length?(0,V.jsx)(Oe,{children:a(r)}):null]})}function Gt({onComplete:e,presentation:t=`fullscreen`,flow:n=`default`,suggestedWebsiteUrl:r}){let i=n===`retail`,a=typeof window<`u`?ne(window.location.search)?.onboarding:null,o=!!a,s=ae(typeof window<`u`?window.location.search:``,a?.sidePreview),c=r===void 0?i?te:ue:r,l=t===`modal`,u=!!(c&&$(c)),[d,p]=(0,R.useState)(a?.step||`welcome`),[m,h]=(0,R.useState)(o?!!a?.showSubline:!1),[g,v]=(0,R.useState)(!o||!!a?.showWebsite),[y,T]=(0,R.useState)(()=>{if(a?.fromDescription)return``;let e=$(c||ue);return e?`https://${e}`:``}),[E,O]=(0,R.useState)(()=>!o||!i?null:a?.step===`generating`||a?.step===`review`||null),[k,A]=(0,R.useState)(typeof a?.buildMs==`number`?a.buildMs:0),[j,N]=(0,R.useState)(!1),P=(0,R.useRef)(0),[ie,F]=(0,R.useState)(!0),ce=(0,R.useRef)(o||!!a?.showWebsite),[I,L]=(0,R.useState)(typeof a?.businessDescription==`string`?a.businessDescription:``),z=(0,R.useMemo)(()=>{let e=$(y);if(e){let t=M(e);return i?{...t,isRetail:!0,industry:`Retail`}:t}return I.trim()?ee(I):{...M(`example.com`),brand:``,userName:`there`,host:``,isRetail:i,fromDescription:!1}},[y,i,I]),[B,H]=(0,R.useState)(typeof a?.manualDescription==`string`?a.manualDescription:``),fe=z.userName===`there`?null:z.userName,U=!!E,W=it(U),G=z.brandTheme;G?.useAssets&&G.cover;let K=G?.useAssets?G.logo:null;(0,R.useEffect)(()=>{o||d===`welcome`&&(ce.current=!0,h(!1),v(!0))},[d,o]),(0,R.useEffect)(()=>{if(o||j||d!==`generating`)return;if(typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches){A(Q);let e=window.setTimeout(()=>p(`review`),600);return()=>window.clearTimeout(e)}let e=performance.now()-P.current;A(P.current);let t=window.setInterval(()=>{let n=performance.now()-e;A(n),n>=W.review&&(window.clearInterval(t),p(`review`))},100);return()=>window.clearInterval(t)},[d,o,j,W]),(0,R.useEffect)(()=>{if(o||d!==`checking`)return;let e=typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches,t=window.setTimeout(()=>{z.isRetail?p(`industry-confirm`):(P.current=0,N(!1),A(0),F(!0),p(`generating`))},e?600:Ie);return()=>window.clearTimeout(t)},[d,o,z.isRetail]);let q=(e=0)=>{P.current=e,N(!1),A(e),F(e===0),p(`generating`)},pe=()=>{d===`review`?(N(!0),A(Q),p(`generating`)):d===`manual-business`?p(`welcome`):(d===`generating`||d===`industry-confirm`||d===`checking`)&&(N(!1),A(0),O(null),p(`welcome`))},J=()=>{let e=$(y);if(!e)return;let t=M(e);T(e),L(t.description),O(null),A(0),F(!0),P.current=0,N(!1),p(t.isRetail||i?`industry-confirm`:`generating`)},me=()=>{H(``),p(`manual-business`)},he=()=>{let e=B.trim();e&&(T(``),L(e),O(null),q())},ge=()=>{O(!0),q()},_e=()=>{O(!1),q()},ye=()=>{e?.({...z,description:I,retailAccepted:E,flow:E?`retail`:`default`})},De=d===`welcome`,Oe=d===`manual-business`,ke=d===`industry-confirm`,X=!l&&(ke||d===`generating`||d===`review`),nt=d===`review`?Q:k,rt=l?`v12-1-site`:`v12-site`,at=l?`v12-1-manual`:`v12-manual`,ot=(0,V.jsxs)(xe,{$modal:l,$anchorTop:X,role:l?`dialog`:void 0,"aria-modal":l?!0:void 0,"aria-labelledby":l?`v12-onboarding-title`:void 0,children:[(0,V.jsx)(ve,{$modal:l,$swell:d===`review`}),d===`welcome`?null:(0,V.jsx)(Se,{$modal:l,onClick:pe,"aria-label":`Back`,size:`small`,children:(0,V.jsx)(f,{})}),(0,V.jsxs)(Ce,{$welcome:De||Oe,$modal:l,$personalize:X,$wide:ke,children:[d===`welcome`&&(0,V.jsx)(we,{$modal:l,children:(0,V.jsxs)(Te,{$modal:l,children:[(0,V.jsx)(Y,{$modal:l,children:(0,V.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,V.jsxs)(Ee,{children:[(0,V.jsx)(Wt,{id:`v12-onboarding-title`,firstName:fe}),g?(0,V.jsx)(Me,{$show:!0,children:`Just add your website to automatically customize your trial with an AI agent, knowledge articles, and sample tickets for businesses like yours.`}):null,m&&!g?(0,V.jsxs)(V.Fragment,{children:[(0,V.jsx)(Ae,{children:u&&z.brand?`We\u2019ll customize your trial for ${z.brand}.`:`We’ll customize your trial with an agent and knowledge.`}),(0,V.jsx)(je,{"aria-hidden":`true`,children:(0,V.jsx)(_,{size:`22px`})})]}):null]}),(0,V.jsx)(Ne,{$show:g,children:(0,V.jsxs)(x,{children:[(0,V.jsx)(x.Label,{htmlFor:rt,children:u?`Enter your website`:`Your website`}),(0,V.jsx)(C,{id:rt,value:y,onChange:e=>T(e.target.value),placeholder:`https://swiftfinance.io`,autoFocus:g,onKeyDown:e=>{e.key===`Enter`&&$(y)&&J()}})]})}),(0,V.jsxs)(Pe,{$show:g,children:[(0,V.jsx)(D,{isPrimary:!0,isStretched:!0,disabled:!$(y),onClick:J,children:`Continue`}),(0,V.jsx)(Fe,{children:(0,V.jsx)(D,{isBasic:!0,onClick:me,children:`Continue without a website`})})]})]})}),d===`manual-business`&&(0,V.jsxs)(Ue,{children:[(0,V.jsx)(Y,{children:(0,V.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,V.jsxs)(We,{children:[(0,V.jsx)(Ge,{id:`v12-onboarding-title`,children:`Tell us about your business`}),(0,V.jsx)(Ke,{children:`We’ll use this to set up your trial and help your AI agent answer customers.`})]}),(0,V.jsxs)(qe,{children:[(0,V.jsx)(x.Label,{htmlFor:at,children:`Enter 3-5 sentences about what your business does.`}),(0,V.jsx)(Je,{id:at,value:B,onChange:e=>H(e.target.value),placeholder:de,minRows:4,autoFocus:!0})]}),(0,V.jsxs)(Ye,{children:[(0,V.jsx)(D,{isPrimary:!0,isStretched:!0,disabled:!B.trim(),onClick:he,children:`Next`}),(0,V.jsx)(D,{isBasic:!0,onClick:()=>p(`welcome`),children:`Go back`})]})]}),d===`checking`&&(0,V.jsxs)(Le,{role:`status`,"aria-live":`polite`,children:[(0,V.jsx)(Y,{children:(0,V.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,V.jsxs)(Re,{children:[(0,V.jsxs)(ze,{children:[(0,V.jsx)(_,{size:`24px`,delayMS:0}),(0,V.jsx)(Be,{id:`v12-onboarding-title`,children:`Checking your website`})]}),(0,V.jsxs)(Ve,{children:[`Reading`,` `,(0,V.jsx)(He,{children:$(y)}),` to see what your business does.`]})]})]}),d===`industry-confirm`&&(0,V.jsx)(Lt,{children:(0,V.jsxs)(Rt,{children:[(0,V.jsx)(Y,{children:(0,V.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,V.jsx)(zt,{children:(0,V.jsxs)(Ut,{$photoLead:!0,children:[(0,V.jsx)($e,{children:(0,V.jsx)(`img`,{src:re,alt:``,width:336,height:266})}),(0,V.jsxs)(Xe,{children:[(0,V.jsxs)(Ze,{children:[(0,V.jsx)(Qe,{id:`v12-onboarding-title`,children:`Based on your website, your business is in retail. Does that sound right?`}),(0,V.jsx)(et,{children:`If so, Zendesk can automate returns, order tracking, and other common requests.`})]}),(0,V.jsxs)(tt,{children:[(0,V.jsx)(D,{isPrimary:!0,onClick:ge,children:`Set up for retail`}),(0,V.jsx)(D,{isBasic:!0,onClick:_e,children:`Skip customization`})]})]})]})})]})}),(d===`generating`||d===`review`)&&(0,V.jsx)(Lt,{children:(0,V.jsxs)(Rt,{children:[(0,V.jsx)(Y,{children:(0,V.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,V.jsxs)(zt,{children:[(0,V.jsx)(Bt,{children:U?(0,V.jsxs)(V.Fragment,{children:[(0,V.jsxs)(Vt,{id:`v12-onboarding-title`,$done:d===`review`,children:[d===`review`?(0,V.jsx)(w,{"aria-hidden":`true`}):(0,V.jsx)(b,{"aria-hidden":`true`}),(0,V.jsx)(`span`,{children:d===`review`?`Your trial is ready`:z.brand?`Customizing your trial for ${z.brand}`:`Customizing your trial`})]}),(0,V.jsx)(Ht,{$subtle:!0,children:d===`review`?`See how Zendesk delivers faster resolutions and better outcomes.`:`It’ll take a minute to get content from your website.`})]}):(0,V.jsxs)(V.Fragment,{children:[(0,V.jsxs)(Vt,{id:`v12-onboarding-title`,$done:d===`review`,children:[d===`review`?(0,V.jsx)(w,{"aria-hidden":`true`}):(0,V.jsx)(b,{"aria-hidden":`true`}),(0,V.jsx)(`span`,{children:d===`review`?`Your trial is ready`:`Customizing your trial`})]}),(0,V.jsx)(Ht,{children:d===`review`?`See how Zendesk delivers faster resolutions and better outcomes.`:z.fromDescription?`This takes about a minute. Everything is based on your description.`:`It’ll take a minute to get content from your website.`})]})}),(0,V.jsxs)(Ut,{$retail:U,$wide:!!z.fromDescription,children:[(0,V.jsxs)(Ft,{children:[(0,V.jsx)(It,{profile:z,t:nt,standalone:!0,complete:d===`review`,retail:U}),d===`review`?(0,V.jsx)(Pt,{children:(0,V.jsx)(D,{isPrimary:!0,onClick:ye,children:`Test your AI agent`})}):null]}),(0,V.jsx)(se,{profile:z,logoSrc:K,faviconSrc:K,brandTheme:G,retail:U,variant:oe(s,z),ready:nt>=Math.max(Z.identity,Z.snapshot)})]})]})]})})]},d===`generating`||d===`review`?`build`:d)]});return l?(0,le.createPortal)((0,V.jsx)(be,{children:ot}),document.body):ot}var Kt=i`
+`;function $(e){return String(e).trim().replace(/^https?:\/\//i,``).replace(/^www\./i,``).split(`/`)[0]}function tn({firstName:e,id:t}){let n=[`Welcome`,`to`,`your`,`trial,`],r=e?[e]:[],i=420,a=e=>e.map((t,n)=>{let r=i;return i+=70,(0,V.jsxs)(ke,{$delay:r,children:[t,n<e.length-1?`\xA0`:``]},`${t}-${n}`)});return(0,V.jsxs)(De,{id:t,children:[(0,V.jsx)(Oe,{children:a(n)}),r.length?(0,V.jsx)(Oe,{children:a(r)}):null]})}function nn({onComplete:e,presentation:t=`fullscreen`,flow:n=`default`,suggestedWebsiteUrl:r}){let i=n===`retail`,a=typeof window<`u`?ne(window.location.search)?.onboarding:null,o=!!a,s=ae(typeof window<`u`?window.location.search:``,a?.sidePreview),c=r===void 0?i?te:ue:r,l=t===`modal`,u=!!(c&&$(c)),[d,p]=(0,R.useState)(a?.step||`welcome`),[m,h]=(0,R.useState)(o?!!a?.showSubline:!1),[g,v]=(0,R.useState)(!o||!!a?.showWebsite),[y,T]=(0,R.useState)(()=>{if(a?.fromDescription)return``;let e=$(c||ue);return e?`https://${e}`:``}),[E,O]=(0,R.useState)(()=>!o||!i?null:a?.step===`generating`||a?.step===`review`||null),[k,A]=(0,R.useState)(typeof a?.buildMs==`number`?a.buildMs:0),[j,N]=(0,R.useState)(!1),P=(0,R.useRef)(0),[ie,F]=(0,R.useState)(!0),ce=(0,R.useRef)(o||!!a?.showWebsite),[I,L]=(0,R.useState)(typeof a?.businessDescription==`string`?a.businessDescription:``),z=(0,R.useMemo)(()=>{let e=$(y);if(e){let t=M(e);return i?{...t,isRetail:!0,industry:`Retail`}:t}return I.trim()?ee(I):{...M(`example.com`),brand:``,userName:`there`,host:``,isRetail:i,fromDescription:!1}},[y,i,I]),[B,H]=(0,R.useState)(typeof a?.manualDescription==`string`?a.manualDescription:``),fe=z.userName===`there`?null:z.userName,U=!!E,W=at(U),G=z.brandTheme;G?.useAssets&&G.cover;let K=G?.useAssets?G.logo:null;(0,R.useEffect)(()=>{o||d===`welcome`&&(ce.current=!0,h(!1),v(!0))},[d,o]),(0,R.useEffect)(()=>{if(o||j||d!==`generating`)return;if(typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches){A(Q);let e=window.setTimeout(()=>p(`review`),600);return()=>window.clearTimeout(e)}let e=performance.now()-P.current;A(P.current);let t=window.setInterval(()=>{let n=performance.now()-e;A(n),n>=W.review&&(window.clearInterval(t),p(`review`))},100);return()=>window.clearInterval(t)},[d,o,j,W]),(0,R.useEffect)(()=>{if(o||d!==`checking`)return;let e=typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches,t=window.setTimeout(()=>{z.isRetail?p(`industry-confirm`):(P.current=0,N(!1),A(0),F(!0),p(`generating`))},e?600:Ie);return()=>window.clearTimeout(t)},[d,o,z.isRetail]);let q=(e=0)=>{P.current=e,N(!1),A(e),F(e===0),p(`generating`)},pe=()=>{d===`review`?(N(!0),A(Q),p(`generating`)):d===`manual-business`?p(`welcome`):(d===`generating`||d===`industry-confirm`||d===`checking`)&&(N(!1),A(0),O(null),p(`welcome`))},J=()=>{let e=$(y);if(!e)return;let t=M(e);T(e),L(t.description),O(null),A(0),F(!0),P.current=0,N(!1),p(t.isRetail||i?`industry-confirm`:`generating`)},me=()=>{H(``),p(`manual-business`)},he=()=>{let e=B.trim();e&&(T(``),L(e),O(null),q())},ge=()=>{O(!0),q()},_e=()=>{O(!1),q()},ye=()=>{e?.({...z,description:I,retailAccepted:E,flow:E?`retail`:`default`})},De=d===`welcome`,Oe=d===`manual-business`,ke=d===`industry-confirm`,X=!l&&(ke||d===`generating`||d===`review`),nt=d===`review`?Q:k,Z=l?`v12-1-site`:`v12-site`,rt=l?`v12-1-manual`:`v12-manual`,ot=(0,V.jsxs)(xe,{$modal:l,$anchorTop:X,role:l?`dialog`:void 0,"aria-modal":l?!0:void 0,"aria-labelledby":l?`v12-onboarding-title`:void 0,children:[(0,V.jsx)(ve,{$modal:l,$swell:d===`review`}),d===`welcome`?null:(0,V.jsx)(Se,{$modal:l,onClick:pe,"aria-label":`Back`,size:`small`,children:(0,V.jsx)(f,{})}),(0,V.jsxs)(Ce,{$welcome:De||Oe,$modal:l,$personalize:X,$wide:ke,children:[d===`welcome`&&(0,V.jsx)(we,{$modal:l,children:(0,V.jsxs)(Te,{$modal:l,children:[(0,V.jsx)(Y,{$modal:l,children:(0,V.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,V.jsxs)(Ee,{children:[(0,V.jsx)(tn,{id:`v12-onboarding-title`,firstName:fe}),g?(0,V.jsx)(Me,{$show:!0,children:`Just add your website to automatically customize your trial with an AI agent, knowledge articles, and sample tickets for businesses like yours.`}):null,m&&!g?(0,V.jsxs)(V.Fragment,{children:[(0,V.jsx)(Ae,{children:u&&z.brand?`We\u2019ll customize your trial for ${z.brand}.`:`We’ll customize your trial with an agent and knowledge.`}),(0,V.jsx)(je,{"aria-hidden":`true`,children:(0,V.jsx)(_,{size:`22px`})})]}):null]}),(0,V.jsx)(Ne,{$show:g,children:(0,V.jsxs)(x,{children:[(0,V.jsx)(x.Label,{htmlFor:Z,children:u?`Enter your website`:`Your website`}),(0,V.jsx)(C,{id:Z,value:y,onChange:e=>T(e.target.value),placeholder:`https://swiftfinance.io`,autoFocus:g,onKeyDown:e=>{e.key===`Enter`&&$(y)&&J()}})]})}),(0,V.jsxs)(Pe,{$show:g,children:[(0,V.jsx)(D,{isPrimary:!0,isStretched:!0,disabled:!$(y),onClick:J,children:`Continue`}),(0,V.jsx)(Fe,{children:(0,V.jsx)(D,{isBasic:!0,onClick:me,children:`Continue without a website`})})]})]})}),d===`manual-business`&&(0,V.jsxs)(Ue,{children:[(0,V.jsx)(Y,{children:(0,V.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,V.jsxs)(We,{children:[(0,V.jsx)(Ge,{id:`v12-onboarding-title`,children:`Tell us about your business`}),(0,V.jsx)(Ke,{children:`We’ll use this to set up your trial and help your AI agent answer customers.`})]}),(0,V.jsxs)(qe,{children:[(0,V.jsx)(x.Label,{htmlFor:rt,children:`Enter 3-5 sentences about what your business does.`}),(0,V.jsx)(Je,{id:rt,value:B,onChange:e=>H(e.target.value),placeholder:de,minRows:4,autoFocus:!0})]}),(0,V.jsxs)(Ye,{children:[(0,V.jsx)(D,{isPrimary:!0,isStretched:!0,disabled:!B.trim(),onClick:he,children:`Next`}),(0,V.jsx)(D,{isBasic:!0,onClick:()=>p(`welcome`),children:`Go back`})]})]}),d===`checking`&&(0,V.jsxs)(Le,{role:`status`,"aria-live":`polite`,children:[(0,V.jsx)(Y,{children:(0,V.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,V.jsxs)(Re,{children:[(0,V.jsxs)(ze,{children:[(0,V.jsx)(_,{size:`24px`,delayMS:0}),(0,V.jsx)(Be,{id:`v12-onboarding-title`,children:`Checking your website`})]}),(0,V.jsxs)(Ve,{children:[`Reading`,` `,(0,V.jsx)(He,{children:$(y)}),` to see what your business does.`]})]})]}),d===`industry-confirm`&&(0,V.jsx)(Jt,{children:(0,V.jsxs)(Yt,{children:[(0,V.jsx)(Y,{children:(0,V.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,V.jsx)(Xt,{children:(0,V.jsxs)(en,{$photoLead:!0,children:[(0,V.jsx)($e,{children:(0,V.jsx)(`img`,{src:re,alt:``,width:336,height:266})}),(0,V.jsxs)(Xe,{children:[(0,V.jsxs)(Ze,{children:[(0,V.jsx)(Qe,{id:`v12-onboarding-title`,children:`Based on your website, your business is in retail. Does that sound right?`}),(0,V.jsx)(et,{children:`If so, Zendesk can automate returns, order tracking, and other common requests.`})]}),(0,V.jsxs)(tt,{children:[(0,V.jsx)(D,{isPrimary:!0,onClick:ge,children:`Set up for retail`}),(0,V.jsx)(D,{isBasic:!0,onClick:_e,children:`Skip customization`})]})]})]})})]})}),(d===`generating`||d===`review`)&&(0,V.jsx)(Jt,{children:(0,V.jsxs)(Yt,{children:[(0,V.jsx)(Y,{children:(0,V.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,V.jsxs)(Xt,{children:[(0,V.jsx)(Zt,{children:U?(0,V.jsxs)(V.Fragment,{children:[(0,V.jsxs)(Qt,{id:`v12-onboarding-title`,$done:d===`review`,children:[d===`review`?(0,V.jsx)(w,{"aria-hidden":`true`}):(0,V.jsx)(b,{"aria-hidden":`true`}),(0,V.jsx)(`span`,{children:d===`review`?`Your trial is ready`:z.brand?`Customizing your trial for ${z.brand}`:`Customizing your trial`})]}),(0,V.jsx)($t,{$subtle:!0,children:d===`review`?`See how Zendesk delivers faster resolutions and better outcomes.`:`It’ll take a minute to get content from your website.`})]}):(0,V.jsxs)(V.Fragment,{children:[(0,V.jsxs)(Qt,{id:`v12-onboarding-title`,$done:d===`review`,children:[d===`review`?(0,V.jsx)(w,{"aria-hidden":`true`}):(0,V.jsx)(b,{"aria-hidden":`true`}),(0,V.jsx)(`span`,{children:d===`review`?`Your trial is ready`:`Customizing your trial`})]}),(0,V.jsx)($t,{children:d===`review`?`See how Zendesk delivers faster resolutions and better outcomes.`:z.fromDescription?`This takes about a minute. Everything is based on your description.`:`It’ll take a minute to get content from your website.`})]})}),(0,V.jsxs)(en,{$retail:U,$wide:!!z.fromDescription,children:[(0,V.jsxs)(Kt,{children:[(0,V.jsx)(qt,{profile:z,t:nt,standalone:!0,complete:d===`review`,retail:U}),d===`review`?(0,V.jsx)(Gt,{children:(0,V.jsx)(D,{isPrimary:!0,onClick:ye,children:`Test your AI agent`})}):null]}),(0,V.jsx)(se,{profile:z,logoSrc:K,faviconSrc:K,brandTheme:G,retail:U,variant:oe(s,z),reveal:it(nt,W,!!z.fromDescription)})]})]})]})})]},d===`generating`||d===`review`?`build`:d)]});return l?(0,le.createPortal)((0,V.jsx)(be,{children:ot}),document.body):ot}var rn=i`
   html, body, #root {
     margin: 0;
     padding: 0;
@@ -1144,24 +1239,24 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
   ::selection {
     background: rgba(3, 54, 61, 0.18);
   }
-`,qt=r.div`
+`,an=r.div`
   display: flex;
   flex-direction: column;
   height: 100dvh;
   width: 100%;
   overflow: hidden;
   background: ${({theme:e})=>N(e,`canvas`)};
-`,Jt=r.header`
+`,on=r.header`
   flex-shrink: 0;
-`,Yt=r.div`
+`,sn=r.div`
   display: flex;
   flex: 1;
   min-height: 0;
   width: 100%;
-`,Xt=r.nav`
+`,cn=r.nav`
   display: flex;
   flex-shrink: 0;
-`,Zt=r.main`
+`,ln=r.main`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -1183,4 +1278,4 @@ import{D as e,E as t,O as n,S as r,b as i,h as a,n as o,x as s,y as c}from"./Pro
     margin-top: 0;
     border-radius: 0;
   }
-`,Qt=[],$t=[{after:`knowledge`,task:{id:`retail-skills`,title:`Automate retail requests`,description:`Your AI agent can track orders, start returns, and answer sizing questions.`,actions:[{label:`Review retail skills`,icon:H,variant:`primary`}]}}];function en({flow:e=`default`}){let t=typeof window<`u`?ne(window.location.search):null,n=t?.stage===`launchpad`,[r,i]=(0,R.useState)(n?`launchpad`:`onboarding`),[a,o]=(0,R.useState)(()=>n?M(e===`retail`?te:`swiftfinance.io`):null),[s,c]=(0,R.useState)(!!t?.launchpad?.showAgentDock),[l,u]=(0,R.useState)(n?!!(t?.launchpad?.showFloater??!0):!1),[d,f]=(0,R.useState)(0),[_,v]=(0,R.useState)(`admin-center`),[y,b]=(0,R.useState)(!1),[x,S]=(0,R.useState)(!0),[C,w]=(0,R.useState)(!1),T=e=>{o(e),i(`launchpad`),u(!0),w(!0),c(!0)},D=()=>{c(!1),w(!1)},k=()=>c(!0);return r===`onboarding`?(0,V.jsxs)(O,{children:[(0,V.jsx)(Kt,{}),(0,V.jsx)(Gt,{flow:e,onComplete:T})]}):(0,V.jsxs)(O,{children:[(0,V.jsx)(Kt,{}),(0,V.jsxs)(qt,{children:[(0,V.jsx)(Jt,{children:(0,V.jsx)(h,{currentProduct:_,onProductChange:e=>{v(e),f(0),b(!1)}})}),(0,V.jsxs)(Yt,{children:[(0,V.jsxs)(Xt,{"aria-label":`Admin Center`,children:[(0,V.jsx)(p,{currentProduct:_,activeNavItem:d,setActiveNavItem:f,isSubnavExpanded:y,setIsSubnavExpanded:b}),_===`knowledge`&&y&&(0,V.jsx)(g,{}),_===`ai-agents`&&y&&(0,V.jsx)(m,{})]}),(0,V.jsx)(Zt,{id:`launchpad-main`,tabIndex:-1,children:(0,V.jsx)(E,{topSectionReady:!0,hideCopilot:!0,profile:a,initialDone:Qt,extraTasks:a?.flow===`retail`?$t:null,agentViewLabel:`View AI agent`,onViewAgent:k,welcomeActive:s,essentialsHeading:a?.brand?`Review setup for ${a.brand}`:`Review your setup`})}),x?(0,V.jsx)(ie,{onClose:()=>S(!1)}):null]}),l&&a?(0,V.jsx)(F,{hidden:s,onClick:k,clearCopilot:x}):null,s&&a?(0,V.jsx)(P,{profile:a,entrance:C,onClose:D,onDone:D}):null]})]})}export{en as t};
+`,un=[],dn=[{after:`knowledge`,task:{id:`retail-skills`,title:`Automate retail requests`,description:`Your AI agent can track orders, start returns, and answer sizing questions.`,actions:[{label:`Review retail skills`,icon:H,variant:`primary`}]}}];function fn({flow:e=`default`}){let t=typeof window<`u`?ne(window.location.search):null,n=t?.stage===`launchpad`,[r,i]=(0,R.useState)(n?`launchpad`:`onboarding`),[a,o]=(0,R.useState)(()=>n?M(e===`retail`?te:`swiftfinance.io`):null),[s,c]=(0,R.useState)(!!t?.launchpad?.showAgentDock),[l,u]=(0,R.useState)(n?!!(t?.launchpad?.showFloater??!0):!1),[d,f]=(0,R.useState)(0),[_,v]=(0,R.useState)(`admin-center`),[y,b]=(0,R.useState)(!1),[x,S]=(0,R.useState)(!0),[C,w]=(0,R.useState)(!1),T=e=>{o(e),i(`launchpad`),u(!0),w(!0),c(!0)},D=()=>{c(!1),w(!1)},k=()=>c(!0);return r===`onboarding`?(0,V.jsxs)(O,{children:[(0,V.jsx)(rn,{}),(0,V.jsx)(nn,{flow:e,onComplete:T})]}):(0,V.jsxs)(O,{children:[(0,V.jsx)(rn,{}),(0,V.jsxs)(an,{children:[(0,V.jsx)(on,{children:(0,V.jsx)(h,{currentProduct:_,onProductChange:e=>{v(e),f(0),b(!1)}})}),(0,V.jsxs)(sn,{children:[(0,V.jsxs)(cn,{"aria-label":`Admin Center`,children:[(0,V.jsx)(p,{currentProduct:_,activeNavItem:d,setActiveNavItem:f,isSubnavExpanded:y,setIsSubnavExpanded:b}),_===`knowledge`&&y&&(0,V.jsx)(g,{}),_===`ai-agents`&&y&&(0,V.jsx)(m,{})]}),(0,V.jsx)(ln,{id:`launchpad-main`,tabIndex:-1,children:(0,V.jsx)(E,{topSectionReady:!0,hideCopilot:!0,profile:a,initialDone:un,extraTasks:a?.flow===`retail`?dn:null,agentViewLabel:`View AI agent`,onViewAgent:k,welcomeActive:s,essentialsHeading:a?.brand?`See what your trial can do for ${a.brand}.`:`See what your trial can do.`})}),x?(0,V.jsx)(ie,{onClose:()=>S(!1)}):null]}),l&&a?(0,V.jsx)(F,{hidden:s,onClick:k,clearCopilot:x}):null,s&&a?(0,V.jsx)(P,{profile:a,entrance:C,onClose:D,onDone:D}):null]})]})}export{fn as t};

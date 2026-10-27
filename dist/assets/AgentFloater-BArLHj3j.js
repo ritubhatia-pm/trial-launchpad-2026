@@ -223,8 +223,8 @@ import{D as e,E as t,O as n,S as r,n as i,x as a,y as o}from"./PrototypeToolsGat
   position: relative;
   z-index: 1;
   width: 100%;
-  /* Welcome stays narrow. Setup and review share the two-column width. */
-  max-width: ${({$modal:e,$wide:t})=>e?`420px`:t?`960px`:`480px`};
+  /* Welcome: 640px so longer first names don’t wrap the title. Setup/review: 960. */
+  max-width: ${({$modal:e,$wide:t,$welcome:n})=>e?`420px`:t?`960px`:n?`640px`:`480px`};
   display: flex;
   flex-direction: column;
   align-items: center;

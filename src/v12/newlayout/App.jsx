@@ -188,7 +188,9 @@ export default function App({ flow = 'default' }) {
               onViewAgent={openAgentDock}
               welcomeActive={showAgentDock}
               essentialsHeading={
-                profile?.brand ? `Review setup for ${profile.brand}` : 'Review your setup'
+                profile?.brand
+                  ? `See what your trial can do for ${profile.brand}.`
+                  : 'See what your trial can do.'
               }
             />
           </MainContent>

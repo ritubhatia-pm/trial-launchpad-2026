@@ -824,35 +824,69 @@ function StatusSpinner({
 /* ---------- Business profile card (customizing beat) ---------- */
 
 /**
- * One real-time story for the customizing beat (ms from setup start).
- * The first row is already loading when the screen opens; the site snapshot
- * waits ~2s (scrape time) with an empty side column — no loading screen.
+ * Customizing beat in real time (ms from setup start). Tuned to feel like a
+ * crawler + enrichment + LLM pass, while staying watchable in a demo:
+ * pages land over ~8s, brand color → logo → name → blurb → tags fill the
+ * side card in parallel, then agent / articles / ticket follow.
  */
 const BUILD_TIMELINE = {
-  snapshot: 2000,
-  identity: 2000,
+  /** Side-card enrichment for a website crawl. */
+  brand: {
+    wash: 5500,
+    logo: 8200,
+    identity: 10500,
+    blurb: 13800,
+    tags: 16200,
+  },
+  /** Faster path when the trial is built from a pasted description. */
+  brandDesc: {
+    wash: 0,
+    logo: 0,
+    identity: 2200,
+    blurb: 5500,
+    tags: 7800,
+  },
+  /** Legacy aliases used by the older snapshot card. */
+  snapshot: 8200,
+  identity: 10500,
   industry: 1800,
   about: 1800,
-  /** Figma 3637:5950 → 3637:5847: reading the site (or learning the
-   * description) is its own first row, ahead of building the agent. */
-  crawl: { start: 0, artifacts: [], done: 6000 },
-  agent: { start: 6600, artifacts: [9600, 10800], done: 11400 },
-  knowledge: { start: 12000, artifacts: [], done: 14400 },
-  ticket: { start: 15000, artifacts: [], done: 18000 },
-  /** A short breath after the last row, then the ready moment and the button. */
-  review: 18600,
+  crawl: { start: 0, artifacts: [2000, 4500, 7500], done: 9200 },
+  agent: { start: 9800, artifacts: [], done: 16000 },
+  knowledge: { start: 16500, artifacts: [19000, 22500, 26000], done: 27500 },
+  ticket: { start: 28200, artifacts: [], done: 32000 },
+  review: 33000,
 };
 
 /** Figma 8923:547 / 8919:1397: knowledge → agent → skills → views → ticket. */
 const RETAIL_BUILD_TIMELINE = {
   ...BUILD_TIMELINE,
   /** Retail keeps its original first row — no separate crawl step. */
-  knowledge: { start: 0, artifacts: [2400, 3800, 5200], done: 6000 },
-  skills: { start: 12000, artifacts: [13200, 14000, 14800], done: 15400 },
-  views: { start: 16000, artifacts: [], done: 18400 },
-  ticket: { start: 19000, artifacts: [], done: 22000 },
-  review: 22600,
+  knowledge: { start: 0, artifacts: [3000, 5500, 8000], done: 10000 },
+  agent: { start: 10800, artifacts: [], done: 17000 },
+  skills: { start: 18000, artifacts: [20000, 22000, 24000], done: 25500 },
+  views: { start: 26500, artifacts: [], done: 29500 },
+  ticket: { start: 30500, artifacts: [], done: 34000 },
+  review: 35000,
 };
+
+/** Which pieces of the brand card have landed at time `t`. */
+export function brandRevealAt(t, timeline = BUILD_TIMELINE, fromDescription = false) {
+  const brand = fromDescription
+    ? timeline.brandDesc || timeline.brand
+    : timeline.brand;
+  if (!brand) {
+    const ready = t >= Math.max(timeline.identity ?? 0, timeline.snapshot ?? 0);
+    return { wash: ready, logo: ready, identity: ready, blurb: ready, tags: ready };
+  }
+  return {
+    wash: t >= brand.wash,
+    logo: t >= brand.logo,
+    identity: t >= brand.identity,
+    blurb: t >= brand.blurb,
+    tags: t >= brand.tags,
+  };
+}
 
 const buildTimelineFor = (retail) =>
   retail ? RETAIL_BUILD_TIMELINE : BUILD_TIMELINE;
@@ -1177,8 +1211,8 @@ const PersonalPanel = styled.div`
   margin-top: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 20px;
+  gap: 0;
+  padding: 8px 0 0;
   border-radius: 16px;
   background: ${({ theme }) => tone(theme, "surface")};
   border: 1px solid ${({ theme }) => tone(theme, "border")};
@@ -1190,8 +1224,16 @@ const PersonalPanel = styled.div`
     css`
       flex: 0 0 auto;
       min-width: 0;
-      height: auto;
+      height: 100%;
+      grid-column: 1;
+      grid-row: 1;
       box-sizing: border-box;
+
+      @media (max-width: 640px) {
+        grid-column: auto;
+        grid-row: auto;
+        height: auto;
+      }
     `}
   ${({ $complete }) =>
     $complete &&
@@ -1313,20 +1355,20 @@ const PanelCount = styled.span`
 const PersonalList = styled.ul`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
   margin: 0;
-  padding: 0;
+  padding: 8px 16px 8px;
   list-style: none;
   width: 100%;
 `;
 
-/** Figma personalization row: 20px mark, 12px gap, 12px padding. */
+/** Step row. Dividers sit in the padding so the groups stay even. */
 const PersonalRow = styled.li`
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
-  column-gap: 12px;
-  align-items: center;
-  padding: 12px;
+  column-gap: 16px;
+  align-items: ${({ $stacked }) => ($stacked ? "start" : "center")};
+  padding: 16px 8px;
   background: transparent;
   border-bottom: 1px solid ${({ theme }) => tone(theme, "borderSubtle")};
 
@@ -1339,7 +1381,8 @@ const RowBody = styled.div`
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 10px;
+  padding-top: ${({ $stacked }) => ($stacked ? "1px" : "0")};
 `;
 
 const RowTitle = styled.span`
@@ -1433,6 +1476,95 @@ const RowPending = styled.span`
   border-radius: 50%;
   border: 1.5px solid ${({ theme }) => tone(theme, "mutedFg")};
 `;
+
+/** Crawled URLs stay as quiet lines. Article titles are pills. */
+const DetailList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+`;
+
+const DetailLine = styled.li`
+  display: flex;
+  align-items: center;
+  min-height: 20px;
+  ${type.sm}
+  line-height: 20px;
+`;
+
+const PageLink = styled.a`
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: ${({ theme }) => tone(theme, "link")};
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+`;
+
+/** Holds the line for a crawled URL before the real link lands. */
+const LineBone = styled(Bone)`
+  height: 14px;
+  width: ${({ $width = "68%" }) => $width};
+  max-width: 100%;
+  border-radius: 4px;
+`;
+
+const ChipRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+`;
+
+const Chip = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #eae9e8;
+  ${type.sm}
+  font-weight: 600;
+  line-height: 16px;
+  color: ${({ theme }) => tone(theme, "titleFg")};
+
+  span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+`;
+
+const ChipMeta = styled.span`
+  flex-shrink: 0;
+  font-weight: 400;
+  color: ${({ theme }) => tone(theme, "labelFg")};
+`;
+
+/** Pill-shaped stand-in for an article chip that has not resolved yet. */
+const ChipBone = styled(Bone)`
+  height: 24px;
+  width: ${({ $width }) => `${$width}px`};
+  max-width: 100%;
+  border-radius: 999px;
+`;
+
+const PAGE_BONE_WIDTHS = ["58%", "78%", "64%"];
+
+function chipBoneWidth(text) {
+  return Math.min(260, Math.max(128, Math.round(String(text).length * 7.2 + 52)));
+}
 
 const ArtifactList = styled.ul`
   display: grid;
@@ -1560,11 +1692,21 @@ function buildPersonalItems(profile, retail = false) {
         loading: `Reading pages from ${host}\u2026`,
         done: `Read pages from ${host}.`,
       };
+  const pages = profile.fromDescription
+    ? []
+    : (profile.pages || []).slice(0, 3).map((url) => {
+        const raw = String(url);
+        return {
+          text: raw.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+          href: /^https?:\/\//i.test(raw) ? raw : `https://${raw}`,
+        };
+      });
   return [
     {
       id: "crawl",
       ...crawlCopy,
       artifacts: [],
+      details: pages,
     },
     {
       id: "agent",
@@ -1578,6 +1720,10 @@ function buildPersonalItems(profile, retail = false) {
       waiting: "Writing articles for a knowledge base.",
       loading: "Writing articles for a knowledge base\u2026",
       done: "Wrote articles for a knowledge base.",
+      details: (profile.articles || []).slice(0, 3).map((article) => ({
+        text: article.title,
+        meta: /draft/i.test(article.sub || "") ? "Draft" : article.sub || "Draft",
+      })),
       artifacts: [],
     },
     {
@@ -1648,19 +1794,19 @@ const SkillTag = styled(Tag)`
   }
 `;
 
-/** CTA sits under the checklist, aligned to its right edge (Figma 3637:5847). */
+/** Sits under the checklist on grid row 2, so it never stretches the brand card. */
 const PanelCta = styled.div`
-  align-self: flex-end;
-  width: fit-content;
-  max-width: 100%;
+  display: flex;
+  justify-content: flex-end;
 `;
 
+/**
+ * Passes children into the personalize grid so the checklist card and brand
+ * card share one row (equal height). The CTA sits on row 2 and does not
+ * stretch the brand card.
+ */
 const LeftColumn = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-  width: 100%;
+  display: contents;
 `;
 
 function PersonalizationPanel({
@@ -1674,7 +1820,12 @@ function PersonalizationPanel({
   const host = profile.host || "your website";
   const items = buildPersonalItems(profile, retail).map((item) => ({
     ...item,
-    ...itemProgress(item.id, item.artifacts.length, t, timeline),
+    ...itemProgress(
+      item.id,
+      item.details?.length || item.artifacts.length,
+      t,
+      timeline,
+    ),
   }));
   return (
     <PersonalPanel $standalone={standalone} $complete={complete}>
@@ -1684,8 +1835,10 @@ function PersonalizationPanel({
           const label = rowLabel(item, state);
           const parts =
             item.hostParts?.[state === "done" ? "done" : "waiting"] ?? null;
+          const hasDetails = Boolean(item.details?.length);
+          const stacked = hasDetails || item.skillTags;
           return (
-            <PersonalRow key={item.id} $state={state}>
+            <PersonalRow key={item.id} $state={state} $stacked={stacked}>
               <RowMark>
                 {state === "done" ? (
                   <DoneCheck
@@ -1704,7 +1857,7 @@ function PersonalizationPanel({
                   <RowPending aria-hidden="true" />
                 )}
               </RowMark>
-              <RowBody>
+              <RowBody $stacked={stacked}>
                 {state === "loading" ? (
                   <LoaderText role="status" aria-label={label}>
                     {label}
@@ -1730,6 +1883,49 @@ function PersonalizationPanel({
                       ),
                     )}
                   </SkillList>
+                ) : null}
+                {hasDetails ? (
+                  item.details.some((detail) => detail.meta) ? (
+                    <ChipRow>
+                      {item.details.map((detail, i) =>
+                        state !== "pending" && i < item.revealed ? (
+                          <Chip key={detail.text}>
+                            <span>{detail.text}</span>
+                            {detail.meta ? (
+                              <ChipMeta>{detail.meta}</ChipMeta>
+                            ) : null}
+                          </Chip>
+                        ) : (
+                          <ChipBone
+                            key={detail.text}
+                            aria-hidden="true"
+                            $width={chipBoneWidth(detail.text)}
+                          />
+                        ),
+                      )}
+                    </ChipRow>
+                  ) : (
+                    <DetailList>
+                      {item.details.map((detail, i) => (
+                        <DetailLine key={detail.text}>
+                          {state !== "pending" && i < item.revealed ? (
+                            <PageLink
+                              href={detail.href}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {detail.text}
+                            </PageLink>
+                          ) : (
+                            <LineBone
+                              aria-hidden="true"
+                              $width={PAGE_BONE_WIDTHS[i] ?? "68%"}
+                            />
+                          )}
+                        </DetailLine>
+                      ))}
+                    </DetailList>
+                  )
                 ) : null}
               </RowBody>
             </PersonalRow>
@@ -1809,6 +2005,8 @@ const PersonalizeHeading = styled.h1`
 
 const PersonalizeSub = styled.p`
   margin: 0;
+  /* Clears the 30px heading mark and its 8px gap, so the line starts with the title. */
+  padding-left: 38px;
   ${type.md}
   color: ${({ theme, $subtle }) => tone(theme, $subtle ? "labelFg" : "bodyFg")};
 `;
@@ -1825,14 +2023,35 @@ const PersonalizeColumns = styled.div`
       : $wide
         ? "minmax(0, 510px) 335px"
         : "minmax(0, 510px) 319px"};
-  gap: ${({ $photoLead }) => ($photoLead ? "clamp(24px, 4vw, 60px)" : "40px")};
-  align-items: start;
-  justify-content: center;
+  column-gap: ${({ $photoLead }) =>
+    $photoLead ? "clamp(24px, 4vw, 60px)" : "40px"};
+  row-gap: 16px;
+  align-items: stretch;
+  justify-content: start;
   width: 100%;
 
   > * {
     min-width: 0;
+  }
+
+  /* Checklist card and brand card share row 1; CTA (if any) is row 2. */
+  > ${PersonalPanel} {
+    grid-column: 1;
+    grid-row: 1;
+    height: 100%;
+  }
+
+  > aside {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100%;
+  }
+
+  > ${PanelCta} {
+    grid-column: 1;
+    grid-row: 2;
     height: auto;
+    justify-self: end;
   }
 
   /* Phones only: two columns cannot fit a readable checklist. */
@@ -1840,8 +2059,13 @@ const PersonalizeColumns = styled.div`
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
 
-    > * {
+    > ${PersonalPanel},
+    > aside,
+    > ${PanelCta} {
       height: auto;
+      grid-column: auto;
+      grid-row: auto;
+      justify-self: stretch;
     }
   }
 `;
@@ -2422,10 +2646,11 @@ export function OnboardingFlow({
                     brandTheme={brandTheme}
                     retail={retailSetup}
                     variant={resolveSidePreviewVariant(sidePreviewMode, profile)}
-                    ready={
-                      buildT >=
-                      Math.max(BUILD_TIMELINE.identity, BUILD_TIMELINE.snapshot)
-                    }
+                    reveal={brandRevealAt(
+                      buildT,
+                      timeline,
+                      Boolean(profile.fromDescription),
+                    )}
                   />
                 </PersonalizeColumns>
               </PinnedBody>

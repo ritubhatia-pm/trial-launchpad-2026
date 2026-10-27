@@ -66,15 +66,15 @@ export const V12_STORYBOARD_FRAMES = [
     id: '05-setup-skeleton-loading-1',
     label: '05 — Setup · opening the website',
     stage: 'onboarding',
-    onboarding: { step: 'generating', buildMs: 400 },
+    onboarding: { step: 'generating', buildMs: 800 },
   },
   {
     id: '06-setup-snapshot',
-    label: '06 — Setup · side card revealed',
+    label: '06 — Setup · brand color + pages',
     stage: 'onboarding',
     onboarding: {
       step: 'generating',
-      buildMs: 3200,
+      buildMs: 6000,
       sidePreview: 'wash-tags',
     },
   },
@@ -84,45 +84,45 @@ export const V12_STORYBOARD_FRAMES = [
     stage: 'onboarding',
     onboarding: {
       step: 'generating',
-      buildMs: 3200,
+      buildMs: 11000,
       sidePreview: 'wash-tags',
     },
   },
   {
     id: '08-setup-card-1-loading-2',
-    label: '08 — Setup · drafting knowledge (2 of 3)',
+    label: '08 — Setup · brand blurb + tags',
     stage: 'onboarding',
-    onboarding: { step: 'generating', buildMs: 4400 },
+    onboarding: { step: 'generating', buildMs: 16500, sidePreview: 'wash-tags' },
   },
   {
     id: '09-setup-card-2-loading-3',
-    label: '09 — Setup · training the agent',
+    label: '09 — Setup · drafting knowledge',
     stage: 'onboarding',
-    onboarding: { step: 'generating', buildMs: 10000 },
+    onboarding: { step: 'generating', buildMs: 20000 },
   },
   {
     id: '09b-retail-skills-loading',
     label: '09b — Retail · installing skills',
     stage: 'onboarding',
-    onboarding: { step: 'generating', buildMs: 13200 },
+    onboarding: { step: 'generating', buildMs: 21000 },
   },
   {
     id: '09c-retail-skills-ready',
     label: '09c — Retail · skills installed',
     stage: 'onboarding',
-    onboarding: { step: 'generating', buildMs: 15600 },
+    onboarding: { step: 'generating', buildMs: 26000 },
   },
   {
     id: '10-setup-cards-3',
     label: '10 — Setup · writing the first ticket',
     stage: 'onboarding',
-    onboarding: { step: 'generating', buildMs: 16500 },
+    onboarding: { step: 'generating', buildMs: 29500 },
   },
   {
     id: '10b-retail-ticket',
     label: '10b — Retail · writing the first ticket',
     stage: 'onboarding',
-    onboarding: { step: 'generating', buildMs: 20000 },
+    onboarding: { step: 'generating', buildMs: 32000 },
   },
   {
     id: '05d-desc-skeleton',
@@ -130,7 +130,7 @@ export const V12_STORYBOARD_FRAMES = [
     stage: 'onboarding',
     onboarding: {
       step: 'generating',
-      buildMs: 400,
+      buildMs: 600,
       fromDescription: true,
       businessDescription:
         'Clayfolk is a small pottery brand based in Denver, Colorado, making colorful planters and home goods by hand.',
@@ -138,11 +138,11 @@ export const V12_STORYBOARD_FRAMES = [
   },
   {
     id: '06d-desc-card',
-    label: '06d — No website · card revealed',
+    label: '06d — No website · name + blurb',
     stage: 'onboarding',
     onboarding: {
       step: 'generating',
-      buildMs: 3200,
+      buildMs: 6000,
       fromDescription: true,
       businessDescription:
         'Clayfolk is a small pottery brand based in Denver, Colorado, making colorful planters and home goods by hand.',
@@ -154,7 +154,7 @@ export const V12_STORYBOARD_FRAMES = [
     stage: 'onboarding',
     onboarding: {
       step: 'generating',
-      buildMs: 8000,
+      buildMs: 12000,
       fromDescription: true,
       businessDescription:
         'Clayfolk is a small pottery brand based in Denver, Colorado, making colorful planters and home goods by hand.',
