@@ -50,6 +50,7 @@ const V12_STATES = [
   ['11-review', 'Review'],
   ['12-launchpad-floater', 'Launchpad'],
   ['13-launchpad-agent', 'AI agent'],
+  ['13d-launchpad-agent-nowebsite', 'AI agent · no website'],
 ].map(([id, label]) => ({ id, label, param: id === 'live' ? null : 'v12Frame' }));
 
 const failureStatesFor = (flow) =>
@@ -91,6 +92,17 @@ export const PROTOTYPE_ROUTES = [
     id: 'v12-side-preview',
     label: 'V12 · Side panel options',
     path: '/v12/side-preview/',
+  },
+  {
+    id: 'v12-nowebsite-error',
+    label: 'V12 · No website description error',
+    path: '/v12/nowebsite-error/',
+    states: [
+      { id: 'insufficient', label: 'Too short', param: 'reason' },
+      { id: 'gibberish', label: 'Gibberish', param: 'reason' },
+      { id: 'inappropriate', label: 'Inappropriate', param: 'reason' },
+      { id: 'moderation', label: 'After review', param: 'reason' },
+    ],
   },
   { id: 'v01-tg', label: 'V01 TG', path: '/v01-tg/', states: V11_STATES },
   { id: 'v01-tg-retail', label: 'V01 TG · retail', path: '/v01-tg/retail/', states: V11_STATES },

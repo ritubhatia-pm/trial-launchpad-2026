@@ -156,9 +156,10 @@ export const RETAIL_SKILLS = [
 ];
 
 const SWIFT_BRAND_THEME = {
-  accent: '#4F46E5',
+  /* Figma 3701:7717 Brand wash — #4d42cc */
+  accent: '#4d42cc',
   accentSoft: '#EEF2FF',
-  accentMute: 'rgba(79, 70, 229, 0.12)',
+  accentMute: 'rgba(77, 66, 204, 0.12)',
   glow: 'rgba(79, 70, 229, 0.14)',
   glowAccent: 'rgba(99, 102, 241, 0.12)',
   latte: '#F5F3FF',
@@ -428,7 +429,7 @@ function buildSwiftFinanceProfile(host) {
     tags: [
       'swiftfinance.io',
       'Fintech / Construction Lending',
-      'Real estate developers',
+      'Finance',
       'Financial institutions',
       'B2B SaaS',
     ],

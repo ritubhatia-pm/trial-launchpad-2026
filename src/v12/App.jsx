@@ -12,7 +12,11 @@ import { AdminCopilotPanel } from './AdminCopilotPanel';
 import { AgentChatDock } from './AgentChatDock';
 import { AgentFloater } from './AgentFloater';
 import { getStoryboardFrameFromSearch } from './storyboardFrames';
-import { buildDomainProfile, RETAIL_DEMO_URL } from './domainProfile';
+import {
+  buildDescriptionProfile,
+  buildDomainProfile,
+  RETAIL_DEMO_URL,
+} from './domainProfile';
 import { tone } from './flora';
 
 const RootFill = createGlobalStyle`
@@ -117,11 +121,18 @@ export default function App({ flow = 'default' }) {
   const [stage, setStage] = useState(
     freezeLaunchpad ? 'launchpad' : 'onboarding',
   ); // onboarding | launchpad
-  const [profile, setProfile] = useState(() =>
-    freezeLaunchpad
-      ? buildDomainProfile(flow === 'retail' ? RETAIL_DEMO_URL : 'swiftfinance.io')
-      : null,
-  );
+  const [profile, setProfile] = useState(() => {
+    if (!freezeLaunchpad) return null;
+    if (storyboard?.launchpad?.fromDescription) {
+      return buildDescriptionProfile(
+        storyboard.launchpad.businessDescription ||
+          'Clayfolk is a small pottery brand based in Denver, Colorado, making colorful planters and home goods by hand.',
+      );
+    }
+    return buildDomainProfile(
+      flow === 'retail' ? RETAIL_DEMO_URL : 'swiftfinance.io',
+    );
+  });
   const [showAgentDock, setShowAgentDock] = useState(
     Boolean(storyboard?.launchpad?.showAgentDock),
   );

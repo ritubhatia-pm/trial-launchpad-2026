@@ -92,6 +92,19 @@ export const V12_FAILURE_SCENARIOS = [
     primaryAction: 'Review business details',
   },
   {
+    id: 'description-moderation',
+    group: 'recover',
+    flows: ['default', 'retail'],
+    label: 'Description rejected after review',
+    description:
+      'Local checks passed; a later LLM / policy review still blocked the text. Return to edit.',
+    view: 'entry',
+    title: 'Description couldn’t be used',
+    body: 'Enter a different business description and try again. Avoid harmful, misleading, or off-topic content.',
+    primaryAction: 'Try again',
+    secondaryAction: 'Go back',
+  },
+  {
     id: 'one-task-failed',
     group: 'recover',
     flows: ['default', 'retail'],

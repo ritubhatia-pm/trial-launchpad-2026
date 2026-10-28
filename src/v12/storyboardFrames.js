@@ -138,11 +138,11 @@ export const V12_STORYBOARD_FRAMES = [
   },
   {
     id: '06d-desc-card',
-    label: '06d — No website · name + blurb',
+    label: '06d — No website · card revealed',
     stage: 'onboarding',
     onboarding: {
       step: 'generating',
-      buildMs: 6000,
+      buildMs: 8500,
       fromDescription: true,
       businessDescription:
         'Clayfolk is a small pottery brand based in Denver, Colorado, making colorful planters and home goods by hand.',
@@ -184,6 +184,19 @@ export const V12_STORYBOARD_FRAMES = [
       showFloater: true,
       showAgentDock: true,
       showConfetti: false,
+    },
+  },
+  {
+    id: '13d-launchpad-agent-nowebsite',
+    label: '13d — Launchpad · agent dock (no website)',
+    stage: 'launchpad',
+    launchpad: {
+      showFloater: true,
+      showAgentDock: true,
+      showConfetti: false,
+      fromDescription: true,
+      businessDescription:
+        'Clayfolk is a small pottery brand based in Denver, Colorado, making colorful planters and home goods by hand.',
     },
   },
 ];

@@ -21,6 +21,11 @@ import {
   RETAIL_DEMO_URL,
   RETAIL_SKILLS,
 } from "./domainProfile";
+import {
+  DESCRIPTION_ERROR_COPY,
+  assessBusinessDescription,
+  reviewBusinessDescription,
+} from "./businessDescription";
 import { getStoryboardFrameFromSearch } from "./storyboardFrames";
 import { tone, type } from "./flora";
 import retailConfirmPhoto from "./assets/retail-confirm.jpg";
@@ -1683,14 +1688,14 @@ function buildPersonalItems(profile, retail = false) {
      description instead of crawling a site. */
   const crawlCopy = profile.fromDescription
     ? {
-        waiting: "Learning about your business.",
-        loading: "Learning about your business.",
-        done: "Learned about your business.",
+        waiting: "Summarizing your description",
+        loading: "Summarizing your description\u2026",
+        done: "Summarized your description",
       }
     : {
         waiting: `Reading pages from ${host}\u2026`,
         loading: `Reading pages from ${host}\u2026`,
-        done: `Read pages from ${host}.`,
+        done: `Read pages from ${host}`,
       };
   const pages = profile.fromDescription
     ? []
@@ -1710,16 +1715,16 @@ function buildPersonalItems(profile, retail = false) {
     },
     {
       id: "agent",
-      waiting: "Building an AI agent that knows your business.",
+      waiting: "Building an AI agent that knows your business",
       loading: "Building an AI agent that knows your business\u2026",
-      done: "Built an AI agent that knows your business.",
+      done: "Built an AI agent that knows your business",
       artifacts: [],
     },
     {
       id: "knowledge",
-      waiting: "Writing articles for a knowledge base.",
-      loading: "Writing articles for a knowledge base\u2026",
-      done: "Wrote articles for a knowledge base.",
+      waiting: "Writing knowledge base articles",
+      loading: "Writing knowledge base articles\u2026",
+      done: "Wrote knowledge base articles",
       details: (profile.articles || []).slice(0, 3).map((article) => ({
         text: article.title,
         meta: /draft/i.test(article.sub || "") ? "Draft" : article.sub || "Draft",
@@ -1728,9 +1733,9 @@ function buildPersonalItems(profile, retail = false) {
     },
     {
       id: "ticket",
-      waiting: "Creating a sample ticket.",
+      waiting: "Creating a sample ticket",
       loading: "Creating a sample ticket\u2026",
-      done: "Created a sample ticket.",
+      done: "Created a sample ticket",
       artifacts: [],
     },
   ];
@@ -2204,6 +2209,9 @@ export function OnboardingFlow({
       ? storyboard.manualDescription
       : "",
   );
+  const [manualError, setManualError] = useState(
+    () => storyboard?.descriptionError || null,
+  );
   const firstName = profile.userName === "there" ? null : profile.userName;
   const retailSetup = Boolean(retailAccepted);
   const timeline = buildTimelineFor(retailSetup);
@@ -2317,15 +2325,46 @@ export function OnboardingFlow({
 
   const openManualBusiness = () => {
     setManualDescription("");
+    setManualError(null);
     setStep("manual-business");
   };
 
   const startFromManualBusiness = () => {
     const next = manualDescription.trim();
     if (!next) return;
+    const check = assessBusinessDescription(next);
+    if (!check.ok) {
+      setManualError(check.reason);
+      return;
+    }
+    setManualError(null);
     setWebsiteUrl("");
     setDescription(next);
     setRetailAccepted(null);
+
+    /* Local checks passed — simulate a later LLM / policy review. If it
+       rejects, bounce back to the form after a short “reviewing” beat so the
+       error reads as post-approval, not instant field validation. */
+    const reviewed = reviewBusinessDescription(next);
+    if (!reviewed.ok) {
+      setStep("generating");
+      setBuildMs(0);
+      setAllowScan(true);
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(
+        () => {
+          setHoldBuild(false);
+          setBuildMs(0);
+          setStep("manual-business");
+          setManualError(reviewed.reason);
+        },
+        prefersReduced ? 400 : 1400,
+      );
+      return;
+    }
+
     beginWorkspaceSetup();
   };
 
@@ -2462,7 +2501,10 @@ export function OnboardingFlow({
             </BrandMark>
             <ManualIntro>
               <ManualTitle id="v12-onboarding-title">
-                Tell us about your business
+                {manualError
+                  ? (DESCRIPTION_ERROR_COPY[manualError] ||
+                      DESCRIPTION_ERROR_COPY.insufficient).title
+                  : "Tell us about your business"}
               </ManualTitle>
               <ManualLead>
                 We&rsquo;ll use this to set up your trial and help your AI agent
@@ -2476,11 +2518,21 @@ export function OnboardingFlow({
               <ManualTextarea
                 id={manualInputId}
                 value={manualDescription}
-                onChange={(e) => setManualDescription(e.target.value)}
+                validation={manualError ? "error" : undefined}
+                onChange={(e) => {
+                  setManualDescription(e.target.value);
+                  if (manualError) setManualError(null);
+                }}
                 placeholder={BUSINESS_DESCRIPTION_PLACEHOLDER}
                 minRows={4}
                 autoFocus
               />
+              {manualError ? (
+                <Field.Message validation="error" role="alert">
+                  {(DESCRIPTION_ERROR_COPY[manualError] ||
+                    DESCRIPTION_ERROR_COPY.insufficient).message}
+                </Field.Message>
+              ) : null}
             </ManualField>
             <ManualActions>
               <Button
@@ -2489,7 +2541,7 @@ export function OnboardingFlow({
                 disabled={!manualDescription.trim()}
                 onClick={startFromManualBusiness}
               >
-                Next
+                {manualError ? "Try again" : "Next"}
               </Button>
               <Button isBasic onClick={() => setStep("welcome")}>
                 Go back

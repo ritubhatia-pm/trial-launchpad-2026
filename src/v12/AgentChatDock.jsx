@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import styled, { css, keyframes } from 'styled-components';
 import { Button, Input, Modal } from '@zendesk-ui/react-components';
 import { tone, type } from './flora';
+/** Figma 3520:27382 — default agent mark when there is no website / brand logo. */
+import defaultAgentAvatar from './assets/agent-avatar-default.png';
 
 const suggestIn = keyframes`
   0% {
@@ -197,44 +199,22 @@ const Avatar = styled.div`
   flex-shrink: 0;
   width: 32px;
   height: 32px;
-  border-radius: ${({ $logo }) => ($logo ? '50%' : '8px')};
+  /* Brand logos stay circular; Figma 3520:27382 default uses 4px (Garden md). */
+  border-radius: ${({ $logo }) => ($logo ? '50%' : '4px')};
   background: ${({ theme, $logo, $accent }) =>
-    $logo ? $accent || tone(theme, 'emphasis') : tone(theme, 'agentBg')};
-  overflow: ${({ $logo }) => ($logo ? 'hidden' : 'visible')};
+    $logo ? $accent || tone(theme, 'emphasis') : 'transparent'};
+  overflow: hidden;
 
   img {
-    width: ${({ $logoScale = 1 }) => `${$logoScale * 100}%`};
-    height: ${({ $logoScale = 1 }) => `${$logoScale * 100}%`};
+    width: ${({ $logo, $logoScale = 1 }) =>
+      $logo ? `${$logoScale * 100}%` : '100%'};
+    height: ${({ $logo, $logoScale = 1 }) =>
+      $logo ? `${$logoScale * 100}%` : '100%'};
     max-width: none;
     object-fit: cover;
     object-position: center;
     display: block;
   }
-
-  ${({ $logo }) =>
-    !$logo
-      ? `
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: ${({ theme }) => tone(theme, 'onEmphasis')};
-    transform: translateY(-50%);
-  }
-
-  &::before {
-    left: 9px;
-  }
-
-  &::after {
-    right: 9px;
-  }
-`
-      : ''}
 `;
 
 const MsgCol = styled.div`
@@ -361,7 +341,7 @@ export function AgentChatDock({ profile, onClose, onDone, entrance = false }) {
     profile?.agentGreeting || 'Hi there. Got a question? I\u2019m here to help.';
   const brandTheme = profile?.brandTheme;
   const showBrandLogo = Boolean(brandTheme?.useAssets && brandTheme?.logo);
-  const brandLogo = brandTheme?.logo;
+  const avatarSrc = showBrandLogo ? brandTheme.logo : defaultAgentAvatar;
   const logoScale = brandTheme?.logoScale ?? 1;
   const brandAccent = brandTheme?.accent;
   const glowAccent = brandAccent || DEFAULT_AGENT_ACCENT;
@@ -418,7 +398,7 @@ export function AgentChatDock({ profile, onClose, onDone, entrance = false }) {
               $logoScale={logoScale}
               aria-hidden="true"
             >
-              {showBrandLogo ? <img src={brandLogo} alt="" /> : null}
+              <img src={avatarSrc} alt="" />
             </Avatar>
             <MsgCol>
               <Label>{agentLabel}</Label>

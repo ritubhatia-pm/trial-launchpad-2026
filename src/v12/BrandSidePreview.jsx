@@ -177,10 +177,8 @@ const Shell = styled.div`
 `;
 
 /**
- * Outer mount frame for the no-website card (Figma 3637:6863 /
- * "BrandPreview-no-website-snapshot") — an 8px bordered margin around the
- * inner Shell, standing in for the missing logo/wash that the website card
- * gets instead.
+ * Outer mount for the no-website card (Figma 3701:7912) — 8px bordered
+ * frame (radius 24) around the inner 16px shell.
  */
 const Mount = styled.div`
   box-sizing: border-box;
@@ -199,7 +197,7 @@ const Bone = styled(Skeleton)`
   flex-shrink: 0;
 `;
 
-/** Figma "AI-generated content from website." — reserved space, fades in with the card. */
+/** Figma 3701:7731 — 12/16 regular, fg-subtle (#646864). */
 const Disclaimer = styled.p`
   margin: 0;
   font-family: ${({ theme }) => theme.fonts.system};
@@ -207,8 +205,8 @@ const Disclaimer = styled.p`
   line-height: 16px;
   font-weight: 400;
   font-style: ${({ $italic }) => ($italic ? "italic" : "normal")};
-  letter-spacing: -0.0004em;
-  color: ${({ theme }) => tone(theme, "bodyFg")};
+  letter-spacing: -0.0004px;
+  color: ${({ theme }) => tone(theme, "labelFg")};
   opacity: ${({ $visible }) => ($visible ? 1 : 0)};
   ${({ $pin }) =>
     $pin &&
@@ -242,23 +240,33 @@ const Wash = styled.div`
   position: relative;
   height: ${({ $tall }) => ($tall ? "112px" : "96px")};
   flex-shrink: 0;
+  /* Figma 3701:7719 — wash sits under the 24px shell clip. */
+  border-radius: ${({ $tall }) => ($tall ? "16px 16px 0 0" : "0")};
   background: ${({ $soft, $accent, $mode }) => {
     if ($mode === "none") return "transparent";
-    if ($mode === "solid") return $accent || "#4F46E5";
+    if ($mode === "solid") return $accent || "#4d42cc";
     if ($mode === "soft") return $soft || "#EEF2FF";
-    /* Figma 3637:4999 — straight top-down fade, accent into the white body. */
+    /* Figma 3701:7719 — #4d42cc → transparent, 180deg. */
     return `linear-gradient(
       180deg,
-      ${$accent || "#4F46E5"} 0%,
-      ${$accent || "#4F46E5"}00 100%
+      ${$accent || "#4d42cc"} 0%,
+      ${$accent || "#4d42cc"}00 100%
     )`;
   }};
 `;
 
+/** Figma 3701:7720 — 52×52 at left 19 / top 67 on the 112 wash. */
 const OverlapLogo = styled.div`
   position: absolute;
   left: 19px;
-  bottom: -16px;
+  ${({ $figma }) =>
+    $figma
+      ? css`
+          top: 67px;
+        `
+      : css`
+          bottom: -16px;
+        `}
 `;
 
 const Hero = styled.div`
@@ -296,8 +304,9 @@ const Row = styled.div`
 const Copy = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: ${({ $gap = 4 }) => `${$gap}px`};
   min-width: 0;
+  width: ${({ $full }) => ($full ? "100%" : "auto")};
   align-items: ${({ $center }) => ($center ? "center" : "stretch")};
   text-align: ${({ $center }) => ($center ? "center" : "left")};
 `;
@@ -305,7 +314,8 @@ const Copy = styled.div`
 const Name = styled.p`
   margin: 0;
   ${type.lg}
-  letter-spacing: -0.02em;
+  /* Figma 3701:7723 — Large/Bold 18/24, tracking -0.45px. */
+  letter-spacing: -0.45px;
   color: ${({ theme, $onInk }) =>
     $onInk ? "#fff" : tone(theme, "titleFg")};
 `;
@@ -313,6 +323,8 @@ const Name = styled.p`
 const Meta = styled.p`
   margin: 0;
   ${type.md}
+  /* Figma 3701:7725 — Medium/Default tracking -0.154px. */
+  letter-spacing: -0.154px;
   color: ${({ theme, $onInk, $tint, $ink }) =>
     $onInk
       ? "rgba(255, 255, 255, 0.82)"
@@ -347,6 +359,7 @@ const Favicon = styled.span`
 const Blurb = styled.p`
   margin: 0;
   ${type.md}
+  letter-spacing: -0.154px;
   color: ${({ theme, $ink }) => tone(theme, $ink ? "titleFg" : "bodyFg")};
   text-wrap: pretty;
   line-height: 20px;
@@ -373,8 +386,11 @@ const TagRow = styled.div`
 const SoftTag = styled.span`
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   height: ${({ $pill }) => ($pill ? "20px" : "22px")};
-  padding: 0 8px;
+  /* Figma 🌸 Tag pill — px 8, py 2. */
+  padding: ${({ $pill }) => ($pill ? "2px 8px" : "0 8px")};
+  box-sizing: border-box;
   border-radius: ${({ $pill }) => ($pill ? "999px" : "6px")};
   ${type.sm}
   font-weight: ${({ $pill }) => ($pill ? 600 : 500)};
@@ -617,7 +633,7 @@ export function BrandSidePreview({
           $mode={stage.wash ? "gradient" : "soft"}
           $tall
         >
-          <OverlapLogo>
+          <OverlapLogo $figma>
             {stage.logo ? (
               <FadeIn key="logo">
                 <LogoMark
@@ -629,7 +645,7 @@ export function BrandSidePreview({
                 />
               </FadeIn>
             ) : (
-              <Bone style={{ width: 52, height: 52, borderRadius: 16 }} />
+              <Bone style={{ width: 52, height: 52, borderRadius: 12 }} />
             )}
           </OverlapLogo>
         </Wash>
@@ -676,7 +692,7 @@ export function BrandSidePreview({
           ) : (
             <TagRow>
               <Bone style={{ width: 194, height: 20, borderRadius: 999 }} />
-              <Bone style={{ width: 147, height: 20, borderRadius: 999 }} />
+              <Bone style={{ width: 64, height: 20, borderRadius: 999 }} />
               <Bone style={{ width: 136, height: 20, borderRadius: 999 }} />
             </TagRow>
           )}
@@ -687,11 +703,11 @@ export function BrandSidePreview({
       </>
     );
   } else if (variant === "desc-plain") {
-    /* Production default for description-only — Figma 3520:25160 /
-       3520:25190. Name → blurb → tags, no wash or logo. */
+    /* Production default for description-only — Figma 3701:7912.
+       Mount 8/24 → inner shell 16, body 12 pad, name↔blurb 16, tags, summary. */
     inner = (
       <Body $gap={16} $pad="12px" $spread>
-        <Copy>
+        <Copy $gap={16} $full>
           {stage.identity ? (
             <FadeIn key="desc-name">
               <Name>{profile.brand || "Your business"}</Name>
@@ -705,16 +721,9 @@ export function BrandSidePreview({
             </FadeIn>
           ) : (
             <>
-              <Bone
-                style={{
-                  width: "100%",
-                  height: 14,
-                  borderRadius: 4,
-                  marginTop: 8,
-                }}
-              />
-              <Bone style={{ width: "100%", height: 14, borderRadius: 4 }} />
-              <Bone style={{ width: "72%", height: 14, borderRadius: 4 }} />
+              <Bone style={{ width: "100%", height: 16, borderRadius: 4 }} />
+              <Bone style={{ width: "100%", height: 16, borderRadius: 4 }} />
+              <Bone style={{ width: "72%", height: 16, borderRadius: 4 }} />
             </>
           )}
         </Copy>
@@ -730,13 +739,13 @@ export function BrandSidePreview({
           </FadeIn>
         ) : (
           <TagRow>
-            <Bone style={{ width: 168, height: 20, borderRadius: 999 }} />
-            <Bone style={{ width: 140, height: 20, borderRadius: 999 }} />
+            <Bone style={{ width: 64, height: 20, borderRadius: 999 }} />
+            <Bone style={{ width: 148, height: 20, borderRadius: 999 }} />
             <Bone style={{ width: 128, height: 20, borderRadius: 999 }} />
           </TagRow>
         )}
-        <Disclaimer $visible={stage.tags} $italic $pin>
-          AI-generated content from website.
+        <Disclaimer $visible={stage.tags} $pin>
+          AI-generated summary.
         </Disclaimer>
       </Body>
     );

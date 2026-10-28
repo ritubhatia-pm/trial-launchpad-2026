@@ -1,0 +1,1 @@
+import{D as e,O as t,T as n,n as r,t as i}from"./PrototypeToolsGate-DCQQruGL.js";import{t as a}from"./App-BMHz6hU7.js";var o=t(e(),1),s=n(),c=r();(0,s.createRoot)(document.getElementById(`root`)).render((0,c.jsxs)(o.StrictMode,{children:[(0,c.jsx)(a,{flow:`retail`}),(0,c.jsx)(i,{})]}));

@@ -1,0 +1,1 @@
+import{C as e,D as t,O as n,g as r}from"./PrototypeToolsGate-DCQQruGL.js";var i=n(t()),a=({theme:t=r,...n})=>i.createElement(e,Object.assign({theme:t},n));export{a as t};
