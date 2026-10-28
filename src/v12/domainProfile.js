@@ -439,13 +439,13 @@ function buildSwiftFinanceProfile(host) {
       'Swift Finance helps lenders and developers move draw requests, inspections, and compliance steps forward without spreadsheet chaos.',
     articles: [
       { title: 'How draw requests work', sub: 'Just drafted' },
+      { title: 'Lender dashboard overview', sub: 'Just drafted' },
+      { title: 'Inspection scheduling FAQ', sub: 'Just drafted' },
       {
         title:
           'Onboarding developers, borrowers, and third-party inspectors for a first draw',
         sub: 'Just drafted',
       },
-      { title: 'Lender dashboard overview', sub: 'Just drafted' },
-      { title: 'Inspection scheduling FAQ', sub: 'Just drafted' },
       { title: 'Compliance checklist for draws', sub: 'Just drafted' },
     ],
     pages: [

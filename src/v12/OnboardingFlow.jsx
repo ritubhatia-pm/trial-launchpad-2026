@@ -1523,7 +1523,19 @@ const LineBone = styled(Bone)`
   border-radius: 4px;
 `;
 
-/** Single row — wrapping would grow the checklist card. */
+/**
+ * Two fixed lines of article chips (fills the checklist height that used to
+ * hold wrapping pills): row 1 = two titles, row 2 = one title + “and more”.
+ */
+const ChipStack = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+`;
+
 const ChipRow = styled.div`
   display: flex;
   flex-wrap: nowrap;
@@ -1538,11 +1550,10 @@ const Chip = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  flex: ${({ $more }) => ($more ? "0 1 auto" : "1 1 0")};
-  min-width: ${({ $more }) => ($more ? "0" : "48px")};
-  max-width: 100%;
+  flex: ${({ $more }) => ($more ? "0 0 auto" : "0 1 auto")};
+  min-width: ${({ $more }) => ($more ? "auto" : "0")};
   height: 24px;
-  padding: 0 10px;
+  padding: ${({ $more }) => ($more ? "0" : "0 10px")};
   border-radius: 999px;
   background: ${({ $more }) => ($more ? "transparent" : "#eae9e8")};
   ${type.sm}
@@ -1562,11 +1573,11 @@ const Chip = styled.span`
 
 /** Pill-shaped stand-in for an article chip that has not resolved yet. */
 const ChipBone = styled(Bone)`
-  flex: 1 1 0;
+  flex: 0 1 auto;
   min-width: 48px;
   height: 24px;
   width: ${({ $width }) => `${$width}px`};
-  max-width: 100%;
+  max-width: 200px;
   border-radius: 999px;
 `;
 
@@ -1730,9 +1741,9 @@ function buildPersonalItems(profile, retail = false) {
       waiting: "Writing knowledge base articles",
       loading: "Writing knowledge base articles\u2026",
       done: "Wrote knowledge base articles",
-      /* Preview a couple of titles; “and more” signals the rest without growing height. */
+      /* Two lines: [chip, chip] / [chip, and more] — keeps checklist height. */
       asChips: true,
-      details: (profile.articles || []).slice(0, 2).map((article) => ({
+      details: (profile.articles || []).slice(0, 3).map((article) => ({
         text: article.title,
       })),
       moreLabel: "and more",
@@ -1898,28 +1909,47 @@ function PersonalizationPanel({
                 ) : null}
                 {hasDetails ? (
                   item.asChips ? (
-                    <ChipRow>
-                      {item.details.map((detail, i) =>
-                        state !== "pending" && i < item.revealed ? (
-                          <Chip key={detail.text} title={detail.text}>
-                            <span>{detail.text}</span>
+                    <ChipStack>
+                      <ChipRow>
+                        {item.details.slice(0, 2).map((detail, i) =>
+                          state !== "pending" && i < item.revealed ? (
+                            <Chip key={detail.text} title={detail.text}>
+                              <span>{detail.text}</span>
+                            </Chip>
+                          ) : (
+                            <ChipBone
+                              key={detail.text}
+                              aria-hidden="true"
+                              $width={chipBoneWidth(detail.text)}
+                            />
+                          ),
+                        )}
+                      </ChipRow>
+                      <ChipRow>
+                        {item.details.slice(2, 3).map((detail, i) => {
+                          const index = i + 2;
+                          return state !== "pending" &&
+                            index < item.revealed ? (
+                            <Chip key={detail.text} title={detail.text}>
+                              <span>{detail.text}</span>
+                            </Chip>
+                          ) : (
+                            <ChipBone
+                              key={detail.text}
+                              aria-hidden="true"
+                              $width={chipBoneWidth(detail.text)}
+                            />
+                          );
+                        })}
+                        {item.moreLabel &&
+                        (state === "done" ||
+                          item.revealed >= item.details.length) ? (
+                          <Chip $more title={item.moreLabel}>
+                            <span>{item.moreLabel}</span>
                           </Chip>
-                        ) : (
-                          <ChipBone
-                            key={detail.text}
-                            aria-hidden="true"
-                            $width={chipBoneWidth(detail.text)}
-                          />
-                        ),
-                      )}
-                      {item.moreLabel &&
-                      (state === "done" ||
-                        item.revealed >= item.details.length) ? (
-                        <Chip $more title={item.moreLabel}>
-                          <span>{item.moreLabel}</span>
-                        </Chip>
-                      ) : null}
-                    </ChipRow>
+                        ) : null}
+                      </ChipRow>
+                    </ChipStack>
                   ) : (
                     <DetailList>
                       {item.details.map((detail, i) => (
