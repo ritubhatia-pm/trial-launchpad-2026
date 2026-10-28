@@ -1523,27 +1523,36 @@ const LineBone = styled(Bone)`
   border-radius: 4px;
 `;
 
+/** Single row — wrapping would grow the checklist card. */
 const ChipRow = styled.div`
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 `;
 
 const Chip = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex: ${({ $more }) => ($more ? "0 1 auto" : "1 1 0")};
+  min-width: ${({ $more }) => ($more ? "0" : "48px")};
   max-width: 100%;
   height: 24px;
   padding: 0 10px;
   border-radius: 999px;
-  background: #eae9e8;
+  background: ${({ $more }) => ($more ? "transparent" : "#eae9e8")};
   ${type.sm}
-  font-weight: 600;
+  font-weight: ${({ $more }) => ($more ? 400 : 600)};
   line-height: 16px;
-  color: ${({ theme }) => tone(theme, "titleFg")};
+  color: ${({ theme, $more }) =>
+    $more ? tone(theme, "labelFg") : tone(theme, "titleFg")};
+  white-space: nowrap;
 
-  span:first-child {
+  span {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1551,14 +1560,10 @@ const Chip = styled.span`
   }
 `;
 
-const ChipMeta = styled.span`
-  flex-shrink: 0;
-  font-weight: 400;
-  color: ${({ theme }) => tone(theme, "labelFg")};
-`;
-
 /** Pill-shaped stand-in for an article chip that has not resolved yet. */
 const ChipBone = styled(Bone)`
+  flex: 1 1 0;
+  min-width: 48px;
   height: 24px;
   width: ${({ $width }) => `${$width}px`};
   max-width: 100%;
@@ -1725,10 +1730,12 @@ function buildPersonalItems(profile, retail = false) {
       waiting: "Writing knowledge base articles",
       loading: "Writing knowledge base articles\u2026",
       done: "Wrote knowledge base articles",
-      details: (profile.articles || []).slice(0, 3).map((article) => ({
+      /* Preview a couple of titles; “and more” signals the rest without growing height. */
+      asChips: true,
+      details: (profile.articles || []).slice(0, 2).map((article) => ({
         text: article.title,
-        meta: /draft/i.test(article.sub || "") ? "Draft" : article.sub || "Draft",
       })),
+      moreLabel: "and more",
       artifacts: [],
     },
     {
@@ -1890,15 +1897,12 @@ function PersonalizationPanel({
                   </SkillList>
                 ) : null}
                 {hasDetails ? (
-                  item.details.some((detail) => detail.meta) ? (
+                  item.asChips ? (
                     <ChipRow>
                       {item.details.map((detail, i) =>
                         state !== "pending" && i < item.revealed ? (
-                          <Chip key={detail.text}>
+                          <Chip key={detail.text} title={detail.text}>
                             <span>{detail.text}</span>
-                            {detail.meta ? (
-                              <ChipMeta>{detail.meta}</ChipMeta>
-                            ) : null}
                           </Chip>
                         ) : (
                           <ChipBone
@@ -1908,6 +1912,13 @@ function PersonalizationPanel({
                           />
                         ),
                       )}
+                      {item.moreLabel &&
+                      (state === "done" ||
+                        item.revealed >= item.details.length) ? (
+                        <Chip $more title={item.moreLabel}>
+                          <span>{item.moreLabel}</span>
+                        </Chip>
+                      ) : null}
                     </ChipRow>
                   ) : (
                     <DetailList>
