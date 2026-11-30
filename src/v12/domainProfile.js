@@ -296,7 +296,13 @@ Response times
     },
   ],
   ticket: {
+    subject: 'Draw #6 still pending inspection',
     customer: 'Dana Ruiz · Riverside Residences',
+    customerName: 'Dana Ruiz',
+    channel: 'Via email',
+    timestamp: 'Nov 04 02:41',
+    tags: ['swiftfinance_io', 'zendesk_accelerated_setup'],
+    extraTagCount: 3,
     message:
       'Hi, we submitted Draw #6 for Riverside Residences on Monday and it still shows as pending inspection. Our framing contractor needs to be paid Friday. Can you tell me where it\u2019s at?',
     draft:
@@ -402,7 +408,13 @@ Response times
     },
   ],
   ticket: {
+    subject: 'Exchange Apex Training Short before race',
     customer: 'Jordan Lee',
+    customerName: 'Jordan Lee',
+    channel: 'Via email',
+    timestamp: 'Nov 04 02:41',
+    tags: ['forgeathletics_com', 'zendesk_accelerated_setup'],
+    extraTagCount: 3,
     message:
       'Hi, I ordered the Apex Training Short in medium (order #4821) and it\u2019s a little tight. Can I swap it for a large before my race on Saturday?',
     draft:

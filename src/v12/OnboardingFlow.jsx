@@ -2162,6 +2162,8 @@ export function OnboardingFlow({
   flow = "default",
   /** URL from signup / CRM. Empty/null → ask; set → “found this for you”. */
   suggestedWebsiteUrl,
+  /** Primary CTA on the review step (V13: Try your sample ticket). */
+  reviewCtaLabel = "Test your AI agent",
 }) {
   const isRetailFlow = flow === "retail";
   const storyboard =
@@ -2727,7 +2729,7 @@ export function OnboardingFlow({
                     {step === "review" ? (
                       <PanelCta>
                         <Button isPrimary onClick={finishOnboarding}>
-                          Test your AI agent
+                          {reviewCtaLabel}
                         </Button>
                       </PanelCta>
                     ) : null}

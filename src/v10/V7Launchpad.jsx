@@ -229,6 +229,85 @@ const checkPopIn = keyframes`
   }
 `;
 
+const highlightPulseRing = keyframes`
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(105, 140, 211, 0.45),
+      0 0 0 0 rgba(105, 140, 211, 0.18);
+  }
+  55% {
+    box-shadow:
+      0 0 0 6px rgba(105, 140, 211, 0.16),
+      0 0 0 14px rgba(105, 140, 211, 0);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(105, 140, 211, 0),
+      0 0 0 0 rgba(105, 140, 211, 0);
+  }
+`;
+
+const highlightPulseRingStrong = keyframes`
+  0% {
+    box-shadow:
+      inset 6px 0 0 0 ${flora.blue600},
+      0 0 0 0 rgba(64, 108, 196, 0.55),
+      0 0 0 0 rgba(64, 108, 196, 0.28);
+  }
+  50% {
+    box-shadow:
+      inset 6px 0 0 0 ${flora.blue600},
+      0 0 0 8px rgba(64, 108, 196, 0.28),
+      0 0 0 18px rgba(64, 108, 196, 0);
+  }
+  100% {
+    box-shadow:
+      inset 6px 0 0 0 ${flora.blue600},
+      0 0 0 0 rgba(64, 108, 196, 0),
+      0 0 0 0 rgba(64, 108, 196, 0);
+  }
+`;
+
+const highlightRevealIn = keyframes`
+  from {
+    opacity: 0.55;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+`;
+
+const statusPulse = keyframes`
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+`;
+
+const calloutIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 const ContentArea = styled.article`
   width: 100%;
   max-width: 1200px;
@@ -639,6 +718,11 @@ const AccordionItem = styled.li`
   isolation: isolate;
   background: ${({ $open, $done }) =>
     $open ? ($done ? flora.green100 : flora.blue100) : 'transparent'};
+  transition:
+    opacity 0.35s ${SECTION_EASING},
+    filter 0.35s ${SECTION_EASING},
+    box-shadow 0.35s ${SECTION_EASING},
+    transform 0.35s ${SECTION_EASING};
 
   /* Closed rows stay opaque white so the glow cannot show through. */
   &::before {
@@ -655,7 +739,98 @@ const AccordionItem = styled.li`
     z-index: 2;
   }
 
-  opacity: ${({ $hidden }) => ($hidden ? 0 : 1)};
+  opacity: ${({ $hidden, $dimmed, $dimmedStrong }) =>
+    $hidden ? 0 : $dimmedStrong ? 0.28 : $dimmed ? 0.52 : 1};
+  filter: ${({ $dimmed, $dimmedStrong }) =>
+    $dimmedStrong ? 'saturate(0.3) grayscale(0.35)' : $dimmed ? 'saturate(0.7)' : 'none'};
+
+  ${({ $highlight, $highlightVariant }) =>
+    $highlight &&
+    $highlightVariant === 'spotlight' &&
+    css`
+      z-index: 3;
+      box-shadow:
+        inset 3px 0 0 0 ${flora.blue600},
+        0 10px 28px rgba(47, 57, 65, 0.08);
+      border-radius: 4px;
+      animation: ${highlightRevealIn} 0.45s ${SECTION_EASING} both;
+    `}
+
+  ${({ $highlight, $highlightVariant }) =>
+    $highlight &&
+    $highlightVariant === 'spotlight-strong' &&
+    css`
+      z-index: 4;
+      border-radius: 12px;
+      outline: 3px solid ${flora.blue600};
+      outline-offset: 1px;
+      box-shadow:
+        inset 8px 0 0 0 ${flora.blue600},
+        0 0 0 6px rgba(64, 108, 196, 0.28),
+        0 20px 48px rgba(47, 57, 65, 0.22);
+      background: linear-gradient(90deg, #d6e4ff 0%, ${flora.blue100} 55%, #eef3ff 100%);
+      transform: scale(1.015);
+      margin-block: 6px;
+      animation: ${highlightRevealIn} 0.5s ${SECTION_EASING} both;
+    `}
+
+  ${({ $highlight, $highlightVariant, $open, $done }) =>
+    $highlight &&
+    $highlightVariant === 'almost-done' &&
+    css`
+      z-index: 3;
+      box-shadow: inset 3px 0 0 0 #0b7375;
+      border-radius: 4px;
+      background: ${$open ? ($done ? flora.green100 : '#f3fbfb') : '#f7fcfc'};
+      animation: ${highlightRevealIn} 0.45s ${SECTION_EASING} both;
+    `}
+
+  ${({ $highlight, $highlightVariant, $open, $done }) =>
+    $highlight &&
+    $highlightVariant === 'callout-strong' &&
+    css`
+      z-index: 4;
+      border-radius: 12px;
+      outline: 3px solid #0b7375;
+      outline-offset: 1px;
+      box-shadow:
+        inset 8px 0 0 0 #0b7375,
+        0 0 0 6px rgba(11, 115, 117, 0.22),
+        0 20px 44px rgba(11, 115, 117, 0.2);
+      background: ${$open
+        ? $done
+          ? flora.green100
+          : 'linear-gradient(90deg, #c8ecec 0%, #e7f6f6 55%, #f0fbfb 100%)'
+        : 'linear-gradient(90deg, #d2efef 0%, #ecf9f9 100%)'};
+      margin-block: 6px;
+      animation: ${highlightRevealIn} 0.5s ${SECTION_EASING} both;
+    `}
+
+  ${({ $highlight, $highlightVariant }) =>
+    $highlight &&
+    $highlightVariant === 'pulse' &&
+    css`
+      z-index: 3;
+      border-radius: 8px;
+      animation:
+        ${highlightRevealIn} 0.4s ${SECTION_EASING} both,
+        ${highlightPulseRing} 1.8s ${SECTION_EASING} 2 0.4s;
+    `}
+
+  ${({ $highlight, $highlightVariant }) =>
+    $highlight &&
+    $highlightVariant === 'pulse-strong' &&
+    css`
+      z-index: 4;
+      border-radius: 12px;
+      outline: 3px solid ${flora.blue600};
+      outline-offset: 1px;
+      background: linear-gradient(90deg, #c9dbff 0%, ${flora.blue100} 50%, #e8efff 100%);
+      margin-block: 6px;
+      animation:
+        ${highlightRevealIn} 0.45s ${SECTION_EASING} both,
+        ${highlightPulseRingStrong} 1.15s ${SECTION_EASING} infinite 0.45s;
+    `}
 
   &:last-child {
     border-bottom: none;
@@ -667,6 +842,87 @@ const AccordionItem = styled.li`
     padding-bottom: ${({ $open }) => ($open ? '20px' : '8px')};
     min-height: auto;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    animation: none !important;
+  }
+`;
+
+const HighlightBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  height: ${({ $strong }) => ($strong ? '24px' : '22px')};
+  padding: ${({ $strong }) => ($strong ? '0 10px' : '0 8px')};
+  border-radius: 99px;
+  background: ${({ $tone, $strong }) => {
+    if ($strong && $tone === 'teal') return '#0b7375';
+    if ($strong) return flora.blue600;
+    return $tone === 'teal' ? flora.kaleBg : flora.blue100;
+  }};
+  color: ${({ $tone, $strong }) => {
+    if ($strong) return palette.white;
+    return $tone === 'teal' ? '#0b7375' : '#3355a0';
+  }};
+  font-size: ${({ $strong }) => ($strong ? '12.5px' : '12px')};
+  font-weight: ${({ $strong }) => ($strong ? 700 : 600)};
+  line-height: 16px;
+  letter-spacing: -0.1px;
+  white-space: nowrap;
+  box-shadow: ${({ $strong }) =>
+    $strong ? '0 2px 8px rgba(47, 57, 65, 0.18)' : 'none'};
+`;
+
+const TitleWithBadge = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+`;
+
+const AlmostDoneCallout = styled.div`
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: ${({ $strong }) => ($strong ? '16px 18px' : '14px 16px')};
+  border-radius: ${({ $strong }) => ($strong ? '12px' : '10px')};
+  border: ${({ $strong }) => ($strong ? '2px solid #0b7375' : '1px solid #c6e8e8')};
+  background: ${({ $strong }) =>
+    $strong
+      ? 'linear-gradient(180deg, #dff4f4 0%, #c8ecec 100%)'
+      : 'linear-gradient(180deg, #f3fbfb 0%, #ecf9f9 100%)'};
+  box-shadow: ${({ $strong }) =>
+    $strong ? '0 12px 28px rgba(11, 115, 117, 0.16)' : 'none'};
+  animation: ${calloutIn} 0.4s ${SECTION_EASING} both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const AlmostDoneMark = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 99px;
+  background: #0b7375;
+  color: ${palette.white};
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+`;
+
+const AlmostDoneCopy = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 `;
 
 /* Card-level AI glow — left edge of accordion list, vertically centered on the open row.
@@ -871,6 +1127,15 @@ const StatusControl = styled.button`
       animation: ${checkPopIn} 0.32s ${SECTION_EASING} both;
     `}
 
+  ${({ $pulseAttention }) =>
+    $pulseAttention &&
+    css`
+      svg {
+        color: ${flora.blue600};
+        animation: ${statusPulse} 1.1s ease-in-out 3;
+      }
+    `}
+
   &:hover {
     background: rgba(47, 49, 48, 0.08);
   }
@@ -878,6 +1143,10 @@ const StatusControl = styled.button`
   @media (prefers-reduced-motion: reduce) {
     animation: none;
     transition: none;
+
+    svg {
+      animation: none;
+    }
   }
 `;
 
@@ -1307,6 +1576,12 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
     actionsLayout,
     onToggle,
     onToggleDone,
+    highlight = false,
+    highlightVariant = null,
+    dimmed = false,
+    dimmedStrong = false,
+    badgeLabel = null,
+    badgeTone = 'blue',
   },
   ref,
 ) {
@@ -1324,36 +1599,50 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
     }
   };
 
+  const titleNode = open ? (
+    <LG
+      tag="h3"
+      isBold
+      style={{
+        margin: 0,
+        color: '#293239',
+        fontSize: '18px',
+        lineHeight: '24px',
+        letterSpacing: '-0.45px',
+      }}
+    >
+      {title}
+    </LG>
+  ) : (
+    <MD
+      tag="h3"
+      style={{
+        margin: 0,
+        color: flora.eyebrowFg,
+        fontWeight: 400,
+        fontSize: '14px',
+        lineHeight: '20px',
+        letterSpacing: '-0.154px',
+      }}
+    >
+      {title}
+    </MD>
+  );
+
   const headerText = (
     <AccordionHeaderText data-accordion-chrome $open={open}>
-      {open ? (
-        <LG
-          tag="h3"
-          isBold
-          style={{
-            margin: 0,
-            color: '#293239',
-            fontSize: '18px',
-            lineHeight: '24px',
-            letterSpacing: '-0.45px',
-          }}
-        >
-          {title}
-        </LG>
+      {badgeLabel ? (
+        <TitleWithBadge>
+          {titleNode}
+          <HighlightBadge
+            $tone={badgeTone}
+            $strong={String(highlightVariant || '').endsWith('-strong')}
+          >
+            {badgeLabel}
+          </HighlightBadge>
+        </TitleWithBadge>
       ) : (
-        <MD
-          tag="h3"
-          style={{
-            margin: 0,
-            color: flora.eyebrowFg,
-            fontWeight: 400,
-            fontSize: '14px',
-            lineHeight: '20px',
-            letterSpacing: '-0.154px',
-          }}
-        >
-          {title}
-        </MD>
+        titleNode
       )}
       {open && (
         <SM
@@ -1376,6 +1665,11 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
       type="button"
       data-accordion-control
       $done={done}
+      $pulseAttention={
+        highlight &&
+        (highlightVariant === 'pulse' || highlightVariant === 'pulse-strong') &&
+        !done
+      }
       onClick={(e) => {
         e.stopPropagation();
         if (done) {
@@ -1426,6 +1720,10 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
       $done={done}
       $wiping={wiping}
       $hidden={hidden}
+      $highlight={highlight}
+      $highlightVariant={highlightVariant}
+      $dimmed={dimmed}
+      $dimmedStrong={dimmedStrong}
     >
       {open && (
         <AccordionRowGlow data-row-glow aria-hidden="true">
@@ -1926,27 +2224,61 @@ export function V7Launchpad({
   profile = null,
   /** Task ids already finished before the user lands (V11 sets these up in onboarding). */
   initialDone = null,
+  /** Cascade-check initialDone items on mount, then focus the remaining highlight task. */
+  animateInitialDone = false,
+  /** Task id to emphasize after pre-completed items settle (engagement experiments). */
+  highlightTaskId = null,
+  /** Engagement treatment: spotlight | almost-done | pulse */
+  highlightVariant = null,
   /** Label for the AI agent action once the agent exists, e.g. "View AI agent". */
   agentViewLabel = null,
   /** Opens the host's own agent chat instead of the built-in modal. */
   onViewAgent = null,
   /** Extra tasks for one flow only, e.g. `[{ after: 'knowledge', task }]`. */
   extraTasks = null,
+  /** Replace the default essentials list (e.g. Figma engagement tasks). */
+  taskList = null,
+  /** When true, use each task's actions/description as authored (skip AI-agent overrides). */
+  useAuthoredTasks = false,
 }) {
-  const tasks = useMemo(() => withExtraTasks(extraTasks), [extraTasks]);
+  const tasks = useMemo(
+    () => (taskList?.length ? taskList : withExtraTasks(extraTasks)),
+    [taskList, extraTasks],
+  );
   const TOTAL_TASKS = tasks.length;
   const brandContent = profile?.launchpad;
   const supportEmail = brandContent?.supportEmail || SUPPORT_EMAIL;
   const mountDropKeyRef = useRef(dropInKey);
   const showFirstTaskDone = dropInKey > mountDropKeyRef.current;
   const welcomePreview = welcomeActive && !showFirstTaskDone && !initialDone;
+  const preCompletedIds = useMemo(
+    () => (initialDone?.length ? initialDone : []),
+    [initialDone],
+  );
+  const remainingTaskIds = useMemo(
+    () => tasks.filter((task) => !preCompletedIds.includes(task.id)).map((task) => task.id),
+    [tasks, preCompletedIds],
+  );
+  const focusTaskId =
+    highlightTaskId ||
+    remainingTaskIds[0] ||
+    null;
 
   const [selectedId, setSelectedId] = useState(() => {
+    if (animateInitialDone) return null;
     if (initialDone) return tasks.find((task) => !initialDone.includes(task.id))?.id ?? null;
     return welcomeActive ? null : tasks[0].id;
   });
   const [completedMap, setCompletedMap] = useState(() =>
-    initialDone ? Object.fromEntries(initialDone.map((id) => [id, true])) : {},
+    initialDone && !animateInitialDone
+      ? Object.fromEntries(initialDone.map((id) => [id, true]))
+      : {},
+  );
+  const [preDoneSettled, setPreDoneSettled] = useState(
+    () => !animateInitialDone || !preCompletedIds.length,
+  );
+  const [highlightReady, setHighlightReady] = useState(
+    () => Boolean(highlightVariant) && !animateInitialDone,
   );
   const [wipingId, setWipingId] = useState(null);
   const [activeModal, setActiveModal] = useState(initialModal === 'ask-agent' ? 'ask-agent' : null);
@@ -1992,6 +2324,63 @@ export function V7Launchpad({
     setCompletedMap((prev) => ({ ...prev, 'ai-agent': true }));
     setSelectedId('knowledge');
   }, [showFirstTaskDone, topSectionReady]);
+
+  // Engagement experiment: cascade-check pre-completed essentials, then focus the remaining step.
+  // Highlights arm separately so a covering modal can dismiss first (V13 sample ticket).
+  useEffect(() => {
+    if (!animateInitialDone || !preCompletedIds.length) {
+      setPreDoneSettled(true);
+      return undefined;
+    }
+
+    setPreDoneSettled(false);
+
+    if (prefersReducedMotion()) {
+      setCompletedMap(Object.fromEntries(preCompletedIds.map((id) => [id, true])));
+      if (focusTaskId) setSelectedId(focusTaskId);
+      setPreDoneSettled(true);
+      return undefined;
+    }
+
+    const timers = [];
+    const stepMs = 420;
+    const startMs = 280;
+
+    preCompletedIds.forEach((id, index) => {
+      timers.push(
+        window.setTimeout(() => {
+          setWipingId(id);
+          setCompletedMap((prev) => ({ ...prev, [id]: true }));
+        }, startMs + index * stepMs),
+      );
+    });
+
+    timers.push(
+      window.setTimeout(() => {
+        if (focusTaskId) setSelectedId(focusTaskId);
+        setPreDoneSettled(true);
+      }, startMs + preCompletedIds.length * stepMs + 260),
+    );
+
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [animateInitialDone, preCompletedIds, focusTaskId]);
+
+  // Arm highlights only once pre-done cascade is settled AND a variant is provided.
+  // Parent can withhold highlightVariant until a modal closes, then animate them in.
+  useEffect(() => {
+    if (!highlightVariant || !preDoneSettled) {
+      setHighlightReady(false);
+      return undefined;
+    }
+
+    if (prefersReducedMotion()) {
+      setHighlightReady(true);
+      return undefined;
+    }
+
+    const timer = window.setTimeout(() => setHighlightReady(true), 180);
+    return () => window.clearTimeout(timer);
+  }, [highlightVariant, preDoneSettled]);
 
   const openRowDone = selectedId ? isTaskDone(selectedId) : false;
 
@@ -2119,28 +2508,36 @@ export function V7Launchpad({
 
   const getTaskActions = (task, done = false, { agentReady = false } = {}) => {
     const actions =
-      task.id === 'ai-agent'
+      !useAuthoredTasks && task.id === 'ai-agent'
         ? getAiAgentActionsForState(done, { agentReady, viewLabel: agentViewLabel })
         : task.actions;
 
     return actions.map((action) => {
-      if (task.id === 'ai-agent') {
+      if (task.id === 'ai-agent' || action.label === 'Test AI Agent') {
         return { ...action, onClick: onViewAgent || (() => setActiveModal('ask-agent')) };
+      }
+      if (task.id === 'sample-ticket' || action.label === 'Reply to sample ticket') {
+        return { ...action, onClick: () => setActiveModal('example-ticket') };
       }
       if (task.id === 'knowledge' && action.label === 'Add knowledge') {
         return { ...action, onClick: () => setActiveModal('add') };
       }
-      if (task.id === 'knowledge' && action.label === 'Review knowledge') {
+      if (task.id === 'knowledge' && (action.label === 'Review knowledge' || action.label === 'Preview Help Center')) {
         return { ...action, onClick: () => setActiveModal('articles') };
       }
       if (task.id === 'copilot' && action.label === 'See a ticket') {
         return { ...action, onClick: () => setActiveModal('example-ticket') };
       }
-      if (task.id === 'ticket' && action.label === 'Connect external email') {
+      if (
+        task.id === 'ticket' &&
+        (action.label === 'Connect external email' ||
+          action.label === 'Connect email' ||
+          action.label === 'Configure email')
+      ) {
         return { ...action, onClick: () => setActiveModal('connect-email') };
       }
       if (task.id === 'ticket' && action.variant === 'share-email') {
-        return { ...action, sublabel: supportEmail, onClick: handleShareSupportEmail };
+        return { ...action, sublabel: action.sublabel || supportEmail, onClick: handleShareSupportEmail };
       }
       if (task.id === 'team' && action.label === 'Invite team') {
         return { ...action, onClick: () => setActiveModal('invite-team') };
@@ -2148,6 +2545,45 @@ export function V7Launchpad({
       return action;
     });
   };
+
+  const getHighlightProps = (task, isDone) => {
+    const isRemaining = remainingTaskIds.includes(task.id) && !isDone;
+    const showHighlight = highlightReady && Boolean(highlightVariant) && isRemaining;
+    const isSpotlightFamily =
+      highlightVariant === 'spotlight' || highlightVariant === 'spotlight-strong';
+    const isCalloutFamily =
+      highlightVariant === 'almost-done' || highlightVariant === 'callout-strong';
+    const isStrong = String(highlightVariant || '').endsWith('-strong');
+    const dimCompleted =
+      highlightReady &&
+      isDone &&
+      (isSpotlightFamily || highlightVariant === 'pulse-strong' || highlightVariant === 'callout-strong');
+
+    let badgeLabel = null;
+    let badgeTone = 'blue';
+    if (showHighlight && isSpotlightFamily) {
+      badgeLabel = task.id === focusTaskId ? 'Next up' : 'Up next';
+      badgeTone = 'blue';
+    } else if (showHighlight && isCalloutFamily) {
+      badgeLabel = isStrong ? 'Do this next' : 'Recommended';
+      badgeTone = 'teal';
+    } else if (showHighlight && highlightVariant === 'pulse-strong') {
+      badgeLabel = 'Needs you';
+      badgeTone = 'blue';
+    }
+
+    return {
+      highlight: showHighlight,
+      highlightVariant: showHighlight ? highlightVariant : null,
+      dimmed: dimCompleted,
+      dimmedStrong: dimCompleted && isStrong,
+      badgeLabel,
+      badgeTone,
+    };
+  };
+
+  const authoredDescription = (task, done) =>
+    useAuthoredTasks ? task.description : getTaskDescription(task, done);
 
   const renderTask = (task) => {
     const isFirst = task.id === 'ai-agent';
@@ -2161,7 +2597,7 @@ export function V7Launchpad({
           done={false}
           wiping={false}
           title={task.title}
-          description={getTaskDescription(task, false)}
+          description={authoredDescription(task, false)}
           actions={getTaskActions(task, false, { agentReady: true })}
           actionsLayout={task.layout}
           onToggle={() => toggle(task.id)}
@@ -2181,11 +2617,12 @@ export function V7Launchpad({
           done
           wiping={false}
           title={task.title}
-          description={getTaskDescription(task, true)}
+          description={authoredDescription(task, true)}
           actions={getTaskActions(task, true)}
           actionsLayout={task.layout}
           onToggle={() => toggle(task.id)}
           onToggleDone={(e) => handleMarkDone(task.id, e)}
+          {...getHighlightProps(task, true)}
         />
       );
     }
@@ -2201,11 +2638,12 @@ export function V7Launchpad({
         done={isDone}
         wiping={wipingId === task.id}
         title={task.title}
-        description={getTaskDescription(task, isDone)}
+        description={authoredDescription(task, isDone)}
         actions={getTaskActions(task, isDone)}
         actionsLayout={task.layout}
         onToggle={() => toggle(task.id)}
         onToggleDone={(e) => handleMarkDone(task.id, e)}
+        {...getHighlightProps(task, isDone)}
       />
     );
   };
@@ -2237,12 +2675,22 @@ export function V7Launchpad({
               {essentialsHeading ?? essentialsSectionTitle}
             </LG>
             <MD style={{ margin: 0, color: flora.descFg }}>
-              Follow the path from your first AI answer to your whole team resolving faster.
+              {highlightReady &&
+              (highlightVariant === 'almost-done' || highlightVariant === 'callout-strong')
+                ? remainingTaskIds.length === 1
+                  ? 'One essential left — finish it to unlock the full trial experience.'
+                  : `${remainingTaskIds.length} essentials left — keep going to unlock the full trial experience.`
+                : 'Follow the path from your first AI answer to your whole team resolving faster.'}
             </MD>
           </SectionHeaderLeft>
           <ProgressWrap>
             <ProgressLabel>
-              {completedCount} of {TOTAL_TASKS} completed
+              {highlightReady &&
+              (highlightVariant === 'almost-done' || highlightVariant === 'callout-strong') &&
+              remainingTaskIds.length > 0 &&
+              completedCount < TOTAL_TASKS
+                ? `${completedCount} of ${TOTAL_TASKS} · ${remainingTaskIds.length} left`
+                : `${completedCount} of ${TOTAL_TASKS} completed`}
             </ProgressLabel>
             <ProgressTrack
               role="meter"
@@ -2255,6 +2703,30 @@ export function V7Launchpad({
             </ProgressTrack>
           </ProgressWrap>
         </SectionHeaderRow>
+
+        {highlightReady &&
+          (highlightVariant === 'almost-done' || highlightVariant === 'callout-strong') &&
+          remainingTaskIds.length > 0 &&
+          completedCount < TOTAL_TASKS && (
+          <AlmostDoneCallout
+            role="status"
+            $strong={highlightVariant === 'callout-strong'}
+          >
+            <AlmostDoneMark aria-hidden="true">
+              <CheckCircleFillIcon />
+            </AlmostDoneMark>
+            <AlmostDoneCopy>
+              <MD isBold style={{ margin: 0, color: flora.defaultFg }}>
+                You&apos;re almost there
+              </MD>
+              <SM style={{ margin: 0, color: flora.descFg }}>
+                {remainingTaskIds.length === 1
+                  ? 'Finish the last essential — most trialists skip it, but it unlocks the full product experience.'
+                  : `You've completed 1 of ${TOTAL_TASKS}. These remaining essentials are the ones that drive adoption — pick one to continue.`}
+              </SM>
+            </AlmostDoneCopy>
+          </AlmostDoneCallout>
+        )}
 
         <GroupedCardShell>
           <CardListShell ref={groupedCardRef}>
