@@ -1,0 +1,1 @@
+import{f as e,u as t}from"./jsx-runtime-CVKsFo_p.js";import{t as n}from"./Tag-CY00s6mH.js";var r=e(t()),i=(0,r.forwardRef)(({isEmphasis:e=!1,isPill:t=!0,...i},a)=>{let o={$isEmphasis:e};return r.createElement(n,{ref:a,isPill:t,...i,...o})});i.displayName=`Tag`;var a=i;a.Avatar=n.Avatar,a.Close=n.Close;export{a as t};
