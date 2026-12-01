@@ -320,9 +320,9 @@ const Stage = styled.div`
   position: relative;
   z-index: 1;
   width: 100%;
-  /* Welcome stays narrow. Setup and review share the two-column width. */
-  max-width: ${({ $modal, $wide }) =>
-    $modal ? '420px' : $wide ? '960px' : '480px'};
+  /* Welcome: 640px so longer first names don’t wrap the title. Setup/review: 960. */
+  max-width: ${({ $modal, $wide, $welcome }) =>
+    $modal ? '420px' : $wide ? '960px' : $welcome ? '640px' : '480px'};
   display: flex;
   flex-direction: column;
   align-items: center;

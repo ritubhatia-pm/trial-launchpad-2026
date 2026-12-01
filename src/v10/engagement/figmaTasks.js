@@ -47,5 +47,9 @@ export const FIGMA_ENGAGEMENT_TASKS = [
   },
 ];
 
-/** Only the first essential is treated as already completed. */
+/**
+ * Engagement demos that skip the sample-ticket journey can start with the
+ * first essential already done. V13 leaves this empty (does not pass
+ * initialDone) so the check only lands after reply + Solved + Done morph.
+ */
 export const FIGMA_PRE_COMPLETED = ['sample-ticket'];

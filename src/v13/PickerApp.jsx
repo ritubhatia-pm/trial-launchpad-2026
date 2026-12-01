@@ -52,11 +52,6 @@ const Flow = styled.ol`
   line-height: 1.55;
 `;
 
-const Grid = styled.div`
-  display: grid;
-  gap: 16px;
-`;
-
 const Card = styled.a`
   display: block;
   padding: 20px 22px;
@@ -110,56 +105,37 @@ const CardBody = styled.p`
   line-height: 1.45;
 `;
 
-const variants = [
-  {
-    href: './a/',
-    badge: 'A',
-    title: 'Spotlight strong',
-    body: 'Thick blue outline, inset bar, lift shadow, and heavily dimmed completed row. First unfinished card opens as Next up.',
-  },
-  {
-    href: './b/',
-    badge: 'B',
-    title: 'Callout strong',
-    body: 'Teal “almost there” banner plus Do this next badges, filled teal wash, and a hard outline on every unfinished essential.',
-  },
-  {
-    href: './c/',
-    badge: 'C',
-    title: 'Pulse strong',
-    body: 'Continuous pulse ring, Needs you badges, and stronger blue fill so unfinished cards keep pulling attention.',
-  },
-];
-
 export default function PickerApp() {
   return (
     <>
       <RootFill />
       <Page>
         <Eyebrow>V13 · Sample-ticket journey</Eyebrow>
-        <Title>Stronger launchpad emphasis after a full trial setup</Title>
+        <Title>Pulse highlights after sample ticket</Title>
         <Lead>
-          Each variant runs the full flow, then lands on the Figma essentials list with only the
-          first card done and stronger highlighting on the rest.
+          Full trial setup → sample ticket modal → launchpad with the original pulse treatment on
+          unfinished essentials (not the stronger variants).
         </Lead>
         <Flow>
           <li>Welcome to your trial</li>
           <li>Enter website → customize your trial</li>
-          <li>Review CTA becomes <strong>Try your sample ticket</strong></li>
-          <li>Sample ticket modal opens (agent chat no longer auto-opens)</li>
-          <li>Launchpad: 1 of 5 done · remaining cards get a stronger highlight treatment</li>
+          <li>
+            Use <strong>Skip to personalization complete</strong> anytime to jump to the ready screen
+          </li>
+          <li>
+            Review CTA: <strong>Try your sample ticket</strong>
+          </li>
+          <li>Sample ticket modal → launchpad with pulse on remaining cards</li>
         </Flow>
-        <Grid>
-          {variants.map((variant) => (
-            <Card key={variant.href} href={variant.href}>
-              <CardLabel>
-                <Badge>{variant.badge}</Badge>
-                <CardTitle>{variant.title}</CardTitle>
-              </CardLabel>
-              <CardBody>{variant.body}</CardBody>
-            </Card>
-          ))}
-        </Grid>
+        <Card href="./c/">
+          <CardLabel>
+            <Badge>Pulse</Badge>
+            <CardTitle>Open V13 pulse journey</CardTitle>
+          </CardLabel>
+          <CardBody>
+            Soft pulse rings on unfinished essentials after the sample ticket modal is dismissed.
+          </CardBody>
+        </Card>
       </Page>
     </>
   );

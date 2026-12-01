@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styled, { css, keyframes } from 'styled-components';
 import {
@@ -13,6 +13,8 @@ import UserSoloFillIcon from '@zendeskgarden/svg-icons/src/16/user-solo-fill.svg
 import ArrowRetweetStrokeIcon from '@zendeskgarden/svg-icons/src/16/arrow-retweet-stroke.svg?react';
 
 const CLOSE_MS = 240;
+const MORPH_MS = 620;
+const DONE_CARD_WIDTH = 732;
 
 const DEFAULT_SUBJECT = 'Unable to log in after password reset';
 const DEFAULT_MESSAGE =
@@ -74,15 +76,18 @@ const Dialog = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 980px;
+  width: ${({ $completed }) => ($completed ? `${DONE_CARD_WIDTH}px` : '980px')};
   max-width: calc(100vw - 48px);
-  height: 768px;
+  height: ${({ $completed }) => ($completed ? 'auto' : '768px')};
   max-height: calc(100vh - 48px);
   background: #fff;
   border: 1px solid #dcdcda;
   border-radius: 16px;
   box-shadow: 0 20px 28px rgba(10, 13, 14, 0.16);
   overflow: hidden;
+  transition:
+    width 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.44s cubic-bezier(0.16, 1, 0.3, 1);
   animation: ${({ $closing }) =>
     $closing
       ? css`
@@ -97,6 +102,28 @@ const Dialog = styled.div`
     max-height: calc(100dvh - 32px);
     overflow-y: auto;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    transition: none;
+  }
+`;
+
+const morphFadeIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+const MorphFade = styled.div`
+  width: 100%;
+  padding: 20px;
+  animation: ${morphFadeIn} 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -198,25 +225,25 @@ const TicketHeader = styled.div`
   border-bottom: 1px solid #dcdcda;
 `;
 
-const OpenBadge = styled.span`
+const StatusBadge = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
   padding: 4px 8px;
   border-radius: 4px;
-  background: #f7e5e6;
-  color: #792428;
+  background: ${({ $solved }) => ($solved ? '#eff9e6' : '#f7e5e6')};
+  color: ${({ $solved }) => ($solved ? '#2f5e0b' : '#792428')};
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
 `;
 
-const OpenDot = styled.span`
+const StatusDot = styled.span`
   width: 6px;
   height: 6px;
   border-radius: 4px;
-  background: #792428;
+  background: ${({ $solved }) => ($solved ? '#4b7d04' : '#792428')};
 `;
 
 const SubjectRow = styled.div`
@@ -536,8 +563,17 @@ function resolveTicket(ticket) {
 /**
  * Sample ticket modal — Figma 4136:24838 / 4136:24959 / 4136:25090
  * ("Reply to a sample ticket" two-column review modal).
+ *
+ * Completion path (optional): reply → Solved → Done morphs into a checked
+ * essentials card, then `onComplete` hands off to the launchpad FLIP flight.
  */
-export function SampleTicketModal({ onClose, ticket }) {
+export function SampleTicketModal({
+  onClose,
+  onComplete,
+  ticket,
+  cardRef,
+  doneCard: DoneCard,
+}) {
   const resolved = resolveTicket(ticket);
   const [closing, setClosing] = useState(false);
   const [draft, setDraft] = useState(resolved.draft);
@@ -545,14 +581,19 @@ export function SampleTicketModal({ onClose, ticket }) {
   const [sentBody, setSentBody] = useState('');
   const [composerFocused, setComposerFocused] = useState(false);
   const [toast, setToast] = useState(null); // 'error' | 'success' | null
+  const [completed, setCompleted] = useState(false);
+  const completeTimerRef = useRef(0);
 
   const requestClose = () => {
+    if (completed) return;
     setClosing((prev) => {
       if (prev) return prev;
       window.setTimeout(() => onClose?.(), CLOSE_MS);
       return true;
     });
   };
+
+  useEffect(() => () => window.clearTimeout(completeTimerRef.current), []);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -561,7 +602,7 @@ export function SampleTicketModal({ onClose, ticket }) {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [completed]);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -581,20 +622,51 @@ export function SampleTicketModal({ onClose, ticket }) {
     setToast('success');
   };
 
+  const handleMarkSolvedAndFinish = () => {
+    if (!sent) {
+      setToast('error');
+      return;
+    }
+
+    // Morph into the checked essentials card, then hand off to App for FLIP.
+    if (DoneCard && onComplete) {
+      setCompleted((prev) => {
+        if (prev) return prev;
+        completeTimerRef.current = window.setTimeout(() => onComplete?.(), MORPH_MS);
+        return true;
+      });
+      return;
+    }
+
+    onComplete?.();
+    requestClose();
+  };
+
   return createPortal(
-    <Overlay $closing={closing} onMouseDown={requestClose}>
+    <Overlay $closing={closing} onMouseDown={completed ? undefined : requestClose}>
       <Dialog
         role="dialog"
         aria-modal="true"
         aria-labelledby="sample-ticket-title"
         $closing={closing}
+        $completed={completed}
         onMouseDown={(event) => event.stopPropagation()}
       >
+        {completed && DoneCard ? (
+          <MorphFade ref={cardRef}>
+            <DoneCard />
+          </MorphFade>
+        ) : (
+          <>
         {toast ? (
           <ToastStack>
             <Notification type={toast === 'error' ? 'error' : 'success'}>
               <Notification.Title>
-                {toast === 'error' ? 'Enter a reply to continue.' : 'Reply sent.'}
+                {toast === 'error'
+                  ? sent
+                    ? 'Send a reply before finishing.'
+                    : 'Enter a reply to continue.'
+                  : 'Reply sent. Status set to Solved.'}
               </Notification.Title>
               <Notification.Close aria-label="Close" onClick={() => setToast(null)} />
             </Notification>
@@ -618,10 +690,10 @@ export function SampleTicketModal({ onClose, ticket }) {
           <ReviewPane>
             <TicketCard>
               <TicketHeader>
-                <OpenBadge>
-                  <OpenDot aria-hidden="true" />
-                  Open
-                </OpenBadge>
+                <StatusBadge $solved={sent}>
+                  <StatusDot $solved={sent} aria-hidden="true" />
+                  {sent ? 'Solved' : 'Open'}
+                </StatusBadge>
                 <SubjectRow>
                   <Subject title={resolved.subject}>{resolved.subject}</Subject>
                   <Channel>{resolved.channel}</Channel>
@@ -726,7 +798,7 @@ export function SampleTicketModal({ onClose, ticket }) {
                 </ComposerEditor>
                 <ComposerFooter>
                   {sent ? (
-                    <Button isPrimary onClick={requestClose}>
+                    <Button isPrimary onClick={handleMarkSolvedAndFinish}>
                       Done
                     </Button>
                   ) : (
@@ -750,6 +822,8 @@ export function SampleTicketModal({ onClose, ticket }) {
             </Anchor>
           </MD>
         </ActionFooter>
+          </>
+        )}
       </Dialog>
     </Overlay>,
     document.body,

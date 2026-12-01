@@ -1,19 +1,30 @@
-import { useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import styled, { createGlobalStyle } from 'styled-components';
 import { ThemeProvider } from '@zendesk-ui/react-components';
 import { TopBar } from 'zendesk-globalnav-template/chrome';
 import { MainNav } from 'zendesk-globalnav-template/chrome';
 import { KnowledgeSubnav } from 'zendesk-globalnav-template/chrome';
 import { AIAgentsSubnav } from 'zendesk-globalnav-template/chrome';
-import { V7Launchpad } from '../v10/V7Launchpad';
+import { DropInFlight } from '../components/LaunchpadMainContent';
+import {
+  V7AuthoredTaskDoneCard,
+  V7Launchpad,
+} from '../v10/V7Launchpad';
 import { SampleTicketModal } from '../v10/SampleTicketModal';
 import { OnboardingFlow } from '../v12/OnboardingFlow';
 import { AdminCopilotPanel } from '../v12/AdminCopilotPanel';
-import {
-  FIGMA_ENGAGEMENT_TASKS,
-  FIGMA_PRE_COMPLETED,
-} from '../v10/engagement/figmaTasks';
+import { FIGMA_ENGAGEMENT_TASKS } from '../v10/engagement/figmaTasks';
 import { tone } from '../v12/flora';
+
+const SAMPLE_TICKET_ID = 'sample-ticket';
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
 
 const RootFill = createGlobalStyle`
   html, body, #root {
@@ -113,37 +124,114 @@ const VariantChip = styled.div`
 /**
  * V13 — stitched journey:
  * Welcome → website → customize trial → "Try your sample ticket" →
- * sample ticket modal → Launchpad with 1 done + stronger remaining highlights.
+ * reply + Solved → Done morphs to checked card → FLIP into essentials →
+ * pulse highlights on remaining tasks.
  *
- * @param {'spotlight-strong' | 'callout-strong' | 'pulse-strong'} highlightVariant
+ * @param {'spotlight' | 'almost-done' | 'pulse' | string} highlightVariant
  */
 export default function App({
-  highlightVariant = 'spotlight-strong',
-  label = 'V13 · Spotlight strong',
-  summary = 'Stronger emphasis on unfinished essentials after sample-ticket handoff.',
+  highlightVariant = 'pulse',
+  label = 'V13 · Pulse',
+  summary = 'Reply + Solved → checked-task drop-in → pulse on remaining essentials.',
 }) {
   const [stage, setStage] = useState('onboarding'); // onboarding | launchpad
   const [profile, setProfile] = useState(null);
   const [showSampleTicket, setShowSampleTicket] = useState(false);
-  /** Withhold engagement highlights until sample ticket modal is dismissed. */
+  /** Withhold engagement highlights until the sample-ticket drop-in lands. */
   const [armHighlights, setArmHighlights] = useState(false);
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
   const [copilotOpen, setCopilotOpen] = useState(true);
 
+  const [dropInKey, setDropInKey] = useState(0);
+  const [flight, setFlight] = useState(null);
+  const [topSectionReady, setTopSectionReady] = useState(true);
+  const [pendingFlight, setPendingFlight] = useState(false);
+  const overlayCardRef = useRef(null);
+  const firstSlotRef = useRef(null);
+
+  const sampleTicketTask = useMemo(
+    () => FIGMA_ENGAGEMENT_TASKS.find((task) => task.id === SAMPLE_TICKET_ID),
+    [],
+  );
+
+  const DoneCard = useCallback(
+    () => <V7AuthoredTaskDoneCard task={sampleTicketTask} />,
+    [sampleTicketTask],
+  );
+
+  const ticketPayload = useMemo(() => {
+    const base = profile?.launchpad?.ticket || profile?.ticket || null;
+    if (base) {
+      return {
+        ...base,
+        subject: base.subject || profile?.ticketSubject,
+        agentName: base.agentName || profile?.brand || '<username>',
+      };
+    }
+    if (profile?.ticketReply) {
+      return {
+        customer: profile.ticketFrom || 'Customer',
+        subject: profile.ticketSubject,
+        message: profile.ticketBody || profile.ticketSubject,
+        draft: profile.ticketReply,
+        agentName: profile.brand || '<username>',
+      };
+    }
+    return undefined;
+  }, [profile]);
+
   const handleOnboardingComplete = (nextProfile) => {
     setProfile(nextProfile);
     setStage('launchpad');
     setShowSampleTicket(true);
     setArmHighlights(false);
+    setTopSectionReady(true);
+    setDropInKey(0);
+    setFlight(null);
   };
 
+  /** Dismiss without completing — no checkmark, no pulse arm. */
   const closeSampleTicket = () => {
     setShowSampleTicket(false);
-    // Beat after modal exit so highlights animate onto a clear launchpad.
-    window.setTimeout(() => setArmHighlights(true), 280);
   };
+
+  /**
+   * Morph finished inside the modal → bump dropInKey, hide in-flow slot,
+   * then measure + FLIP (same pattern as V7 agent-chat welcome reveal).
+   */
+  const handleSampleTicketComplete = () => {
+    setDropInKey((k) => k + 1);
+    setTopSectionReady(false);
+    setPendingFlight(true);
+  };
+
+  useLayoutEffect(() => {
+    if (!pendingFlight) return;
+    setPendingFlight(false);
+
+    const sourceEl = overlayCardRef.current;
+    const targetEl = firstSlotRef.current;
+
+    if (!sourceEl || !targetEl || prefersReducedMotion()) {
+      setShowSampleTicket(false);
+      setTopSectionReady(true);
+      window.setTimeout(() => setArmHighlights(true), 120);
+      return;
+    }
+
+    const source = sourceEl.getBoundingClientRect();
+    const target = targetEl.getBoundingClientRect();
+    setFlight({ source, target });
+    setShowSampleTicket(false);
+  }, [pendingFlight]);
+
+  const handleFlightDone = useCallback(() => {
+    setFlight(null);
+    setTopSectionReady(true);
+    window.setTimeout(() => setArmHighlights(true), 180);
+  }, []);
 
   if (stage === 'onboarding') {
     return (
@@ -152,6 +240,7 @@ export default function App({
         <OnboardingFlow
           onComplete={handleOnboardingComplete}
           reviewCtaLabel="Try your sample ticket"
+          enablePrototypeSkip
         />
         <VariantChip>
           <strong>{label}</strong>
@@ -195,13 +284,15 @@ export default function App({
 
           <MainContent id="launchpad-main" tabIndex={-1}>
             <V7Launchpad
-              topSectionReady
-              hideCopilot={false}
+              dropInKey={dropInKey}
+              topSectionReady={topSectionReady}
+              firstSlotRef={firstSlotRef}
+              dropInTaskId={SAMPLE_TICKET_ID}
+              welcomeActive={showSampleTicket}
+              hideCopilot
               profile={profile}
               taskList={FIGMA_ENGAGEMENT_TASKS}
               useAuthoredTasks
-              initialDone={FIGMA_PRE_COMPLETED}
-              animateInitialDone
               highlightTaskId="ai-agent"
               highlightVariant={armHighlights ? highlightVariant : null}
               essentialsHeading={
@@ -220,28 +311,21 @@ export default function App({
         {showSampleTicket ? (
           <SampleTicketModal
             onClose={closeSampleTicket}
-            ticket={(() => {
-              const base =
-                profile?.launchpad?.ticket || profile?.ticket || null;
-              if (base) {
-                return {
-                  ...base,
-                  subject: base.subject || profile?.ticketSubject,
-                  agentName: base.agentName || profile?.brand || '<username>',
-                };
-              }
-              if (profile?.ticketReply) {
-                return {
-                  customer: profile.ticketFrom || 'Customer',
-                  subject: profile.ticketSubject,
-                  message: profile.ticketBody || profile.ticketSubject,
-                  draft: profile.ticketReply,
-                  agentName: profile.brand || '<username>',
-                };
-              }
-              return undefined;
-            })()}
+            onComplete={handleSampleTicketComplete}
+            cardRef={overlayCardRef}
+            doneCard={DoneCard}
+            ticket={ticketPayload}
           />
+        ) : null}
+
+        {flight ? (
+          <DropInFlight
+            source={flight.source}
+            target={flight.target}
+            onDone={handleFlightDone}
+          >
+            <DoneCard />
+          </DropInFlight>
         ) : null}
 
         <VariantChip>

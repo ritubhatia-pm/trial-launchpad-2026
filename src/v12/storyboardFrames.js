@@ -62,6 +62,49 @@ export const V12_STORYBOARD_FRAMES = [
     onboarding: { step: 'industry-confirm' },
   },
   /* Setup frames freeze `buildMs` on BUILD_TIMELINE in OnboardingFlow. */
+  /* Figma personalization journey (7 beats) — crawl → agent → knowledge → ticket → ready. */
+  {
+    id: 'p01-initial-loading',
+    label: 'P01 — Initial loading (skeleton)',
+    stage: 'onboarding',
+    onboarding: { step: 'generating', buildMs: 400 },
+  },
+  {
+    id: 'p02-step1-processing',
+    label: 'P02 — Step 1 processing (crawl)',
+    stage: 'onboarding',
+    onboarding: { step: 'generating', buildMs: 4500, sidePreview: 'wash-tags' },
+  },
+  {
+    id: 'p03-step2-processing',
+    label: 'P03 — Step 2 processing (agent)',
+    stage: 'onboarding',
+    onboarding: { step: 'generating', buildMs: 12500, sidePreview: 'wash-tags' },
+  },
+  {
+    id: 'p04-step3-processing',
+    label: 'P04 — Step 3 processing (knowledge)',
+    stage: 'onboarding',
+    onboarding: { step: 'generating', buildMs: 20000, sidePreview: 'wash-tags' },
+  },
+  {
+    id: 'p05-step4-processing',
+    label: 'P05 — Step 4 processing (ticket)',
+    stage: 'onboarding',
+    onboarding: { step: 'generating', buildMs: 29500, sidePreview: 'wash-tags' },
+  },
+  {
+    id: 'p06-all-steps-complete',
+    label: 'P06 — All steps complete',
+    stage: 'onboarding',
+    onboarding: { step: 'generating', buildMs: 32500, sidePreview: 'wash-tags' },
+  },
+  {
+    id: 'p07-trial-ready',
+    label: 'P07 — Trial ready',
+    stage: 'onboarding',
+    onboarding: { step: 'review' },
+  },
   {
     id: '05-setup-skeleton-loading-1',
     label: '05 — Setup · opening the website',
@@ -165,6 +208,18 @@ export const V12_STORYBOARD_FRAMES = [
     label: '11 — Review · profile + Test your AI agent',
     stage: 'onboarding',
     onboarding: { step: 'review' },
+  },
+  {
+    id: '11d-review-nowebsite',
+    label: '11d — Review · no website · Test your AI agent',
+    stage: 'onboarding',
+    onboarding: {
+      step: 'review',
+      fromDescription: true,
+      businessDescription:
+        'Clayfolk is a small pottery brand based in Denver, Colorado, making colorful planters and home goods by hand. We sell online and in our studio.',
+      sidePreview: 'desc-plain',
+    },
   },
   {
     id: '12-launchpad-floater',

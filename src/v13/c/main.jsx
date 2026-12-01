@@ -8,9 +8,9 @@ import PrototypeTools from '../../prototype/PrototypeToolsGate.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App
-      highlightVariant="pulse-strong"
-      label="V13 · C Pulse strong"
-      summary="Full journey → sample ticket modal → continuous pulse on unfinished essentials."
+      highlightVariant="pulse"
+      label="V13 · Pulse"
+      summary="Reply + Solved → checked-task drop-in → pulse on remaining essentials."
     />
     <PrototypeTools />
   </StrictMode>,

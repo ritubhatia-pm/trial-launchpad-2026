@@ -528,6 +528,35 @@ const SkipLink = styled.div`
   justify-content: center;
 `;
 
+/** Prototype-only jump to the personalization-complete (review) screen. */
+const PrototypeSkipChip = styled.button`
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1600;
+  margin: 0;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(47, 49, 48, 0.92);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(10, 13, 14, 0.2);
+
+  &:hover {
+    background: rgba(47, 49, 48, 1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #d1f470;
+    outline-offset: 2px;
+  }
+`;
+
 /** Open stack — no card chrome around the generating/review beat. */
 const StoryStack = styled.div`
   width: 100%;
@@ -2164,6 +2193,8 @@ export function OnboardingFlow({
   suggestedWebsiteUrl,
   /** Primary CTA on the review step (V13: Try your sample ticket). */
   reviewCtaLabel = "Test your AI agent",
+  /** Prototype-only: show a skip control that jumps to the ready / review screen. */
+  enablePrototypeSkip = false,
 }) {
   const isRetailFlow = flow === "retail";
   const storyboard =
@@ -2326,6 +2357,26 @@ export function OnboardingFlow({
     setStep("generating");
   };
 
+  /** Jump straight to “Your trial is ready” with finished personalization state. */
+  const skipToPersonalizationComplete = () => {
+    let host = normalizeUrl(websiteUrl);
+    if (!host && !description.trim()) {
+      host = normalizeUrl(DEMO_SUGGESTED_URL);
+      if (host) {
+        setWebsiteUrl(`https://${host}`);
+        const next = buildDomainProfile(host);
+        setDescription(next.description);
+      }
+    }
+    if (profile.isRetail && retailAccepted == null) {
+      setRetailAccepted(true);
+    }
+    setHoldBuild(true);
+    setBuildMs(BUILD_DONE_MS);
+    setAllowScan(false);
+    setStep("review");
+  };
+
   const goBack = () => {
     if (step === "review") {
       setHoldBuild(true);
@@ -2448,6 +2499,11 @@ export function OnboardingFlow({
       aria-labelledby={isModal ? "v12-onboarding-title" : undefined}
     >
       <BottomGlow $modal={isModal} $swell={step === "review"} />
+      {enablePrototypeSkip && step !== "review" ? (
+        <PrototypeSkipChip type="button" onClick={skipToPersonalizationComplete}>
+          Skip to personalization complete
+        </PrototypeSkipChip>
+      ) : null}
       {step !== "welcome" ? (
         <BackButton
           $modal={isModal}

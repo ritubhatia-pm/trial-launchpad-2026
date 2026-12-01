@@ -229,21 +229,31 @@ const checkPopIn = keyframes`
   }
 `;
 
+/* Soft fill breathe — no side border. Used on the next focus row (open or closed). */
 const highlightPulseRing = keyframes`
-  0% {
-    box-shadow:
-      0 0 0 0 rgba(105, 140, 211, 0.45),
-      0 0 0 0 rgba(105, 140, 211, 0.18);
+  0%,
+  100% {
+    background-color: #eef3fb;
   }
-  55% {
-    box-shadow:
-      0 0 0 6px rgba(105, 140, 211, 0.16),
-      0 0 0 14px rgba(105, 140, 211, 0);
+  50% {
+    background-color: #dce7f8;
   }
+`;
+
+/* Stronger attention ring on the next primary CTA. */
+const ctaAttentionPulse = keyframes`
+  0%,
   100% {
     box-shadow:
-      0 0 0 0 rgba(105, 140, 211, 0),
-      0 0 0 0 rgba(105, 140, 211, 0);
+      0 0 0 0 rgba(47, 57, 65, 0.42),
+      0 0 0 0 rgba(64, 108, 196, 0.28);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(47, 57, 65, 0.14),
+      0 0 0 14px rgba(64, 108, 196, 0);
+    transform: scale(1.035);
   }
 `;
 
@@ -283,9 +293,11 @@ const statusPulse = keyframes`
   0%,
   100% {
     transform: scale(1);
+    color: ${flora.blue600};
   }
   50% {
-    transform: scale(1.08);
+    transform: scale(1.12);
+    color: #3355a0;
   }
 `;
 
@@ -335,7 +347,13 @@ const PageHeader = styled.header`
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-bottom: 32px;
+  margin-bottom: ${({ $compact }) => ($compact ? '24px' : '32px')};
+  opacity: ${({ $washed }) => ($washed ? 0.66 : 1)};
+  transition: opacity 0.35s ${SECTION_EASING};
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 `;
 
 /* ---------------------------- Admin copilot row --------------------------- */
@@ -563,11 +581,17 @@ const SectionHeaderRow = styled.header`
   justify-content: space-between;
   gap: 24px;
   margin-bottom: 20px;
+  opacity: ${({ $washed }) => ($washed ? 0.66 : 1)};
+  transition: opacity 0.35s ${SECTION_EASING};
 
   @media (max-width: 768px) {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 `;
 
@@ -724,12 +748,16 @@ const AccordionItem = styled.li`
     box-shadow 0.35s ${SECTION_EASING},
     transform 0.35s ${SECTION_EASING};
 
-  /* Closed rows stay opaque white so the glow cannot show through. */
+  /* Closed rows stay opaque white so the glow cannot show through.
+     Pulse highlights own the surface, so drop the white plate. */
   &::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: ${({ $open }) => ($open ? 'transparent' : palette.white)};
+    background: ${({ $open, $highlight, $highlightVariant }) =>
+      $open || ($highlight && $highlightVariant === 'pulse')
+        ? 'transparent'
+        : palette.white};
     z-index: 0;
     pointer-events: none;
   }
@@ -739,10 +767,24 @@ const AccordionItem = styled.li`
     z-index: 2;
   }
 
-  opacity: ${({ $hidden, $dimmed, $dimmedStrong }) =>
-    $hidden ? 0 : $dimmedStrong ? 0.28 : $dimmed ? 0.52 : 1};
-  filter: ${({ $dimmed, $dimmedStrong }) =>
-    $dimmedStrong ? 'saturate(0.3) grayscale(0.35)' : $dimmed ? 'saturate(0.7)' : 'none'};
+  opacity: ${({ $hidden, $dimmed, $dimmedStrong, $washed }) =>
+    $hidden
+      ? 0
+      : $dimmedStrong
+        ? 0.28
+        : $dimmed
+          ? 0.52
+          : $washed
+            ? 0.66
+            : 1};
+  filter: ${({ $dimmed, $dimmedStrong, $washed }) =>
+    $dimmedStrong
+      ? 'saturate(0.3) grayscale(0.35)'
+      : $dimmed
+        ? 'saturate(0.7)'
+        : $washed
+          ? 'saturate(0.88)'
+          : 'none'};
 
   ${({ $highlight, $highlightVariant }) =>
     $highlight &&
@@ -810,11 +852,15 @@ const AccordionItem = styled.li`
     $highlight &&
     $highlightVariant === 'pulse' &&
     css`
-      z-index: 3;
-      border-radius: 8px;
+      z-index: 4;
+      border-radius: 10px;
+      background-color: #eef3fb;
+      box-shadow:
+        0 0 0 1px rgba(105, 140, 211, 0.28),
+        0 10px 24px rgba(64, 108, 196, 0.12);
       animation:
-        ${highlightRevealIn} 0.4s ${SECTION_EASING} both,
-        ${highlightPulseRing} 1.8s ${SECTION_EASING} 2 0.4s;
+        ${highlightRevealIn} 0.35s ${SECTION_EASING} both,
+        ${highlightPulseRing} 2.4s ease-in-out infinite 0.35s;
     `}
 
   ${({ $highlight, $highlightVariant }) =>
@@ -883,17 +929,30 @@ const TitleWithBadge = styled.div`
 const AlmostDoneCallout = styled.div`
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin: 0 0 16px;
-  padding: ${({ $strong }) => ($strong ? '16px 18px' : '14px 16px')};
-  border-radius: ${({ $strong }) => ($strong ? '12px' : '10px')};
-  border: ${({ $strong }) => ($strong ? '2px solid #0b7375' : '1px solid #c6e8e8')};
-  background: ${({ $strong }) =>
-    $strong
+  gap: ${({ $tone }) => ($tone === 'blue' ? '10px' : '12px')};
+  margin: 0 0 ${({ $tone }) => ($tone === 'blue' ? '14px' : '16px')};
+  padding: ${({ $strong, $tone }) => {
+    if ($tone === 'blue') return '12px 14px';
+    return $strong ? '16px 18px' : '14px 16px';
+  }};
+  border-radius: ${({ $strong, $tone }) => {
+    if ($tone === 'blue') return '8px';
+    return $strong ? '12px' : '10px';
+  }};
+  border: ${({ $strong, $tone }) => {
+    if ($tone === 'blue') return '1px solid #d7e2f5';
+    return $strong ? '2px solid #0b7375' : '1px solid #c6e8e8';
+  }};
+  background: ${({ $strong, $tone }) => {
+    if ($tone === 'blue') return '#f5f8fd';
+    return $strong
       ? 'linear-gradient(180deg, #dff4f4 0%, #c8ecec 100%)'
-      : 'linear-gradient(180deg, #f3fbfb 0%, #ecf9f9 100%)'};
-  box-shadow: ${({ $strong }) =>
-    $strong ? '0 12px 28px rgba(11, 115, 117, 0.16)' : 'none'};
+      : 'linear-gradient(180deg, #f3fbfb 0%, #ecf9f9 100%)';
+  }};
+  box-shadow: ${({ $strong, $tone }) => {
+    if ($tone === 'blue') return 'none';
+    return $strong ? '0 12px 28px rgba(11, 115, 117, 0.16)' : 'none';
+  }};
   animation: ${calloutIn} 0.4s ${SECTION_EASING} both;
 
   @media (prefers-reduced-motion: reduce) {
@@ -905,16 +964,16 @@ const AlmostDoneMark = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: ${({ $tone }) => ($tone === 'blue' ? '24px' : '28px')};
+  height: ${({ $tone }) => ($tone === 'blue' ? '24px' : '28px')};
   border-radius: 99px;
-  background: #0b7375;
+  background: ${({ $tone }) => ($tone === 'blue' ? flora.blue600 : '#0b7375')};
   color: ${palette.white};
   flex-shrink: 0;
 
   svg {
-    width: 16px;
-    height: 16px;
+    width: ${({ $tone }) => ($tone === 'blue' ? '14px' : '16px')};
+    height: ${({ $tone }) => ($tone === 'blue' ? '14px' : '16px')};
   }
 `;
 
@@ -1022,6 +1081,9 @@ const AccordionExpandInner = styled.div`
   flex-direction: column;
   align-items: flex-start;
   gap: 32px;
+  /* Extra top room so CTA pulse rings aren't clipped by this overflow box. */
+  padding-top: ${({ $pulseRoom }) => ($pulseRoom ? '16px' : '0')};
+  margin-top: ${({ $pulseRoom }) => ($pulseRoom ? '-8px' : '0')};
 
   @media (max-width: 480px) {
     gap: 16px;
@@ -1036,7 +1098,7 @@ const AccordionActionsAnimated = styled.div`
   gap: 12px;
   width: 100%;
   margin: 0;
-  padding: 0 0 0 10px;
+  padding: ${({ $pulseRoom }) => ($pulseRoom ? '4px 16px 6px 10px' : '0 0 0 10px')};
   box-sizing: border-box;
   animation: ${actionsReveal} ${ACCORDION_MS}ms ${SECTION_EASING} both;
 
@@ -1216,6 +1278,20 @@ const PrimaryButton = styled(PillButton)`
   padding: 10px 16px;
   background: ${flora.emphasis};
   color: ${palette.white};
+
+  ${({ $pulseAttention }) =>
+    $pulseAttention &&
+    css`
+      position: relative;
+      z-index: 1;
+      animation: ${ctaAttentionPulse} 1.55s ease-out infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        transform: none;
+        box-shadow: 0 0 0 4px rgba(47, 57, 65, 0.2);
+      }
+    `}
 `;
 
 // Plain/basic secondary action with optional trailing icon.
@@ -1478,7 +1554,7 @@ const actionButtonByVariant = {
   basic: BasicButton,
 };
 
-function renderAccordionAction(action) {
+function renderAccordionAction(action, { pulsePrimary = false } = {}) {
   const actionProps = {
     'data-accordion-action': true,
     'data-variant': action.variant,
@@ -1517,9 +1593,16 @@ function renderAccordionAction(action) {
 
   const StartIcon = action.icon;
   const EndIcon = action.iconEnd;
+  const pulseAttention = pulsePrimary && action.variant === 'primary';
 
   return (
-    <Btn key={action.label} type="button" onClick={action.onClick} {...actionProps}>
+    <Btn
+      key={action.label}
+      type="button"
+      onClick={action.onClick}
+      $pulseAttention={pulseAttention}
+      {...actionProps}
+    >
       {StartIcon && <StartIcon aria-hidden="true" />}
       {action.label}
       {EndIcon && <EndIcon aria-hidden="true" />}
@@ -1582,6 +1665,8 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
     dimmedStrong = false,
     badgeLabel = null,
     badgeTone = 'blue',
+    pulseAction = false,
+    washed = false,
   },
   ref,
 ) {
@@ -1724,6 +1809,7 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
       $highlightVariant={highlightVariant}
       $dimmed={dimmed}
       $dimmedStrong={dimmedStrong}
+      $washed={washed}
     >
       {open && (
         <AccordionRowGlow data-row-glow aria-hidden="true">
@@ -1746,14 +1832,16 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
       </AccordionHeaderRow>
 
       <AccordionExpand $open={open}>
-        <AccordionExpandInner>
+        <AccordionExpandInner $pulseRoom={pulseAction}>
           {open && actions.length > 0 && (
-            <AccordionActionsAnimated>
+            <AccordionActionsAnimated $pulseRoom={pulseAction}>
               {actionsLayout === 'copilot-columns'
                 ? renderCopilotColumnActions(actions)
                 : actionsLayout === 'headed-columns'
                   ? renderHeadedColumnActions(actions)
-                  : actions.map((action) => renderAccordionAction(action))}
+                  : actions.map((action) =>
+                      renderAccordionAction(action, { pulsePrimary: pulseAction }),
+                    )}
               {actionsLayout !== 'headed-columns' &&
                 actions
                   .filter((action) => action.variant === 'share-email' && action.sublabel)
@@ -1823,6 +1911,12 @@ const IllustrationPaneShell = styled.aside`
   box-sizing: border-box;
   border-left: 1px solid ${flora.visualBorder};
   overflow: hidden;
+  opacity: ${({ $washed }) => ($washed ? 0.62 : 1)};
+  transition: opacity 0.35s ${SECTION_EASING};
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 
   @media (max-width: 1024px) {
     ${({ $fixedSide }) =>
@@ -2075,6 +2169,7 @@ export function V7IllustrationPane({
   forceDirection,
   fixedSide = false,
   revealMs,
+  washed = false,
 }) {
   const visualKey = getVisualKey(active, taskId);
   const settledVisualRef = useRef(visualKey);
@@ -2151,7 +2246,7 @@ export function V7IllustrationPane({
       : visualExitToRight;
 
   return (
-    <IllustrationPaneShell $fixedSide={fixedSide} aria-label="Task preview">
+    <IllustrationPaneShell $fixedSide={fixedSide} $washed={washed} aria-label="Task preview">
       <PaneColorBase $color={paneColor} $animate={colorTransitionReady} />
       <VisualStage>
         {visualLayers.outgoingVisualKey && (
@@ -2208,6 +2303,26 @@ export function V7FirstTaskDoneCard() {
   );
 }
 
+/** Closed-done card for any authored essentials task (sample-ticket FLIP flight). */
+export function V7AuthoredTaskDoneCard({ task }) {
+  if (!task) return null;
+  return (
+    <TaskList>
+      <TrialAccordionItem
+        taskId={task.id}
+        open={false}
+        done
+        wiping={false}
+        title={task.title}
+        description={task.description || getTaskDescription(task, true)}
+        actions={[]}
+        onToggle={() => {}}
+        onToggleDone={() => {}}
+      />
+    </TaskList>
+  );
+}
+
 export function V7Launchpad({
   dropInKey = 0,
   topSectionReady = true,
@@ -2226,6 +2341,8 @@ export function V7Launchpad({
   initialDone = null,
   /** Cascade-check initialDone items on mount, then focus the remaining highlight task. */
   animateInitialDone = false,
+  /** Task id completed via modal morph + FLIP (defaults to first essentials task). */
+  dropInTaskId: dropInTaskIdProp = null,
   /** Task id to emphasize after pre-completed items settle (engagement experiments). */
   highlightTaskId = null,
   /** Engagement treatment: spotlight | almost-done | pulse */
@@ -2246,6 +2363,7 @@ export function V7Launchpad({
     [taskList, extraTasks],
   );
   const TOTAL_TASKS = tasks.length;
+  const dropInTaskId = dropInTaskIdProp || tasks[0]?.id || 'ai-agent';
   const brandContent = profile?.launchpad;
   const supportEmail = brandContent?.supportEmail || SUPPORT_EMAIL;
   const mountDropKeyRef = useRef(dropInKey);
@@ -2255,10 +2373,11 @@ export function V7Launchpad({
     () => (initialDone?.length ? initialDone : []),
     [initialDone],
   );
-  const remainingTaskIds = useMemo(
-    () => tasks.filter((task) => !preCompletedIds.includes(task.id)).map((task) => task.id),
-    [tasks, preCompletedIds],
-  );
+  const remainingTaskIds = useMemo(() => {
+    const doneIds = new Set(preCompletedIds);
+    if (showFirstTaskDone) doneIds.add(dropInTaskId);
+    return tasks.filter((task) => !doneIds.has(task.id)).map((task) => task.id);
+  }, [tasks, preCompletedIds, showFirstTaskDone, dropInTaskId]);
   const focusTaskId =
     highlightTaskId ||
     remainingTaskIds[0] ||
@@ -2291,10 +2410,10 @@ export function V7Launchpad({
 
   const isTaskDone = useCallback(
     (id) => {
-      if (id === 'ai-agent') return showFirstTaskDone || !!completedMap['ai-agent'];
+      if (id === dropInTaskId) return showFirstTaskDone || !!completedMap[id];
       return !!completedMap[id];
     },
-    [showFirstTaskDone, completedMap],
+    [showFirstTaskDone, completedMap, dropInTaskId],
   );
 
   const measureAccordionOverlayState = useCallback(() => {
@@ -2321,9 +2440,13 @@ export function V7Launchpad({
 
   useEffect(() => {
     if (!showFirstTaskDone || !topSectionReady) return;
-    setCompletedMap((prev) => ({ ...prev, 'ai-agent': true }));
-    setSelectedId('knowledge');
-  }, [showFirstTaskDone, topSectionReady]);
+    setCompletedMap((prev) => ({ ...prev, [dropInTaskId]: true }));
+    const next =
+      highlightTaskId ||
+      tasks.find((task) => task.id !== dropInTaskId)?.id ||
+      null;
+    if (next) setSelectedId(next);
+  }, [showFirstTaskDone, topSectionReady, dropInTaskId, highlightTaskId, tasks]);
 
   // Engagement experiment: cascade-check pre-completed essentials, then focus the remaining step.
   // Highlights arm separately so a covering modal can dismiss first (V13 sample ticket).
@@ -2414,12 +2537,10 @@ export function V7Launchpad({
     }, MARK_DONE_ADVANCE_MS);
   };
 
-  const completedCount = tasks.reduce((sum, task) => {
-    if (task.id === 'ai-agent') {
-      return sum + (showFirstTaskDone || completedMap['ai-agent'] ? 1 : 0);
-    }
-    return sum + (completedMap[task.id] ? 1 : 0);
-  }, 0);
+  const completedCount = tasks.reduce(
+    (sum, task) => sum + (isTaskDone(task.id) ? 1 : 0),
+    0,
+  );
 
   const allDone = completedCount === TOTAL_TASKS;
   const [showSuccessModal, setShowSuccessModal] = useState(false);
@@ -2548,7 +2669,14 @@ export function V7Launchpad({
 
   const getHighlightProps = (task, isDone) => {
     const isRemaining = remainingTaskIds.includes(task.id) && !isDone;
-    const showHighlight = highlightReady && Boolean(highlightVariant) && isRemaining;
+    const isPulseFocus =
+      highlightVariant === 'pulse' && task.id === focusTaskId && isRemaining;
+    // Pulse only elevates the next task — other unfinished rows stay quiet.
+    const showHighlight =
+      highlightReady &&
+      Boolean(highlightVariant) &&
+      isRemaining &&
+      (highlightVariant !== 'pulse' || isPulseFocus);
     const isSpotlightFamily =
       highlightVariant === 'spotlight' || highlightVariant === 'spotlight-strong';
     const isCalloutFamily =
@@ -2572,13 +2700,24 @@ export function V7Launchpad({
       badgeTone = 'blue';
     }
 
+    const pulseWash =
+      highlightReady &&
+      highlightVariant === 'pulse' &&
+      !isPulseFocus;
+
     return {
       highlight: showHighlight,
       highlightVariant: showHighlight ? highlightVariant : null,
       dimmed: dimCompleted,
       dimmedStrong: dimCompleted && isStrong,
+      washed: pulseWash,
       badgeLabel,
       badgeTone,
+      pulseAction:
+        highlightReady &&
+        isPulseFocus &&
+        selectedId === task.id &&
+        !isDone,
     };
   };
 
@@ -2586,7 +2725,7 @@ export function V7Launchpad({
     useAuthoredTasks ? task.description : getTaskDescription(task, done);
 
   const renderTask = (task) => {
-    const isFirst = task.id === 'ai-agent';
+    const isFirst = task.id === dropInTaskId;
 
     if (isFirst && welcomePreview) {
       return (
@@ -2628,7 +2767,7 @@ export function V7Launchpad({
     }
 
     const isOpen = !welcomePreview && selectedId === task.id;
-    const isDone = task.id === 'ai-agent' ? isTaskDone('ai-agent') : !!completedMap[task.id];
+    const isDone = isTaskDone(task.id);
 
     return (
       <TrialAccordionItem
@@ -2664,12 +2803,15 @@ export function V7Launchpad({
   return (
     <ContentArea aria-labelledby="launchpad-heading">
       <AccordionInteractionStyles />
-      <V7LaunchpadPageHeader />
+      <V7LaunchpadPageHeader
+        compact={hideCopilot}
+        washed={highlightReady && highlightVariant === 'pulse'}
+      />
       {afterHeader}
       {!hideCopilot && <V7CopilotSection />}
 
       <section aria-labelledby="essentials-heading">
-        <SectionHeaderRow>
+        <SectionHeaderRow $washed={highlightReady && highlightVariant === 'pulse'}>
           <SectionHeaderLeft>
             <LG id="essentials-heading" tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
               {essentialsHeading ?? essentialsSectionTitle}
@@ -2705,14 +2847,16 @@ export function V7Launchpad({
         </SectionHeaderRow>
 
         {highlightReady &&
-          (highlightVariant === 'almost-done' || highlightVariant === 'callout-strong') &&
+          (highlightVariant === 'almost-done' ||
+            highlightVariant === 'callout-strong') &&
           remainingTaskIds.length > 0 &&
           completedCount < TOTAL_TASKS && (
           <AlmostDoneCallout
             role="status"
             $strong={highlightVariant === 'callout-strong'}
+            $tone="teal"
           >
-            <AlmostDoneMark aria-hidden="true">
+            <AlmostDoneMark aria-hidden="true" $tone="teal">
               <CheckCircleFillIcon />
             </AlmostDoneMark>
             <AlmostDoneCopy>
@@ -2749,6 +2893,7 @@ export function V7Launchpad({
             taskId={illustrationTaskId}
             active={illustrationActive}
             done={illustrationDone}
+            washed={highlightReady && highlightVariant === 'pulse'}
           />
         </GroupedCardShell>
       </section>
@@ -3014,9 +3159,9 @@ export function V7TrialEssentialsAccordion() {
 
 export const V7ContentArea = ContentArea;
 
-export function V7LaunchpadPageHeader() {
+export function V7LaunchpadPageHeader({ compact = false, washed = false } = {}) {
   return (
-    <PageHeader>
+    <PageHeader $compact={compact} $washed={washed}>
       <SM style={{ margin: 0, color: flora.eyebrowFg }}>Launchpad</SM>
       <XL id="launchpad-heading" tag="h1" style={{ margin: 0, fontSize: 'clamp(22px, 5vw, 26px)', lineHeight: '1.25', color: flora.defaultFg }}>
         Unlock the full potential of Zendesk
