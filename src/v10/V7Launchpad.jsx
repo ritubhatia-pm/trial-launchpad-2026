@@ -246,6 +246,36 @@ const ctaAttentionPulse = keyframes`
   }
 `;
 
+/* B2: dimming veil with a soft cutout that gently breathes around the CTA. */
+const ctaMaskVeilPulse = keyframes`
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+`;
+
+/* C3: soft fill breathe on the focus card. */
+const highlightCardBreathe = keyframes`
+  0%,
+  100% {
+    background-color: #eef3fb;
+    box-shadow:
+      0 0 0 1px rgba(105, 140, 211, 0.28),
+      0 10px 24px rgba(64, 108, 196, 0.12);
+  }
+  50% {
+    background-color: #dce7f8;
+    box-shadow:
+      0 0 0 1px rgba(105, 140, 211, 0.4),
+      0 14px 28px rgba(64, 108, 196, 0.18);
+  }
+`;
+
 const highlightPulseRingStrong = keyframes`
   0% {
     box-shadow:
@@ -746,7 +776,7 @@ const AccordionItem = styled.li`
     position: absolute;
     inset: 0;
     background: ${({ $open, $highlight, $highlightVariant }) =>
-      $open || ($highlight && $highlightVariant === 'pulse')
+      $open || ($highlight && isEngagementFocusVariant($highlightVariant))
         ? 'transparent'
         : palette.white};
     z-index: 0;
@@ -841,7 +871,7 @@ const AccordionItem = styled.li`
 
   ${({ $highlight, $highlightVariant }) =>
     $highlight &&
-    $highlightVariant === 'pulse' &&
+    ($highlightVariant === 'pulse' || $highlightVariant === 'mask') &&
     css`
       z-index: 4;
       border-radius: 10px;
@@ -849,8 +879,20 @@ const AccordionItem = styled.li`
       box-shadow:
         0 0 0 1px rgba(105, 140, 211, 0.28),
         0 10px 24px rgba(64, 108, 196, 0.12);
-      /* Card stays still — breathe lives only on the primary CTA. */
+      /* Card stays still — attention lives on the primary CTA treatment. */
       animation: ${highlightRevealIn} 0.35s ${SECTION_EASING} both;
+    `}
+
+  ${({ $highlight, $highlightVariant }) =>
+    $highlight &&
+    $highlightVariant === 'card-breathe' &&
+    css`
+      z-index: 4;
+      border-radius: 10px;
+      background-color: #eef3fb;
+      animation:
+        ${highlightRevealIn} 0.35s ${SECTION_EASING} both,
+        ${highlightCardBreathe} 2.2s ease-in-out infinite 0.35s;
     `}
 
   ${({ $highlight, $highlightVariant }) =>
@@ -1065,15 +1107,15 @@ const AccordionExpand = styled.div`
 `;
 
 const AccordionExpandInner = styled.div`
-  overflow: hidden;
+  overflow: ${({ $maskRoom }) => ($maskRoom ? 'visible' : 'hidden')};
   min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 32px;
-  /* Extra top room so CTA pulse rings aren't clipped by this overflow box. */
-  padding-top: ${({ $pulseRoom }) => ($pulseRoom ? '16px' : '0')};
-  margin-top: ${({ $pulseRoom }) => ($pulseRoom ? '-8px' : '0')};
+  /* Extra room so CTA pulse rings / mask edges aren't clipped. */
+  padding-top: ${({ $pulseRoom, $maskRoom }) => ($pulseRoom || $maskRoom ? '16px' : '0')};
+  margin-top: ${({ $pulseRoom, $maskRoom }) => ($pulseRoom || $maskRoom ? '-8px' : '0')};
 
   @media (max-width: 480px) {
     gap: 16px;
@@ -1088,7 +1130,8 @@ const AccordionActionsAnimated = styled.div`
   gap: 12px;
   width: 100%;
   margin: 0;
-  padding: ${({ $pulseRoom }) => ($pulseRoom ? '4px 16px 6px 10px' : '0 0 0 10px')};
+  padding: ${({ $pulseRoom, $maskRoom }) =>
+    $pulseRoom || $maskRoom ? '4px 16px 6px 10px' : '0 0 0 10px'};
   box-sizing: border-box;
   animation: ${actionsReveal} ${ACCORDION_MS}ms ${SECTION_EASING} both;
 
@@ -1282,6 +1325,52 @@ const PrimaryButton = styled(PillButton)`
         box-shadow: 0 0 0 4px rgba(47, 57, 65, 0.2);
       }
     `}
+
+  ${({ $maskAttention }) =>
+    $maskAttention &&
+    css`
+      position: relative;
+      z-index: 2;
+    `}
+`;
+
+const CtaMaskStage = styled.div`
+  position: relative;
+  width: 100%;
+`;
+
+const CtaMaskVeil = styled.div`
+  position: absolute;
+  inset: -14px -10px;
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 1;
+  background: rgba(16, 24, 32, 0.42);
+  -webkit-mask-image: radial-gradient(
+    ellipse var(--mask-rx, 110px) var(--mask-ry, 44px) at var(--mask-x, 30%) var(--mask-y, 50%),
+    transparent 0%,
+    transparent 52%,
+    #000 86%
+  );
+  mask-image: radial-gradient(
+    ellipse var(--mask-rx, 110px) var(--mask-ry, 44px) at var(--mask-x, 30%) var(--mask-y, 50%),
+    transparent 0%,
+    transparent 52%,
+    #000 86%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: ${ctaMaskVeilPulse} 2.4s ease-in-out infinite;
+  transform-origin: var(--mask-x, 30%) var(--mask-y, 50%);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+const CtaMaskContent = styled.div`
+  position: relative;
+  z-index: 2;
 `;
 
 // Plain/basic secondary action with optional trailing icon.
@@ -1552,9 +1641,80 @@ function changeTargetProps(showChanges, changeLabels, target) {
   };
 }
 
+function isEngagementFocusVariant(variant) {
+  return variant === 'pulse' || variant === 'mask' || variant === 'card-breathe';
+}
+
+function CtaMaskHighlight({ active, children }) {
+  const stageRef = useRef(null);
+  const [hole, setHole] = useState({
+    x: '28%',
+    y: '50%',
+    rx: '110px',
+    ry: '44px',
+  });
+
+  useLayoutEffect(() => {
+    if (!active) return undefined;
+
+    const update = () => {
+      const stage = stageRef.current;
+      const button = stage?.querySelector(
+        "[data-accordion-action][data-variant='primary']",
+      );
+      if (!stage || !button) return;
+      const stageRect = stage.getBoundingClientRect();
+      const buttonRect = button.getBoundingClientRect();
+      if (!stageRect.width || !stageRect.height) return;
+      const x =
+        ((buttonRect.left + buttonRect.width / 2 - stageRect.left) / stageRect.width) *
+        100;
+      const y =
+        ((buttonRect.top + buttonRect.height / 2 - stageRect.top) / stageRect.height) *
+        100;
+      setHole({
+        x: `${x}%`,
+        y: `${y}%`,
+        rx: `${buttonRect.width / 2 + 22}px`,
+        ry: `${buttonRect.height / 2 + 16}px`,
+      });
+    };
+
+    update();
+    const frame = window.requestAnimationFrame(update);
+    window.addEventListener('resize', update);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', update);
+    };
+  }, [active, children]);
+
+  if (!active) return children;
+
+  return (
+    <CtaMaskStage ref={stageRef}>
+      <CtaMaskVeil
+        aria-hidden="true"
+        style={{
+          '--mask-x': hole.x,
+          '--mask-y': hole.y,
+          '--mask-rx': hole.rx,
+          '--mask-ry': hole.ry,
+        }}
+      />
+      <CtaMaskContent>{children}</CtaMaskContent>
+    </CtaMaskStage>
+  );
+}
+
 function renderAccordionAction(
   action,
-  { pulsePrimary = false, showChanges = false, changeLabels = null } = {},
+  {
+    pulsePrimary = false,
+    maskPrimary = false,
+    showChanges = false,
+    changeLabels = null,
+  } = {},
 ) {
   const actionProps = {
     'data-accordion-action': true,
@@ -1595,6 +1755,12 @@ function renderAccordionAction(
   const StartIcon = action.icon;
   const EndIcon = action.iconEnd;
   const pulseAttention = pulsePrimary && action.variant === 'primary';
+  const maskAttention = maskPrimary && action.variant === 'primary';
+  const changeTarget = pulseAttention
+    ? 'cta-breathe'
+    : maskAttention
+      ? 'cta-mask'
+      : null;
 
   return (
     <Btn
@@ -1602,10 +1768,9 @@ function renderAccordionAction(
       type="button"
       onClick={action.onClick}
       $pulseAttention={pulseAttention}
+      $maskAttention={maskAttention}
       {...actionProps}
-      {...(pulseAttention
-        ? changeTargetProps(showChanges, changeLabels, 'cta-breathe')
-        : {})}
+      {...changeTargetProps(showChanges, changeLabels, changeTarget)}
     >
       {StartIcon && <StartIcon aria-hidden="true" />}
       {action.label}
@@ -1670,6 +1835,7 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
     badgeLabel = null,
     badgeTone = 'blue',
     pulseAction = false,
+    maskAction = false,
     washed = false,
     showChanges = false,
     changeLabels = null,
@@ -1814,7 +1980,7 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
       $dimmed={dimmed}
       $dimmedStrong={dimmedStrong}
       $washed={washed}
-      {...(highlight && highlightVariant === 'pulse'
+      {...(highlight && isEngagementFocusVariant(highlightVariant)
         ? changeTargetProps(showChanges, changeLabels, 'focus-card')
         : {})}
     >
@@ -1839,27 +2005,30 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
       </AccordionHeaderRow>
 
       <AccordionExpand $open={open}>
-        <AccordionExpandInner $pulseRoom={pulseAction}>
+        <AccordionExpandInner $pulseRoom={pulseAction} $maskRoom={maskAction}>
           {open && actions.length > 0 && (
-            <AccordionActionsAnimated $pulseRoom={pulseAction}>
-              {actionsLayout === 'copilot-columns'
-                ? renderCopilotColumnActions(actions)
-                : actionsLayout === 'headed-columns'
-                  ? renderHeadedColumnActions(actions)
-                  : actions.map((action) =>
-                      renderAccordionAction(action, {
-                        pulsePrimary: pulseAction,
-                        showChanges,
-                        changeLabels,
-                      }),
-                    )}
-              {actionsLayout !== 'headed-columns' &&
-                actions
-                  .filter((action) => action.variant === 'share-email' && action.sublabel)
-                  .map((action) => (
-                    <ShareEmailAddress key={action.sublabel}>{action.sublabel}</ShareEmailAddress>
-                  ))}
-            </AccordionActionsAnimated>
+            <CtaMaskHighlight active={maskAction}>
+              <AccordionActionsAnimated $pulseRoom={pulseAction} $maskRoom={maskAction}>
+                {actionsLayout === 'copilot-columns'
+                  ? renderCopilotColumnActions(actions)
+                  : actionsLayout === 'headed-columns'
+                    ? renderHeadedColumnActions(actions)
+                    : actions.map((action) =>
+                        renderAccordionAction(action, {
+                          pulsePrimary: pulseAction,
+                          maskPrimary: maskAction,
+                          showChanges,
+                          changeLabels,
+                        }),
+                      )}
+                {actionsLayout !== 'headed-columns' &&
+                  actions
+                    .filter((action) => action.variant === 'share-email' && action.sublabel)
+                    .map((action) => (
+                      <ShareEmailAddress key={action.sublabel}>{action.sublabel}</ShareEmailAddress>
+                    ))}
+              </AccordionActionsAnimated>
+            </CtaMaskHighlight>
           )}
           {open && (
             <MarkAsDoneFooter>
@@ -2528,9 +2697,9 @@ export function V7Launchpad({
     return () => window.clearTimeout(timer);
   }, [highlightVariant, preDoneSettled]);
 
-  // Fresh pulse arm starts with wash/breathe on; dismissals from a prior arm shouldn't stick.
+  // Fresh engagement arm starts with wash/attention on; dismissals from a prior arm shouldn't stick.
   useEffect(() => {
-    if (highlightReady && highlightVariant === 'pulse') {
+    if (highlightReady && isEngagementFocusVariant(highlightVariant)) {
       setPulseWashDismissed(false);
       setPulseEmphasisDismissed(false);
     }
@@ -2545,7 +2714,9 @@ export function V7Launchpad({
   }, []);
 
   const pulseWashActive =
-    highlightReady && highlightVariant === 'pulse' && !pulseWashDismissed;
+    highlightReady &&
+    isEngagementFocusVariant(highlightVariant) &&
+    !pulseWashDismissed;
 
   const openRowDone = selectedId ? isTaskDone(selectedId) : false;
 
@@ -2750,17 +2921,17 @@ export function V7Launchpad({
 
   const getHighlightProps = (task, isDone) => {
     const isRemaining = remainingTaskIds.includes(task.id) && !isDone;
-    const isPulseFocus =
-      highlightVariant === 'pulse' &&
+    const isEngagementFocus =
+      isEngagementFocusVariant(highlightVariant) &&
       task.id === focusTaskId &&
       isRemaining &&
       !pulseEmphasisDismissed;
-    // Pulse only elevates the next task — other unfinished rows stay quiet.
+    // Pulse/mask only elevate the next task — other unfinished rows stay quiet.
     const showHighlight =
       highlightReady &&
       Boolean(highlightVariant) &&
       isRemaining &&
-      (highlightVariant !== 'pulse' || isPulseFocus);
+      (!isEngagementFocusVariant(highlightVariant) || isEngagementFocus);
     const isSpotlightFamily =
       highlightVariant === 'spotlight' || highlightVariant === 'spotlight-strong';
     const isCalloutFamily =
@@ -2784,7 +2955,9 @@ export function V7Launchpad({
       badgeTone = 'blue';
     }
 
-    const pulseWash = pulseWashActive && !isPulseFocus;
+    const pulseWash = pulseWashActive && !isEngagementFocus;
+    const attentionOpen =
+      highlightReady && isEngagementFocus && selectedId === task.id && !isDone;
 
     return {
       highlight: showHighlight,
@@ -2795,10 +2968,9 @@ export function V7Launchpad({
       badgeLabel,
       badgeTone,
       pulseAction:
-        highlightReady &&
-        isPulseFocus &&
-        selectedId === task.id &&
-        !isDone,
+        attentionOpen &&
+        (highlightVariant === 'pulse' || highlightVariant === 'card-breathe'),
+      maskAction: attentionOpen && highlightVariant === 'mask',
       showChanges,
       changeLabels,
     };

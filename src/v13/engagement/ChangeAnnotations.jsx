@@ -8,7 +8,8 @@ export const ChangeAnnotationStyles = createGlobalStyle`
     border-radius: 10px;
   }
 
-  [data-show-changes='true'] [data-change-target='cta-breathe'] {
+  [data-show-changes='true'] [data-change-target='cta-breathe'],
+  [data-show-changes='true'] [data-change-target='cta-mask'] {
     outline-offset: 6px;
     border-radius: 99px !important;
   }
@@ -34,7 +35,8 @@ export const ChangeAnnotationStyles = createGlobalStyle`
     box-shadow: 0 4px 12px rgba(10, 13, 14, 0.22);
   }
 
-  [data-show-changes='true'] [data-change-target='cta-breathe']::after {
+  [data-show-changes='true'] [data-change-target='cta-breathe']::after,
+  [data-show-changes='true'] [data-change-target='cta-mask']::after {
     top: -6px;
     left: 50%;
     transform: translate(-50%, -100%);
@@ -44,10 +46,7 @@ export const ChangeAnnotationStyles = createGlobalStyle`
 const Panel = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 4px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  gap: 10px;
 `;
 
 const ToggleRow = styled.label`
@@ -65,31 +64,32 @@ const ToggleRow = styled.label`
   }
 `;
 
-const ChangeList = styled.ul`
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-`;
+const BackLink = styled.a`
+  color: #d1f470;
+  text-decoration: none;
+  font-weight: 600;
 
-const ChangeItem = styled.li`
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 11px;
-  line-height: 1.35;
-
-  strong {
-    color: #d1f470;
-    font-weight: 700;
+  &:hover {
+    text-decoration: underline;
   }
 `;
 
 /**
- * Floating chip controls for highlighting exploration deltas in the live UI.
+ * Minimal floating controls: highlight toggle + back.
  */
-export function ChangesTogglePanel({ changes = [], showChanges, onToggle }) {
-  if (!changes.length) return null;
+export function ChangesTogglePanel({
+  changes = [],
+  showChanges,
+  onToggle,
+  backHref = '../',
+}) {
+  if (!changes.length) {
+    return (
+      <Panel>
+        <BackLink href={backHref}>Back</BackLink>
+      </Panel>
+    );
+  }
 
   return (
     <Panel>
@@ -101,17 +101,7 @@ export function ChangesTogglePanel({ changes = [], showChanges, onToggle }) {
         />
         Highlight changes
       </ToggleRow>
-      {showChanges ? (
-        <ChangeList>
-          {changes.map((change) => (
-            <ChangeItem key={change.id}>
-              <strong>{change.title}</strong>
-              {' — '}
-              {change.detail}
-            </ChangeItem>
-          ))}
-        </ChangeList>
-      ) : null}
+      <BackLink href={backHref}>Back</BackLink>
     </Panel>
   );
 }

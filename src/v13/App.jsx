@@ -135,18 +135,8 @@ const VariantChip = styled.div`
   color: #fff;
   font-size: 12px;
   line-height: 1.35;
-  max-width: 300px;
+  max-width: 200px;
   box-shadow: 0 8px 24px rgba(10, 13, 14, 0.2);
-
-  a {
-    color: #d1f470;
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  a:hover {
-    text-decoration: underline;
-  }
 `;
 
 /**
@@ -282,13 +272,11 @@ export default function App({
 
   const chip = (
     <VariantChip>
-      <strong>{label}</strong>
-      <span>{summary}</span>
-      <a href={backHref}>All explorations</a>
       <ChangesTogglePanel
         changes={changes}
         showChanges={showChanges}
         onToggle={handleShowChangesToggle}
+        backHref={backHref}
       />
     </VariantChip>
   );

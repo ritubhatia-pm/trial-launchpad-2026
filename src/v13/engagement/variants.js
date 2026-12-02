@@ -4,15 +4,15 @@
  *
  * `changes[].target` maps to data-change-target hooks in the Launchpad UI so
  * “Highlight changes” can outline the improved surfaces.
+ * `thumb` picks the CSS thumbnail style on the hub.
  */
 export const ENGAGEMENT_VARIANTS = [
   {
     id: 'a1',
-    badge: 'A1',
+    badge: 'Option A1',
     title: 'CTA breathe on Ask AI',
-    body:
-      'After the sample ticket lands, soft wash + a slow breathe on “Test your AI agent”. Breathe leaves when you open another task and returns when you come back.',
     highlightVariant: 'pulse',
+    thumb: 'cta-breathe',
     launchpadHref: './a1/',
     flowHref: './a1/flow/',
     changes: [
@@ -38,6 +38,76 @@ export const ENGAGEMENT_VARIANTS = [
         id: 'dismiss-restore',
         title: 'Dismiss & restore',
         detail: 'Breathe stops when you open another task; returns when you reopen Ask AI.',
+        target: null,
+      },
+    ],
+  },
+  {
+    id: 'b2',
+    badge: 'Option B2',
+    title: 'Mask highlight on Ask AI',
+    highlightVariant: 'mask',
+    thumb: 'cta-mask',
+    launchpadHref: './b2/',
+    flowHref: './b2/flow/',
+    changes: [
+      {
+        id: 'cta-mask',
+        title: 'CTA mask',
+        detail: 'Soft dimming veil with a cutout over “Test your AI agent” (no button breathe).',
+        target: 'cta-mask',
+      },
+      {
+        id: 'soft-wash',
+        title: 'Soft wash',
+        detail: 'Page header, section header, and non-focus tasks dim while Ask AI is emphasized.',
+        target: 'soft-wash',
+      },
+      {
+        id: 'focus-card',
+        title: 'Focus card',
+        detail: 'Ask AI card gets a static blue tint.',
+        target: 'focus-card',
+      },
+      {
+        id: 'dismiss-restore',
+        title: 'Dismiss & restore',
+        detail: 'Mask stops when you open another task; returns when you reopen Ask AI.',
+        target: null,
+      },
+    ],
+  },
+  {
+    id: 'c3',
+    badge: 'Option C3',
+    title: 'Card + CTA breathe',
+    highlightVariant: 'card-breathe',
+    thumb: 'card-breathe',
+    launchpadHref: './c3/',
+    flowHref: './c3/flow/',
+    changes: [
+      {
+        id: 'card-breathe',
+        title: 'Card breathe',
+        detail: 'Ask AI card softly pulses in fill and shadow.',
+        target: 'focus-card',
+      },
+      {
+        id: 'cta-breathe',
+        title: 'CTA breathe',
+        detail: 'Slow pulse ring on “Test your AI agent”.',
+        target: 'cta-breathe',
+      },
+      {
+        id: 'soft-wash',
+        title: 'Soft wash',
+        detail: 'Page header, section header, and non-focus tasks dim while Ask AI is emphasized.',
+        target: 'soft-wash',
+      },
+      {
+        id: 'dismiss-restore',
+        title: 'Dismiss & restore',
+        detail: 'Card + CTA breathe stop on other tasks; return when you reopen Ask AI.',
         target: null,
       },
     ],
