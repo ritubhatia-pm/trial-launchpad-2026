@@ -1,0 +1,39 @@
+---
+description: How to publish shareable GitHub Pages links without 404 races
+alwaysApply: true
+---
+
+# Publish Pages links (required)
+
+This repo’s shareable prototypes are **private GitHub Pages**:
+
+`https://shiny-barnacle-pzl793m.pages.github.io/`
+
+Unauthorized browsers show a GitHub **404 File not found** (not a login wall). That is why links often look “broken” immediately after a push.
+
+## When the user asks to publish / update the link
+
+Do **all** of these before sharing any URL:
+
+1. `npm run build`
+2. Stage source + force-add `dist/` (`git add -f dist`) — `dist/` is gitignored but required by `.github/workflows/pages.yml`
+3. Commit (only if the user asked to publish/update the link) and `git push origin HEAD`
+4. **Wait for deploy to finish** — never share the URL right after push:
+   ```bash
+   node scripts/wait-for-pages-deploy.mjs --path /v13/engagement/
+   ```
+   Use the real path being shared (`/v13/c/`, `/v13/engagement/a1/`, etc.).
+5. Share the printed URL (includes `?v=<sha>` for cache busting).
+6. Remind once: **must be logged into Zendesk GitHub (SSO)** or the page will look like a 404.
+
+## Do not
+
+- Give a Pages URL before `wait-for-pages-deploy.mjs` exits 0
+- Assume a local build alone updates Pages
+- Retry “fix 404” by only re-pasting the same link without confirming the workflow succeeded
+
+## If it still 404s after a successful wait
+
+1. Confirm the path exists under committed `dist/` (e.g. `dist/v13/engagement/index.html`)
+2. Open the Actions run linked by the wait script and check **Deploy GitHub Pages**
+3. Ask the user to retry in a browser session already signed into `github.com/zendesk`

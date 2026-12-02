@@ -22,10 +22,11 @@ Open the local URL shown in the terminal (typically `http://localhost:5173`).
 
 ### Shareable prototype links
 
-After deploy to GitHub Pages (push to `main`):
+Private GitHub Pages (Zendesk GitHub SSO required). Logged-out browsers show a GitHub **404**, which looks broken even when the deploy is fine.
 
 | Version | Path | Notes |
 | --- | --- | --- |
+| **V13 engagement** | [`/v13/engagement/`](./v13/engagement/) | Explorations hub (A1, …) — Launchpad + full flow |
 | **V13** | [`/v13/`](./v13/) | Full journey → sample ticket modal → stronger launchpad highlights |
 | **V13 A** | [`/v13/a/`](./v13/a/) | Spotlight strong |
 | **V13 B** | [`/v13/b/`](./v13/b/) | Callout strong |
@@ -34,9 +35,15 @@ After deploy to GitHub Pages (push to `main`):
 | **V11 Retail** | [`/v11/retail/`](./v11/retail/) | Retail industry detect → confirm → starter skills setup |
 | **V11.1** | [`/v11.1/`](./v11.1/) | Same flow in a modal over blurred Launchpad |
 
-Local: `http://localhost:5173/v13/`, `http://localhost:5173/v11/`, `http://localhost:5173/v11/retail/`, and `http://localhost:5173/v11.1/`
+Local: `http://localhost:5173/v13/engagement/`, `http://localhost:5173/v13/`, etc.
 
-Deployed: `https://shiny-barnacle-pzl793m.pages.github.io/v13/` (Zendesk GitHub auth required)
+Deployed base: `https://shiny-barnacle-pzl793m.pages.github.io/`
+
+After pushing `dist/` to `main`, wait before sharing:
+
+```bash
+npm run pages:wait -- --path /v13/engagement/
+```
 
 Retail Labs prototype: `/retail-labs/`
 

@@ -1,0 +1,121 @@
+#!/usr/bin/env node
+/**
+ * Wait until the "Deploy GitHub Pages" workflow for a commit succeeds.
+ *
+ * Usage:
+ *   node scripts/wait-for-pages-deploy.mjs [sha] [--path /v13/engagement/]
+ *
+ * Exit 0 only after the workflow concludes successfully. Prints the share URL.
+ */
+import { execFileSync } from 'node:child_process';
+import { setTimeout as sleep } from 'node:timers/promises';
+
+const PAGES_ORIGIN = 'https://shiny-barnacle-pzl793m.pages.github.io';
+const WORKFLOW = 'Deploy GitHub Pages';
+const POLL_MS = 4000;
+const MAX_WAIT_MS = 8 * 60 * 1000;
+
+function sh(cmd, args, opts = {}) {
+  return execFileSync(cmd, args, {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    ...opts,
+  }).trim();
+}
+
+function parseArgs(argv) {
+  let sha = null;
+  let path = '/';
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--path') {
+      path = argv[i + 1] || '/';
+      i += 1;
+      continue;
+    }
+    if (!arg.startsWith('-') && !sha) sha = arg;
+  }
+  return { sha, path };
+}
+
+function normalizePath(path) {
+  if (!path || path === '/') return '/';
+  return path.startsWith('/') ? path : `/${path}`;
+}
+
+function findRunId(sha) {
+  const raw = sh('gh', [
+    'run',
+    'list',
+    '--workflow',
+    WORKFLOW,
+    '--commit',
+    sha,
+    '--limit',
+    '5',
+    '--json',
+    'databaseId,status,conclusion,url,createdAt',
+  ]);
+  const runs = JSON.parse(raw || '[]');
+  if (!runs.length) return null;
+  // Prefer in-progress, else newest.
+  const active = runs.find((run) => run.status !== 'completed');
+  return active || runs[0];
+}
+
+async function main() {
+  const { sha: shaArg, path: pathArg } = parseArgs(process.argv.slice(2));
+  const sha = shaArg || sh('git', ['rev-parse', 'HEAD']);
+  const short = sha.slice(0, 7);
+  const path = normalizePath(pathArg);
+  const shareUrl = `${PAGES_ORIGIN}${path}${path.includes('?') ? '&' : '?'}v=${short}`;
+
+  console.log(`Waiting for GitHub Pages deploy of ${short}…`);
+
+  const started = Date.now();
+  let run = null;
+
+  while (Date.now() - started < MAX_WAIT_MS) {
+    run = findRunId(sha);
+    if (run) break;
+    await sleep(POLL_MS);
+  }
+
+  if (!run) {
+    console.error(
+      `No "${WORKFLOW}" run found for ${short} within ${MAX_WAIT_MS / 1000}s. Did the push reach origin/main?`,
+    );
+    process.exit(1);
+  }
+
+  console.log(`Found run ${run.databaseId} (${run.status}) ${run.url}`);
+
+  if (run.status !== 'completed') {
+    try {
+      sh('gh', ['run', 'watch', String(run.databaseId), '--exit-status'], {
+        stdio: 'inherit',
+      });
+    } catch {
+      console.error(`Pages deploy failed: ${run.url}`);
+      process.exit(1);
+    }
+  } else if (run.conclusion !== 'success') {
+    console.error(`Pages deploy ended as ${run.conclusion}: ${run.url}`);
+    process.exit(1);
+  }
+
+  // CDN / private auth can still briefly 404; give the deploy a short settle.
+  await sleep(5000);
+
+  console.log('');
+  console.log('Pages deploy succeeded.');
+  console.log(`Share URL: ${shareUrl}`);
+  console.log(
+    'Note: this site is private — open while logged into Zendesk GitHub (SSO). Logged-out browsers show a GitHub 404.',
+  );
+}
+
+main().catch((error) => {
+  console.error(error?.message || error);
+  process.exit(1);
+});

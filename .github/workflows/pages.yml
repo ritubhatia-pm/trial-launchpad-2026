@@ -12,7 +12,9 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Do not cancel in-flight deploys — cancelled runs leave a window where shared
+  # links 404 until the next run finishes (and reviewers hit that window often).
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -72,6 +74,11 @@ jobs:
         run: |
           mkdir -p site
           cp -a main/dist/. site/
+          # Fail loudly if the committed dist/ is incomplete — empty/missing
+          # trees are the usual cause of “published” 404s.
+          test -f site/index.html
+          test -d site/v13
+          test -d site/assets
           mkdir -p site/mobile-v6.5
           cp -a v65/dist/. site/mobile-v6.5/
           cat > site/mobile-v6.5/index.html << 'EOF'

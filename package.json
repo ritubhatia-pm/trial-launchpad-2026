@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "pages:wait": "node scripts/wait-for-pages-deploy.mjs"
   },
   "dependencies": {
     "@zendesk-ui/assets": "^2.7.2",
