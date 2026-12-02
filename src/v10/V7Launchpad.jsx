@@ -229,17 +229,6 @@ const checkPopIn = keyframes`
   }
 `;
 
-/* Soft fill breathe — no side border. Used on the next focus row (open or closed). */
-const highlightPulseRing = keyframes`
-  0%,
-  100% {
-    background-color: #eef3fb;
-  }
-  50% {
-    background-color: #dce7f8;
-  }
-`;
-
 /* Stronger attention ring on the next primary CTA. */
 const ctaAttentionPulse = keyframes`
   0%,
@@ -858,9 +847,8 @@ const AccordionItem = styled.li`
       box-shadow:
         0 0 0 1px rgba(105, 140, 211, 0.28),
         0 10px 24px rgba(64, 108, 196, 0.12);
-      animation:
-        ${highlightRevealIn} 0.35s ${SECTION_EASING} both,
-        ${highlightPulseRing} 2.4s ease-in-out infinite 0.35s;
+      /* Card stays still — breathe lives only on the primary CTA. */
+      animation: ${highlightRevealIn} 0.35s ${SECTION_EASING} both;
     `}
 
   ${({ $highlight, $highlightVariant }) =>
@@ -1751,9 +1739,7 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
       data-accordion-control
       $done={done}
       $pulseAttention={
-        highlight &&
-        (highlightVariant === 'pulse' || highlightVariant === 'pulse-strong') &&
-        !done
+        highlight && highlightVariant === 'pulse-strong' && !done
       }
       onClick={(e) => {
         e.stopPropagation();
