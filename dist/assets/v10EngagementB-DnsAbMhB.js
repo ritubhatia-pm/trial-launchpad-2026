@@ -1,0 +1,1 @@
+import{c as e,f as t,t as n,u as r}from"./jsx-runtime-CVKsFo_p.js";import{t as i}from"./EngagementApp-BmOrn-yK.js";var a=t(r(),1),o=e(),s=n();(0,o.createRoot)(document.getElementById(`root`)).render((0,s.jsx)(a.StrictMode,{children:(0,s.jsx)(i,{variant:`almost-done`,label:`Variant B · Almost there`,summary:`Banner + Recommended pills on the four remaining essentials.`})}));

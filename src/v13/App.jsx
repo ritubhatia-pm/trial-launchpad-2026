@@ -17,6 +17,7 @@ import {
   FIGMA_ENGAGEMENT_TASKS,
   FIGMA_ESSENTIALS_HEADING,
   FIGMA_ESSENTIALS_SUBCOPY,
+  FIGMA_PRE_COMPLETED,
 } from '../v10/engagement/figmaTasks';
 import { tone } from '../v12/flora';
 
@@ -132,17 +133,21 @@ const VariantChip = styled.div`
  * pulse highlights on remaining tasks.
  *
  * @param {'spotlight' | 'almost-done' | 'pulse' | string} highlightVariant
+ * @param {'flow' | 'launchpad'} mode — full journey, or launchpad-only design review
  */
 export default function App({
   highlightVariant = 'pulse',
   label = 'V13 · Pulse',
   summary = 'Reply + Solved → checked-task drop-in → pulse on remaining essentials.',
+  mode = 'flow',
+  backHref = '../',
 }) {
-  const [stage, setStage] = useState('onboarding'); // onboarding | launchpad
+  const launchpadOnly = mode === 'launchpad';
+  const [stage, setStage] = useState(launchpadOnly ? 'launchpad' : 'onboarding');
   const [profile, setProfile] = useState(null);
   const [showSampleTicket, setShowSampleTicket] = useState(false);
   /** Withhold engagement highlights until the sample-ticket drop-in lands. */
-  const [armHighlights, setArmHighlights] = useState(false);
+  const [armHighlights, setArmHighlights] = useState(launchpadOnly);
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
@@ -249,7 +254,7 @@ export default function App({
         <VariantChip>
           <strong>{label}</strong>
           <span>{summary}</span>
-          <a href="../">All V13 variants</a>
+          <a href={backHref}>All explorations</a>
         </VariantChip>
       </ThemeProvider>
     );
@@ -302,6 +307,7 @@ export default function App({
               essentialsHeading={FIGMA_ESSENTIALS_HEADING}
               essentialsSubcopy={FIGMA_ESSENTIALS_SUBCOPY}
               initialModal={null}
+              initialDone={launchpadOnly ? FIGMA_PRE_COMPLETED : null}
             />
           </MainContent>
           {copilotOpen ? (
@@ -309,7 +315,7 @@ export default function App({
           ) : null}
         </MainContainer>
 
-        {showSampleTicket ? (
+        {!launchpadOnly && showSampleTicket ? (
           <SampleTicketModal
             onClose={closeSampleTicket}
             onComplete={handleSampleTicketComplete}
@@ -319,7 +325,7 @@ export default function App({
           />
         ) : null}
 
-        {flight ? (
+        {!launchpadOnly && flight ? (
           <DropInFlight
             source={flight.source}
             target={flight.target}
@@ -332,7 +338,7 @@ export default function App({
         <VariantChip>
           <strong>{label}</strong>
           <span>{summary}</span>
-          <a href="../">All V13 variants</a>
+          <a href={backHref}>All explorations</a>
         </VariantChip>
       </PageContainer>
     </ThemeProvider>

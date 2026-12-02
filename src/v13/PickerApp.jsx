@@ -52,6 +52,11 @@ const Flow = styled.ol`
   line-height: 1.55;
 `;
 
+const CardGrid = styled.div`
+  display: grid;
+  gap: 16px;
+`;
+
 const Card = styled.a`
   display: block;
   padding: 20px 22px;
@@ -127,15 +132,27 @@ export default function PickerApp() {
           </li>
           <li>Sample ticket modal → launchpad with pulse on remaining cards</li>
         </Flow>
-        <Card href="./c/">
-          <CardLabel>
-            <Badge>Pulse</Badge>
-            <CardTitle>Open V13 pulse journey</CardTitle>
-          </CardLabel>
-          <CardBody>
-            Soft pulse rings on unfinished essentials after the sample ticket modal is dismissed.
-          </CardBody>
-        </Card>
+        <CardGrid>
+          <Card href="./engagement/">
+            <CardLabel>
+              <Badge>Fork</Badge>
+              <CardTitle>Engagement explorations</CardTitle>
+            </CardLabel>
+            <CardBody>
+              Design variants for unfinished essentials (A1, B2, …). View Launchpad or run each full
+              flow.
+            </CardBody>
+          </Card>
+          <Card href="./c/">
+            <CardLabel>
+              <Badge>Pulse</Badge>
+              <CardTitle>Open V13 pulse journey</CardTitle>
+            </CardLabel>
+            <CardBody>
+              Soft pulse rings on unfinished essentials after the sample ticket modal is dismissed.
+            </CardBody>
+          </Card>
+        </CardGrid>
       </Page>
     </>
   );

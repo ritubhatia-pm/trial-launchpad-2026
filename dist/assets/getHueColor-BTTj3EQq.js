@@ -1,0 +1,1 @@
+import{a as e}from"./StyledBaseIcon-C3jGMBjN.js";var t=({theme:t,value:n})=>{let r=/^[a-z]+\.[a-z]+$/giu.test(n)?{variable:n,theme:t}:{hue:n,theme:t};return e(r)};export{t};
