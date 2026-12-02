@@ -44,19 +44,21 @@ function normalizePath(path) {
 }
 
 function findRunId(sha) {
+  // `gh run list --commit` is unreliable for some push-triggered runs; list
+  // recent workflow runs and match headSha locally instead.
   const raw = sh('gh', [
     'run',
     'list',
     '--workflow',
     WORKFLOW,
-    '--commit',
-    sha,
     '--limit',
-    '5',
+    '20',
     '--json',
-    'databaseId,status,conclusion,url,createdAt',
+    'databaseId,status,conclusion,url,createdAt,headSha',
   ]);
-  const runs = JSON.parse(raw || '[]');
+  const runs = JSON.parse(raw || '[]').filter(
+    (run) => run.headSha === sha || run.headSha?.startsWith(sha.slice(0, 7)),
+  );
   if (!runs.length) return null;
   // Prefer in-progress, else newest.
   const active = runs.find((run) => run.status !== 'completed');

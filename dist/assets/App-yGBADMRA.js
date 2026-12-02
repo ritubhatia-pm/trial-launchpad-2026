@@ -1,4 +1,4 @@
-import{a as e,f as t,r as n,t as r,u as i}from"./jsx-runtime-CVKsFo_p.js";import{at as a,it as o,nt as s,rt as ee,t as c}from"./LaunchpadMainContent-C5fZFDgU.js";import{i as l,n as u,o as d}from"./V7PostTrialLaunchpad-DUh1J_MM.js";import{t as f}from"./ThemeProvider-BRS6lIgd.js";import{i as p,n as te,r as ne,t as m}from"./figmaTasks-DtyPw9Nc.js";import{t as re}from"./AdminCopilotPanel-xZKGTFKZ.js";import{t as h}from"./flora-csGJYo9D.js";import{t as g}from"./OnboardingFlow-BIXSr_jH.js";var _=t(i(),1),v=r(),y=n`
+import{a as e,f as t,r as n,t as r,u as i}from"./jsx-runtime-CVKsFo_p.js";import{at as a,it as o,nt as s,rt as ee,t as c}from"./LaunchpadMainContent-C5fZFDgU.js";import{i as l,n as u,o as d}from"./V7PostTrialLaunchpad-DZLz7M03.js";import{t as f}from"./ThemeProvider-BRS6lIgd.js";import{i as p,n as te,r as ne,t as m}from"./figmaTasks-BmSreU13.js";import{t as re}from"./AdminCopilotPanel-xZKGTFKZ.js";import{t as h}from"./flora-csGJYo9D.js";import{t as g}from"./OnboardingFlow-BIXSr_jH.js";var _=t(i(),1),v=r(),y=n`
   [data-show-changes='true'] [data-change-target] {
     outline: 2px dashed #9ad12a !important;
     outline-offset: 4px;

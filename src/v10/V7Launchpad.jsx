@@ -2909,14 +2909,17 @@ export function V7Launchpad({
         };
       } else if (task.id === 'sample-ticket' || action.label === 'Reply to sample ticket') {
         wired = { ...action, onClick: () => setActiveModal('example-ticket') };
-      } else if (task.id === 'knowledge' && action.label === 'Add knowledge') {
+      } else if (
+        task.id === 'knowledge' &&
+        (action.label === 'Add knowledge' || action.label === 'Edit knowledge')
+      ) {
         wired = { ...action, onClick: () => setActiveModal('add') };
       } else if (
         task.id === 'knowledge' &&
         (action.label === 'Review knowledge' ||
           action.label === 'Preview Help Center' ||
           action.label === 'Preview help center' ||
-          action.label === 'Edit knowledge')
+          action.label === 'Preview knowledge center')
       ) {
         wired = { ...action, onClick: () => setActiveModal('articles') };
       } else if (task.id === 'copilot' && action.label === 'See a ticket') {
@@ -3355,10 +3358,18 @@ export function V7TrialEssentialsAccordion() {
       ) {
         return { ...action, onClick: () => setActiveModal('ask-agent') };
       }
-      if (task.id === 'knowledge' && action.label === 'Add knowledge') {
+      if (
+        task.id === 'knowledge' &&
+        (action.label === 'Add knowledge' || action.label === 'Edit knowledge')
+      ) {
         return { ...action, onClick: () => setActiveModal('add') };
       }
-      if (task.id === 'knowledge' && action.label === 'Review knowledge') {
+      if (
+        task.id === 'knowledge' &&
+        (action.label === 'Review knowledge' ||
+          action.label === 'Preview help center' ||
+          action.label === 'Preview knowledge center')
+      ) {
         return { ...action, onClick: () => setActiveModal('articles') };
       }
       if (task.id === 'copilot' && action.label === 'See a ticket') {
