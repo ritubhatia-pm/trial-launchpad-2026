@@ -2314,7 +2314,9 @@ export function V7AuthoredTaskDoneCard({ task }) {
         done
         wiping={false}
         title={task.title}
-        description={task.description || getTaskDescription(task, true)}
+        description={
+          task.descriptionDone || task.description || getTaskDescription(task, true)
+        }
         actions={[]}
         onToggle={() => {}}
         onToggleDone={() => {}}
@@ -2334,6 +2336,8 @@ export function V7Launchpad({
   essentialsSectionTitle = 'Set up your trial essentials',
   /** V11 name for the same heading. */
   essentialsHeading,
+  /** Optional body under the essentials heading (defaults to the standard path line). */
+  essentialsSubcopy = null,
   onAllDone = null,
   /** V11 brand profile: modal content, support address, and plan title follow the company. */
   profile = null,
@@ -2399,6 +2403,8 @@ export function V7Launchpad({
   const [highlightReady, setHighlightReady] = useState(
     () => Boolean(highlightVariant) && !animateInitialDone,
   );
+  /** Pulse wash clears once the user engages any essentials task control/CTA. */
+  const [pulseWashDismissed, setPulseWashDismissed] = useState(false);
   const [wipingId, setWipingId] = useState(null);
   const [activeModal, setActiveModal] = useState(initialModal === 'ask-agent' ? 'ask-agent' : null);
   const [showShareEmailToast, setShowShareEmailToast] = useState(false);
@@ -2505,14 +2511,30 @@ export function V7Launchpad({
     return () => window.clearTimeout(timer);
   }, [highlightVariant, preDoneSettled]);
 
+  // Fresh pulse arm starts with wash on; dismissals from a prior arm shouldn't stick.
+  useEffect(() => {
+    if (highlightReady && highlightVariant === 'pulse') {
+      setPulseWashDismissed(false);
+    }
+  }, [highlightReady, highlightVariant]);
+
+  const dismissPulseWash = useCallback(() => {
+    setPulseWashDismissed(true);
+  }, []);
+
+  const pulseWashActive =
+    highlightReady && highlightVariant === 'pulse' && !pulseWashDismissed;
+
   const openRowDone = selectedId ? isTaskDone(selectedId) : false;
 
   const toggle = (id) => {
+    dismissPulseWash();
     setSelectedId((current) => (current === id ? null : id));
   };
 
   const handleMarkDone = (id, event) => {
     event.stopPropagation();
+    dismissPulseWash();
 
     if (completedMap[id]) {
       window.clearTimeout(advanceTimerRef.current);
@@ -2627,43 +2649,73 @@ export function V7Launchpad({
 
   const dismissShareEmailToast = useCallback(() => setShowShareEmailToast(false), []);
 
+  const withPulseWashDismiss = useCallback(
+    (handler) =>
+      (...args) => {
+        dismissPulseWash();
+        handler?.(...args);
+      },
+    [dismissPulseWash],
+  );
+
   const getTaskActions = (task, done = false, { agentReady = false } = {}) => {
     const actions =
       !useAuthoredTasks && task.id === 'ai-agent'
         ? getAiAgentActionsForState(done, { agentReady, viewLabel: agentViewLabel })
-        : task.actions;
+        : done && task.actionsDone?.length
+          ? task.actionsDone
+          : task.actions;
 
     return actions.map((action) => {
-      if (task.id === 'ai-agent' || action.label === 'Test AI Agent') {
-        return { ...action, onClick: onViewAgent || (() => setActiveModal('ask-agent')) };
-      }
-      if (task.id === 'sample-ticket' || action.label === 'Reply to sample ticket') {
-        return { ...action, onClick: () => setActiveModal('example-ticket') };
-      }
-      if (task.id === 'knowledge' && action.label === 'Add knowledge') {
-        return { ...action, onClick: () => setActiveModal('add') };
-      }
-      if (task.id === 'knowledge' && (action.label === 'Review knowledge' || action.label === 'Preview Help Center')) {
-        return { ...action, onClick: () => setActiveModal('articles') };
-      }
-      if (task.id === 'copilot' && action.label === 'See a ticket') {
-        return { ...action, onClick: () => setActiveModal('example-ticket') };
-      }
+      let wired = action;
       if (
+        task.id === 'ai-agent' ||
+        action.label === 'Test AI Agent' ||
+        action.label === 'Test your AI agent' ||
+        action.label === 'Ask your AI agent questions'
+      ) {
+        wired = {
+          ...action,
+          onClick: onViewAgent || (() => setActiveModal('ask-agent')),
+        };
+      } else if (task.id === 'sample-ticket' || action.label === 'Reply to sample ticket') {
+        wired = { ...action, onClick: () => setActiveModal('example-ticket') };
+      } else if (task.id === 'knowledge' && action.label === 'Add knowledge') {
+        wired = { ...action, onClick: () => setActiveModal('add') };
+      } else if (
+        task.id === 'knowledge' &&
+        (action.label === 'Review knowledge' ||
+          action.label === 'Preview Help Center' ||
+          action.label === 'Preview help center' ||
+          action.label === 'Edit knowledge')
+      ) {
+        wired = { ...action, onClick: () => setActiveModal('articles') };
+      } else if (task.id === 'copilot' && action.label === 'See a ticket') {
+        wired = { ...action, onClick: () => setActiveModal('example-ticket') };
+      } else if (
         task.id === 'ticket' &&
         (action.label === 'Connect external email' ||
           action.label === 'Connect email' ||
-          action.label === 'Configure email')
+          action.label === 'Configure email' ||
+          action.label === 'Connect your email')
       ) {
-        return { ...action, onClick: () => setActiveModal('connect-email') };
+        wired = { ...action, onClick: () => setActiveModal('connect-email') };
+      } else if (task.id === 'ticket' && action.variant === 'share-email') {
+        wired = {
+          ...action,
+          sublabel: action.sublabel || supportEmail,
+          onClick: handleShareSupportEmail,
+        };
+      } else if (
+        task.id === 'team' &&
+        (action.label === 'Invite team' || action.label === 'Invite team members')
+      ) {
+        wired = { ...action, onClick: () => setActiveModal('invite-team') };
       }
-      if (task.id === 'ticket' && action.variant === 'share-email') {
-        return { ...action, sublabel: action.sublabel || supportEmail, onClick: handleShareSupportEmail };
-      }
-      if (task.id === 'team' && action.label === 'Invite team') {
-        return { ...action, onClick: () => setActiveModal('invite-team') };
-      }
-      return action;
+
+      return wired.onClick
+        ? { ...wired, onClick: withPulseWashDismiss(wired.onClick) }
+        : wired;
     });
   };
 
@@ -2700,10 +2752,7 @@ export function V7Launchpad({
       badgeTone = 'blue';
     }
 
-    const pulseWash =
-      highlightReady &&
-      highlightVariant === 'pulse' &&
-      !isPulseFocus;
+    const pulseWash = pulseWashActive && !isPulseFocus;
 
     return {
       highlight: showHighlight,
@@ -2721,8 +2770,11 @@ export function V7Launchpad({
     };
   };
 
-  const authoredDescription = (task, done) =>
-    useAuthoredTasks ? task.description : getTaskDescription(task, done);
+  const authoredDescription = (task, done) => {
+    if (!useAuthoredTasks) return getTaskDescription(task, done);
+    if (done && task.descriptionDone) return task.descriptionDone;
+    return task.description;
+  };
 
   const renderTask = (task) => {
     const isFirst = task.id === dropInTaskId;
@@ -2805,24 +2857,27 @@ export function V7Launchpad({
       <AccordionInteractionStyles />
       <V7LaunchpadPageHeader
         compact={hideCopilot}
-        washed={highlightReady && highlightVariant === 'pulse'}
+        washed={pulseWashActive}
       />
       {afterHeader}
       {!hideCopilot && <V7CopilotSection />}
 
       <section aria-labelledby="essentials-heading">
-        <SectionHeaderRow $washed={highlightReady && highlightVariant === 'pulse'}>
+        <SectionHeaderRow $washed={pulseWashActive}>
           <SectionHeaderLeft>
             <LG id="essentials-heading" tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
               {essentialsHeading ?? essentialsSectionTitle}
             </LG>
             <MD style={{ margin: 0, color: flora.descFg }}>
-              {highlightReady &&
-              (highlightVariant === 'almost-done' || highlightVariant === 'callout-strong')
-                ? remainingTaskIds.length === 1
-                  ? 'One essential left — finish it to unlock the full trial experience.'
-                  : `${remainingTaskIds.length} essentials left — keep going to unlock the full trial experience.`
-                : 'Follow the path from your first AI answer to your whole team resolving faster.'}
+              {essentialsSubcopy
+                ? essentialsSubcopy
+                : highlightReady &&
+                    (highlightVariant === 'almost-done' ||
+                      highlightVariant === 'callout-strong')
+                  ? remainingTaskIds.length === 1
+                    ? 'One essential left — finish it to unlock the full trial experience.'
+                    : `${remainingTaskIds.length} essentials left — keep going to unlock the full trial experience.`
+                  : 'Follow the path from your first AI answer to your whole team resolving faster.'}
             </MD>
           </SectionHeaderLeft>
           <ProgressWrap>
@@ -2893,7 +2948,6 @@ export function V7Launchpad({
             taskId={illustrationTaskId}
             active={illustrationActive}
             done={illustrationDone}
-            washed={highlightReady && highlightVariant === 'pulse'}
           />
         </GroupedCardShell>
       </section>

@@ -13,7 +13,11 @@ import {
 import { SampleTicketModal } from '../v10/SampleTicketModal';
 import { OnboardingFlow } from '../v12/OnboardingFlow';
 import { AdminCopilotPanel } from '../v12/AdminCopilotPanel';
-import { FIGMA_ENGAGEMENT_TASKS } from '../v10/engagement/figmaTasks';
+import {
+  FIGMA_ENGAGEMENT_TASKS,
+  FIGMA_ESSENTIALS_HEADING,
+  FIGMA_ESSENTIALS_SUBCOPY,
+} from '../v10/engagement/figmaTasks';
 import { tone } from '../v12/flora';
 
 const SAMPLE_TICKET_ID = 'sample-ticket';
@@ -295,11 +299,8 @@ export default function App({
               useAuthoredTasks
               highlightTaskId="ai-agent"
               highlightVariant={armHighlights ? highlightVariant : null}
-              essentialsHeading={
-                profile?.brand
-                  ? `See what your trial can do for ${profile.brand}.`
-                  : 'See what your trial can do.'
-              }
+              essentialsHeading={FIGMA_ESSENTIALS_HEADING}
+              essentialsSubcopy={FIGMA_ESSENTIALS_SUBCOPY}
               initialModal={null}
             />
           </MainContent>
