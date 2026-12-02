@@ -1,4 +1,4 @@
-import{a as e,c as t,f as n,n as r,r as i,t as a,u as o}from"./jsx-runtime-CVKsFo_p.js";import{m as s}from"./StyledBaseIcon-DI987hoB.js";import{t as c}from"./ThemeProvider-CKvII3hy.js";import{at as l,it as u,nt as d,rt as f}from"./LaunchpadMainContent-hFxRLf9O.js";import{t as p}from"./PrototypeToolsGate-BXahjXvs.js";import{i as m}from"./V7PostTrialLaunchpad-u8TyADQj.js";import{n as h,r as g,t as _}from"./AgentFloater-C51QQ2P2.js";var v=t(),y=n(o(),1),b=a(),x=r`
+import{a as e,c as t,f as n,n as r,r as i,t as a,u as o}from"./jsx-runtime-CVKsFo_p.js";import{m as s}from"./StyledBaseIcon-DI987hoB.js";import{t as c}from"./ThemeProvider-CKvII3hy.js";import{at as l,it as u,nt as d,rt as f}from"./LaunchpadMainContent-hFxRLf9O.js";import{t as p}from"./PrototypeToolsGate-BXahjXvs.js";import{i as m}from"./V7PostTrialLaunchpad-h7KOjWSO.js";import{n as h,r as g,t as _}from"./AgentFloater-C51QQ2P2.js";var v=t(),y=n(o(),1),b=a(),x=r`
   0% {
     opacity: 1;
     transform: translate3d(0, -20px, 0) rotate(0deg) scale(1);

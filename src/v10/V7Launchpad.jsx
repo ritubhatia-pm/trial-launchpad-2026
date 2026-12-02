@@ -1284,7 +1284,7 @@ const PrimaryButton = styled(PillButton)`
     css`
       position: relative;
       z-index: 1;
-      animation: ${ctaAttentionPulse} 1.55s ease-out infinite;
+      animation: ${ctaAttentionPulse} 2.2s ease-in-out infinite;
 
       @media (prefers-reduced-motion: reduce) {
         animation: none;
@@ -2405,6 +2405,8 @@ export function V7Launchpad({
   );
   /** Pulse wash clears once the user engages any essentials task control/CTA. */
   const [pulseWashDismissed, setPulseWashDismissed] = useState(false);
+  /** CTA/card breathe stops once the user opens a different essentials task. */
+  const [pulseEmphasisDismissed, setPulseEmphasisDismissed] = useState(false);
   const [wipingId, setWipingId] = useState(null);
   const [activeModal, setActiveModal] = useState(initialModal === 'ask-agent' ? 'ask-agent' : null);
   const [showShareEmailToast, setShowShareEmailToast] = useState(false);
@@ -2511,15 +2513,20 @@ export function V7Launchpad({
     return () => window.clearTimeout(timer);
   }, [highlightVariant, preDoneSettled]);
 
-  // Fresh pulse arm starts with wash on; dismissals from a prior arm shouldn't stick.
+  // Fresh pulse arm starts with wash/breathe on; dismissals from a prior arm shouldn't stick.
   useEffect(() => {
     if (highlightReady && highlightVariant === 'pulse') {
       setPulseWashDismissed(false);
+      setPulseEmphasisDismissed(false);
     }
   }, [highlightReady, highlightVariant]);
 
   const dismissPulseWash = useCallback(() => {
     setPulseWashDismissed(true);
+  }, []);
+
+  const dismissPulseEmphasis = useCallback(() => {
+    setPulseEmphasisDismissed(true);
   }, []);
 
   const pulseWashActive =
@@ -2529,12 +2536,19 @@ export function V7Launchpad({
 
   const toggle = (id) => {
     dismissPulseWash();
+    if (id === focusTaskId) {
+      // Re-open the focus task → restore CTA/card breathe.
+      setPulseEmphasisDismissed(false);
+    } else {
+      dismissPulseEmphasis();
+    }
     setSelectedId((current) => (current === id ? null : id));
   };
 
   const handleMarkDone = (id, event) => {
     event.stopPropagation();
     dismissPulseWash();
+    if (id !== focusTaskId) dismissPulseEmphasis();
 
     if (completedMap[id]) {
       window.clearTimeout(advanceTimerRef.current);
@@ -2722,7 +2736,10 @@ export function V7Launchpad({
   const getHighlightProps = (task, isDone) => {
     const isRemaining = remainingTaskIds.includes(task.id) && !isDone;
     const isPulseFocus =
-      highlightVariant === 'pulse' && task.id === focusTaskId && isRemaining;
+      highlightVariant === 'pulse' &&
+      task.id === focusTaskId &&
+      isRemaining &&
+      !pulseEmphasisDismissed;
     // Pulse only elevates the next task — other unfinished rows stay quiet.
     const showHighlight =
       highlightReady &&
