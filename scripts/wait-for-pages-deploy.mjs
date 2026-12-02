@@ -91,16 +91,36 @@ async function main() {
   console.log(`Found run ${run.databaseId} (${run.status}) ${run.url}`);
 
   if (run.status !== 'completed') {
+    // Watch for progress, but do not trust watch's exit code alone — it can
+    // non-zero even when the run later reports success.
     try {
-      sh('gh', ['run', 'watch', String(run.databaseId), '--exit-status'], {
-        stdio: 'inherit',
-      });
+      sh('gh', ['run', 'watch', String(run.databaseId)], { stdio: 'inherit' });
     } catch {
-      console.error(`Pages deploy failed: ${run.url}`);
-      process.exit(1);
+      console.warn('gh run watch exited non-zero; verifying conclusion via API…');
     }
-  } else if (run.conclusion !== 'success') {
-    console.error(`Pages deploy ended as ${run.conclusion}: ${run.url}`);
+  }
+
+  let final = null;
+  for (let attempt = 0; attempt < 15; attempt += 1) {
+    const raw = sh('gh', [
+      'run',
+      'view',
+      String(run.databaseId),
+      '--json',
+      'status,conclusion,url',
+    ]);
+    final = JSON.parse(raw);
+    if (final.status === 'completed') break;
+    await sleep(POLL_MS);
+  }
+
+  if (!final || final.status !== 'completed') {
+    console.error(`Pages deploy did not finish in time: ${run.url}`);
+    process.exit(1);
+  }
+
+  if (final.conclusion !== 'success') {
+    console.error(`Pages deploy ended as ${final.conclusion}: ${run.url}`);
     process.exit(1);
   }
 
