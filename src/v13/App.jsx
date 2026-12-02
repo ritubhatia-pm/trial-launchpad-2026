@@ -20,8 +20,31 @@ import {
   FIGMA_PRE_COMPLETED,
 } from '../v10/engagement/figmaTasks';
 import { tone } from '../v12/flora';
+import {
+  ChangeAnnotationStyles,
+  ChangesTogglePanel,
+} from './engagement/ChangeAnnotations';
 
 const SAMPLE_TICKET_ID = 'sample-ticket';
+
+function readShowChangesFromUrl() {
+  try {
+    return new URLSearchParams(window.location.search).get('changes') === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeShowChangesToUrl(next) {
+  try {
+    const url = new URL(window.location.href);
+    if (next) url.searchParams.set('changes', '1');
+    else url.searchParams.delete('changes');
+    window.history.replaceState({}, '', url);
+  } catch {
+    /* ignore */
+  }
+}
 
 function prefersReducedMotion() {
   return (
@@ -112,7 +135,7 @@ const VariantChip = styled.div`
   color: #fff;
   font-size: 12px;
   line-height: 1.35;
-  max-width: 260px;
+  max-width: 300px;
   box-shadow: 0 8px 24px rgba(10, 13, 14, 0.2);
 
   a {
@@ -141,6 +164,7 @@ export default function App({
   summary = 'Reply + Solved → checked-task drop-in → pulse on remaining essentials.',
   mode = 'flow',
   backHref = '../',
+  changes = [],
 }) {
   const launchpadOnly = mode === 'launchpad';
   const [stage, setStage] = useState(launchpadOnly ? 'launchpad' : 'onboarding');
@@ -148,6 +172,20 @@ export default function App({
   const [showSampleTicket, setShowSampleTicket] = useState(false);
   /** Withhold engagement highlights until the sample-ticket drop-in lands. */
   const [armHighlights, setArmHighlights] = useState(launchpadOnly);
+  const [showChanges, setShowChanges] = useState(readShowChangesFromUrl);
+
+  const handleShowChangesToggle = useCallback((next) => {
+    setShowChanges(next);
+    writeShowChangesToUrl(next);
+  }, []);
+
+  const changeLabels = useMemo(() => {
+    const map = {};
+    changes.forEach((change) => {
+      if (change.target) map[change.target] = change.title;
+    });
+    return map;
+  }, [changes]);
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
@@ -242,20 +280,30 @@ export default function App({
     window.setTimeout(() => setArmHighlights(true), 180);
   }, []);
 
+  const chip = (
+    <VariantChip>
+      <strong>{label}</strong>
+      <span>{summary}</span>
+      <a href={backHref}>All explorations</a>
+      <ChangesTogglePanel
+        changes={changes}
+        showChanges={showChanges}
+        onToggle={handleShowChangesToggle}
+      />
+    </VariantChip>
+  );
+
   if (stage === 'onboarding') {
     return (
       <ThemeProvider>
         <RootFill />
+        <ChangeAnnotationStyles />
         <OnboardingFlow
           onComplete={handleOnboardingComplete}
           reviewCtaLabel="Try your sample ticket"
           enablePrototypeSkip
         />
-        <VariantChip>
-          <strong>{label}</strong>
-          <span>{summary}</span>
-          <a href={backHref}>All explorations</a>
-        </VariantChip>
+        {chip}
       </ThemeProvider>
     );
   }
@@ -266,7 +314,8 @@ export default function App({
   return (
     <ThemeProvider>
       <RootFill />
-      <PageContainer>
+      <ChangeAnnotationStyles />
+      <PageContainer data-show-changes={showChanges ? 'true' : 'false'}>
         <AppHeader>
           <TopBar
             currentProduct={currentProduct}
@@ -308,6 +357,8 @@ export default function App({
               essentialsSubcopy={FIGMA_ESSENTIALS_SUBCOPY}
               initialModal={null}
               initialDone={launchpadOnly ? FIGMA_PRE_COMPLETED : null}
+              showChanges={showChanges}
+              changeLabels={changeLabels}
             />
           </MainContent>
           {copilotOpen ? (
@@ -335,11 +386,7 @@ export default function App({
           </DropInFlight>
         ) : null}
 
-        <VariantChip>
-          <strong>{label}</strong>
-          <span>{summary}</span>
-          <a href={backHref}>All explorations</a>
-        </VariantChip>
+        {chip}
       </PageContainer>
     </ThemeProvider>
   );

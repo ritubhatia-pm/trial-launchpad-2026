@@ -333,6 +333,7 @@ const ContentArea = styled.article`
 /* --------------------------------- Header --------------------------------- */
 
 const PageHeader = styled.header`
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -565,6 +566,7 @@ function GlowPurpleButton({ children, icon: Icon, ...props }) {
 /* --------------------------- Essentials section --------------------------- */
 
 const SectionHeaderRow = styled.header`
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -1542,7 +1544,18 @@ const actionButtonByVariant = {
   basic: BasicButton,
 };
 
-function renderAccordionAction(action, { pulsePrimary = false } = {}) {
+function changeTargetProps(showChanges, changeLabels, target) {
+  if (!showChanges || !target || !changeLabels?.[target]) return {};
+  return {
+    'data-change-target': target,
+    'data-change-label': changeLabels[target],
+  };
+}
+
+function renderAccordionAction(
+  action,
+  { pulsePrimary = false, showChanges = false, changeLabels = null } = {},
+) {
   const actionProps = {
     'data-accordion-action': true,
     'data-variant': action.variant,
@@ -1590,6 +1603,9 @@ function renderAccordionAction(action, { pulsePrimary = false } = {}) {
       onClick={action.onClick}
       $pulseAttention={pulseAttention}
       {...actionProps}
+      {...(pulseAttention
+        ? changeTargetProps(showChanges, changeLabels, 'cta-breathe')
+        : {})}
     >
       {StartIcon && <StartIcon aria-hidden="true" />}
       {action.label}
@@ -1655,6 +1671,8 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
     badgeTone = 'blue',
     pulseAction = false,
     washed = false,
+    showChanges = false,
+    changeLabels = null,
   },
   ref,
 ) {
@@ -1796,6 +1814,9 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
       $dimmed={dimmed}
       $dimmedStrong={dimmedStrong}
       $washed={washed}
+      {...(highlight && highlightVariant === 'pulse'
+        ? changeTargetProps(showChanges, changeLabels, 'focus-card')
+        : {})}
     >
       {open && (
         <AccordionRowGlow data-row-glow aria-hidden="true">
@@ -1826,7 +1847,11 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
                 : actionsLayout === 'headed-columns'
                   ? renderHeadedColumnActions(actions)
                   : actions.map((action) =>
-                      renderAccordionAction(action, { pulsePrimary: pulseAction }),
+                      renderAccordionAction(action, {
+                        pulsePrimary: pulseAction,
+                        showChanges,
+                        changeLabels,
+                      }),
                     )}
               {actionsLayout !== 'headed-columns' &&
                 actions
@@ -2347,6 +2372,10 @@ export function V7Launchpad({
   taskList = null,
   /** When true, use each task's actions/description as authored (skip AI-agent overrides). */
   useAuthoredTasks = false,
+  /** Engagement explorations: outline annotated change targets in the UI. */
+  showChanges = false,
+  /** Map of change target id → short label for annotation chips. */
+  changeLabels = null,
 }) {
   const tasks = useMemo(
     () => (taskList?.length ? taskList : withExtraTasks(extraTasks)),
@@ -2770,6 +2799,8 @@ export function V7Launchpad({
         isPulseFocus &&
         selectedId === task.id &&
         !isDone,
+      showChanges,
+      changeLabels,
     };
   };
 
@@ -2861,12 +2892,20 @@ export function V7Launchpad({
       <V7LaunchpadPageHeader
         compact={hideCopilot}
         washed={pulseWashActive}
+        {...(pulseWashActive
+          ? changeTargetProps(showChanges, changeLabels, 'soft-wash')
+          : {})}
       />
       {afterHeader}
       {!hideCopilot && <V7CopilotSection />}
 
       <section aria-labelledby="essentials-heading">
-        <SectionHeaderRow $washed={pulseWashActive}>
+        <SectionHeaderRow
+          $washed={pulseWashActive}
+          {...(pulseWashActive
+            ? changeTargetProps(showChanges, changeLabels, 'soft-wash')
+            : {})}
+        >
           <SectionHeaderLeft>
             <LG id="essentials-heading" tag="h2" style={{ margin: 0, color: flora.defaultFg }}>
               {essentialsHeading ?? essentialsSectionTitle}
@@ -3216,9 +3255,13 @@ export function V7TrialEssentialsAccordion() {
 
 export const V7ContentArea = ContentArea;
 
-export function V7LaunchpadPageHeader({ compact = false, washed = false } = {}) {
+export function V7LaunchpadPageHeader({
+  compact = false,
+  washed = false,
+  ...changeProps
+} = {}) {
   return (
-    <PageHeader $compact={compact} $washed={washed}>
+    <PageHeader $compact={compact} $washed={washed} {...changeProps}>
       <SM style={{ margin: 0, color: flora.eyebrowFg }}>Launchpad</SM>
       <XL id="launchpad-heading" tag="h1" style={{ margin: 0, fontSize: 'clamp(22px, 5vw, 26px)', lineHeight: '1.25', color: flora.defaultFg }}>
         Unlock the full potential of Zendesk

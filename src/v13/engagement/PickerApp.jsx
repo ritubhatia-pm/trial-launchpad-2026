@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react';
 import styled, { createGlobalStyle } from 'styled-components';
 import { ENGAGEMENT_VARIANTS } from './variants';
 
@@ -53,6 +54,27 @@ const Note = styled.p`
   line-height: 1.45;
 `;
 
+const GlobalToggle = styled.label`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d8dcde;
+  background: #fff;
+  color: #2f3941;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+
+  input {
+    margin: 0;
+    accent-color: #0b7375;
+  }
+`;
+
 const Grid = styled.div`
   display: grid;
   gap: 16px;
@@ -92,10 +114,33 @@ const CardTitle = styled.h2`
 `;
 
 const CardBody = styled.p`
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   color: #68737d;
   font-size: 14px;
   line-height: 1.45;
+`;
+
+const ChangeList = styled.ul`
+  margin: 0 0 16px;
+  padding: 12px 12px 12px 28px;
+  border-radius: 10px;
+  background: #f8f9f9;
+  border: 1px solid #e8ebed;
+  color: #2f3941;
+  font-size: 13px;
+  line-height: 1.45;
+`;
+
+const ChangeItem = styled.li`
+  margin: 0 0 6px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  strong {
+    color: #0b7375;
+  }
 `;
 
 const Actions = styled.div`
@@ -143,7 +188,16 @@ const ActionLink = styled.a`
   `}
 `;
 
+function withChangesParam(href, highlightChanges) {
+  if (!highlightChanges) return href;
+  const joiner = href.includes('?') ? '&' : '?';
+  return `${href}${joiner}changes=1`;
+}
+
 export default function PickerApp() {
+  const [highlightChanges, setHighlightChanges] = useState(false);
+  const variants = useMemo(() => ENGAGEMENT_VARIANTS, []);
+
   return (
     <>
       <RootFill />
@@ -159,19 +213,40 @@ export default function PickerApp() {
           More variants (B2, C3, …) will land here as each exploration is directed — this hub starts
           with A1 only.
         </Note>
+        <GlobalToggle>
+          <input
+            type="checkbox"
+            checked={highlightChanges}
+            onChange={(event) => setHighlightChanges(event.target.checked)}
+          />
+          Open explorations with changes highlighted
+        </GlobalToggle>
         <Grid>
-          {ENGAGEMENT_VARIANTS.map((variant) => (
+          {variants.map((variant) => (
             <Card key={variant.id}>
               <CardLabel>
                 <Badge>{variant.badge}</Badge>
                 <CardTitle>{variant.title}</CardTitle>
               </CardLabel>
               <CardBody>{variant.body}</CardBody>
+              {variant.changes?.length ? (
+                <ChangeList aria-label={`${variant.badge} changes`}>
+                  {variant.changes.map((change) => (
+                    <ChangeItem key={change.id}>
+                      <strong>{change.title}</strong>
+                      {' — '}
+                      {change.detail}
+                    </ChangeItem>
+                  ))}
+                </ChangeList>
+              ) : null}
               <Actions>
-                <ActionLink href={variant.launchpadHref} $primary>
+                <ActionLink href={withChangesParam(variant.launchpadHref, highlightChanges)} $primary>
                   View Launchpad
                 </ActionLink>
-                <ActionLink href={variant.flowHref}>Full flow</ActionLink>
+                <ActionLink href={withChangesParam(variant.flowHref, highlightChanges)}>
+                  Full flow
+                </ActionLink>
               </Actions>
             </Card>
           ))}
