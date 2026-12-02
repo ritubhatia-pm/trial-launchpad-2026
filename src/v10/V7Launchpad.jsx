@@ -1592,7 +1592,11 @@ const ShareEmailToastDismiss = styled.button`
 const SHARE_EMAIL_TOAST_HOLD_MS = 3200;
 const SHARE_EMAIL_TOAST_EXIT_MS = 220;
 
-function ShareEmailToastNotice({ onDismiss }) {
+function ShareEmailToastNotice({
+  onDismiss,
+  title = 'Copied email to clipboard',
+  body = 'Send an email to see how your support is shaping up',
+}) {
   const [closing, setClosing] = useState(false);
 
   useEffect(() => {
@@ -1612,10 +1616,8 @@ function ShareEmailToastNotice({ onDismiss }) {
         <CheckCircleStrokeIcon />
       </ShareEmailToastIcon>
       <ShareEmailToastCopy>
-        <ShareEmailToastTitle>Copied email to clipboard</ShareEmailToastTitle>
-        <ShareEmailToastBody>
-          Send an email to see how your support is shaping up
-        </ShareEmailToastBody>
+        <ShareEmailToastTitle>{title}</ShareEmailToastTitle>
+        <ShareEmailToastBody>{body}</ShareEmailToastBody>
       </ShareEmailToastCopy>
       <ShareEmailToastDismiss
         type="button"
@@ -1660,7 +1662,7 @@ function CtaMaskHighlight({ active, children }) {
     const update = () => {
       const stage = stageRef.current;
       const button = stage?.querySelector(
-        "[data-accordion-action][data-variant='primary']",
+        "[data-accordion-action][data-variant='primary'], [data-accordion-action][data-channel-primary='true']",
       );
       if (!stage || !button) return;
       const stageRect = stage.getBoundingClientRect();
@@ -2593,7 +2595,7 @@ export function V7Launchpad({
   const [pulseEmphasisDismissed, setPulseEmphasisDismissed] = useState(false);
   const [wipingId, setWipingId] = useState(null);
   const [activeModal, setActiveModal] = useState(initialModal === 'ask-agent' ? 'ask-agent' : null);
-  const [showShareEmailToast, setShowShareEmailToast] = useState(false);
+  const [clipboardToast, setClipboardToast] = useState(null);
   const completedMapRef = useRef(completedMap);
   const advanceTimerRef = useRef(0);
   const groupedCardRef = useRef(null);
@@ -2830,12 +2832,12 @@ export function V7Launchpad({
     completedMap,
   ]);
 
-  const handleShareSupportEmail = useCallback(async () => {
+  const copyToClipboard = useCallback(async (value, toast) => {
     try {
-      await navigator.clipboard.writeText(supportEmail);
+      await navigator.clipboard.writeText(value);
     } catch {
       const textarea = document.createElement('textarea');
-      textarea.value = supportEmail;
+      textarea.value = value;
       textarea.setAttribute('readonly', '');
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
@@ -2844,10 +2846,17 @@ export function V7Launchpad({
       document.execCommand('copy');
       document.body.removeChild(textarea);
     }
-    setShowShareEmailToast(true);
-  }, [supportEmail]);
+    setClipboardToast(toast);
+  }, []);
 
-  const dismissShareEmailToast = useCallback(() => setShowShareEmailToast(false), []);
+  const handleShareSupportEmail = useCallback(() => {
+    copyToClipboard(supportEmail, {
+      title: 'Copied email to clipboard',
+      body: 'Send an email to see how your support is shaping up',
+    });
+  }, [copyToClipboard, supportEmail]);
+
+  const dismissClipboardToast = useCallback(() => setClipboardToast(null), []);
 
   const withPulseWashDismiss = useCallback(
     (handler) =>
@@ -2868,11 +2877,31 @@ export function V7Launchpad({
 
     return actions.map((action) => {
       let wired = action;
-      if (
-        task.id === 'ai-agent' ||
+      if (action.channel || action.copyValue) {
+        const copyValue = action.copyValue;
+        wired = {
+          ...action,
+          onClick: copyValue
+            ? () =>
+                copyToClipboard(
+                  copyValue,
+                  action.copyKind === 'email'
+                    ? {
+                        title: 'Copied email to clipboard',
+                        body: 'Send a test from an external email to see your AI agent reply.',
+                      }
+                    : {
+                        title: 'Copied URL to clipboard',
+                        body: 'Open the link to see your AI agent on a sample website.',
+                      },
+                )
+            : undefined,
+        };
+      } else if (
         action.label === 'Test AI Agent' ||
         action.label === 'Test your AI agent' ||
-        action.label === 'Ask your AI agent questions'
+        action.label === 'Ask your AI agent questions' ||
+        (!useAuthoredTasks && task.id === 'ai-agent')
       ) {
         wired = {
           ...action,
@@ -3212,9 +3241,13 @@ export function V7Launchpad({
         />
       )}
 
-      {showShareEmailToast &&
+      {clipboardToast &&
         createPortal(
-          <ShareEmailToastNotice onDismiss={dismissShareEmailToast} />,
+          <ShareEmailToastNotice
+            onDismiss={dismissClipboardToast}
+            title={clipboardToast.title}
+            body={clipboardToast.body}
+          />,
           document.body,
         )}
     </ContentArea>

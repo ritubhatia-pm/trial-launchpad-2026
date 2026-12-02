@@ -1,4 +1,5 @@
 import BotSparkleFillIcon from '@zendeskgarden/svg-icons/src/16/bot-sparkle-fill.svg?react';
+import CopyStrokeIcon from '@zendeskgarden/svg-icons/src/16/copy-stroke.svg?react';
 import EmailFillIcon from '@zendeskgarden/svg-icons/src/16/email-fill.svg?react';
 import UserGroupFillIcon from '@zendeskgarden/svg-icons/src/16/user-group-fill.svg?react';
 import NewWindowIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg?react';
@@ -28,13 +29,49 @@ export const FIGMA_ENGAGEMENT_TASKS = [
     descriptionDone:
       'Your AI agent answers common questions right away, any time of day.',
     actions: [
-      { label: 'Test your AI agent', icon: BotSparkleFillIcon, variant: 'primary' },
+      {
+        label: 'Test your AI agent',
+        icon: BotSparkleFillIcon,
+        variant: 'primary',
+      },
+      {
+        channel: 'web',
+        label: 'Try on web',
+        icon: CopyStrokeIcon,
+        variant: 'basic',
+        copyValue: 'http://trial.zendesk.com/ai-agent',
+        copyKind: 'url',
+      },
+      {
+        channel: 'email',
+        label: 'Try on email',
+        icon: CopyStrokeIcon,
+        variant: 'basic',
+        copyValue: 'support@acmebusiness.zendesk.com',
+        copyKind: 'email',
+      },
     ],
     actionsDone: [
       {
         label: 'Ask your AI agent questions',
         icon: BotSparkleFillIcon,
         variant: 'primary',
+      },
+      {
+        channel: 'web',
+        label: 'Try on web',
+        icon: CopyStrokeIcon,
+        variant: 'basic',
+        copyValue: 'http://trial.zendesk.com/ai-agent',
+        copyKind: 'url',
+      },
+      {
+        channel: 'email',
+        label: 'Try on email',
+        icon: CopyStrokeIcon,
+        variant: 'basic',
+        copyValue: 'support@acmebusiness.zendesk.com',
+        copyKind: 'email',
       },
     ],
   },

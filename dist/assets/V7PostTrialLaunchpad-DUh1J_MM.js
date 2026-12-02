@@ -1,4 +1,4 @@
-import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtime-CVKsFo_p.js";import{a as c,f as l,h as u,m as d}from"./StyledBaseIcon-C3jGMBjN.js";import{t as f}from"./useText-o72zBTo1.js";import{$ as p,A as m,B as h,D as g,E as _,F as v,G as y,H as b,I as x,J as S,K as C,L as w,M as T,N as E,O as ee,P as te,Q as D,R as ne,T as O,U as k,V as A,W as j,Y as M,Z as N,a as P,c as F,ct as I,et as re,j as L,k as ie,l as ae,lt as oe,m as se,o as ce,ot as le,p as ue,q as de,r as fe,s as R,st as pe,tt as me,u as he,w as ge,z as _e}from"./LaunchpadMainContent-C5fZFDgU.js";import{a as ve,c as ye,d as be,f as xe,h as Se,i as Ce,l as we,m as Te,n as Ee,o as De,p as z,r as Oe,t as ke,u as Ae}from"./x-stroke.svg-DpUGGxpN.js";import{a as B,i as je,n as Me,o as Ne,r as Pe,s as V,t as Fe}from"./v2-launchpad-illustration-D7giCdGy.js";import{t as Ie}from"./v5-idle-visual-D0IxTKWz.js";import{n as Le,t as Re}from"./v6-ai-glow-open-BvWGDslq.js";import{t as ze}from"./zendesk-stroke-DVm1kU-y.js";import{t as Be}from"./Button-BAh-k1QB.js";import{t as Ve}from"./Tag-BVwOhNlM.js";var H=t(s()),U=o(),He=(0,H.forwardRef)((e,t)=>(0,U.jsxs)(`svg`,{xmlns:`http://www.w3.org/2000/svg`,width:20,height:20,focusable:`false`,viewBox:`0 0 20 20`,"aria-hidden":`true`,ref:t,...e,children:[(0,U.jsx)(`path`,{fill:`currentColor`,d:`M7.585 2.505a.834.834 0 0 1 0 1.658l-.085.004H6c-.48 0-.791.001-1.027.02-.226.019-.31.05-.352.07a.84.84 0 0 0-.364.365c-.021.041-.052.126-.07.352-.02.236-.021.547-.021 1.027v8c0 .48.001.79.02 1.026.019.226.05.31.07.352.06.117.148.219.254.296l.111.068.107.036c.054.013.132.026.245.036.236.019.547.019 1.027.019h8c.48 0 .79 0 1.026-.02.226-.018.31-.05.352-.07a.84.84 0 0 0 .364-.365c.021-.041.053-.126.071-.352.02-.236.02-.546.02-1.026v-1.5a.834.834 0 0 1 1.667 0v1.5c0 .453 0 .843-.025 1.162-.027.33-.087.658-.248.973-.24.47-.622.853-1.092 1.093-.315.16-.644.22-.973.247-.32.026-.71.025-1.162.025H6c-.453 0-.843 0-1.163-.025-.33-.027-.658-.087-.973-.247a2.5 2.5 0 0 1-1.092-1.093c-.16-.315-.22-.644-.247-.973-.026-.32-.025-.71-.025-1.162v-8c0-.453 0-.843.025-1.163.027-.33.087-.658.247-.973.24-.47.622-.852 1.092-1.092.315-.16.644-.22.973-.247.32-.026.71-.025 1.163-.025h1.5z`}),(0,U.jsx)(`path`,{fill:`currentColor`,d:`M16.666 2.501c.46 0 .834.373.834.833v5a.834.834 0 0 1-1.667 0V5.346l-6.077 6.077-.064.057a.834.834 0 0 1-1.115-1.235l6.078-6.078h-2.989a.834.834 0 0 1 0-1.666z`})]})),Ue=e(He).attrs({"data-garden-id":`buttons.external_icon`})`
+import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtime-CVKsFo_p.js";import{a as c,f as l,h as u,m as d}from"./StyledBaseIcon-C3jGMBjN.js";import{t as f}from"./useText-o72zBTo1.js";import{$ as p,A as m,B as h,D as g,E as _,F as v,G as y,H as b,I as x,J as S,K as C,L as w,M as T,N as E,O as ee,P as te,Q as D,R as O,T as k,U as A,V as j,W as M,Y as N,Z as P,a as F,c as I,ct as L,et as ne,j as R,k as re,l as ie,lt as ae,m as oe,o as se,ot as ce,p as le,q as ue,r as de,s as z,st as fe,tt as pe,u as me,w as he,z as ge}from"./LaunchpadMainContent-C5fZFDgU.js";import{a as _e,c as ve,d as ye,f as be,h as xe,i as Se,l as Ce,m as we,n as Te,o as Ee,p as B,r as De,t as Oe,u as ke}from"./x-stroke.svg-DpUGGxpN.js";import{a as Ae,i as je,n as Me,o as Ne,r as Pe,s as V,t as Fe}from"./v2-launchpad-illustration-D7giCdGy.js";import{t as Ie}from"./v5-idle-visual-D0IxTKWz.js";import{n as Le,t as Re}from"./v6-ai-glow-open-BvWGDslq.js";import{t as ze}from"./zendesk-stroke-DVm1kU-y.js";import{t as Be}from"./Button-BAh-k1QB.js";import{t as Ve}from"./Tag-BVwOhNlM.js";var H=t(s()),U=o(),He=(0,H.forwardRef)((e,t)=>(0,U.jsxs)(`svg`,{xmlns:`http://www.w3.org/2000/svg`,width:20,height:20,focusable:`false`,viewBox:`0 0 20 20`,"aria-hidden":`true`,ref:t,...e,children:[(0,U.jsx)(`path`,{fill:`currentColor`,d:`M7.585 2.505a.834.834 0 0 1 0 1.658l-.085.004H6c-.48 0-.791.001-1.027.02-.226.019-.31.05-.352.07a.84.84 0 0 0-.364.365c-.021.041-.052.126-.07.352-.02.236-.021.547-.021 1.027v8c0 .48.001.79.02 1.026.019.226.05.31.07.352.06.117.148.219.254.296l.111.068.107.036c.054.013.132.026.245.036.236.019.547.019 1.027.019h8c.48 0 .79 0 1.026-.02.226-.018.31-.05.352-.07a.84.84 0 0 0 .364-.365c.021-.041.053-.126.071-.352.02-.236.02-.546.02-1.026v-1.5a.834.834 0 0 1 1.667 0v1.5c0 .453 0 .843-.025 1.162-.027.33-.087.658-.248.973-.24.47-.622.853-1.092 1.093-.315.16-.644.22-.973.247-.32.026-.71.025-1.162.025H6c-.453 0-.843 0-1.163-.025-.33-.027-.658-.087-.973-.247a2.5 2.5 0 0 1-1.092-1.093c-.16-.315-.22-.644-.247-.973-.026-.32-.025-.71-.025-1.162v-8c0-.453 0-.843.025-1.163.027-.33.087-.658.247-.973.24-.47.622-.852 1.092-1.092.315-.16.644-.22.973-.247.32-.026.71-.025 1.163-.025h1.5z`}),(0,U.jsx)(`path`,{fill:`currentColor`,d:`M16.666 2.501c.46 0 .834.373.834.833v5a.834.834 0 0 1-1.667 0V5.346l-6.077 6.077-.064.057a.834.834 0 0 1-1.115-1.235l6.078-6.078h-2.989a.834.834 0 0 1 0-1.666z`})]})),Ue=e(He).attrs({"data-garden-id":`buttons.external_icon`})`
   transform: ${e=>e.theme.rtl&&`scaleX(-1)`};
   margin-bottom: -0.085em;
   padding-left: 0.25em;
@@ -7,22 +7,22 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   height: 0.85em;
 
   ${l};
-`,We=(0,H.forwardRef)(({children:e,externalIconLabel:t,isDanger:n,isExternal:r,isUnderlined:i=!0,...a},o)=>{let s=a;r&&(s={target:`_blank`,rel:`noopener noreferrer`,...s});let c=f(We,r?{externalIconLabel:t}:{noIconLabel:`true`},r?`externalIconLabel`:`noIconLabel`,`(opens in a new tab)`);return H.createElement(me,{ref:o,$isDanger:n,$isUnderlined:i,...s},e,!!r&&H.createElement(Ue,{role:`img`,"aria-label":c,"aria-hidden":void 0}))});We.displayName=`Anchor`;var Ge=t(u()),Ke=e(Ee).attrs({"data-garden-id":`notifications.notification`,"data-garden-version":`9.16.1`}).withConfig({displayName:`StyledNotification`,componentId:`sc-uf6jh-0`})([``,` `,`;`],e=>{let{$type:t,theme:r}=e,i;switch(t){case z.success:i=`foreground.success`;break;case z.error:i=`foreground.danger`;break;case z.warning:i=`foreground.warning`;break;case z.info:i=`foreground.default`}let a=i?c({variable:i,theme:r}):`inherit`;return n([``,`{color:`,`;}`],Oe,a)},l);Ke.propTypes={$type:Ge.default.oneOf(ve)};var qe=H.forwardRef(({isRegular:e,...t},n)=>H.createElement(Oe,Object.assign({ref:n,$isRegular:e},t)));qe.displayName=`Notification.Title`;var Je=H.forwardRef((e,t)=>H.createElement(Ce,Object.assign({ref:t},e)));Je.displayName=`Notification.Paragraph`;var Ye=H.forwardRef((e,t)=>{let n=f(Ye,e,`aria-label`,`Close`),r=ye();return H.createElement(De,Object.assign({ref:t,$type:r,"aria-label":n},e,{focusInset:!0,size:`small`}),H.createElement(ke,null))});Ye.displayName=`Notification.Close`;var Xe=(0,H.forwardRef)(({children:e,type:t,...n},r)=>{let i=t?xe[t]:Te;return H.createElement(Ke,Object.assign({ref:r,$type:t,$isFloating:!0,role:`alert`},n),!!t&&H.createElement(be,{$type:t},H.createElement(i,null)),e)});Xe.displayName=`Notification`,Xe.propTypes={type:Ge.default.oneOf(ve)};var Ze=Xe;Ze.Close=Ye,Ze.Paragraph=Je,Ze.Title=qe;var Qe=(0,H.forwardRef)((e,t)=>{let n=f(Qe,e,`aria-label`,`Close`),r=ye();return H.createElement(De,{ref:t,$type:r,"aria-label":n,...e,focusInset:!0,size:`small`},H.createElement(we,null))});Qe.displayName=`Notification.Close`;var $e=(0,H.forwardRef)(({children:e,type:t,...n},r)=>{let i=t?Se[t]:null;return H.createElement(Ke,{ref:r,$type:t,$isFloating:!0,role:`alert`,...n},i?H.createElement(Ae,{$type:t},H.createElement(i,null)):null,e)});$e.displayName=`Notification`,$e.Close=Qe,$e.Paragraph=Ze.Paragraph,$e.Title=Ze.Title;var et=I,tt=(0,H.forwardRef)(({title:e,titleId:t,...n},r)=>(0,U.jsxs)(`svg`,{xmlns:`http://www.w3.org/2000/svg`,width:16,height:16,focusable:`false`,viewBox:`0 0 16 16`,ref:r,"aria-labelledby":t,...n,children:[e?(0,U.jsx)(`title`,{id:t,children:e}):null,(0,U.jsxs)(`g`,{fill:`currentColor`,children:[(0,U.jsx)(`circle`,{cx:8,cy:5,r:4}),(0,U.jsx)(`path`,{d:`M8 10a6 6 0 00-6 5.47.5.5 0 00.5.53h10.97a.5.5 0 00.5-.53A6 6 0 008 10z`})]})]})),nt=(0,H.forwardRef)(({title:e,titleId:t,...n},r)=>(0,U.jsxs)(`svg`,{xmlns:`http://www.w3.org/2000/svg`,width:16,height:16,focusable:`false`,viewBox:`0 0 16 16`,ref:r,"aria-labelledby":t,...n,children:[e?(0,U.jsx)(`title`,{id:t,children:e}):null,(0,U.jsx)(`path`,{fill:`currentColor`,d:`M2.784 2.089l.07.057 2 2a.5.5 0 01-.638.765l-.07-.057-1.145-1.145L3 11.5a1.5 1.5 0 001.356 1.493L4.5 13h3a.5.5 0 01.09.992L7.5 14h-3a2.5 2.5 0 01-2.495-2.336L2 11.5l.001-7.793L.854 4.854a.5.5 0 01-.638.057l-.07-.057a.5.5 0 01-.057-.638l.057-.07 2-2a.5.5 0 01.638-.057zM11.5 2a2.5 2.5 0 012.495 2.336L14 4.5l-.001 7.793 1.147-1.147a.5.5 0 01.638-.057l.07.057a.5.5 0 01.057.638l-.057.07-2 2a.5.5 0 01-.638.057l-.07-.057-2-2a.5.5 0 01.638-.765l.07.057 1.145 1.145L13 4.5a1.5 1.5 0 00-1.356-1.493L11.5 3h-3a.5.5 0 01-.09-.992L8.5 2h3z`})]})),rt=t(r(),1),it=240,at=620,ot=732,st=`Unable to log in after password reset`,ct=`Hi, I reset my password earlier today, but I'm still not able to log in. I keep getting an error message when I try, and I've already attempted it a couple of times. Could someone please take a look? I need to get into my account as soon as possible.`,lt=`Hi! Thanks for writing in. Sorry you're still having trouble signing in. Please try the most recent password reset link and use the new password to sign in. If the error continues, reply with the exact message you're seeing and I'll help investigate.`,ut=[`nike_com`,`zendesk_accelerated_setup`],dt=`Nov 04 02:41`,ft=`Via email`,pt=`Customer`,mt=`<username>`,ht=`Customer <example@zendesk.com>`,gt=i`
+`,We=(0,H.forwardRef)(({children:e,externalIconLabel:t,isDanger:n,isExternal:r,isUnderlined:i=!0,...a},o)=>{let s=a;r&&(s={target:`_blank`,rel:`noopener noreferrer`,...s});let c=f(We,r?{externalIconLabel:t}:{noIconLabel:`true`},r?`externalIconLabel`:`noIconLabel`,`(opens in a new tab)`);return H.createElement(pe,{ref:o,$isDanger:n,$isUnderlined:i,...s},e,!!r&&H.createElement(Ue,{role:`img`,"aria-label":c,"aria-hidden":void 0}))});We.displayName=`Anchor`;var Ge=t(u()),Ke=e(Te).attrs({"data-garden-id":`notifications.notification`,"data-garden-version":`9.16.1`}).withConfig({displayName:`StyledNotification`,componentId:`sc-uf6jh-0`})([``,` `,`;`],e=>{let{$type:t,theme:r}=e,i;switch(t){case B.success:i=`foreground.success`;break;case B.error:i=`foreground.danger`;break;case B.warning:i=`foreground.warning`;break;case B.info:i=`foreground.default`}let a=i?c({variable:i,theme:r}):`inherit`;return n([``,`{color:`,`;}`],De,a)},l);Ke.propTypes={$type:Ge.default.oneOf(_e)};var qe=H.forwardRef(({isRegular:e,...t},n)=>H.createElement(De,Object.assign({ref:n,$isRegular:e},t)));qe.displayName=`Notification.Title`;var Je=H.forwardRef((e,t)=>H.createElement(Se,Object.assign({ref:t},e)));Je.displayName=`Notification.Paragraph`;var Ye=H.forwardRef((e,t)=>{let n=f(Ye,e,`aria-label`,`Close`),r=ve();return H.createElement(Ee,Object.assign({ref:t,$type:r,"aria-label":n},e,{focusInset:!0,size:`small`}),H.createElement(Oe,null))});Ye.displayName=`Notification.Close`;var Xe=(0,H.forwardRef)(({children:e,type:t,...n},r)=>{let i=t?be[t]:we;return H.createElement(Ke,Object.assign({ref:r,$type:t,$isFloating:!0,role:`alert`},n),!!t&&H.createElement(ye,{$type:t},H.createElement(i,null)),e)});Xe.displayName=`Notification`,Xe.propTypes={type:Ge.default.oneOf(_e)};var W=Xe;W.Close=Ye,W.Paragraph=Je,W.Title=qe;var Ze=(0,H.forwardRef)((e,t)=>{let n=f(Ze,e,`aria-label`,`Close`),r=ve();return H.createElement(Ee,{ref:t,$type:r,"aria-label":n,...e,focusInset:!0,size:`small`},H.createElement(Ce,null))});Ze.displayName=`Notification.Close`;var G=(0,H.forwardRef)(({children:e,type:t,...n},r)=>{let i=t?xe[t]:null;return H.createElement(Ke,{ref:r,$type:t,$isFloating:!0,role:`alert`,...n},i?H.createElement(ke,{$type:t},H.createElement(i,null)):null,e)});G.displayName=`Notification`,G.Close=Ze,G.Paragraph=W.Paragraph,G.Title=W.Title;var Qe=L,$e=(0,H.forwardRef)(({title:e,titleId:t,...n},r)=>(0,U.jsxs)(`svg`,{xmlns:`http://www.w3.org/2000/svg`,width:16,height:16,focusable:`false`,viewBox:`0 0 16 16`,ref:r,"aria-labelledby":t,...n,children:[e?(0,U.jsx)(`title`,{id:t,children:e}):null,(0,U.jsxs)(`g`,{fill:`currentColor`,children:[(0,U.jsx)(`circle`,{cx:8,cy:5,r:4}),(0,U.jsx)(`path`,{d:`M8 10a6 6 0 00-6 5.47.5.5 0 00.5.53h10.97a.5.5 0 00.5-.53A6 6 0 008 10z`})]})]})),et=(0,H.forwardRef)(({title:e,titleId:t,...n},r)=>(0,U.jsxs)(`svg`,{xmlns:`http://www.w3.org/2000/svg`,width:16,height:16,focusable:`false`,viewBox:`0 0 16 16`,ref:r,"aria-labelledby":t,...n,children:[e?(0,U.jsx)(`title`,{id:t,children:e}):null,(0,U.jsx)(`path`,{fill:`currentColor`,d:`M2.784 2.089l.07.057 2 2a.5.5 0 01-.638.765l-.07-.057-1.145-1.145L3 11.5a1.5 1.5 0 001.356 1.493L4.5 13h3a.5.5 0 01.09.992L7.5 14h-3a2.5 2.5 0 01-2.495-2.336L2 11.5l.001-7.793L.854 4.854a.5.5 0 01-.638.057l-.07-.057a.5.5 0 01-.057-.638l.057-.07 2-2a.5.5 0 01.638-.057zM11.5 2a2.5 2.5 0 012.495 2.336L14 4.5l-.001 7.793 1.147-1.147a.5.5 0 01.638-.057l.07.057a.5.5 0 01.057.638l-.057.07-2 2a.5.5 0 01-.638.057l-.07-.057-2-2a.5.5 0 01.638-.765l.07.057 1.145 1.145L13 4.5a1.5 1.5 0 00-1.356-1.493L11.5 3h-3a.5.5 0 01-.09-.992L8.5 2h3z`})]})),tt=t(r(),1),nt=240,rt=620,it=732,at=`Unable to log in after password reset`,ot=`Hi, I reset my password earlier today, but I'm still not able to log in. I keep getting an error message when I try, and I've already attempted it a couple of times. Could someone please take a look? I need to get into my account as soon as possible.`,st=`Hi! Thanks for writing in. Sorry you're still having trouble signing in. Please try the most recent password reset link and use the new password to sign in. If the error continues, reply with the exact message you're seeing and I'll help investigate.`,ct=[`nike_com`,`zendesk_accelerated_setup`],lt=`Nov 04 02:41`,ut=`Via email`,dt=`Customer`,ft=`<username>`,pt=`Customer <example@zendesk.com>`,mt=i`
   from { opacity: 0; }
   to { opacity: 1; }
-`,_t=i`
+`,ht=i`
   from { opacity: 1; }
   to { opacity: 0; }
-`,vt=i`
+`,gt=i`
   from { opacity: 0; transform: translateY(14px) scale(0.94); }
   to { opacity: 1; transform: translateY(0) scale(1); }
-`,yt=i`
+`,_t=i`
   from { opacity: 1; transform: translateY(0) scale(1); }
   to { opacity: 0; transform: translateY(10px) scale(0.96); }
-`,bt=i`
+`,vt=i`
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
-`,xt=e.div`
+`,yt=e.div`
   position: fixed;
   inset: 0;
   z-index: 1400;
@@ -32,19 +32,19 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   padding: 24px;
   background: rgba(47, 57, 65, 0.4);
   animation: ${({$closing:e})=>e?n`
-          ${_t} ${it}ms ease both
+          ${ht} ${nt}ms ease both
         `:n`
-          ${gt} 0.2s ease both
+          ${mt} 0.2s ease both
         `};
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`,St=e.div`
+`,bt=e.div`
   position: relative;
   display: flex;
   flex-direction: column;
-  width: ${({$completed:e})=>e?`${ot}px`:`980px`};
+  width: ${({$completed:e})=>e?`${it}px`:`980px`};
   max-width: calc(100vw - 48px);
   height: ${({$completed:e})=>e?`auto`:`768px`};
   max-height: calc(100vh - 48px);
@@ -57,9 +57,9 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     width 0.44s cubic-bezier(0.16, 1, 0.3, 1),
     height 0.44s cubic-bezier(0.16, 1, 0.3, 1);
   animation: ${({$closing:e})=>e?n`
-          ${yt} ${it}ms ease both
+          ${_t} ${nt}ms ease both
         `:n`
-          ${vt} 0.24s cubic-bezier(0.16, 1, 0.3, 1) both
+          ${gt} 0.24s cubic-bezier(0.16, 1, 0.3, 1) both
         `};
 
   @media (max-width: 900px) {
@@ -72,7 +72,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     animation: none;
     transition: none;
   }
-`,Ct=i`
+`,xt=i`
   from {
     opacity: 0;
     transform: translateY(6px);
@@ -81,15 +81,15 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     opacity: 1;
     transform: translateY(0);
   }
-`,wt=e.div`
+`,St=e.div`
   width: 100%;
   padding: 20px;
-  animation: ${Ct} 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: ${xt} 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`,Tt=e.div`
+`,Ct=e.div`
   display: flex;
   flex: 1;
   min-height: 0;
@@ -98,7 +98,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   @media (max-width: 900px) {
     flex-direction: column;
   }
-`,Et=e.section`
+`,wt=e.section`
   box-sizing: border-box;
   flex: 0 0 409px;
   width: 409px;
@@ -113,18 +113,18 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     border-right: none;
     border-bottom: 1px solid #dcdcda;
   }
-`,Dt=e.div`
+`,Tt=e.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
   color: #2f3130;
-`,Ot=e.h2`
+`,Et=e.h2`
   margin: 0;
   font-size: 22px;
   line-height: 28px;
   font-weight: 600;
   letter-spacing: 0.352px;
-`,kt=e.div`
+`,Dt=e.div`
   margin: 0;
   font-size: 14px;
   line-height: 20px;
@@ -138,7 +138,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   p:last-child {
     margin-bottom: 0;
   }
-`,At=e.div`
+`,Ot=e.div`
   box-sizing: border-box;
   flex: 1;
   min-width: 0;
@@ -151,7 +151,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     padding: 20px;
     min-height: 520px;
   }
-`,jt=e.article`
+`,kt=e.article`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -162,13 +162,13 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   border: 1px solid #dcdcda;
   border-radius: 8px;
   overflow: hidden;
-`,Mt=e.div`
+`,At=e.div`
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 20px 20px 16px;
   border-bottom: 1px solid #dcdcda;
-`,Nt=e.span`
+`,jt=e.span`
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -180,19 +180,19 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
-`,Pt=e.span`
+`,Mt=e.span`
   width: 6px;
   height: 6px;
   border-radius: 4px;
   background: ${({$solved:e})=>e?`#4b7d04`:`#792428`};
-`,Ft=e.div`
+`,Nt=e.div`
   display: flex;
   flex: 1;
   min-width: 0;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-`,It=e.p`
+`,Pt=e.p`
   margin: 0;
   min-width: 0;
   color: #1e3538;
@@ -203,12 +203,12 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-`,Lt=e.span`
+`,Ft=e.span`
   flex-shrink: 0;
   color: #64727a;
   font-size: 12px;
   line-height: 16px;
-`,Rt=e.div`
+`,It=e.div`
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -216,22 +216,22 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   padding: 12px 20px;
   border-bottom: 1px solid #dcdcda;
   background: #fff;
-`,zt=e.span`
+`,Lt=e.span`
   color: #646864;
   font-size: 12px;
   line-height: 16px;
-`,Bt=e.div`
+`,Rt=e.div`
   position: relative;
   flex: 0 0 auto;
   max-height: 233px;
   overflow: hidden;
   padding: 20px;
-`,Vt=e.div`
+`,zt=e.div`
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
   gap: 8px;
   align-items: start;
-`,Ht=e.span`
+`,Bt=e.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -246,19 +246,19 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     width: 18px;
     height: 18px;
   }
-`,Ut=e.div`
+`,Vt=e.div`
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 8px;
   font-size: 12px;
   line-height: 16px;
-`,Wt=e.span`
+`,Ht=e.span`
   color: #1e3538;
   font-weight: 600;
-`,Gt=e.span`
+`,Ut=e.span`
   color: #76838a;
-`,Kt=e.div`
+`,Wt=e.div`
   box-sizing: border-box;
   width: 100%;
   max-width: 740px;
@@ -269,17 +269,17 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-`,qt=e.div`
+`,Gt=e.div`
   display: flex;
   align-items: flex-start;
   gap: 15px;
   margin-top: 16px;
-`,Jt=e.div`
+`,Kt=e.div`
   display: flex;
   flex-direction: column;
   gap: 0;
   margin-bottom: 8px;
-`,Yt=e.div`
+`,qt=e.div`
   display: flex;
   align-items: center;
   gap: 9px;
@@ -296,17 +296,17 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     height: 16px;
     color: #52616a;
   }
-`,Xt=e.span`
+`,Jt=e.span`
   color: #2f3941;
   font-size: 12px;
   line-height: 16px;
   font-weight: 400;
-`,Zt=e.span`
+`,Yt=e.span`
   color: #76838a;
   font-size: 12px;
   line-height: 16px;
   font-weight: 400;
-`,Qt=e.div`
+`,Xt=e.div`
   display: flex;
   gap: 8px;
   color: #52616a;
@@ -316,19 +316,19 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   strong {
     font-weight: 600;
   }
-`,$t=e(Kt)`
+`,Zt=e(Wt)`
   background: #f3f5f6;
   padding: 12px;
   border-radius: 7px;
   color: #35424a;
-`,en=e.div`
+`,Qt=e.div`
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
   border-top: 1px solid #dcdcda;
   background: #fff;
-`,tn=e.div`
+`,$t=e.div`
   display: flex;
   align-items: center;
   gap: 12px;
@@ -338,7 +338,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   color: #1e3538;
   font-size: 12px;
   line-height: 16px;
-`,nn=e.span`
+`,en=e.span`
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -346,7 +346,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   border-radius: 16px;
   background: #f7f7f7;
   font-weight: 600;
-`,rn=e.span`
+`,tn=e.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -360,13 +360,13 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     width: 11px;
     height: 11px;
   }
-`,an=e.div`
+`,nn=e.div`
   box-sizing: border-box;
   display: flex;
   flex: 1;
   min-height: 120px;
   border: ${({$focused:e})=>e?`1px solid #2f3130`:`1px solid transparent`};
-`,on=e.textarea`
+`,rn=e.textarea`
   box-sizing: border-box;
   flex: 1;
   width: 100%;
@@ -382,14 +382,14 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-`,sn=e.div`
+`,an=e.div`
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
   padding: 12px;
   border-top: 1px solid #dcdcda;
-`,cn=e.footer`
+`,on=e.footer`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -398,7 +398,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   padding: 20px;
   border-top: 1px solid #eae9e8;
   background: #fff;
-`,ln=e.div`
+`,sn=e.div`
   position: absolute;
   top: 24px;
   left: 50%;
@@ -412,7 +412,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
 
   > * {
     pointer-events: auto;
-    animation: ${bt} 0.24s ease both;
+    animation: ${vt} 0.24s ease both;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -420,39 +420,39 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
       animation: none;
     }
   }
-`;function un(e){return e?.customerName?e.customerName:e?.customer&&String(e.customer).split(/\s*[·•|]\s*/)[0].trim()||pt}function dn(e){return{subject:e?.subject||st,message:e?.message||ct,draft:e?.draft||lt,tags:e?.tags?.length?e.tags:ut,extraTagCount:e?.extraTagCount??3,timestamp:e?.timestamp||dt,channel:e?.channel||ft,customer:un(e),agentName:e?.agentName||mt,toLine:e?.toLine||ht}}function fn({onClose:e,onComplete:t,ticket:n,cardRef:r,doneCard:i}){let a=dn(n),[o,s]=(0,H.useState)(!1),[c,l]=(0,H.useState)(a.draft),[u,d]=(0,H.useState)(!1),[f,p]=(0,H.useState)(``),[m,h]=(0,H.useState)(!1),[g,_]=(0,H.useState)(null),[v,y]=(0,H.useState)(!1),b=(0,H.useRef)(0),x=()=>{v||s(t=>t||(window.setTimeout(()=>e?.(),it),!0))};return(0,H.useEffect)(()=>()=>window.clearTimeout(b.current),[]),(0,H.useEffect)(()=>{let e=e=>{e.key===`Escape`&&x()};return document.addEventListener(`keydown`,e),()=>document.removeEventListener(`keydown`,e)},[v]),(0,H.useEffect)(()=>{if(!g)return;let e=window.setTimeout(()=>_(null),3200);return()=>window.clearTimeout(e)},[g]),(0,rt.createPortal)((0,U.jsx)(xt,{$closing:o,onMouseDown:v?void 0:x,children:(0,U.jsx)(St,{role:`dialog`,"aria-modal":`true`,"aria-labelledby":`sample-ticket-title`,$closing:o,$completed:v,onMouseDown:e=>e.stopPropagation(),children:v&&i?(0,U.jsx)(wt,{ref:r,children:(0,U.jsx)(i,{})}):(0,U.jsxs)(U.Fragment,{children:[g?(0,U.jsx)(ln,{children:(0,U.jsxs)($e,{type:g===`error`?`error`:`success`,children:[(0,U.jsx)($e.Title,{children:g===`error`?u?`Send a reply before finishing.`:`Enter a reply to continue.`:`Reply sent. Status set to Solved.`}),(0,U.jsx)($e.Close,{"aria-label":`Close`,onClick:()=>_(null)})]})}):null,(0,U.jsxs)(Tt,{children:[(0,U.jsx)(Et,{children:(0,U.jsxs)(Dt,{children:[(0,U.jsx)(Ot,{id:`sample-ticket-title`,children:`Reply to a sample ticket`}),(0,U.jsxs)(kt,{children:[(0,U.jsx)(`p`,{children:`See how answering a customer works before real tickets come in.`}),(0,U.jsx)(`p`,{children:`Try writing a reply and sending it. Everything is saved in a ticket for quick reference.`})]})]})}),(0,U.jsx)(At,{children:(0,U.jsxs)(jt,{children:[(0,U.jsxs)(Mt,{children:[(0,U.jsxs)(Nt,{$solved:u,children:[(0,U.jsx)(Pt,{$solved:u,"aria-hidden":`true`}),u?`Solved`:`Open`]}),(0,U.jsxs)(Ft,{children:[(0,U.jsx)(It,{title:a.subject,children:a.subject}),(0,U.jsx)(Lt,{children:a.channel})]})]}),(0,U.jsxs)(Rt,{children:[(0,U.jsx)(zt,{children:`Tags`}),a.tags.map(e=>(0,U.jsxs)(Ve,{children:[(0,U.jsx)(`span`,{children:e}),(0,U.jsx)(Ve.Close,{"aria-label":`Remove ${e}`,onClick:()=>{}})]},e)),a.extraTagCount>0?(0,U.jsx)(Ve,{children:(0,U.jsxs)(`span`,{children:[`+`,a.extraTagCount]})}):null]}),(0,U.jsx)(Bt,{children:u?(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(Vt,{style:{position:`absolute`,left:27,right:13,top:-103,opacity:.35,pointerEvents:`none`},children:[(0,U.jsx)(Ht,{"aria-hidden":`true`,children:(0,U.jsx)(M,{})}),(0,U.jsxs)(`div`,{children:[(0,U.jsxs)(Ut,{children:[(0,U.jsx)(Wt,{children:a.customer}),(0,U.jsx)(Gt,{children:a.timestamp})]}),(0,U.jsx)(Kt,{children:a.message})]})]}),(0,U.jsxs)(qt,{children:[(0,U.jsx)(Ht,{$tone:`agent`,"aria-hidden":`true`,children:(0,U.jsx)(tt,{})}),(0,U.jsxs)(`div`,{style:{flex:1,minWidth:0},children:[(0,U.jsxs)(Jt,{children:[(0,U.jsxs)(Yt,{children:[(0,U.jsx)(`span`,{children:a.agentName}),(0,U.jsx)(nt,{"aria-hidden":`true`}),(0,U.jsx)(Xt,{"aria-hidden":`true`,children:`•`}),(0,U.jsx)(Zt,{children:`Just now`})]}),(0,U.jsxs)(Qt,{children:[(0,U.jsx)(`strong`,{children:`To:`}),(0,U.jsx)(`span`,{children:a.toLine})]})]}),(0,U.jsx)($t,{children:f})]})]})]}):(0,U.jsxs)(Vt,{children:[(0,U.jsx)(Ht,{"aria-hidden":`true`,children:(0,U.jsx)(M,{})}),(0,U.jsxs)(`div`,{children:[(0,U.jsxs)(Ut,{children:[(0,U.jsx)(Wt,{children:a.customer}),(0,U.jsx)(Gt,{children:a.timestamp})]}),(0,U.jsx)(Kt,{children:a.message})]})]})}),(0,U.jsxs)(en,{children:[(0,U.jsxs)(tn,{children:[(0,U.jsx)(`span`,{children:`To`}),(0,U.jsxs)(nn,{children:[(0,U.jsx)(rn,{"aria-hidden":`true`,children:(0,U.jsx)(M,{})}),`Customer`]})]}),(0,U.jsx)(an,{$focused:m&&!u,children:(0,U.jsx)(on,{"aria-label":`Reply`,spellCheck:!1,value:c,onChange:e=>l(e.target.value),onFocus:()=>h(!0),onBlur:()=>h(!1)})}),(0,U.jsx)(sn,{children:u?(0,U.jsx)(Be,{isPrimary:!0,onClick:()=>{u?i&&t?y(e=>e||(b.current=window.setTimeout(()=>t?.(),at),!0)):(t?.(),x()):_(`error`)},children:`Done`}):(0,U.jsx)(Be,{isPrimary:!0,onClick:()=>{let e=c.trim();e?(p(e),d(!0),l(``),_(`success`)):_(`error`)},children:`Send`})})]})]})})]}),(0,U.jsxs)(cn,{children:[(0,U.jsx)(Be,{isBasic:!0,onClick:x,children:`Close`}),(0,U.jsx)(et,{children:(0,U.jsx)(We,{href:`#`,isExternal:!0,onClick:e=>e.preventDefault(),children:`View ticket`})})]})]})})}),document.body)}var W=d,G={purpleBg:`#eee7f3`,cardBorder:`#d8dcde`,subtleBorder:`#eae9e8`,headerBg:`#f7f7f7`,azureBg:`#d9ecfc`,greyIconBg:`#e9ebed`,titleFg:`#2f3941`,bodyFg:`#68737d`,primaryFg:`#406cc4`,emphasisFg:`#2f3130`,buttonBorder:`#999b97`,dangerFg:`#c63f46`,successBg:`#4b7d04`,accentEmphasis:`#8d59b1`,successGreen:`#038153`,statusFg:`#293239`,blueBg:`#f3f6fb`,agentBubbleFg:`#16140c`,agentAvatarBg:`#16140c`,agentLabelFg:`rgba(0, 0, 0, 0.65)`,inputFocusBorder:`#1f73b7`,inputPlaceholderFg:`#68737d`,questionBorder:`#c2c8cc`},pn=i`
+`;function cn(e){return e?.customerName?e.customerName:e?.customer&&String(e.customer).split(/\s*[·•|]\s*/)[0].trim()||dt}function ln(e){return{subject:e?.subject||at,message:e?.message||ot,draft:e?.draft||st,tags:e?.tags?.length?e.tags:ct,extraTagCount:e?.extraTagCount??3,timestamp:e?.timestamp||lt,channel:e?.channel||ut,customer:cn(e),agentName:e?.agentName||ft,toLine:e?.toLine||pt}}function un({onClose:e,onComplete:t,ticket:n,cardRef:r,doneCard:i}){let a=ln(n),[o,s]=(0,H.useState)(!1),[c,l]=(0,H.useState)(a.draft),[u,d]=(0,H.useState)(!1),[f,p]=(0,H.useState)(``),[m,h]=(0,H.useState)(!1),[g,_]=(0,H.useState)(null),[v,y]=(0,H.useState)(!1),b=(0,H.useRef)(0),x=()=>{v||s(t=>t||(window.setTimeout(()=>e?.(),nt),!0))};return(0,H.useEffect)(()=>()=>window.clearTimeout(b.current),[]),(0,H.useEffect)(()=>{let e=e=>{e.key===`Escape`&&x()};return document.addEventListener(`keydown`,e),()=>document.removeEventListener(`keydown`,e)},[v]),(0,H.useEffect)(()=>{if(!g)return;let e=window.setTimeout(()=>_(null),3200);return()=>window.clearTimeout(e)},[g]),(0,tt.createPortal)((0,U.jsx)(yt,{$closing:o,onMouseDown:v?void 0:x,children:(0,U.jsx)(bt,{role:`dialog`,"aria-modal":`true`,"aria-labelledby":`sample-ticket-title`,$closing:o,$completed:v,onMouseDown:e=>e.stopPropagation(),children:v&&i?(0,U.jsx)(St,{ref:r,children:(0,U.jsx)(i,{})}):(0,U.jsxs)(U.Fragment,{children:[g?(0,U.jsx)(sn,{children:(0,U.jsxs)(G,{type:g===`error`?`error`:`success`,children:[(0,U.jsx)(G.Title,{children:g===`error`?u?`Send a reply before finishing.`:`Enter a reply to continue.`:`Reply sent. Status set to Solved.`}),(0,U.jsx)(G.Close,{"aria-label":`Close`,onClick:()=>_(null)})]})}):null,(0,U.jsxs)(Ct,{children:[(0,U.jsx)(wt,{children:(0,U.jsxs)(Tt,{children:[(0,U.jsx)(Et,{id:`sample-ticket-title`,children:`Reply to a sample ticket`}),(0,U.jsxs)(Dt,{children:[(0,U.jsx)(`p`,{children:`See how answering a customer works before real tickets come in.`}),(0,U.jsx)(`p`,{children:`Try writing a reply and sending it. Everything is saved in a ticket for quick reference.`})]})]})}),(0,U.jsx)(Ot,{children:(0,U.jsxs)(kt,{children:[(0,U.jsxs)(At,{children:[(0,U.jsxs)(jt,{$solved:u,children:[(0,U.jsx)(Mt,{$solved:u,"aria-hidden":`true`}),u?`Solved`:`Open`]}),(0,U.jsxs)(Nt,{children:[(0,U.jsx)(Pt,{title:a.subject,children:a.subject}),(0,U.jsx)(Ft,{children:a.channel})]})]}),(0,U.jsxs)(It,{children:[(0,U.jsx)(Lt,{children:`Tags`}),a.tags.map(e=>(0,U.jsxs)(Ve,{children:[(0,U.jsx)(`span`,{children:e}),(0,U.jsx)(Ve.Close,{"aria-label":`Remove ${e}`,onClick:()=>{}})]},e)),a.extraTagCount>0?(0,U.jsx)(Ve,{children:(0,U.jsxs)(`span`,{children:[`+`,a.extraTagCount]})}):null]}),(0,U.jsx)(Rt,{children:u?(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(zt,{style:{position:`absolute`,left:27,right:13,top:-103,opacity:.35,pointerEvents:`none`},children:[(0,U.jsx)(Bt,{"aria-hidden":`true`,children:(0,U.jsx)(N,{})}),(0,U.jsxs)(`div`,{children:[(0,U.jsxs)(Vt,{children:[(0,U.jsx)(Ht,{children:a.customer}),(0,U.jsx)(Ut,{children:a.timestamp})]}),(0,U.jsx)(Wt,{children:a.message})]})]}),(0,U.jsxs)(Gt,{children:[(0,U.jsx)(Bt,{$tone:`agent`,"aria-hidden":`true`,children:(0,U.jsx)($e,{})}),(0,U.jsxs)(`div`,{style:{flex:1,minWidth:0},children:[(0,U.jsxs)(Kt,{children:[(0,U.jsxs)(qt,{children:[(0,U.jsx)(`span`,{children:a.agentName}),(0,U.jsx)(et,{"aria-hidden":`true`}),(0,U.jsx)(Jt,{"aria-hidden":`true`,children:`•`}),(0,U.jsx)(Yt,{children:`Just now`})]}),(0,U.jsxs)(Xt,{children:[(0,U.jsx)(`strong`,{children:`To:`}),(0,U.jsx)(`span`,{children:a.toLine})]})]}),(0,U.jsx)(Zt,{children:f})]})]})]}):(0,U.jsxs)(zt,{children:[(0,U.jsx)(Bt,{"aria-hidden":`true`,children:(0,U.jsx)(N,{})}),(0,U.jsxs)(`div`,{children:[(0,U.jsxs)(Vt,{children:[(0,U.jsx)(Ht,{children:a.customer}),(0,U.jsx)(Ut,{children:a.timestamp})]}),(0,U.jsx)(Wt,{children:a.message})]})]})}),(0,U.jsxs)(Qt,{children:[(0,U.jsxs)($t,{children:[(0,U.jsx)(`span`,{children:`To`}),(0,U.jsxs)(en,{children:[(0,U.jsx)(tn,{"aria-hidden":`true`,children:(0,U.jsx)(N,{})}),`Customer`]})]}),(0,U.jsx)(nn,{$focused:m&&!u,children:(0,U.jsx)(rn,{"aria-label":`Reply`,spellCheck:!1,value:c,onChange:e=>l(e.target.value),onFocus:()=>h(!0),onBlur:()=>h(!1)})}),(0,U.jsx)(an,{children:u?(0,U.jsx)(Be,{isPrimary:!0,onClick:()=>{u?i&&t?y(e=>e||(b.current=window.setTimeout(()=>t?.(),rt),!0)):(t?.(),x()):_(`error`)},children:`Done`}):(0,U.jsx)(Be,{isPrimary:!0,onClick:()=>{let e=c.trim();e?(p(e),d(!0),l(``),_(`success`)):_(`error`)},children:`Send`})})]})]})})]}),(0,U.jsxs)(on,{children:[(0,U.jsx)(Be,{isBasic:!0,onClick:x,children:`Close`}),(0,U.jsx)(Qe,{children:(0,U.jsx)(We,{href:`#`,isExternal:!0,onClick:e=>e.preventDefault(),children:`View ticket`})})]})]})})}),document.body)}var K=d,q={purpleBg:`#eee7f3`,cardBorder:`#d8dcde`,subtleBorder:`#eae9e8`,headerBg:`#f7f7f7`,azureBg:`#d9ecfc`,greyIconBg:`#e9ebed`,titleFg:`#2f3941`,bodyFg:`#68737d`,primaryFg:`#406cc4`,emphasisFg:`#2f3130`,buttonBorder:`#999b97`,dangerFg:`#c63f46`,successBg:`#4b7d04`,accentEmphasis:`#8d59b1`,successGreen:`#038153`,statusFg:`#293239`,blueBg:`#f3f6fb`,agentBubbleFg:`#16140c`,agentAvatarBg:`#16140c`,agentLabelFg:`rgba(0, 0, 0, 0.65)`,inputFocusBorder:`#1f73b7`,inputPlaceholderFg:`#68737d`,questionBorder:`#c2c8cc`},dn=i`
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
+  }
+`,fn=i`
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+`,pn=i`
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 `,mn=i`
   from {
     opacity: 1;
+    transform: translateY(0) scale(1);
   }
   to {
     opacity: 0;
+    transform: translateY(14px) scale(0.94);
   }
 `,hn=i`
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-`,gn=i`
-  from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(14px) scale(0.94);
-  }
-`,_n=i`
   from {
     opacity: 0;
     transform: translateY(22px) scale(0.985);
@@ -461,7 +461,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-`,vn=e.div`
+`,gn=e.div`
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -473,11 +473,11 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   animation: ${({$closing:e,$instant:t,$slowEnter:r})=>e?n`
-          ${mn} 0.24s ease-in both
+          ${fn} 0.24s ease-in both
         `:t?`none`:r?n`
-              ${pn} 0.7s ease-out both
+              ${dn} 0.7s ease-out both
             `:n`
-              ${pn} 0.24s ease-out both
+              ${dn} 0.24s ease-out both
             `};
 
   @media (max-width: 768px) {
@@ -488,14 +488,14 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`,yn=e.div`
+`,_n=e.div`
   position: relative;
   display: flex;
   flex-direction: column;
   width: ${({$width:e})=>e}px;
   max-width: calc(100vw - 48px);
   max-height: calc(100vh - 48px);
-  background: ${W.white};
+  background: ${K.white};
   border-radius: 16px;
   box-shadow: 0 20px 28px rgba(10, 13, 14, 0.16);
   overflow: hidden;
@@ -506,11 +506,11 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   transition: width 0.44s cubic-bezier(0.16, 1, 0.3, 1),
     max-width 0.44s cubic-bezier(0.16, 1, 0.3, 1);
   animation: ${({$closing:e,$slowEnter:t})=>e?n`
-          ${gn} 0.24s cubic-bezier(0.4, 0, 1, 1) both
+          ${mn} 0.24s cubic-bezier(0.4, 0, 1, 1) both
         `:t?n`
-            ${_n} 0.85s cubic-bezier(0.22, 1, 0.36, 1) both
+            ${hn} 0.85s cubic-bezier(0.22, 1, 0.36, 1) both
           `:n`
-            ${hn} 0.24s cubic-bezier(0.16, 1, 0.3, 1) both
+            ${pn} 0.24s cubic-bezier(0.16, 1, 0.3, 1) both
           `};
 
   /* On small screens tall modals (stacked customize panel, card grid, chat)
@@ -547,7 +547,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
         overflow: hidden;
       }
     `}
-`,bn=e.button`
+`,vn=e.button`
   position: absolute;
   top: 16px;
   right: 16px;
@@ -561,7 +561,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: ${W.grey[600]};
+  color: ${K.grey[600]};
   cursor: pointer;
   transition: background-color 0.15s ease;
 
@@ -573,26 +573,26 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     width: 18px;
     height: 18px;
   }
-`,xn=240;function K({width:e,onClose:t,onComplete:n,children:r,labelledBy:i,instantOverlay:a=!1,slowEnter:o=!1,fill:s=!1}){let[c,l]=(0,H.useState)(!1),u=e=>{let r=e===`complete`;l(e=>e||(window.setTimeout(()=>{t?.(),r&&n?.()},xn),!0))};return(0,H.useEffect)(()=>{let e=e=>{e.key===`Escape`&&u()};return document.addEventListener(`keydown`,e),()=>document.removeEventListener(`keydown`,e)},[]),(0,rt.createPortal)((0,U.jsx)(vn,{$closing:c,$instant:a,$slowEnter:o,onMouseDown:u,children:(0,U.jsx)(yn,{role:`dialog`,"aria-modal":`true`,"aria-labelledby":i,$width:e,$closing:c,$slowEnter:o,$fill:s,onMouseDown:e=>e.stopPropagation(),children:typeof r==`function`?r(u):r})}),document.body)}var q=e.p`
+`,yn=240;function bn({width:e,onClose:t,onComplete:n,children:r,labelledBy:i,instantOverlay:a=!1,slowEnter:o=!1,fill:s=!1}){let[c,l]=(0,H.useState)(!1),u=e=>{let r=e===`complete`;l(e=>e||(window.setTimeout(()=>{t?.(),r&&n?.()},yn),!0))};return(0,H.useEffect)(()=>{let e=e=>{e.key===`Escape`&&u()};return document.addEventListener(`keydown`,e),()=>document.removeEventListener(`keydown`,e)},[]),(0,tt.createPortal)((0,U.jsx)(gn,{$closing:c,$instant:a,$slowEnter:o,onMouseDown:u,children:(0,U.jsx)(_n,{role:`dialog`,"aria-modal":`true`,"aria-labelledby":i,$width:e,$closing:c,$slowEnter:o,$fill:s,onMouseDown:e=>e.stopPropagation(),children:typeof r==`function`?r(u):r})}),document.body)}var xn=e.p`
   margin: 0;
   font-size: 22px;
   line-height: 28px;
   font-weight: 600;
   letter-spacing: 0.352px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 `,J=e.p`
   margin: 0;
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 `,Sn=e.div`
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 12px 24px;
-  background: ${G.headerBg};
-  border-bottom: 1px solid ${G.cardBorder};
+  background: ${q.headerBg};
+  border-bottom: 1px solid ${q.cardBorder};
 `,Cn=e.div`
   display: flex;
   align-items: center;
@@ -601,8 +601,8 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   width: ${({$size:e})=>e||32}px;
   height: ${({$size:e})=>e||32}px;
   border-radius: 8px;
-  background: ${({$bg:e})=>e||G.azureBg};
-  color: ${W.grey[800]};
+  background: ${({$bg:e})=>e||q.azureBg};
+  color: ${K.grey[800]};
 
   svg {
     width: ${({$icon:e})=>e||16}px;
@@ -614,7 +614,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 `,Tn=e.button`
   display: inline-flex;
   align-items: center;
@@ -622,10 +622,10 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   gap: 8px;
   height: 40px;
   padding: 10px 16px;
-  border: 1px solid ${({$borderColor:e})=>e||G.buttonBorder};
+  border: 1px solid ${({$borderColor:e})=>e||q.buttonBorder};
   border-radius: 99px;
   background: transparent;
-  color: ${({$color:e})=>e||G.emphasisFg};
+  color: ${({$color:e})=>e||q.emphasisFg};
   font-family: inherit;
   font-size: 14px;
   line-height: 20px;
@@ -648,7 +648,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: ${G.primaryFg};
+  color: ${q.primaryFg};
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
@@ -681,8 +681,8 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   flex-wrap: ${({$singleRow:e})=>e?`nowrap`:`wrap`};
   gap: ${({$singleRow:e})=>e?`8px`:`12px`};
   padding: 20px;
-  background: ${W.white};
-  border-top: 1px solid ${G.subtleBorder};
+  background: ${K.white};
+  border-top: 1px solid ${q.subtleBorder};
   flex-shrink: 0;
 
   @media (max-width: 640px) {
@@ -700,7 +700,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   border: none;
   border-radius: 99px;
   background: transparent;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
   font-family: inherit;
   font-size: 14px;
   line-height: 20px;
@@ -753,15 +753,15 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
 `,Nn=e(Mn)`
   border: none;
   background: transparent;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 
   &:hover {
     background: rgba(100, 104, 100, 0.08);
   }
 `,Pn=e(Mn)`
   border: none;
-  background: ${G.emphasisFg};
-  color: ${W.white};
+  background: ${q.emphasisFg};
+  color: ${K.white};
 
   &:hover {
     opacity: 0.9;
@@ -771,13 +771,13 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   flex-direction: column;
   gap: 20px;
   padding: 32px;
-  background: ${G.purpleBg};
+  background: ${q.purpleBg};
   overflow-y: auto;
 `,e.div`
   display: flex;
   flex-direction: column;
-  background: ${W.white};
-  border: 1px solid ${G.cardBorder};
+  background: ${K.white};
+  border: 1px solid ${q.cardBorder};
   border-radius: 16px;
   min-height: ${({$minHeight:e})=>e?`${e}px`:`auto`};
   overflow: hidden;
@@ -796,7 +796,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${W.grey[900]};
+  color: ${K.grey[900]};
 `,In=e.div`
   display: flex;
   align-items: center;
@@ -808,9 +808,9 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  border: 1px solid ${G.cardBorder};
+  border: 1px solid ${q.cardBorder};
   border-radius: 4px;
-  background: ${W.white};
+  background: ${K.white};
 `,Rn=e.span`
   flex: 1 1 0;
   min-width: 0;
@@ -820,12 +820,12 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
-`,zn=e(_e)`
+  color: ${q.titleFg};
+`,zn=e(ge)`
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  color: ${G.successGreen};
+  color: ${q.successGreen};
 `,Bn=e.button`
   display: inline-flex;
   align-items: center;
@@ -837,7 +837,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: ${W.grey[600]};
+  color: ${K.grey[600]};
   cursor: pointer;
   transition: background-color 0.15s ease;
 
@@ -858,7 +858,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   padding: 0;
   border: none;
   background: transparent;
-  color: ${G.primaryFg};
+  color: ${q.primaryFg};
   font-family: inherit;
   font-size: 14px;
   line-height: 20px;
@@ -874,7 +874,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     width: 20px;
     height: 20px;
   }
-`,Hn=[`heyricochet.com/policies/refund-policy`,`heyricochet.com/pages/shipping`,`heyricochet.com/pages/faq`];function Un(){return(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(Fn,{children:`Start URLs`}),Hn.map((e,t)=>(0,U.jsxs)(In,{children:[(0,U.jsxs)(Ln,{children:[(0,U.jsx)(Rn,{children:e}),(0,U.jsx)(zn,{"aria-label":`Valid`})]}),(0,U.jsx)(Bn,{type:`button`,"aria-label":`Remove URL`,children:(0,U.jsx)(A,{})})]},t)),(0,U.jsxs)(Vn,{type:`button`,children:[(0,U.jsx)(h,{}),`Add URL`]})]})}var Wn=e.div`
+`,Hn=[`heyricochet.com/policies/refund-policy`,`heyricochet.com/pages/shipping`,`heyricochet.com/pages/faq`];function Un(){return(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(Fn,{children:`Start URLs`}),Hn.map((e,t)=>(0,U.jsxs)(In,{children:[(0,U.jsxs)(Ln,{children:[(0,U.jsx)(Rn,{children:e}),(0,U.jsx)(zn,{"aria-label":`Valid`})]}),(0,U.jsx)(Bn,{type:`button`,"aria-label":`Remove URL`,children:(0,U.jsx)(j,{})})]},t)),(0,U.jsxs)(Vn,{type:`button`,children:[(0,U.jsx)(h,{}),`Add URL`]})]})}var Wn=e.div`
   display: flex;
   flex: 1 1 auto;
   min-height: 0;
@@ -905,7 +905,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   flex-direction: column;
   gap: 20px;
   padding: 32px;
-  background: ${G.purpleBg};
+  background: ${q.purpleBg};
 
   @media (max-width: 520px) {
     padding: 24px;
@@ -917,8 +917,8 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   height: 20px;
   padding: 2px 8px;
   border-radius: 99px;
-  background: ${G.accentEmphasis};
-  color: ${W.white};
+  background: ${q.accentEmphasis};
+  color: ${K.white};
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
@@ -933,10 +933,10 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   width: 100%;
   max-width: ${({$wide:e})=>e?`none`:`370px`};
   padding: 12px 12px 12px 20px;
-  border: ${({$selected:e})=>e?`2px solid ${G.primaryFg}`:`1px solid ${G.subtleBorder}`};
+  border: ${({$selected:e})=>e?`2px solid ${q.primaryFg}`:`1px solid ${q.subtleBorder}`};
   border-radius: ${({$selected:e,$accordion:t})=>e&&t?`8px 8px 0 0`:`8px`};
   border-bottom-width: ${({$selected:e,$accordion:t})=>e&&t?`0`:void 0};
-  background: ${W.white};
+  background: ${K.white};
   cursor: pointer;
   text-align: left;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -948,7 +948,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   display: inline-flex;
   flex-shrink: 0;
   margin-left: 8px;
-  color: ${G.bodyFg};
+  color: ${q.bodyFg};
   transform: rotate(${({$open:e})=>e?`180deg`:`0deg`});
   transition: transform 0.16s ease;
 
@@ -979,10 +979,10 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   position: relative;
   display: flex;
   flex-direction: column;
-  border: 2px solid ${G.primaryFg};
-  border-top: 1px solid ${G.subtleBorder};
+  border: 2px solid ${q.primaryFg};
+  border-top: 1px solid ${q.subtleBorder};
   border-radius: 0 0 8px 8px;
-  background: ${W.white};
+  background: ${K.white};
   overflow: hidden;
 `,tr=e.div`
   box-sizing: border-box;
@@ -1006,7 +1006,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1023,15 +1023,15 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
 `,or=e.span`
   font-size: 12px;
   line-height: 16px;
-  color: ${G.statusFg};
+  color: ${q.statusFg};
 `,sr=e.div`
   position: relative;
   display: flex;
   flex: 1 1 0;
   min-height: 0;
   flex-direction: column;
-  background: ${W.white};
-  border: 1px solid ${G.cardBorder};
+  background: ${K.white};
+  border: 1px solid ${q.cardBorder};
   border-radius: 16px;
   overflow: hidden;
 `,cr=e.div`
@@ -1048,7 +1048,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${({$dark:e})=>e?G.titleFg:G.bodyFg};
+  color: ${({$dark:e})=>e?q.titleFg:q.bodyFg};
 `;e.div`
   height: 20px;
 `;var ur=e.div`
@@ -1057,8 +1057,8 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   justify-content: space-between;
   gap: 12px;
   padding: 20px;
-  background: ${G.headerBg};
-  border-top: 1px solid ${G.subtleBorder};
+  background: ${q.headerBg};
+  border-top: 1px solid ${q.subtleBorder};
 `,dr=e.div`
   display: flex;
   align-items: center;
@@ -1078,9 +1078,9 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   cursor: pointer;
   transition: background-color 0.15s ease, opacity 0.15s ease;
 `,pr=e(fr)`
-  border: 1px solid ${G.dangerFg};
+  border: 1px solid ${q.dangerFg};
   background: transparent;
-  color: ${G.dangerFg};
+  color: ${q.dangerFg};
 
   &:hover {
     background: rgba(198, 63, 70, 0.06);
@@ -1088,15 +1088,15 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
 `,mr=e(fr)`
   border: none;
   background: transparent;
-  color: ${G.primaryFg};
+  color: ${q.primaryFg};
 
   &:hover {
     background: rgba(64, 108, 196, 0.08);
   }
 `,hr=e(fr)`
   border: none;
-  background: ${G.successBg};
-  color: ${W.white};
+  background: ${q.successBg};
+  color: ${K.white};
 
   &:hover {
     opacity: 0.9;
@@ -1106,15 +1106,15 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   min-width: 0;
   margin: 0;
   padding: 6px 10px;
-  border: 1px solid ${G.inputFocusBorder};
+  border: 1px solid ${q.inputFocusBorder};
   border-radius: 8px;
-  background: ${W.white};
+  background: ${K.white};
   font-family: inherit;
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 
   &:focus {
     outline: none;
@@ -1125,14 +1125,14 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   min-height: 320px;
   box-sizing: border-box;
   padding: 12px 14px;
-  border: 1px solid ${G.inputFocusBorder};
+  border: 1px solid ${q.inputFocusBorder};
   border-radius: 8px;
-  background: ${W.white};
+  background: ${K.white};
   font-family: inherit;
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
   resize: vertical;
 
   &:focus {
@@ -1168,9 +1168,9 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   min-width: 260px;
   max-width: calc(100% - 48px);
   padding: 16px 40px 16px 12px;
-  border: 1px solid ${G.cardBorder};
+  border: 1px solid ${q.cardBorder};
   border-radius: 16px;
-  background: ${W.white};
+  background: ${K.white};
   box-shadow: 0 16px 12px rgba(12, 12, 13, 0.16);
   animation: ${({$closing:e})=>e?n`
           ${yr} 0.22s ease-in both
@@ -1184,7 +1184,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
 `,xr=e.span`
   display: inline-flex;
   flex-shrink: 0;
-  color: ${({$published:e})=>e?G.successBg:W.grey[700]};
+  color: ${({$published:e})=>e?q.successBg:K.grey[700]};
 
   svg {
     width: 20px;
@@ -1198,7 +1198,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${({$published:e})=>e?G.successBg:G.emphasisFg};
+  color: ${({$published:e})=>e?q.successBg:q.emphasisFg};
 `,Cr=e.button`
   position: absolute;
   top: 7px;
@@ -1212,7 +1212,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: ${W.grey[600]};
+  color: ${K.grey[600]};
   cursor: pointer;
   transition: background-color 0.15s ease;
 
@@ -1224,7 +1224,7 @@ import{a as e,f as t,i as n,l as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     width: 14px;
     height: 14px;
   }
-`,wr=3200,Tr=220;function Er({variant:e,onDismiss:t,removedLabel:n=`Article deleted`}){let[r,i]=(0,H.useState)(!1),a=e===`published`;return(0,H.useEffect)(()=>{let e=window.setTimeout(()=>i(!0),wr);return()=>window.clearTimeout(e)},[]),(0,H.useEffect)(()=>{if(!r)return;let e=window.setTimeout(t,Tr);return()=>window.clearTimeout(e)},[r,t]),(0,U.jsxs)(br,{$closing:r,role:`status`,"aria-live":`polite`,children:[(0,U.jsx)(xr,{$published:a,children:a?(0,U.jsx)(ne,{}):(0,U.jsx)(w,{})}),(0,U.jsx)(Sr,{$published:a,children:a?`Article published`:n}),(0,U.jsx)(Cr,{type:`button`,"aria-label":`Dismiss`,onClick:()=>i(!0),children:(0,U.jsx)(A,{})})]})}var Dr=`Office location and availability
+`,wr=3200,Tr=220;function Er({variant:e,onDismiss:t,removedLabel:n=`Article deleted`}){let[r,i]=(0,H.useState)(!1),a=e===`published`;return(0,H.useEffect)(()=>{let e=window.setTimeout(()=>i(!0),wr);return()=>window.clearTimeout(e)},[]),(0,H.useEffect)(()=>{if(!r)return;let e=window.setTimeout(t,Tr);return()=>window.clearTimeout(e)},[r,t]),(0,U.jsxs)(br,{$closing:r,role:`status`,"aria-live":`polite`,children:[(0,U.jsx)(xr,{$published:a,children:a?(0,U.jsx)(O,{}):(0,U.jsx)(w,{})}),(0,U.jsx)(Sr,{$published:a,children:a?`Article published`:n}),(0,U.jsx)(Cr,{type:`button`,"aria-label":`Dismiss`,onClick:()=>i(!0),children:(0,U.jsx)(j,{})})]})}var Dr=`Office location and availability
 
 Hey Ricochet is based in Buda, Texas and offers in-person support during set office hours. You're welcome to stop by during the times below, or schedule a Friday appointment for a dedicated visit.
 
@@ -1276,7 +1276,7 @@ Tips for visiting
   padding: 40px;
   font-size: 14px;
   line-height: 20px;
-  color: ${G.bodyFg};
+  color: ${q.bodyFg};
   text-align: center;
 `,Mr=[{id:`a1`,title:`When can I visit in person?`,body:Dr,published:!1},{id:`a2`,title:`What are your shipping options?`,body:`Shipping methods and delivery times
 
@@ -1330,13 +1330,13 @@ Options
 
 Response times
 • Chat: typically within a few minutes
-• Email: within one business day`,published:!0}],Nr={id:`crawler-1`,type:`crawler`,title:`AI agent crawler`,published:!1};function Pr(e,t,n=Mr){let r=n.map(e=>({...e,type:`article`}));return e?[t===`knowledge`?{...Nr,published:!0}:{...Nr},...r]:r}function Fr(e,t){return t===`knowledge`?`a1`:e?Nr.id:`a1`}function Ir(e,t){return e.type===`crawler`&&t===`knowledge`?`Crawl completed`:e.published?`Published`:`Draft`}function Lr(e,t){return e.type===`crawler`&&t===`knowledge`||e.published}function Rr({onClose:e,onResolved:t,includeCrawlerFirst:n=!1,variant:r=`articles`,articles:i}){let a=(0,H.useRef)(Pr(n,r,i||Mr)),[o,s]=(0,H.useState)(a.current),[c,l]=(0,H.useState)(Fr(n,r)),[u,d]=(0,H.useState)(`next`),[f,m]=(0,H.useState)(null),[h,g]=(0,H.useState)(!1),[_,v]=(0,H.useState)(null),[y,x]=(0,H.useState)(0),C=(0,H.useRef)(null),w=(0,H.useRef)(null),T=(0,H.useRef)(null),E=(0,H.useCallback)(()=>m(null),[]),ee=(0,H.useRef)(!1),te=(0,H.useRef)(null),ne=(0,H.useRef)(null);(0,H.useEffect)(()=>{if(ee.current||!(o.length===0||o.every(e=>e.published)))return;ee.current=!0,te.current={published:o.filter(e=>e.published).length,deleted:a.current.length-o.length};let e=window.setTimeout(()=>ne.current?.(`complete`),900);return()=>window.clearTimeout(e)},[o]);let O=o.findIndex(e=>e.id===c),k=o[O]||o[0],j=e=>{let t=o.findIndex(t=>t.id===e);t!==-1&&e!==c&&(d(t>O?`next`:`prev`),g(!1),l(e))},M=e=>s(t=>t.map(t=>t.id===c?{...t,...e}:t)),N=()=>{s(e=>e.map(e=>e.id===c?{...e,published:!0}:e)),m(`published`);let e=[...o.slice(O+1),...o.slice(0,O)].find(e=>e.id!==c&&!e.published);if(e){let t=o.findIndex(t=>t.id===e.id);d(t>O?`next`:`prev`),g(!1),l(e.id)}},P=()=>{if(k?.type===`crawler`)return;m(`deleted`),g(!1);let e=o[O+1]||o[O-1]||null;d(o[O+1]?`next`:`prev`),s(e=>e.filter(e=>e.id!==c)),e&&l(e.id)},F=r===`knowledge`;(0,H.useEffect)(()=>{if(!F)return;let e=C.current;if(!e)return;let t=e.clientHeight,n=new ResizeObserver(()=>{let n=e.clientHeight;Math.abs(n-t)<1||(t=n,x(e=>e+1))});return n.observe(e),()=>n.disconnect()},[F]),(0,H.useLayoutEffect)(()=>{if(!F)return;let e=C.current;if(!e)return;let t=[...e.querySelectorAll(`[data-accordion-item]`)],n=t.findIndex(e=>e.dataset.articleId===c),r=t[n],i=r?.querySelector(`[data-article-body]`);if(!r||!i||n<0)return;let a=n>0?t[n-1]:null,o=n<t.length-1?t[n+1]:null,s=e.querySelector(`[data-accordion-list]`),l=s&&parseFloat(getComputedStyle(s).rowGap)||0,u=e.closest(`[role="dialog"]`)?.querySelector(`[aria-label="Close"]`),d=e.getBoundingClientRect().top,f=u?Math.max(16,Math.round(u.getBoundingClientRect().bottom-d+8)):16,p=r.getBoundingClientRect().height-i.getBoundingClientRect().height,m=a?a.getBoundingClientRect().height:0,h=o?o.getBoundingClientRect().height:0,g;if(a){let t=l+(o?l:0);g=e.clientHeight-f-16-m-h-t-p}else{let t=r.getBoundingClientRect().top-d+e.scrollTop,n=o?l:0;g=e.clientHeight-16-t-h-n-p}let _=Math.max(120,Math.round(g));i.style.height=`${_}px`,i.style.maxHeight=`none`,v(e=>e===_?e:_);let y=w.current!==null&&w.current!==c;y&&(T.current=null),w.current=c;let b=0;if(a){let t=a.getBoundingClientRect().top-e.getBoundingClientRect().top;b=Math.max(0,Math.round(e.scrollTop+t-f))}if(Math.abs(e.scrollTop-b)<2||!y&&T.current===b)return;T.current=b;let x=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;e.scrollTo({top:b,behavior:y&&!x?`smooth`:`auto`})},[F,c,y]);let I=F?b:D,L=F?o.filter(e=>e.type!==`crawler`):o,ie=(e,{accordion:t=!1}={})=>(0,U.jsxs)(Yn,{type:`button`,$selected:e.id===c,$compactGap:F,$wide:t,$accordion:t,"aria-expanded":t?e.id===c:void 0,onClick:()=>j(e.id),children:[(0,U.jsx)(Cn,{$bg:e.type===`crawler`?G.azureBg:G.greyIconBg,children:e.type===`crawler`?(0,U.jsx)(p,{}):(0,U.jsx)(I,{})}),(0,U.jsxs)(nr,{children:[(0,U.jsx)(rr,{children:e.title}),(0,U.jsxs)(ir,{children:[(0,U.jsx)(ar,{$published:Lr(e,r)}),(0,U.jsx)(or,{children:Ir(e,r)})]})]}),t&&(0,U.jsx)(Xn,{$open:e.id===c,"aria-hidden":`true`,children:(0,U.jsx)(re,{})})]},e.id);return(0,U.jsx)(K,{width:F?640:1024,fill:F,onClose:e,onComplete:()=>t?.(te.current),labelledBy:`review-articles-title`,children:e=>(ne.current=e,(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(bn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(A,{})}),F?(0,U.jsxs)(Zn,{ref:C,children:[(0,U.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:12,paddingRight:28},children:[(0,U.jsx)(q,{id:`review-articles-title`,children:`Review knowledge`}),(0,U.jsx)(J,{children:`Review the content AI generated from your website, and publish drafts to help your AI agent answer more.`})]}),(0,U.jsx)(Qn,{"data-accordion-list":!0,children:L.map(e=>{let t=e.id===c;return(0,U.jsxs)($n,{"data-accordion-item":!0,"data-article-id":e.id,children:[ie(e,{accordion:!0}),t&&(0,U.jsxs)(er,{children:[(0,U.jsx)(tr,{"data-article-body":!0,$height:_,children:e.type===`crawler`?(0,U.jsx)(Un,{}):(0,U.jsx)(lr,{style:{whiteSpace:`pre-wrap`},children:e.body})}),(0,U.jsxs)(ur,{children:[(0,U.jsx)(pr,{type:`button`,onClick:P,children:`Archive`}),(0,U.jsx)(dr,{children:(0,U.jsx)(hr,{type:`button`,onClick:N,children:`Publish`})})]}),f&&(0,U.jsx)(Er,{variant:f,removedLabel:`Article archived`,onDismiss:E},`${f}-${c}`)]})]},e.id)})})]}):(0,U.jsxs)(Wn,{children:[(0,U.jsxs)(Gn,{children:[(0,U.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:12},children:[(0,U.jsx)(q,{id:`review-articles-title`,children:F?`Review knowledge`:`Review articles`}),(0,U.jsx)(J,{children:F?`Review the content AI generated from your website, and publish drafts to help your AI agent answer more.`:`We used AI and info from your website to get you started with articles.`})]}),(0,U.jsx)(Jn,{children:o.map(e=>ie(e))})]}),(0,U.jsxs)(Kn,{children:[(0,U.jsx)(qn,{children:k?.type===`crawler`?`Crawler content`:`Article content`}),(0,U.jsxs)(sr,{children:[k?(0,U.jsx)(Ar,{$direction:u,children:k.type===`crawler`?(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(Sn,{children:[(0,U.jsx)(Cn,{$bg:G.azureBg,$size:40,$icon:16,children:(0,U.jsx)(p,{})}),(0,U.jsx)(wn,{children:k.title})]}),(0,U.jsx)(cr,{children:(0,U.jsx)(Un,{})}),(0,U.jsx)(ur,{children:(0,U.jsx)(dr,{style:{marginLeft:`auto`},children:(0,U.jsx)(hr,{type:`button`,onClick:N,children:`Done`})})})]}):(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(Sn,{children:[(0,U.jsx)(Cn,{$bg:G.azureBg,$size:40,$icon:16,children:(0,U.jsx)(I,{})}),!F&&h?(0,U.jsx)(gr,{"aria-label":`Article title`,value:k.title,onChange:e=>M({title:e.target.value})}):(0,U.jsx)(wn,{children:k.title})]}),(0,U.jsx)(cr,{children:!F&&h?(0,U.jsx)(_r,{"aria-label":`Article body`,value:k.body,onChange:e=>M({body:e.target.value})}):(0,U.jsx)(lr,{style:{whiteSpace:`pre-wrap`},children:k.body})}),(0,U.jsxs)(ur,{children:[(0,U.jsx)(pr,{type:`button`,onClick:P,children:F?`Archive`:`Delete`}),(0,U.jsxs)(dr,{children:[!F&&(0,U.jsx)(mr,{type:`button`,onClick:()=>g(e=>!e),children:h?`Done`:`Edit`}),(0,U.jsx)(hr,{type:`button`,onClick:N,children:`Publish`})]})]})]})},c):(0,U.jsx)(jr,{children:`All articles reviewed.`}),f&&(0,U.jsx)(Er,{variant:f,removedLabel:F?`Article archived`:`Article deleted`,onDismiss:E},`${f}-${c}`)]})]})]}),(0,U.jsx)(Dn,{$singleRow:F,children:F?(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(On,{type:`button`,onClick:e,children:`Close`}),(0,U.jsxs)(kn,{children:[(0,U.jsxs)(En,{href:`#`,onClick:e=>e.preventDefault(),children:[(0,U.jsx)(An,{children:`Edit in Knowledge admin`}),(0,U.jsx)(jn,{children:`Edit`}),(0,U.jsx)(S,{})]}),(0,U.jsxs)(Tn,{type:`button`,onClick:e,children:[(0,U.jsx)(An,{children:`Test your AI agent again`}),(0,U.jsx)(jn,{children:`Test AI agent`})]})]})]}):(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(En,{href:`#`,onClick:e=>e.preventDefault(),children:[`Manage in Knowledge admin`,(0,U.jsx)(S,{})]}),(0,U.jsx)(Tn,{type:`button`,onClick:e,children:`Close`})]})})]}))})}var zr=e.div`
+• Email: within one business day`,published:!0}],Nr={id:`crawler-1`,type:`crawler`,title:`AI agent crawler`,published:!1};function Pr(e,t,n=Mr){let r=n.map(e=>({...e,type:`article`}));return e?[t===`knowledge`?{...Nr,published:!0}:{...Nr},...r]:r}function Fr(e,t){return t===`knowledge`?`a1`:e?Nr.id:`a1`}function Ir(e,t){return e.type===`crawler`&&t===`knowledge`?`Crawl completed`:e.published?`Published`:`Draft`}function Lr(e,t){return e.type===`crawler`&&t===`knowledge`||e.published}function Rr({onClose:e,onResolved:t,includeCrawlerFirst:n=!1,variant:r=`articles`,articles:i}){let a=(0,H.useRef)(Pr(n,r,i||Mr)),[o,s]=(0,H.useState)(a.current),[c,l]=(0,H.useState)(Fr(n,r)),[u,d]=(0,H.useState)(`next`),[f,m]=(0,H.useState)(null),[h,g]=(0,H.useState)(!1),[_,v]=(0,H.useState)(null),[y,x]=(0,H.useState)(0),C=(0,H.useRef)(null),w=(0,H.useRef)(null),T=(0,H.useRef)(null),E=(0,H.useCallback)(()=>m(null),[]),ee=(0,H.useRef)(!1),te=(0,H.useRef)(null),O=(0,H.useRef)(null);(0,H.useEffect)(()=>{if(ee.current||!(o.length===0||o.every(e=>e.published)))return;ee.current=!0,te.current={published:o.filter(e=>e.published).length,deleted:a.current.length-o.length};let e=window.setTimeout(()=>O.current?.(`complete`),900);return()=>window.clearTimeout(e)},[o]);let k=o.findIndex(e=>e.id===c),A=o[k]||o[0],M=e=>{let t=o.findIndex(t=>t.id===e);t!==-1&&e!==c&&(d(t>k?`next`:`prev`),g(!1),l(e))},N=e=>s(t=>t.map(t=>t.id===c?{...t,...e}:t)),P=()=>{s(e=>e.map(e=>e.id===c?{...e,published:!0}:e)),m(`published`);let e=[...o.slice(k+1),...o.slice(0,k)].find(e=>e.id!==c&&!e.published);if(e){let t=o.findIndex(t=>t.id===e.id);d(t>k?`next`:`prev`),g(!1),l(e.id)}},F=()=>{if(A?.type===`crawler`)return;m(`deleted`),g(!1);let e=o[k+1]||o[k-1]||null;d(o[k+1]?`next`:`prev`),s(e=>e.filter(e=>e.id!==c)),e&&l(e.id)},I=r===`knowledge`;(0,H.useEffect)(()=>{if(!I)return;let e=C.current;if(!e)return;let t=e.clientHeight,n=new ResizeObserver(()=>{let n=e.clientHeight;Math.abs(n-t)<1||(t=n,x(e=>e+1))});return n.observe(e),()=>n.disconnect()},[I]),(0,H.useLayoutEffect)(()=>{if(!I)return;let e=C.current;if(!e)return;let t=[...e.querySelectorAll(`[data-accordion-item]`)],n=t.findIndex(e=>e.dataset.articleId===c),r=t[n],i=r?.querySelector(`[data-article-body]`);if(!r||!i||n<0)return;let a=n>0?t[n-1]:null,o=n<t.length-1?t[n+1]:null,s=e.querySelector(`[data-accordion-list]`),l=s&&parseFloat(getComputedStyle(s).rowGap)||0,u=e.closest(`[role="dialog"]`)?.querySelector(`[aria-label="Close"]`),d=e.getBoundingClientRect().top,f=u?Math.max(16,Math.round(u.getBoundingClientRect().bottom-d+8)):16,p=r.getBoundingClientRect().height-i.getBoundingClientRect().height,m=a?a.getBoundingClientRect().height:0,h=o?o.getBoundingClientRect().height:0,g;if(a){let t=l+(o?l:0);g=e.clientHeight-f-16-m-h-t-p}else{let t=r.getBoundingClientRect().top-d+e.scrollTop,n=o?l:0;g=e.clientHeight-16-t-h-n-p}let _=Math.max(120,Math.round(g));i.style.height=`${_}px`,i.style.maxHeight=`none`,v(e=>e===_?e:_);let y=w.current!==null&&w.current!==c;y&&(T.current=null),w.current=c;let b=0;if(a){let t=a.getBoundingClientRect().top-e.getBoundingClientRect().top;b=Math.max(0,Math.round(e.scrollTop+t-f))}if(Math.abs(e.scrollTop-b)<2||!y&&T.current===b)return;T.current=b;let x=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;e.scrollTo({top:b,behavior:y&&!x?`smooth`:`auto`})},[I,c,y]);let L=I?b:D,R=I?o.filter(e=>e.type!==`crawler`):o,re=(e,{accordion:t=!1}={})=>(0,U.jsxs)(Yn,{type:`button`,$selected:e.id===c,$compactGap:I,$wide:t,$accordion:t,"aria-expanded":t?e.id===c:void 0,onClick:()=>M(e.id),children:[(0,U.jsx)(Cn,{$bg:e.type===`crawler`?q.azureBg:q.greyIconBg,children:e.type===`crawler`?(0,U.jsx)(p,{}):(0,U.jsx)(L,{})}),(0,U.jsxs)(nr,{children:[(0,U.jsx)(rr,{children:e.title}),(0,U.jsxs)(ir,{children:[(0,U.jsx)(ar,{$published:Lr(e,r)}),(0,U.jsx)(or,{children:Ir(e,r)})]})]}),t&&(0,U.jsx)(Xn,{$open:e.id===c,"aria-hidden":`true`,children:(0,U.jsx)(ne,{})})]},e.id);return(0,U.jsx)(bn,{width:I?640:1024,fill:I,onClose:e,onComplete:()=>t?.(te.current),labelledBy:`review-articles-title`,children:e=>(O.current=e,(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(vn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(j,{})}),I?(0,U.jsxs)(Zn,{ref:C,children:[(0,U.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:12,paddingRight:28},children:[(0,U.jsx)(xn,{id:`review-articles-title`,children:`Review knowledge`}),(0,U.jsx)(J,{children:`Review the content AI generated from your website, and publish drafts to help your AI agent answer more.`})]}),(0,U.jsx)(Qn,{"data-accordion-list":!0,children:R.map(e=>{let t=e.id===c;return(0,U.jsxs)($n,{"data-accordion-item":!0,"data-article-id":e.id,children:[re(e,{accordion:!0}),t&&(0,U.jsxs)(er,{children:[(0,U.jsx)(tr,{"data-article-body":!0,$height:_,children:e.type===`crawler`?(0,U.jsx)(Un,{}):(0,U.jsx)(lr,{style:{whiteSpace:`pre-wrap`},children:e.body})}),(0,U.jsxs)(ur,{children:[(0,U.jsx)(pr,{type:`button`,onClick:F,children:`Archive`}),(0,U.jsx)(dr,{children:(0,U.jsx)(hr,{type:`button`,onClick:P,children:`Publish`})})]}),f&&(0,U.jsx)(Er,{variant:f,removedLabel:`Article archived`,onDismiss:E},`${f}-${c}`)]})]},e.id)})})]}):(0,U.jsxs)(Wn,{children:[(0,U.jsxs)(Gn,{children:[(0,U.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:12},children:[(0,U.jsx)(xn,{id:`review-articles-title`,children:I?`Review knowledge`:`Review articles`}),(0,U.jsx)(J,{children:I?`Review the content AI generated from your website, and publish drafts to help your AI agent answer more.`:`We used AI and info from your website to get you started with articles.`})]}),(0,U.jsx)(Jn,{children:o.map(e=>re(e))})]}),(0,U.jsxs)(Kn,{children:[(0,U.jsx)(qn,{children:A?.type===`crawler`?`Crawler content`:`Article content`}),(0,U.jsxs)(sr,{children:[A?(0,U.jsx)(Ar,{$direction:u,children:A.type===`crawler`?(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(Sn,{children:[(0,U.jsx)(Cn,{$bg:q.azureBg,$size:40,$icon:16,children:(0,U.jsx)(p,{})}),(0,U.jsx)(wn,{children:A.title})]}),(0,U.jsx)(cr,{children:(0,U.jsx)(Un,{})}),(0,U.jsx)(ur,{children:(0,U.jsx)(dr,{style:{marginLeft:`auto`},children:(0,U.jsx)(hr,{type:`button`,onClick:P,children:`Done`})})})]}):(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(Sn,{children:[(0,U.jsx)(Cn,{$bg:q.azureBg,$size:40,$icon:16,children:(0,U.jsx)(L,{})}),!I&&h?(0,U.jsx)(gr,{"aria-label":`Article title`,value:A.title,onChange:e=>N({title:e.target.value})}):(0,U.jsx)(wn,{children:A.title})]}),(0,U.jsx)(cr,{children:!I&&h?(0,U.jsx)(_r,{"aria-label":`Article body`,value:A.body,onChange:e=>N({body:e.target.value})}):(0,U.jsx)(lr,{style:{whiteSpace:`pre-wrap`},children:A.body})}),(0,U.jsxs)(ur,{children:[(0,U.jsx)(pr,{type:`button`,onClick:F,children:I?`Archive`:`Delete`}),(0,U.jsxs)(dr,{children:[!I&&(0,U.jsx)(mr,{type:`button`,onClick:()=>g(e=>!e),children:h?`Done`:`Edit`}),(0,U.jsx)(hr,{type:`button`,onClick:P,children:`Publish`})]})]})]})},c):(0,U.jsx)(jr,{children:`All articles reviewed.`}),f&&(0,U.jsx)(Er,{variant:f,removedLabel:I?`Article archived`:`Article deleted`,onDismiss:E},`${f}-${c}`)]})]})]}),(0,U.jsx)(Dn,{$singleRow:I,children:I?(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(On,{type:`button`,onClick:e,children:`Close`}),(0,U.jsxs)(kn,{children:[(0,U.jsxs)(En,{href:`#`,onClick:e=>e.preventDefault(),children:[(0,U.jsx)(An,{children:`Edit in Knowledge admin`}),(0,U.jsx)(jn,{children:`Edit`}),(0,U.jsx)(S,{})]}),(0,U.jsxs)(Tn,{type:`button`,onClick:e,children:[(0,U.jsx)(An,{children:`Test your AI agent again`}),(0,U.jsx)(jn,{children:`Test AI agent`})]})]})]}):(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(En,{href:`#`,onClick:e=>e.preventDefault(),children:[`Manage in Knowledge admin`,(0,U.jsx)(S,{})]}),(0,U.jsx)(Tn,{type:`button`,onClick:e,children:`Close`})]})})]}))})}var zr=e.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 20px 32px;
-  background: ${G.blueBg};
-  border-bottom: 1px solid ${G.cardBorder};
+  background: ${q.blueBg};
+  border-bottom: 1px solid ${q.cardBorder};
 
   @media (max-width: 520px) {
     padding: 20px;
@@ -1347,7 +1347,7 @@ Response times
   flex-direction: column;
   gap: 20px;
   padding: 32px;
-  background: ${G.blueBg};
+  background: ${q.blueBg};
   min-height: 380px;
   overflow-y: auto;
 
@@ -1391,7 +1391,7 @@ Response times
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: ${G.agentAvatarBg};
+  background: ${q.agentAvatarBg};
 
   &::before,
   &::after {
@@ -1401,7 +1401,7 @@ Response times
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: ${W.white};
+    background: ${K.white};
     transform: translateY(-50%);
   }
 
@@ -1421,15 +1421,15 @@ Response times
   font-size: 12px;
   line-height: 16px;
   letter-spacing: -0.0004px;
-  color: ${G.agentLabelFg};
+  color: ${q.agentLabelFg};
 `,Xr=e.div`
   padding: 10px 12px;
   border-radius: 20px;
-  background: ${W.white};
+  background: ${K.white};
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${G.agentBubbleFg};
+  color: ${q.agentBubbleFg};
 `,Zr=e.div`
   display: flex;
   flex-direction: column;
@@ -1443,10 +1443,10 @@ Response times
   height: 32px;
   max-width: 100%;
   padding: 6px 16px;
-  border: 1px solid ${G.questionBorder};
+  border: 1px solid ${q.questionBorder};
   border-radius: 99px;
   background: transparent;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
   font-family: inherit;
   font-size: 14px;
   line-height: 20px;
@@ -1483,13 +1483,13 @@ Response times
   align-items: center;
   height: 48px;
   padding: 0 16px;
-  border: 2px solid ${G.inputFocusBorder};
+  border: 2px solid ${q.inputFocusBorder};
   border-radius: 30px;
-  background: ${W.white};
+  background: ${K.white};
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${G.inputPlaceholderFg};
+  color: ${q.inputPlaceholderFg};
 `,ti=e.button`
   box-sizing: border-box;
   display: inline-flex;
@@ -1500,8 +1500,8 @@ Response times
   padding: 0 20px;
   border: none;
   border-radius: 99px;
-  background: ${G.emphasisFg};
-  color: ${W.white};
+  background: ${q.emphasisFg};
+  color: ${K.white};
   font-family: inherit;
   font-size: 14px;
   line-height: 20px;
@@ -1513,7 +1513,7 @@ Response times
   &:hover {
     opacity: 0.9;
   }
-`,ni=[`Do you accept used returns?`,`How do I start an exchange?`];function ri({onClose:e,profile:t}){let n=t?.suggestedQuestions?.length?t.suggestedQuestions:ni;return(0,U.jsx)(K,{width:544,onClose:e,labelledBy:`ask-agent-title`,children:e=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(bn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(A,{})}),(0,U.jsxs)(zr,{children:[(0,U.jsx)(q,{id:`ask-agent-title`,children:`Ask your AI agent questions`}),(0,U.jsx)(J,{children:`The more knowledge, the more it can answer.`})]}),(0,U.jsxs)(Br,{children:[(0,U.jsxs)(Kr,{children:[(0,U.jsx)(qr,{"aria-hidden":`true`}),(0,U.jsxs)(Jr,{children:[(0,U.jsx)(Yr,{children:t?.agentName||`AI agent`}),(0,U.jsx)(Xr,{children:t?.agentGreeting||`Hi there. Got a question? I’m here to help.`})]})]}),(0,U.jsx)(Zr,{children:n.map((e,t)=>(0,U.jsx)(Qr,{type:`button`,$index:t,children:e},e))}),(0,U.jsxs)($r,{children:[(0,U.jsx)(ei,{children:`Ask AI agent a question`}),(0,U.jsx)(ti,{type:`button`,children:`Send`})]})]}),(0,U.jsxs)(Dn,{children:[(0,U.jsxs)(En,{href:`#`,onClick:e=>e.preventDefault(),children:[`Manage AI agent`,(0,U.jsx)(S,{})]}),(0,U.jsx)(Tn,{type:`button`,onClick:e,children:`Done`})]})]})})}var ii=e.div`
+`,ni=[`Do you accept used returns?`,`How do I start an exchange?`];function ri({onClose:e,profile:t}){let n=t?.suggestedQuestions?.length?t.suggestedQuestions:ni;return(0,U.jsx)(bn,{width:544,onClose:e,labelledBy:`ask-agent-title`,children:e=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(vn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(j,{})}),(0,U.jsxs)(zr,{children:[(0,U.jsx)(xn,{id:`ask-agent-title`,children:`Ask your AI agent questions`}),(0,U.jsx)(J,{children:`The more knowledge, the more it can answer.`})]}),(0,U.jsxs)(Br,{children:[(0,U.jsxs)(Kr,{children:[(0,U.jsx)(qr,{"aria-hidden":`true`}),(0,U.jsxs)(Jr,{children:[(0,U.jsx)(Yr,{children:t?.agentName||`AI agent`}),(0,U.jsx)(Xr,{children:t?.agentGreeting||`Hi there. Got a question? I’m here to help.`})]})]}),(0,U.jsx)(Zr,{children:n.map((e,t)=>(0,U.jsx)(Qr,{type:`button`,$index:t,children:e},e))}),(0,U.jsxs)($r,{children:[(0,U.jsx)(ei,{children:`Ask AI agent a question`}),(0,U.jsx)(ti,{type:`button`,children:`Send`})]})]}),(0,U.jsxs)(Dn,{children:[(0,U.jsxs)(En,{href:`#`,onClick:e=>e.preventDefault(),children:[`Manage AI agent`,(0,U.jsx)(S,{})]}),(0,U.jsx)(Tn,{type:`button`,onClick:e,children:`Done`})]})]})})}var ii=e.div`
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -1533,13 +1533,13 @@ Response times
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 `,ci=e.div`
   display: flex;
   gap: 8px;
   align-items: flex-start;
   padding: 20px;
-  background: ${W.grey[100]};
+  background: ${K.grey[100]};
   border-radius: 4px;
 `,li=e.div`
   display: flex;
@@ -1563,7 +1563,7 @@ Response times
   }
 `,di=e.div`
   padding-left: 28px;
-`;function fi({onClose:e}){let[t,n]=(0,H.useState)(`gmail`),[r,i]=(0,H.useState)(!0);return(0,U.jsx)(K,{width:640,onClose:e,labelledBy:`connect-email-title`,children:e=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(bn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(A,{})}),(0,U.jsxs)(ii,{children:[(0,U.jsxs)(ai,{children:[(0,U.jsx)(q,{id:`connect-email-title`,children:`Connect your support email to see what Zendesk is really like`}),(0,U.jsx)(J,{children:`This won’t disrupt your existing systems or workflows. And if you decide Zendesk isn’t for you, your data will be securely deleted.`})]}),(0,U.jsxs)(oi,{children:[(0,U.jsx)(si,{children:`Choose your support email provider`}),(0,U.jsxs)(ci,{children:[(0,U.jsxs)(li,{children:[(0,U.jsx)(y,{children:(0,U.jsx)(k,{name:`email-provider`,checked:t===`gmail`,onChange:()=>n(`gmail`),children:(0,U.jsx)(C,{children:`Gmail`})})}),t===`gmail`&&(0,U.jsx)(di,{children:(0,U.jsx)(y,{children:(0,U.jsx)(j,{checked:r,onChange:e=>i(e.target.checked),children:(0,U.jsx)(C,{children:`Create tickets from last 50 emails`})})})})]}),(0,U.jsx)(ui,{children:(0,U.jsx)(`img`,{src:g,alt:``})})]}),(0,U.jsxs)(ci,{children:[(0,U.jsx)(li,{children:(0,U.jsx)(y,{children:(0,U.jsx)(k,{name:`email-provider`,checked:t===`exchange`,onChange:()=>n(`exchange`),children:(0,U.jsx)(C,{children:`Microsoft Exchange`})})})}),(0,U.jsx)(ui,{children:(0,U.jsx)(`img`,{src:_,alt:``})})]}),(0,U.jsx)(ci,{children:(0,U.jsx)(li,{children:(0,U.jsx)(y,{children:(0,U.jsxs)(k,{name:`email-provider`,checked:t===`other`,onChange:()=>n(`other`),children:[(0,U.jsx)(C,{children:`Another email`}),(0,U.jsx)(de,{children:`Other email providers connect in a different way. You’ll see those steps later.`})]})})})})]})]}),(0,U.jsxs)(Dn,{children:[(0,U.jsx)(Nn,{type:`button`,onClick:e,children:`Close`}),(0,U.jsx)(Pn,{type:`button`,onClick:e,children:`Next`})]})]})})}var pi=e.div`
+`;function fi({onClose:e}){let[t,n]=(0,H.useState)(`gmail`),[r,i]=(0,H.useState)(!0);return(0,U.jsx)(bn,{width:640,onClose:e,labelledBy:`connect-email-title`,children:e=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(vn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(j,{})}),(0,U.jsxs)(ii,{children:[(0,U.jsxs)(ai,{children:[(0,U.jsx)(xn,{id:`connect-email-title`,children:`Connect your support email to see what Zendesk is really like`}),(0,U.jsx)(J,{children:`This won’t disrupt your existing systems or workflows. And if you decide Zendesk isn’t for you, your data will be securely deleted.`})]}),(0,U.jsxs)(oi,{children:[(0,U.jsx)(si,{children:`Choose your support email provider`}),(0,U.jsxs)(ci,{children:[(0,U.jsxs)(li,{children:[(0,U.jsx)(y,{children:(0,U.jsx)(A,{name:`email-provider`,checked:t===`gmail`,onChange:()=>n(`gmail`),children:(0,U.jsx)(C,{children:`Gmail`})})}),t===`gmail`&&(0,U.jsx)(di,{children:(0,U.jsx)(y,{children:(0,U.jsx)(M,{checked:r,onChange:e=>i(e.target.checked),children:(0,U.jsx)(C,{children:`Create tickets from last 50 emails`})})})})]}),(0,U.jsx)(ui,{children:(0,U.jsx)(`img`,{src:g,alt:``})})]}),(0,U.jsxs)(ci,{children:[(0,U.jsx)(li,{children:(0,U.jsx)(y,{children:(0,U.jsx)(A,{name:`email-provider`,checked:t===`exchange`,onChange:()=>n(`exchange`),children:(0,U.jsx)(C,{children:`Microsoft Exchange`})})})}),(0,U.jsx)(ui,{children:(0,U.jsx)(`img`,{src:_,alt:``})})]}),(0,U.jsx)(ci,{children:(0,U.jsx)(li,{children:(0,U.jsx)(y,{children:(0,U.jsxs)(A,{name:`email-provider`,checked:t===`other`,onChange:()=>n(`other`),children:[(0,U.jsx)(C,{children:`Another email`}),(0,U.jsx)(ue,{children:`Other email providers connect in a different way. You’ll see those steps later.`})]})})})})]})]}),(0,U.jsxs)(Dn,{children:[(0,U.jsx)(Nn,{type:`button`,onClick:e,children:`Close`}),(0,U.jsx)(Pn,{type:`button`,onClick:e,children:`Next`})]})]})})}var pi=e.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -1595,12 +1595,12 @@ Response times
   padding: 6px 12px;
   border: 1px solid #d8dcde;
   border-radius: 4px;
-  background: ${W.white};
+  background: ${K.white};
   font-family: inherit;
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 
   &:focus {
     outline: 2px solid rgba(31, 115, 183, 0.4);
@@ -1613,12 +1613,12 @@ Response times
   padding: 6px 28px 6px 12px;
   border: 1px solid #d8dcde;
   border-radius: 4px;
-  background: ${W.white};
+  background: ${K.white};
   font-family: inherit;
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%2368737d' d='M4.5 6.5 8 10l3.5-3.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -1651,8 +1651,8 @@ Response times
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
-`;function xi({onClose:e}){return(0,U.jsx)(K,{width:640,onClose:e,labelledBy:`invite-team-title`,children:e=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(bn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(A,{})}),(0,U.jsxs)(pi,{children:[(0,U.jsxs)(ai,{children:[(0,U.jsx)(q,{id:`invite-team-title`,children:`Invite people to join the AI experience`}),(0,U.jsx)(J,{children:`Your team works hand-in-hand with AI to deliver fast, accurate, and personal service to customers. Invite them now.`})]}),(0,U.jsxs)(mi,{children:[(0,U.jsxs)(hi,{children:[(0,U.jsx)(bi,{children:`Send an email invite`}),(0,U.jsx)(_i,{type:`email`,"aria-label":`Send an email invite`})]}),(0,U.jsxs)(hi,{children:[(0,U.jsxs)(gi,{children:[(0,U.jsx)(bi,{children:`Give them a role`}),(0,U.jsx)(w,{"aria-hidden":`true`,width:16,height:16})]}),(0,U.jsxs)(vi,{defaultValue:`admin`,"aria-label":`Give them a role`,children:[(0,U.jsx)(`option`,{value:`admin`,children:`Admin`}),(0,U.jsx)(`option`,{value:`agent`,children:`Agent`})]})]}),(0,U.jsx)(yi,{type:`button`,children:`+ Add`})]})]}),(0,U.jsxs)(Dn,{children:[(0,U.jsx)(Nn,{type:`button`,onClick:e,children:`Close`}),(0,U.jsx)(Pn,{type:`button`,onClick:e,children:`Invite`})]})]})})}var Si={primary:`#191919`,desc:`#797979`},Ci=e.div`
+  color: ${q.titleFg};
+`;function xi({onClose:e}){return(0,U.jsx)(bn,{width:640,onClose:e,labelledBy:`invite-team-title`,children:e=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(vn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(j,{})}),(0,U.jsxs)(pi,{children:[(0,U.jsxs)(ai,{children:[(0,U.jsx)(xn,{id:`invite-team-title`,children:`Invite people to join the AI experience`}),(0,U.jsx)(J,{children:`Your team works hand-in-hand with AI to deliver fast, accurate, and personal service to customers. Invite them now.`})]}),(0,U.jsxs)(mi,{children:[(0,U.jsxs)(hi,{children:[(0,U.jsx)(bi,{children:`Send an email invite`}),(0,U.jsx)(_i,{type:`email`,"aria-label":`Send an email invite`})]}),(0,U.jsxs)(hi,{children:[(0,U.jsxs)(gi,{children:[(0,U.jsx)(bi,{children:`Give them a role`}),(0,U.jsx)(w,{"aria-hidden":`true`,width:16,height:16})]}),(0,U.jsxs)(vi,{defaultValue:`admin`,"aria-label":`Give them a role`,children:[(0,U.jsx)(`option`,{value:`admin`,children:`Admin`}),(0,U.jsx)(`option`,{value:`agent`,children:`Agent`})]})]}),(0,U.jsx)(yi,{type:`button`,children:`+ Add`})]})]}),(0,U.jsxs)(Dn,{children:[(0,U.jsx)(Nn,{type:`button`,onClick:e,children:`Close`}),(0,U.jsx)(Pn,{type:`button`,onClick:e,children:`Invite`})]})]})})}var Si={primary:`#191919`,desc:`#797979`},Ci=e.div`
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -1674,7 +1674,7 @@ Response times
   line-height: 28px;
   font-weight: 600;
   letter-spacing: 0.352px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 `,Ei=e.div`
   display: flex;
   flex-wrap: wrap;
@@ -1690,9 +1690,9 @@ Response times
   min-width: 220px;
   max-width: 264px;
   padding: 20px;
-  border: 1px solid ${G.cardBorder};
+  border: 1px solid ${q.cardBorder};
   border-radius: 8px;
-  background: ${W.white};
+  background: ${K.white};
   cursor: pointer;
   text-align: left;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
@@ -1725,7 +1725,7 @@ Response times
   svg {
     width: 34px;
     height: 34px;
-    color: ${G.titleFg};
+    color: ${q.titleFg};
   }
 `,ki=e.div`
   display: flex;
@@ -1758,7 +1758,7 @@ Response times
   padding: 10px 40px;
   min-height: 61px;
   box-sizing: border-box;
-  background: ${W.white};
+  background: ${K.white};
   border-top: 1px solid #e8eaec;
 
   @media (max-width: 520px) {
@@ -1786,20 +1786,20 @@ Response times
 `,Fi=e(Pi)`
   border: none;
   background: transparent;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 
   &:hover {
     background: rgba(100, 104, 100, 0.08);
   }
 `,Ii=e(Pi)`
   border: none;
-  background: ${G.emphasisFg};
-  color: ${W.white};
+  background: ${q.emphasisFg};
+  color: ${K.white};
 
   &:hover {
     opacity: 0.9;
   }
-`,Li=[{id:`help-center`,title:`Help center article`,desc:`Search forms, contacts, files, folders, images, videos, audios`,icon:`file`},{id:`web-crawler`,title:`Web crawler`,desc:`Search content from websites.`,img:T},{id:`google-drive`,title:`Google Drive`,desc:`Search forms, contacts, files, folders, images, videos, audios`,img:L},{id:`confluence`,title:`Confluence`,desc:`Search pages, spaces, blogs`,img:m},{id:`sharepoint`,title:`Sharepoint`,desc:`Search sites, pages, files, libraries`,img:ie},{id:`box`,title:`Box`,desc:`Search notes, files, folders, images, videos, audios`,img:ee}];function Ri({onClose:e}){return(0,U.jsx)(K,{width:934,onClose:e,labelledBy:`add-knowledge-title`,children:e=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(bn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(A,{})}),(0,U.jsxs)(Ci,{children:[(0,U.jsxs)(wi,{children:[(0,U.jsx)(Ti,{id:`add-knowledge-title`,children:`Add knowledge`}),(0,U.jsx)(J,{children:`The more knowledge, the smarter your AI agent and team.`})]}),(0,U.jsx)(Ei,{children:Li.map(e=>(0,U.jsxs)(Di,{type:`button`,children:[(0,U.jsx)(Oi,{children:e.icon===`file`?(0,U.jsx)(D,{"aria-hidden":`true`}):(0,U.jsx)(`img`,{src:e.img,alt:``})}),(0,U.jsxs)(ki,{children:[(0,U.jsx)(Ai,{children:e.title}),(0,U.jsx)(ji,{children:e.desc})]})]},e.id))})]}),(0,U.jsxs)(Mi,{children:[(0,U.jsx)(Fi,{type:`button`,onClick:e,children:`Cancel`}),(0,U.jsxs)(Ni,{children:[(0,U.jsxs)(En,{href:`#`,onClick:e=>e.preventDefault(),children:[`See all knowledge options`,(0,U.jsx)(S,{})]}),(0,U.jsx)(Ii,{type:`button`,onClick:e,children:`Next`})]})]})]})})}var zi=544,Bi=433,Vi=433,Hi=866,Y=`cubic-bezier(0.16, 1, 0.3, 1)`,Ui=1e3,Wi=620,Gi=i`
+`,Li=[{id:`help-center`,title:`Help center article`,desc:`Search forms, contacts, files, folders, images, videos, audios`,icon:`file`},{id:`web-crawler`,title:`Web crawler`,desc:`Search content from websites.`,img:T},{id:`google-drive`,title:`Google Drive`,desc:`Search forms, contacts, files, folders, images, videos, audios`,img:R},{id:`confluence`,title:`Confluence`,desc:`Search pages, spaces, blogs`,img:m},{id:`sharepoint`,title:`Sharepoint`,desc:`Search sites, pages, files, libraries`,img:re},{id:`box`,title:`Box`,desc:`Search notes, files, folders, images, videos, audios`,img:ee}];function Ri({onClose:e}){return(0,U.jsx)(bn,{width:934,onClose:e,labelledBy:`add-knowledge-title`,children:e=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(vn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(j,{})}),(0,U.jsxs)(Ci,{children:[(0,U.jsxs)(wi,{children:[(0,U.jsx)(Ti,{id:`add-knowledge-title`,children:`Add knowledge`}),(0,U.jsx)(J,{children:`The more knowledge, the smarter your AI agent and team.`})]}),(0,U.jsx)(Ei,{children:Li.map(e=>(0,U.jsxs)(Di,{type:`button`,children:[(0,U.jsx)(Oi,{children:e.icon===`file`?(0,U.jsx)(D,{"aria-hidden":`true`}):(0,U.jsx)(`img`,{src:e.img,alt:``})}),(0,U.jsxs)(ki,{children:[(0,U.jsx)(Ai,{children:e.title}),(0,U.jsx)(ji,{children:e.desc})]})]},e.id))})]}),(0,U.jsxs)(Mi,{children:[(0,U.jsx)(Fi,{type:`button`,onClick:e,children:`Cancel`}),(0,U.jsxs)(Ni,{children:[(0,U.jsxs)(En,{href:`#`,onClick:e=>e.preventDefault(),children:[`See all knowledge options`,(0,U.jsx)(S,{})]}),(0,U.jsx)(Ii,{type:`button`,onClick:e,children:`Next`})]})]})]})})}var zi=544,Bi=433,Vi=433,Hi=866,Y=`cubic-bezier(0.16, 1, 0.3, 1)`,Ui=1e3,Wi=620,Gi=i`
   0% {
     opacity: 1;
     transform: translate3d(0, -12px, 0) rotate(0deg);
@@ -1865,8 +1865,8 @@ Response times
   width: ${({$open:e})=>e?Bi:0}px;
   opacity: ${({$open:e})=>+!!e};
   transform: translateX(${({$open:e})=>e?`0`:`-8px`});
-  background: ${W.white};
-  border-right: 1px solid ${G.subtleBorder};
+  background: ${K.white};
+  border-right: 1px solid ${q.subtleBorder};
   transition: width 0.44s ${Y}, opacity 0.32s ${Y},
     transform 0.44s ${Y};
 
@@ -1876,7 +1876,7 @@ Response times
     width: 100%;
     transform: none;
     border-right: none;
-    border-bottom: ${({$open:e})=>e?`1px solid ${G.subtleBorder}`:`none`};
+    border-bottom: ${({$open:e})=>e?`1px solid ${q.subtleBorder}`:`none`};
     display: ${({$open:e})=>e?`flex`:`none`};
   }
 
@@ -1917,7 +1917,7 @@ Response times
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 `,ia=e.div`
   display: flex;
   flex-direction: column;
@@ -1928,8 +1928,8 @@ Response times
   align-items: center;
   justify-content: flex-end;
   padding: 20px;
-  border-top: 1px solid ${G.subtleBorder};
-  background: ${W.white};
+  border-top: 1px solid ${q.subtleBorder};
+  background: ${K.white};
 `,oa=e.div`
   display: flex;
   flex-direction: column;
@@ -1940,7 +1940,7 @@ Response times
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 `,ca=e.div`
   display: flex;
   align-items: center;
@@ -1949,11 +1949,11 @@ Response times
   padding: 10px 12px;
   border: 1px solid #b7b7b3;
   border-radius: 8px;
-  background: ${W.white};
+  background: ${K.white};
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 `,la=e.div`
   display: flex;
   flex-direction: column;
@@ -1965,9 +1965,9 @@ Response times
   gap: 20px;
   min-height: 64px;
   padding: 16px 20px;
-  border: 1px solid ${G.subtleBorder};
+  border: 1px solid ${q.subtleBorder};
   border-radius: 12px;
-  background: ${W.white};
+  background: ${K.white};
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.04);
 `,da=e.div`
   position: relative;
@@ -1992,13 +1992,13 @@ Response times
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 `,ha=e.p`
   margin: 0;
   font-size: 12px;
   line-height: 16px;
   letter-spacing: -0.0004px;
-  color: ${G.titleFg};
+  color: ${q.titleFg};
 `,ga=e.span`
   box-sizing: border-box;
   display: inline-flex;
@@ -2009,8 +2009,8 @@ Response times
   height: 32px;
   padding: 8px 12px;
   border-radius: 99px;
-  background: ${G.emphasisFg};
-  color: ${W.white};
+  background: ${q.emphasisFg};
+  color: ${K.white};
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
@@ -2029,10 +2029,10 @@ Response times
   flex-shrink: 0;
   height: 32px;
   padding: 8px 12px;
-  border: 1px solid ${G.buttonBorder};
+  border: 1px solid ${q.buttonBorder};
   border-radius: 99px;
   background: transparent;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
   font-family: inherit;
   font-size: 12px;
   line-height: 16px;
@@ -2100,7 +2100,7 @@ Response times
   flex: 1 1 0;
   min-width: 0;
   flex-direction: column;
-  background: ${G.blueBg};
+  background: ${q.blueBg};
   min-height: 560px;
 `,Ta=e.div`
   padding: 40px 24px 0;
@@ -2112,7 +2112,7 @@ Response times
   padding: 2px 8px;
   border-radius: 99px;
   background: #4c67d3;
-  color: ${W.white};
+  color: ${K.white};
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
@@ -2174,7 +2174,7 @@ Response times
   gap: 8px;
 `,Pa=e(Qr)`
   animation-delay: ${({$index:e})=>e*Gr}ms;
-`,Fa=520,Ia=600,La=[{id:`professional`,title:`Professional`,sub:`Polite and direct`,img:v},{id:`enthusiastic`,title:`Enthusiastic`,sub:`Upbeat and friendly`,img:te},{id:`informal`,title:`Informal`,sub:`Casual and friendly`,img:E}];function Ra({onClose:e,onComplete:t,cardRef:n,doneCard:r,doneWidth:i,profile:a}){let[o,s]=(0,H.useState)(!1),[c,l]=(0,H.useState)(`professional`),[u,d]=(0,H.useState)(!1),[f,p]=(0,H.useState)(!1),[m,h]=(0,H.useState)(!0),[g,_]=(0,H.useState)(!1),v=(0,H.useRef)(0),y=a?.suggestedQuestions?.length?a.suggestedQuestions:ni,b=a?.agentName||`AI agent`,S=a?.agentGreeting||`Hi there. Got a question? I’m here to help.`,C=`We gave it starting info from ${a?.host||`your website`}. Ask it a question!`;return(0,H.useEffect)(()=>()=>window.clearTimeout(v.current),[]),(0,H.useEffect)(()=>{if(typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches){h(!1);return}let e=window.setTimeout(()=>h(!1),2600);return()=>window.clearTimeout(e)},[]),(0,H.useEffect)(()=>{if(g)return;if(typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches){d(!0),p(!0);return}d(!1),p(!1);let e=[window.setTimeout(()=>d(!0),Fa),window.setTimeout(()=>p(!0),Ia)];return()=>e.forEach(e=>window.clearTimeout(e))},[g]),(0,U.jsx)(K,{width:g?i??Ui:o?Hi:zi,onClose:e,labelledBy:o?`welcome-agent-customize-title`:`welcome-agent-title`,instantOverlay:!0,slowEnter:!0,children:e=>{let i=()=>{_(e=>e||(v.current=window.setTimeout(()=>t?.(),Wi),!0))};return g?(0,U.jsx)(Zi,{ref:n,children:r?(0,U.jsx)(r,{}):(0,U.jsx)(P,{})}):(0,U.jsxs)(U.Fragment,{children:[m?(0,U.jsx)(Yi,{}):null,(0,U.jsx)(bn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(A,{})}),(0,U.jsxs)(Qi,{children:[(0,U.jsxs)($i,{$open:o,"aria-hidden":!o,children:[(0,U.jsxs)(ea,{children:[(0,U.jsxs)(ta,{children:[(0,U.jsx)(q,{id:`welcome-agent-customize-title`,children:`Start with AI taking the easy questions`}),(0,U.jsxs)(J,{children:[C,` You can edit anytime.`]})]}),(0,U.jsxs)(na,{children:[(0,U.jsx)(ra,{children:`Customize tone and voice`}),(0,U.jsxs)(ia,{children:[(0,U.jsxs)(oa,{children:[(0,U.jsx)(sa,{children:`AI agent name`}),(0,U.jsx)(ca,{children:b})]}),(0,U.jsxs)(oa,{$gap:12,children:[(0,U.jsx)(sa,{children:`Conversation style`}),(0,U.jsx)(la,{children:La.map(e=>(0,U.jsxs)(ua,{children:[(0,U.jsx)(da,{"aria-hidden":`true`,children:(0,U.jsx)(fa,{src:e.img,alt:``})}),(0,U.jsxs)(pa,{children:[(0,U.jsx)(ma,{children:e.title}),e.sub&&(0,U.jsx)(ha,{children:e.sub})]}),c===e.id?(0,U.jsxs)(ga,{children:[(0,U.jsx)(x,{"aria-hidden":`true`}),`Selected`]}):(0,U.jsx)(_a,{type:`button`,onClick:()=>l(e.id),children:`Select`})]},e.id))})]})]})]})]}),(0,U.jsx)(aa,{children:(0,U.jsx)(Tn,{type:`button`,onClick:i,children:`I’m done for now`})})]}),(0,U.jsx)(Ca,{$expanded:o,children:o?(0,U.jsxs)(wa,{children:[(0,U.jsx)(Ta,{children:(0,U.jsx)(Ea,{children:`Ask your AI agent questions`})}),(0,U.jsxs)(Da,{children:[(0,U.jsxs)(xa,{children:[(0,U.jsx)(qr,{"aria-hidden":`true`}),(0,U.jsxs)(Jr,{children:[(0,U.jsx)(Yr,{children:b}),(0,U.jsx)(Xr,{children:S})]})]}),(0,U.jsx)(Ma,{"aria-hidden":`true`}),(0,U.jsx)(Aa,{$open:f,children:(0,U.jsx)(ja,{children:(0,U.jsxs)(Sa,{children:[(0,U.jsx)(Na,{children:y.map((e,t)=>(0,U.jsx)(Pa,{type:`button`,$index:t,children:e},e))}),(0,U.jsxs)($r,{children:[(0,U.jsx)(ei,{children:`Ask AI agent a question`}),(0,U.jsx)(ti,{type:`button`,children:`Send`})]})]})})})]})]}):(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(va,{children:[(0,U.jsx)(q,{id:`welcome-agent-title`,children:`Your agent is ready`}),(0,U.jsx)(ka,{$visible:u,"aria-hidden":!u,children:C})]}),(0,U.jsxs)(Oa,{$compact:!f,children:[(0,U.jsxs)(xa,{children:[(0,U.jsx)(qr,{"aria-hidden":`true`}),(0,U.jsxs)(Jr,{children:[(0,U.jsx)(Yr,{children:b}),(0,U.jsx)(Xr,{children:S})]})]}),(0,U.jsx)(Ma,{"aria-hidden":`true`}),(0,U.jsx)(Aa,{$open:f,children:(0,U.jsx)(ja,{children:(0,U.jsxs)(Sa,{children:[(0,U.jsx)(Na,{children:y.map((e,t)=>(0,U.jsx)(Pa,{type:`button`,$index:t,children:e},e))}),(0,U.jsxs)($r,{children:[(0,U.jsx)(ei,{children:`Ask AI agent a question`}),(0,U.jsx)(ti,{type:`button`,children:`Send`})]})]})})})]})]})})]}),!o&&(0,U.jsxs)(Dn,{children:[(0,U.jsx)(En,{href:`#`,onClick:e=>{e.preventDefault(),s(!0)},children:`Customize tone and voice`}),(0,U.jsx)(Tn,{type:`button`,onClick:i,children:`I’m done for now`})]})]})}})}var za=e.div`
+`,Fa=520,Ia=600,La=[{id:`professional`,title:`Professional`,sub:`Polite and direct`,img:v},{id:`enthusiastic`,title:`Enthusiastic`,sub:`Upbeat and friendly`,img:te},{id:`informal`,title:`Informal`,sub:`Casual and friendly`,img:E}];function Ra({onClose:e,onComplete:t,cardRef:n,doneCard:r,doneWidth:i,profile:a}){let[o,s]=(0,H.useState)(!1),[c,l]=(0,H.useState)(`professional`),[u,d]=(0,H.useState)(!1),[f,p]=(0,H.useState)(!1),[m,h]=(0,H.useState)(!0),[g,_]=(0,H.useState)(!1),v=(0,H.useRef)(0),y=a?.suggestedQuestions?.length?a.suggestedQuestions:ni,b=a?.agentName||`AI agent`,S=a?.agentGreeting||`Hi there. Got a question? I’m here to help.`,C=`We gave it starting info from ${a?.host||`your website`}. Ask it a question!`;return(0,H.useEffect)(()=>()=>window.clearTimeout(v.current),[]),(0,H.useEffect)(()=>{if(typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches){h(!1);return}let e=window.setTimeout(()=>h(!1),2600);return()=>window.clearTimeout(e)},[]),(0,H.useEffect)(()=>{if(g)return;if(typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches){d(!0),p(!0);return}d(!1),p(!1);let e=[window.setTimeout(()=>d(!0),Fa),window.setTimeout(()=>p(!0),Ia)];return()=>e.forEach(e=>window.clearTimeout(e))},[g]),(0,U.jsx)(bn,{width:g?i??Ui:o?Hi:zi,onClose:e,labelledBy:o?`welcome-agent-customize-title`:`welcome-agent-title`,instantOverlay:!0,slowEnter:!0,children:e=>{let i=()=>{_(e=>e||(v.current=window.setTimeout(()=>t?.(),Wi),!0))};return g?(0,U.jsx)(Zi,{ref:n,children:r?(0,U.jsx)(r,{}):(0,U.jsx)(F,{})}):(0,U.jsxs)(U.Fragment,{children:[m?(0,U.jsx)(Yi,{}):null,(0,U.jsx)(vn,{type:`button`,"aria-label":`Close`,onClick:e,children:(0,U.jsx)(j,{})}),(0,U.jsxs)(Qi,{children:[(0,U.jsxs)($i,{$open:o,"aria-hidden":!o,children:[(0,U.jsxs)(ea,{children:[(0,U.jsxs)(ta,{children:[(0,U.jsx)(xn,{id:`welcome-agent-customize-title`,children:`Start with AI taking the easy questions`}),(0,U.jsxs)(J,{children:[C,` You can edit anytime.`]})]}),(0,U.jsxs)(na,{children:[(0,U.jsx)(ra,{children:`Customize tone and voice`}),(0,U.jsxs)(ia,{children:[(0,U.jsxs)(oa,{children:[(0,U.jsx)(sa,{children:`AI agent name`}),(0,U.jsx)(ca,{children:b})]}),(0,U.jsxs)(oa,{$gap:12,children:[(0,U.jsx)(sa,{children:`Conversation style`}),(0,U.jsx)(la,{children:La.map(e=>(0,U.jsxs)(ua,{children:[(0,U.jsx)(da,{"aria-hidden":`true`,children:(0,U.jsx)(fa,{src:e.img,alt:``})}),(0,U.jsxs)(pa,{children:[(0,U.jsx)(ma,{children:e.title}),e.sub&&(0,U.jsx)(ha,{children:e.sub})]}),c===e.id?(0,U.jsxs)(ga,{children:[(0,U.jsx)(x,{"aria-hidden":`true`}),`Selected`]}):(0,U.jsx)(_a,{type:`button`,onClick:()=>l(e.id),children:`Select`})]},e.id))})]})]})]})]}),(0,U.jsx)(aa,{children:(0,U.jsx)(Tn,{type:`button`,onClick:i,children:`I’m done for now`})})]}),(0,U.jsx)(Ca,{$expanded:o,children:o?(0,U.jsxs)(wa,{children:[(0,U.jsx)(Ta,{children:(0,U.jsx)(Ea,{children:`Ask your AI agent questions`})}),(0,U.jsxs)(Da,{children:[(0,U.jsxs)(xa,{children:[(0,U.jsx)(qr,{"aria-hidden":`true`}),(0,U.jsxs)(Jr,{children:[(0,U.jsx)(Yr,{children:b}),(0,U.jsx)(Xr,{children:S})]})]}),(0,U.jsx)(Ma,{"aria-hidden":`true`}),(0,U.jsx)(Aa,{$open:f,children:(0,U.jsx)(ja,{children:(0,U.jsxs)(Sa,{children:[(0,U.jsx)(Na,{children:y.map((e,t)=>(0,U.jsx)(Pa,{type:`button`,$index:t,children:e},e))}),(0,U.jsxs)($r,{children:[(0,U.jsx)(ei,{children:`Ask AI agent a question`}),(0,U.jsx)(ti,{type:`button`,children:`Send`})]})]})})})]})]}):(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(va,{children:[(0,U.jsx)(xn,{id:`welcome-agent-title`,children:`Your agent is ready`}),(0,U.jsx)(ka,{$visible:u,"aria-hidden":!u,children:C})]}),(0,U.jsxs)(Oa,{$compact:!f,children:[(0,U.jsxs)(xa,{children:[(0,U.jsx)(qr,{"aria-hidden":`true`}),(0,U.jsxs)(Jr,{children:[(0,U.jsx)(Yr,{children:b}),(0,U.jsx)(Xr,{children:S})]})]}),(0,U.jsx)(Ma,{"aria-hidden":`true`}),(0,U.jsx)(Aa,{$open:f,children:(0,U.jsx)(ja,{children:(0,U.jsxs)(Sa,{children:[(0,U.jsx)(Na,{children:y.map((e,t)=>(0,U.jsx)(Pa,{type:`button`,$index:t,children:e},e))}),(0,U.jsxs)($r,{children:[(0,U.jsx)(ei,{children:`Ask AI agent a question`}),(0,U.jsx)(ti,{type:`button`,children:`Send`})]})]})})})]})]})})]}),!o&&(0,U.jsxs)(Dn,{children:[(0,U.jsx)(En,{href:`#`,onClick:e=>{e.preventDefault(),s(!0)},children:`Customize tone and voice`}),(0,U.jsx)(Tn,{type:`button`,onClick:i,children:`I’m done for now`})]})]})}})}var za=e.div`
   position: relative;
   display: flex;
   align-items: center;
@@ -2242,8 +2242,8 @@ Response times
   width: 20px;
   height: 20px;
   border-radius: 100px;
-  background: ${G.successBg};
-  color: ${W.white};
+  background: ${q.successBg};
+  color: ${K.white};
 
   svg {
     width: 12px;
@@ -2255,7 +2255,7 @@ Response times
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 `;var Ha=e.button`
   display: inline-flex;
   align-items: center;
@@ -2265,8 +2265,8 @@ Response times
   padding: 10px 16px;
   border: none;
   border-radius: 99px;
-  background: ${G.emphasisFg};
-  color: ${W.white};
+  background: ${q.emphasisFg};
+  color: ${K.white};
   font-family: inherit;
   font-size: 14px;
   line-height: 20px;
@@ -2362,7 +2362,7 @@ Response times
     width: 100%;
     max-width: 480px;
   }
-`;function Ya({onSeePlans:e,onKeepExploring:t,onClose:n}){return(0,U.jsx)(K,{width:1020,onClose:n,labelledBy:`v4-completion-title`,children:()=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(za,{children:[(0,U.jsxs)(Ua,{children:[(0,U.jsx)(Ka,{children:(0,U.jsx)(Wa,{"aria-hidden":`true`,children:(0,U.jsx)(ze,{})})}),(0,U.jsxs)(q,{id:`v4-completion-title`,children:[`You've seen only some of what Zendesk can do`,` `,(0,U.jsx)(Ga,{role:`img`,"aria-label":`Celebrate`,children:`🎉`})]}),(0,U.jsx)(J,{children:`Now that you've got the essentials down, see your plan options or keep exploring Zendesk.`})]}),(0,U.jsxs)(Ba,{"aria-hidden":`true`,children:[(0,U.jsx)(Va,{}),(0,U.jsx)(Ja,{src:O,alt:``})]})]}),(0,U.jsxs)(qa,{children:[(0,U.jsx)(Tn,{type:`button`,onClick:e,children:`See plan options`}),(0,U.jsx)(Ha,{type:`button`,onClick:t,children:`Keep exploring Zendesk`})]})]})})}var Xa=e.div`
+`;function Ya({onSeePlans:e,onKeepExploring:t,onClose:n}){return(0,U.jsx)(bn,{width:1020,onClose:n,labelledBy:`v4-completion-title`,children:()=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(za,{children:[(0,U.jsxs)(Ua,{children:[(0,U.jsx)(Ka,{children:(0,U.jsx)(Wa,{"aria-hidden":`true`,children:(0,U.jsx)(ze,{})})}),(0,U.jsxs)(xn,{id:`v4-completion-title`,children:[`You've seen only some of what Zendesk can do`,` `,(0,U.jsx)(Ga,{role:`img`,"aria-label":`Celebrate`,children:`🎉`})]}),(0,U.jsx)(J,{children:`Now that you've got the essentials down, see your plan options or keep exploring Zendesk.`})]}),(0,U.jsxs)(Ba,{"aria-hidden":`true`,children:[(0,U.jsx)(Va,{}),(0,U.jsx)(Ja,{src:k,alt:``})]})]}),(0,U.jsxs)(qa,{children:[(0,U.jsx)(Tn,{type:`button`,onClick:e,children:`See plan options`}),(0,U.jsx)(Ha,{type:`button`,onClick:t,children:`Keep exploring Zendesk`})]})]})})}var Xa=e.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -2374,13 +2374,13 @@ Response times
   line-height: 32px;
   font-weight: 600;
   letter-spacing: 0.354px;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 `,Qa=e.p`
   margin: 0;
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 `,$a=e.div`
   display: flex;
   align-items: stretch;
@@ -2403,7 +2403,7 @@ Response times
   padding: 20px;
   border-radius: 8px;
   box-sizing: border-box;
-  background: ${({$recommended:e})=>e?W.white:`#f7f7f7`};
+  background: ${({$recommended:e})=>e?K.white:`#f7f7f7`};
   border: ${({$recommended:e})=>e?`2px solid #406cc4`:`2px solid transparent`};
   box-shadow: ${({$recommended:e})=>e?`0 16px 12px rgba(10, 13, 14, 0.16)`:`none`};
 `,to=e.div`
@@ -2426,7 +2426,7 @@ Response times
   line-height: 28px;
   font-weight: 600;
   letter-spacing: 0.352px;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 `,ro=e.div`
   display: flex;
   align-items: flex-end;
@@ -2435,11 +2435,11 @@ Response times
   font-size: 26px;
   line-height: 32px;
   letter-spacing: 0.354px;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 `,ao=e.div`
   font-size: 12px;
   line-height: 16px;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 `,oo=e.button`
   display: inline-flex;
   align-items: center;
@@ -2450,8 +2450,8 @@ Response times
   padding: 10px 16px;
   border: none;
   border-radius: 8px;
-  background: ${G.emphasisFg};
-  color: ${W.white};
+  background: ${q.emphasisFg};
+  color: ${K.white};
   font-family: inherit;
   font-size: 14px;
   line-height: 20px;
@@ -2468,7 +2468,7 @@ Response times
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 `,co=e.div`
   height: 1px;
   width: 100%;
@@ -2479,7 +2479,7 @@ Response times
   line-height: 20px;
   font-weight: 600;
   letter-spacing: -0.154px;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 `,uo=e.div`
   display: flex;
   flex-direction: column;
@@ -2491,7 +2491,7 @@ Response times
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -0.154px;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 `,po=e.span`
   display: inline-flex;
   align-items: center;
@@ -2499,12 +2499,12 @@ Response times
   flex-shrink: 0;
   height: 20px;
   padding: 2px 4px;
-  border: 1px solid ${G.emphasisFg};
+  border: 1px solid ${q.emphasisFg};
   border-radius: 4px;
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
 
   svg {
     width: 12px;
@@ -2525,7 +2525,7 @@ Response times
   border: none;
   border-radius: 99px;
   background: transparent;
-  color: ${G.emphasisFg};
+  color: ${q.emphasisFg};
   font-family: inherit;
   font-size: 12px;
   line-height: 16px;
@@ -2536,7 +2536,7 @@ Response times
   &:hover {
     background: rgba(100, 104, 100, 0.08);
   }
-`,go=[{name:`Support Team`,price:`$19`,recommended:!0,tag:`Popular with similar businesses`,desc:`Get up and running fast with streamlined email support`,featuresTitle:`E-mail first support, plus:`,features:[{text:`Facebook and X`},{text:`Customer details and conversation history`},{text:`Contact form and Web Widget`}]},{name:`Suite Team`,price:`$55`,desc:`Automate with AI across email, messaging and live chat, phone and social media`,featuresTitle:`Multi-channel support, plus:`,features:[{text:`AI agents`,ai:!0},{text:`Customer and internal knowledge base`},{text:`Google Analytics for help center`}]},{name:`Suite Growth`,price:`$89`,desc:`Improve your support experience with customer feedback`,featuresTitle:`Multi-channel support, plus:`,features:[{text:`Service level agreements (SLA)`},{text:`Customer satisfaction ratings (CSAT)`},{text:`Light agents with limited access`}]}];function _o({onNotNow:e,onClose:t,brand:n=`Joe’s Coffee`}){return(0,U.jsx)(K,{width:920,onClose:t,onComplete:e,instantOverlay:!0,labelledBy:`reco-title`,children:e=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(Xa,{children:[(0,U.jsxs)(Za,{id:`reco-title`,children:[`Compare plans for `,n]}),(0,U.jsx)(Qa,{children:`We recommend Support Team based on your company size and trial usage.`})]}),(0,U.jsx)($a,{children:go.map(e=>(0,U.jsxs)(eo,{$recommended:e.recommended,children:[e.tag&&(0,U.jsx)(to,{children:e.tag}),(0,U.jsx)(no,{children:e.name}),(0,U.jsxs)(ro,{children:[(0,U.jsx)(io,{children:e.price}),(0,U.jsxs)(ao,{children:[`per agent / month`,(0,U.jsx)(`br`,{}),`billed annually`]})]}),(0,U.jsx)(oo,{type:`button`,children:`Select plan`}),(0,U.jsx)(so,{children:e.desc}),(0,U.jsx)(co,{}),(0,U.jsx)(lo,{children:e.featuresTitle}),(0,U.jsx)(uo,{children:e.features.map(e=>(0,U.jsxs)(fo,{children:[e.ai&&(0,U.jsxs)(po,{children:[(0,U.jsx)(ge,{}),`AI`]}),(0,U.jsx)(`span`,{style:{flex:`1 1 0`,minWidth:0},children:e.text})]},e.text))})]},e.name))}),(0,U.jsxs)(mo,{children:[(0,U.jsx)(En,{href:`#`,onClick:e=>e.preventDefault(),children:`See all plans`}),(0,U.jsx)(ho,{type:`button`,onClick:()=>e(`complete`),children:`Not now`})]})]})})}var X=d,Z={defaultFg:`#2f3941`,descFg:`#68737d`,eyebrowFg:`#646864`,cardBorder:`#dcdcda`,cardBorderSubtle:`#eae9e8`,visualBorder:`#d8dcde`,inputBorder:`#b7b7b3`,blue100:`#f3f6fb`,blue200:`#e4eaf6`,green100:`#f0f3e3`,linkFg:`#406cc4`,blue600:`#698cd3`,emphasis:`#2f3130`,successFg:`#4b7d04`,kaleBg:`#ecf9f9`,accent:`#8d59b1`,subtleBg:`#f8f9f9`},vo=X.white,yo=X.white;X.white,X.white;var Q=`cubic-bezier(0.16, 1, 0.3, 1)`,bo=`cubic-bezier(0.33, 0, 0.2, 1)`,xo=360,So=720,Co=1e3,wo=216,To=392,Eo=`100%`,Do=a`
+`,go=[{name:`Support Team`,price:`$19`,recommended:!0,tag:`Popular with similar businesses`,desc:`Get up and running fast with streamlined email support`,featuresTitle:`E-mail first support, plus:`,features:[{text:`Facebook and X`},{text:`Customer details and conversation history`},{text:`Contact form and Web Widget`}]},{name:`Suite Team`,price:`$55`,desc:`Automate with AI across email, messaging and live chat, phone and social media`,featuresTitle:`Multi-channel support, plus:`,features:[{text:`AI agents`,ai:!0},{text:`Customer and internal knowledge base`},{text:`Google Analytics for help center`}]},{name:`Suite Growth`,price:`$89`,desc:`Improve your support experience with customer feedback`,featuresTitle:`Multi-channel support, plus:`,features:[{text:`Service level agreements (SLA)`},{text:`Customer satisfaction ratings (CSAT)`},{text:`Light agents with limited access`}]}];function _o({onNotNow:e,onClose:t,brand:n=`Joe’s Coffee`}){return(0,U.jsx)(bn,{width:920,onClose:t,onComplete:e,instantOverlay:!0,labelledBy:`reco-title`,children:e=>(0,U.jsxs)(U.Fragment,{children:[(0,U.jsxs)(Xa,{children:[(0,U.jsxs)(Za,{id:`reco-title`,children:[`Compare plans for `,n]}),(0,U.jsx)(Qa,{children:`We recommend Support Team based on your company size and trial usage.`})]}),(0,U.jsx)($a,{children:go.map(e=>(0,U.jsxs)(eo,{$recommended:e.recommended,children:[e.tag&&(0,U.jsx)(to,{children:e.tag}),(0,U.jsx)(no,{children:e.name}),(0,U.jsxs)(ro,{children:[(0,U.jsx)(io,{children:e.price}),(0,U.jsxs)(ao,{children:[`per agent / month`,(0,U.jsx)(`br`,{}),`billed annually`]})]}),(0,U.jsx)(oo,{type:`button`,children:`Select plan`}),(0,U.jsx)(so,{children:e.desc}),(0,U.jsx)(co,{}),(0,U.jsx)(lo,{children:e.featuresTitle}),(0,U.jsx)(uo,{children:e.features.map(e=>(0,U.jsxs)(fo,{children:[e.ai&&(0,U.jsxs)(po,{children:[(0,U.jsx)(he,{}),`AI`]}),(0,U.jsx)(`span`,{style:{flex:`1 1 0`,minWidth:0},children:e.text})]},e.text))})]},e.name))}),(0,U.jsxs)(mo,{children:[(0,U.jsx)(En,{href:`#`,onClick:e=>e.preventDefault(),children:`See all plans`}),(0,U.jsx)(ho,{type:`button`,onClick:()=>e(`complete`),children:`Not now`})]})]})})}var X=d,Z={defaultFg:`#2f3941`,descFg:`#68737d`,eyebrowFg:`#646864`,cardBorder:`#dcdcda`,cardBorderSubtle:`#eae9e8`,visualBorder:`#d8dcde`,inputBorder:`#b7b7b3`,blue100:`#f3f6fb`,blue200:`#e4eaf6`,green100:`#f0f3e3`,linkFg:`#406cc4`,blue600:`#698cd3`,emphasis:`#2f3130`,successFg:`#4b7d04`,kaleBg:`#ecf9f9`,accent:`#8d59b1`,subtleBg:`#f8f9f9`},vo=X.white,yo=X.white;X.white,X.white;var Q=`cubic-bezier(0.16, 1, 0.3, 1)`,bo=`cubic-bezier(0.33, 0, 0.2, 1)`,xo=360,So=720,Co=1e3,wo=216,To=392,Eo=`100%`,Do=a`
   [data-v7-accordion] [data-accordion-chrome]:not([data-accordion-control]),
   [data-v7-accordion] [data-accordion-chrome]:not([data-accordion-control]):hover,
   [data-v7-accordion] [data-accordion-chrome]:not([data-accordion-control]):focus,
@@ -2780,7 +2780,7 @@ Response times
   align-items: center;
   gap: 8px;
   margin-bottom: 16px;
-`,Xo=e(N)`
+`,Xo=e(P)`
   width: 18px;
   height: 18px;
   color: ${Z.accent};
@@ -2974,7 +2974,7 @@ Response times
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
-`,us=e(oe)`
+`,us=e(ae)`
   && {
     margin: 0;
     color: ${Z.descFg};
@@ -3709,7 +3709,7 @@ Response times
     width: 14px;
     height: 14px;
   }
-`,ec=3200,tc=220;function nc({onDismiss:e}){let[t,n]=(0,H.useState)(!1);return(0,H.useEffect)(()=>{let e=window.setTimeout(()=>n(!0),ec);return()=>window.clearTimeout(e)},[]),(0,H.useEffect)(()=>{if(!t)return;let n=window.setTimeout(e,tc);return()=>window.clearTimeout(n)},[t,e]),(0,U.jsxs)(Js,{$closing:t,role:`status`,"aria-live":`polite`,children:[(0,U.jsx)(Ys,{"aria-hidden":`true`,children:(0,U.jsx)(ne,{})}),(0,U.jsxs)(Xs,{children:[(0,U.jsx)(Zs,{children:`Copied email to clipboard`}),(0,U.jsx)(Qs,{children:`Send an email to see how your support is shaping up`})]}),(0,U.jsx)($s,{type:`button`,"aria-label":`Dismiss`,onClick:()=>n(!0),children:(0,U.jsx)(A,{})})]})}var rc={primary:Ps,basic:Rs};function ic(e,t,n){return!e||!n||!t?.[n]?{}:{"data-change-target":n,"data-change-label":t[n]}}function ac(e){return e===`pulse`||e===`mask`||e===`card-breathe`}function oc({active:e,children:t}){let n=(0,H.useRef)(null),[r,i]=(0,H.useState)({x:`28%`,y:`50%`,rx:`110px`,ry:`44px`});return(0,H.useLayoutEffect)(()=>{if(!e)return;let t=()=>{let e=n.current,t=e?.querySelector(`[data-accordion-action][data-variant='primary']`);if(!e||!t)return;let r=e.getBoundingClientRect(),a=t.getBoundingClientRect();if(!r.width||!r.height)return;let o=(a.left+a.width/2-r.left)/r.width*100,s=(a.top+a.height/2-r.top)/r.height*100;i({x:`${o}%`,y:`${s}%`,rx:`${a.width/2+22}px`,ry:`${a.height/2+16}px`})};t();let r=window.requestAnimationFrame(t);return window.addEventListener(`resize`,t),()=>{window.cancelAnimationFrame(r),window.removeEventListener(`resize`,t)}},[e,t]),e?(0,U.jsxs)(Fs,{ref:n,children:[(0,U.jsx)(Is,{"aria-hidden":`true`,style:{"--mask-x":r.x,"--mask-y":r.y,"--mask-rx":r.rx,"--mask-ry":r.ry}}),(0,U.jsx)(Ls,{children:t})]}):t}function sc(e,{pulsePrimary:t=!1,maskPrimary:n=!1,showChanges:r=!1,changeLabels:i=null}={}){let a={"data-accordion-action":!0,"data-variant":e.variant};if(e.variant===`purple-glow`)return(0,U.jsx)(is,{icon:e.icon,...a,children:e.label},e.label);if(e.variant===`copilot-prompt`)return(0,U.jsx)(ns,{icon:e.icon,...a,children:e.label},e.label);if(e.variant===`share-email`)return(0,U.jsxs)(zs,{type:`button`,onClick:e.onClick,...a,children:[(0,U.jsx)(Me,{"aria-hidden":`true`}),(0,U.jsxs)(Bs,{children:[(0,U.jsx)(Vs,{children:e.label}),(0,U.jsx)(Hs,{children:e.sublabel})]})]},e.label);let o=rc[e.variant];if(!o)return null;let s=e.icon,c=e.iconEnd,l=t&&e.variant===`primary`,u=n&&e.variant===`primary`,d=l?`cta-breathe`:u?`cta-mask`:null;return(0,U.jsxs)(o,{type:`button`,onClick:e.onClick,$pulseAttention:l,$maskAttention:u,...a,...ic(r,i,d),children:[s&&(0,U.jsx)(s,{"aria-hidden":`true`}),e.label,c&&(0,U.jsx)(c,{"aria-hidden":`true`})]},e.label)}function cc(e){return(0,U.jsx)(dc,{children:e.map(e=>(0,U.jsxs)(fc,{children:[(0,U.jsx)(pc,{children:e.heading}),sc({...e,sublabel:void 0}),e.sublabel&&(0,U.jsx)(Ws,{children:Gs(e.sublabel)})]},e.heading))})}function lc(e){let t=e.find(e=>e.column===`admin`),n=e.find(e=>e.column===`team`);return(0,U.jsxs)(dc,{children:[t&&(0,U.jsxs)(fc,{children:[(0,U.jsx)(pc,{children:`For admins like you`}),sc(t)]}),n&&(0,U.jsxs)(fc,{children:[(0,U.jsx)(pc,{children:`For your team`}),sc(n)]})]})}var uc=(0,H.forwardRef)(function({taskId:e,open:t,done:n,wiping:r,hidden:i=!1,title:a,description:o,actions:s=[],actionsLayout:c,onToggle:l,onToggleDone:u,highlight:d=!1,highlightVariant:f=null,dimmed:p=!1,dimmedStrong:m=!1,badgeLabel:h=null,badgeTone:g=`blue`,pulseAction:_=!1,maskAction:v=!1,washed:y=!1,showChanges:b=!1,changeLabels:x=null},S){let C=e=>{(e.key===`Enter`||e.key===` `)&&(e.preventDefault(),l())},w=t?(0,U.jsx)(pe,{tag:`h3`,isBold:!0,style:{margin:0,color:`#293239`,fontSize:`18px`,lineHeight:`24px`,letterSpacing:`-0.45px`},children:a}):(0,U.jsx)(I,{tag:`h3`,style:{margin:0,color:Z.eyebrowFg,fontWeight:400,fontSize:`14px`,lineHeight:`20px`,letterSpacing:`-0.154px`},children:a}),T=(0,U.jsxs)(As,{"data-accordion-chrome":!0,$open:t,children:[h?(0,U.jsxs)(_s,{children:[w,(0,U.jsx)(gs,{$tone:g,$strong:String(f||``).endsWith(`-strong`),children:h})]}):w,t&&(0,U.jsx)(oe,{style:{margin:0,color:Z.descFg,fontSize:`14px`,lineHeight:`20px`,letterSpacing:`-0.154px`},children:o})]}),E=(0,U.jsx)(js,{type:`button`,"data-accordion-control":!0,$done:n,$pulseAttention:d&&f===`pulse-strong`&&!n,onClick:e=>{e.stopPropagation(),n?t?u(e):l():u(e)},"aria-label":n?t?`Mark as not done`:`Expand`:`Mark as done`,children:n?(0,U.jsx)(_e,{"aria-hidden":`true`}):(0,U.jsx)(Pe,{"aria-hidden":`true`})}),ee=(0,U.jsx)(Ms,{type:`button`,"data-accordion-control":!0,onClick:e=>{e.stopPropagation(),l()},"aria-expanded":t,"aria-label":t?`Collapse`:`Expand`,children:(0,U.jsx)(Os,{$open:t,"aria-hidden":`true`,children:(0,U.jsx)(re,{})})});return(0,U.jsxs)(hs,{ref:S,"data-v7-accordion-item":!0,"data-task-id":e,$open:t,$done:n,$wiping:r,$hidden:i,$highlight:d,$highlightVariant:f,$dimmed:p,$dimmedStrong:m,$washed:y,...d&&ac(f)?ic(b,x,`focus-card`):{},children:[t&&(0,U.jsx)(Ss,{"data-row-glow":!0,"aria-hidden":`true`,children:(0,U.jsx)(`img`,{src:n?`data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='280'%20height='280'%20viewBox='0%200%20280%20280'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='AI/Glow'%20opacity='0.5'%20filter='url(%23filter0_f_0_246)'%3e%3ccircle%20cx='140'%20cy='140'%20r='108'%20fill='url(%23paint0_radial_0_246)'/%3e%3c/g%3e%3cdefs%3e%3cfilter%20id='filter0_f_0_246'%20x='0'%20y='0'%20width='280'%20height='280'%20filterUnits='userSpaceOnUse'%20color-interpolation-filters='sRGB'%3e%3cfeFlood%20flood-opacity='0'%20result='BackgroundImageFix'/%3e%3cfeBlend%20mode='normal'%20in='SourceGraphic'%20in2='BackgroundImageFix'%20result='shape'/%3e%3cfeGaussianBlur%20stdDeviation='16'%20result='effect1_foregroundBlur_0_246'/%3e%3c/filter%3e%3cradialGradient%20id='paint0_radial_0_246'%20cx='0'%20cy='0'%20r='1'%20gradientUnits='userSpaceOnUse'%20gradientTransform='translate(140%20140)%20rotate(-90)%20scale(108)'%3e%3cstop%20stop-color='%23C6E8A1'/%3e%3cstop%20offset='1'%20stop-color='%23EFF9E6'/%3e%3c/radialGradient%3e%3c/defs%3e%3c/svg%3e`:`data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='280'%20height='280'%20viewBox='0%200%20280%20280'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='AI/Glow'%20opacity='0.5'%20filter='url(%23filter0_f_0_108)'%3e%3ccircle%20cx='140'%20cy='140'%20r='108'%20fill='url(%23paint0_radial_0_108)'/%3e%3c/g%3e%3cdefs%3e%3cfilter%20id='filter0_f_0_108'%20x='0'%20y='0'%20width='280'%20height='280'%20filterUnits='userSpaceOnUse'%20color-interpolation-filters='sRGB'%3e%3cfeFlood%20flood-opacity='0'%20result='BackgroundImageFix'/%3e%3cfeBlend%20mode='normal'%20in='SourceGraphic'%20in2='BackgroundImageFix'%20result='shape'/%3e%3cfeGaussianBlur%20stdDeviation='16'%20result='effect1_foregroundBlur_0_108'/%3e%3c/filter%3e%3cradialGradient%20id='paint0_radial_0_108'%20cx='0'%20cy='0'%20r='1'%20gradientUnits='userSpaceOnUse'%20gradientTransform='translate(140%20140)%20rotate(-90)%20scale(108)'%3e%3cstop%20stop-color='%23406CC4'%20stop-opacity='0.32'/%3e%3cstop%20offset='1'%20stop-color='%23406CC4'%20stop-opacity='0.08'/%3e%3c/radialGradient%3e%3c/defs%3e%3c/svg%3e`,alt:``})}),(0,U.jsxs)(ks,{"data-accordion-chrome":!0,$open:t,$interactive:!t,role:t?void 0:`button`,tabIndex:t?void 0:0,onClick:t?void 0:l,onKeyDown:t?void 0:C,"aria-expanded":t?void 0:!1,children:[E,T,ee]}),(0,U.jsx)(Ts,{$open:t,children:(0,U.jsxs)(Es,{$pulseRoom:_,$maskRoom:v,children:[t&&s.length>0&&(0,U.jsx)(oc,{active:v,children:(0,U.jsxs)(Ds,{$pulseRoom:_,$maskRoom:v,children:[c===`copilot-columns`?lc(s):c===`headed-columns`?cc(s):s.map(e=>sc(e,{pulsePrimary:_,maskPrimary:v,showChanges:b,changeLabels:x})),c!==`headed-columns`&&s.filter(e=>e.variant===`share-email`&&e.sublabel).map(e=>(0,U.jsx)(Us,{children:e.sublabel},e.sublabel))]})}),t&&(0,U.jsx)(ws,{children:(0,U.jsx)(Cs,{type:`button`,onClick:u,children:n?`Mark as not done`:`Mark as done`})})]})})]})}),dc=e.div`
+`,ec=3200,tc=220;function nc({onDismiss:e,title:t=`Copied email to clipboard`,body:n=`Send an email to see how your support is shaping up`}){let[r,i]=(0,H.useState)(!1);return(0,H.useEffect)(()=>{let e=window.setTimeout(()=>i(!0),ec);return()=>window.clearTimeout(e)},[]),(0,H.useEffect)(()=>{if(!r)return;let t=window.setTimeout(e,tc);return()=>window.clearTimeout(t)},[r,e]),(0,U.jsxs)(Js,{$closing:r,role:`status`,"aria-live":`polite`,children:[(0,U.jsx)(Ys,{"aria-hidden":`true`,children:(0,U.jsx)(O,{})}),(0,U.jsxs)(Xs,{children:[(0,U.jsx)(Zs,{children:t}),(0,U.jsx)(Qs,{children:n})]}),(0,U.jsx)($s,{type:`button`,"aria-label":`Dismiss`,onClick:()=>i(!0),children:(0,U.jsx)(j,{})})]})}var rc={primary:Ps,basic:Rs};function ic(e,t,n){return!e||!n||!t?.[n]?{}:{"data-change-target":n,"data-change-label":t[n]}}function ac(e){return e===`pulse`||e===`mask`||e===`card-breathe`}function oc({active:e,children:t}){let n=(0,H.useRef)(null),[r,i]=(0,H.useState)({x:`28%`,y:`50%`,rx:`110px`,ry:`44px`});return(0,H.useLayoutEffect)(()=>{if(!e)return;let t=()=>{let e=n.current,t=e?.querySelector(`[data-accordion-action][data-variant='primary'], [data-accordion-action][data-channel-primary='true']`);if(!e||!t)return;let r=e.getBoundingClientRect(),a=t.getBoundingClientRect();if(!r.width||!r.height)return;let o=(a.left+a.width/2-r.left)/r.width*100,s=(a.top+a.height/2-r.top)/r.height*100;i({x:`${o}%`,y:`${s}%`,rx:`${a.width/2+22}px`,ry:`${a.height/2+16}px`})};t();let r=window.requestAnimationFrame(t);return window.addEventListener(`resize`,t),()=>{window.cancelAnimationFrame(r),window.removeEventListener(`resize`,t)}},[e,t]),e?(0,U.jsxs)(Fs,{ref:n,children:[(0,U.jsx)(Is,{"aria-hidden":`true`,style:{"--mask-x":r.x,"--mask-y":r.y,"--mask-rx":r.rx,"--mask-ry":r.ry}}),(0,U.jsx)(Ls,{children:t})]}):t}function sc(e,{pulsePrimary:t=!1,maskPrimary:n=!1,showChanges:r=!1,changeLabels:i=null}={}){let a={"data-accordion-action":!0,"data-variant":e.variant};if(e.variant===`purple-glow`)return(0,U.jsx)(is,{icon:e.icon,...a,children:e.label},e.label);if(e.variant===`copilot-prompt`)return(0,U.jsx)(ns,{icon:e.icon,...a,children:e.label},e.label);if(e.variant===`share-email`)return(0,U.jsxs)(zs,{type:`button`,onClick:e.onClick,...a,children:[(0,U.jsx)(Me,{"aria-hidden":`true`}),(0,U.jsxs)(Bs,{children:[(0,U.jsx)(Vs,{children:e.label}),(0,U.jsx)(Hs,{children:e.sublabel})]})]},e.label);let o=rc[e.variant];if(!o)return null;let s=e.icon,c=e.iconEnd,l=t&&e.variant===`primary`,u=n&&e.variant===`primary`,d=l?`cta-breathe`:u?`cta-mask`:null;return(0,U.jsxs)(o,{type:`button`,onClick:e.onClick,$pulseAttention:l,$maskAttention:u,...a,...ic(r,i,d),children:[s&&(0,U.jsx)(s,{"aria-hidden":`true`}),e.label,c&&(0,U.jsx)(c,{"aria-hidden":`true`})]},e.label)}function cc(e){return(0,U.jsx)(dc,{children:e.map(e=>(0,U.jsxs)(fc,{children:[(0,U.jsx)(pc,{children:e.heading}),sc({...e,sublabel:void 0}),e.sublabel&&(0,U.jsx)(Ws,{children:Gs(e.sublabel)})]},e.heading))})}function lc(e){let t=e.find(e=>e.column===`admin`),n=e.find(e=>e.column===`team`);return(0,U.jsxs)(dc,{children:[t&&(0,U.jsxs)(fc,{children:[(0,U.jsx)(pc,{children:`For admins like you`}),sc(t)]}),n&&(0,U.jsxs)(fc,{children:[(0,U.jsx)(pc,{children:`For your team`}),sc(n)]})]})}var uc=(0,H.forwardRef)(function({taskId:e,open:t,done:n,wiping:r,hidden:i=!1,title:a,description:o,actions:s=[],actionsLayout:c,onToggle:l,onToggleDone:u,highlight:d=!1,highlightVariant:f=null,dimmed:p=!1,dimmedStrong:m=!1,badgeLabel:h=null,badgeTone:g=`blue`,pulseAction:_=!1,maskAction:v=!1,washed:y=!1,showChanges:b=!1,changeLabels:x=null},S){let C=e=>{(e.key===`Enter`||e.key===` `)&&(e.preventDefault(),l())},w=t?(0,U.jsx)(fe,{tag:`h3`,isBold:!0,style:{margin:0,color:`#293239`,fontSize:`18px`,lineHeight:`24px`,letterSpacing:`-0.45px`},children:a}):(0,U.jsx)(L,{tag:`h3`,style:{margin:0,color:Z.eyebrowFg,fontWeight:400,fontSize:`14px`,lineHeight:`20px`,letterSpacing:`-0.154px`},children:a}),T=(0,U.jsxs)(As,{"data-accordion-chrome":!0,$open:t,children:[h?(0,U.jsxs)(_s,{children:[w,(0,U.jsx)(gs,{$tone:g,$strong:String(f||``).endsWith(`-strong`),children:h})]}):w,t&&(0,U.jsx)(ae,{style:{margin:0,color:Z.descFg,fontSize:`14px`,lineHeight:`20px`,letterSpacing:`-0.154px`},children:o})]}),E=(0,U.jsx)(js,{type:`button`,"data-accordion-control":!0,$done:n,$pulseAttention:d&&f===`pulse-strong`&&!n,onClick:e=>{e.stopPropagation(),n?t?u(e):l():u(e)},"aria-label":n?t?`Mark as not done`:`Expand`:`Mark as done`,children:n?(0,U.jsx)(ge,{"aria-hidden":`true`}):(0,U.jsx)(Pe,{"aria-hidden":`true`})}),ee=(0,U.jsx)(Ms,{type:`button`,"data-accordion-control":!0,onClick:e=>{e.stopPropagation(),l()},"aria-expanded":t,"aria-label":t?`Collapse`:`Expand`,children:(0,U.jsx)(Os,{$open:t,"aria-hidden":`true`,children:(0,U.jsx)(ne,{})})});return(0,U.jsxs)(hs,{ref:S,"data-v7-accordion-item":!0,"data-task-id":e,$open:t,$done:n,$wiping:r,$hidden:i,$highlight:d,$highlightVariant:f,$dimmed:p,$dimmedStrong:m,$washed:y,...d&&ac(f)?ic(b,x,`focus-card`):{},children:[t&&(0,U.jsx)(Ss,{"data-row-glow":!0,"aria-hidden":`true`,children:(0,U.jsx)(`img`,{src:n?`data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='280'%20height='280'%20viewBox='0%200%20280%20280'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='AI/Glow'%20opacity='0.5'%20filter='url(%23filter0_f_0_246)'%3e%3ccircle%20cx='140'%20cy='140'%20r='108'%20fill='url(%23paint0_radial_0_246)'/%3e%3c/g%3e%3cdefs%3e%3cfilter%20id='filter0_f_0_246'%20x='0'%20y='0'%20width='280'%20height='280'%20filterUnits='userSpaceOnUse'%20color-interpolation-filters='sRGB'%3e%3cfeFlood%20flood-opacity='0'%20result='BackgroundImageFix'/%3e%3cfeBlend%20mode='normal'%20in='SourceGraphic'%20in2='BackgroundImageFix'%20result='shape'/%3e%3cfeGaussianBlur%20stdDeviation='16'%20result='effect1_foregroundBlur_0_246'/%3e%3c/filter%3e%3cradialGradient%20id='paint0_radial_0_246'%20cx='0'%20cy='0'%20r='1'%20gradientUnits='userSpaceOnUse'%20gradientTransform='translate(140%20140)%20rotate(-90)%20scale(108)'%3e%3cstop%20stop-color='%23C6E8A1'/%3e%3cstop%20offset='1'%20stop-color='%23EFF9E6'/%3e%3c/radialGradient%3e%3c/defs%3e%3c/svg%3e`:`data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='280'%20height='280'%20viewBox='0%200%20280%20280'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20id='AI/Glow'%20opacity='0.5'%20filter='url(%23filter0_f_0_108)'%3e%3ccircle%20cx='140'%20cy='140'%20r='108'%20fill='url(%23paint0_radial_0_108)'/%3e%3c/g%3e%3cdefs%3e%3cfilter%20id='filter0_f_0_108'%20x='0'%20y='0'%20width='280'%20height='280'%20filterUnits='userSpaceOnUse'%20color-interpolation-filters='sRGB'%3e%3cfeFlood%20flood-opacity='0'%20result='BackgroundImageFix'/%3e%3cfeBlend%20mode='normal'%20in='SourceGraphic'%20in2='BackgroundImageFix'%20result='shape'/%3e%3cfeGaussianBlur%20stdDeviation='16'%20result='effect1_foregroundBlur_0_108'/%3e%3c/filter%3e%3cradialGradient%20id='paint0_radial_0_108'%20cx='0'%20cy='0'%20r='1'%20gradientUnits='userSpaceOnUse'%20gradientTransform='translate(140%20140)%20rotate(-90)%20scale(108)'%3e%3cstop%20stop-color='%23406CC4'%20stop-opacity='0.32'/%3e%3cstop%20offset='1'%20stop-color='%23406CC4'%20stop-opacity='0.08'/%3e%3c/radialGradient%3e%3c/defs%3e%3c/svg%3e`,alt:``})}),(0,U.jsxs)(ks,{"data-accordion-chrome":!0,$open:t,$interactive:!t,role:t?void 0:`button`,tabIndex:t?void 0:0,onClick:t?void 0:l,onKeyDown:t?void 0:C,"aria-expanded":t?void 0:!1,children:[E,T,ee]}),(0,U.jsx)(Ts,{$open:t,children:(0,U.jsxs)(Es,{$pulseRoom:_,$maskRoom:v,children:[t&&s.length>0&&(0,U.jsx)(oc,{active:v,children:(0,U.jsxs)(Ds,{$pulseRoom:_,$maskRoom:v,children:[c===`copilot-columns`?lc(s):c===`headed-columns`?cc(s):s.map(e=>sc(e,{pulsePrimary:_,maskPrimary:v,showChanges:b,changeLabels:x})),c!==`headed-columns`&&s.filter(e=>e.variant===`share-email`&&e.sublabel).map(e=>(0,U.jsx)(Us,{children:e.sublabel},e.sublabel))]})}),t&&(0,U.jsx)(ws,{children:(0,U.jsx)(Cs,{type:`button`,onClick:u,children:n?`Mark as not done`:`Mark as done`})})]})})]})}),dc=e.div`
   display: grid;
   grid-template-columns: repeat(2, max-content);
   gap: 32px;
@@ -3808,7 +3808,7 @@ Response times
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-`;function vc(e,t){return e&&t?Z.green100:Z.blue200}var yc=[`What can copilot do?`,`Help me get started`],bc={"ai-agent":F,knowledge:he,copilot:se,default:Fe},xc={"ai-agent":R,knowledge:ae,copilot:ue},Sc=`support@joescoffee.zendesk.com`;function Cc(e,{agentReady:t=!1,viewLabel:n=null}={}){return n?[{label:n,icon:V,variant:`primary`}]:e?[{label:`Ask AI agent customer questions`,icon:V,variant:`primary`}]:t?[{label:`Check out your agent`,icon:V,variant:`primary`}]:[{label:`Create an AI agent`,icon:V,variant:`primary`}]}function wc(e){return e?`Ask your AI agent a few questions and see how it handles them.`:`Deliver instant, 24/7 answers to common requests. Get started in a few clicks—no training or scripting needed.`}function Tc(e,t=!1){return e.id===`ai-agent`?wc(t):e.description}var Ec=[{id:`ai-agent`,title:`Let AI take the easy ones`,description:`Deliver instant, 24/7 answers to common requests. Get started in a few clicks—no training or scripting needed.`,actions:[{label:`Create an AI agent`,icon:V,variant:`primary`}]},{id:`knowledge`,title:`Power your AI agent`,description:`The more content you add, the more your AI agent can answer.`,actions:[{label:`Review knowledge`,icon:Ne,variant:`primary`},{label:`Add knowledge`,variant:`basic`}]},{id:`ticket`,title:`Try a real ticket`,description:`Connect your email, or start with one we made for you.`,layout:`headed-columns`,actions:[{heading:`Already have one`,label:`Connect email`,icon:B,variant:`primary`},{heading:`Need one now`,label:`Copy address`,sublabel:Sc,variant:`share-email`}]},{id:`team`,title:`Bring in your team`,description:`Invite your teammates to jump in and try it for themselves.`,actions:[{label:`Invite team`,icon:je,variant:`primary`}]}];function Dc(e){if(!e?.length)return Ec;let t=[...Ec];return e.forEach(({after:e,task:n})=>{let r=t.findIndex(t=>t.id===e);t.splice(r===-1?t.length:r+1,0,n)}),t}function Oc(e){return e?Ec.findIndex(t=>t.id===e):-1}function kc(e){return e===`knowledge`}function Ac(e){return e===`copilot`}var jc=`idle`;function Mc(e,t){return e&&t?t:jc}function Nc(e){return e===jc?Ie:bc[e]||bc.default}function Pc(e,t){if(!e)return{openRowGradient:null,aiGlowOpen:null};let n=e.getBoundingClientRect(),r=null,i=null;if(t){let a=e.querySelector(`[data-v7-accordion-item][data-task-id="${t}"]`);if(a){let e=a.getBoundingClientRect(),t=e.top-n.top,o=e.height;r={top:t,height:o},i={top:t,height:o}}}return{openRowGradient:r,aiGlowOpen:i}}function Fc({aiGlowOpen:e,openRowDone:t}){return e?(0,U.jsx)(xs,{$top:e.top,$height:e.height,"aria-hidden":`true`,children:(0,U.jsx)(`img`,{src:t?Le:Re,alt:``})}):null}function Ic({taskId:e,active:t,done:n,forceDirection:r,fixedSide:i=!1,revealMs:a,washed:o=!1}){let s=Mc(t,e),c=(0,H.useRef)(s),l=(0,H.useRef)(!0),u=a??xo,d=typeof a==`number`,[f,p]=(0,H.useState)(!1),[m,h]=(0,H.useState)({outgoingVisualKey:null,incomingVisualKey:s,direction:1,animateEnter:d});(0,H.useEffect)(()=>{p(!0)},[]),(0,H.useLayoutEffect)(()=>{if(l.current){l.current=!1,c.current=s;return}let e=c.current;if(e===s)return;let t=Oc(e===jc?null:e),n=Oc(s===jc?null:s),i=1;r===1||r===-1?i=r:t<0&&n>=0?i=1:n<0&&t>=0?i=-1:n>t?i=1:n<t&&(i=-1),h({outgoingVisualKey:e||null,incomingVisualKey:s,direction:i,animateEnter:e===jc});let a=window.setTimeout(()=>{h({outgoingVisualKey:null,incomingVisualKey:s,direction:1,animateEnter:!1}),c.current=s},u);return()=>window.clearTimeout(a)},[s,r,u]);let g=vc(t,n),_=m.incomingVisualKey??s,v=_===jc,y=kc(_),b=Ac(_),x=d?jo:m.direction>0?No:Po,S=d?Mo:m.direction>0?Fo:Io;return(0,U.jsxs)(mc,{$fixedSide:i,$washed:o,"aria-label":`Task preview`,children:[(0,U.jsx)(hc,{$color:g,$animate:f}),(0,U.jsxs)(gc,{children:[m.outgoingVisualKey&&(0,U.jsx)(_c,{$layered:!0,$idleVisual:m.outgoingVisualKey===jc,$copilotVisual:Ac(m.outgoingVisualKey),$knowledgeVisual:kc(m.outgoingVisualKey),$animation:S,$duration:d?u:void 0,src:Nc(m.outgoingVisualKey),alt:``}),_&&(0,U.jsx)(_c,{$layered:!!m.outgoingVisualKey,$idleVisual:v,$copilotVisual:b,$knowledgeVisual:y,$animation:m.outgoingVisualKey||m.animateEnter?x:void 0,$duration:d?u:void 0,src:Nc(_),alt:v?``:xc[_]??``})]})]})}function Lc(){let e=Ec[0];return(0,U.jsx)(ps,{children:(0,U.jsx)(uc,{taskId:e.id,open:!1,done:!0,wiping:!1,title:e.title,description:Tc(e,!0),actions:[],onToggle:()=>{},onToggleDone:()=>{}})})}function Rc({task:e}){return e?(0,U.jsx)(ps,{children:(0,U.jsx)(uc,{taskId:e.id,open:!1,done:!0,wiping:!1,title:e.title,description:e.descriptionDone||e.description||Tc(e,!0),actions:[],onToggle:()=>{},onToggleDone:()=>{}})}):null}function zc({dropInKey:e=0,topSectionReady:t=!0,firstSlotRef:n,welcomeActive:r=!1,initialModal:i=null,hideCopilot:a=!1,afterHeader:o=null,essentialsSectionTitle:s=`Set up your trial essentials`,essentialsHeading:c,essentialsSubcopy:l=null,onAllDone:u=null,profile:d=null,initialDone:f=null,animateInitialDone:p=!1,dropInTaskId:m=null,highlightTaskId:h=null,highlightVariant:g=null,agentViewLabel:_=null,onViewAgent:v=null,extraTasks:y=null,taskList:b=null,useAuthoredTasks:x=!1,showChanges:S=!1,changeLabels:C=null}){let w=(0,H.useMemo)(()=>b?.length?b:Dc(y),[b,y]),T=w.length,E=m||w[0]?.id||`ai-agent`,ee=d?.launchpad,te=ee?.supportEmail||Sc,D=e>(0,H.useRef)(e).current,ne=r&&!D&&!f,O=(0,H.useMemo)(()=>f?.length?f:[],[f]),k=(0,H.useMemo)(()=>{let e=new Set(O);return D&&e.add(E),w.filter(t=>!e.has(t.id)).map(e=>e.id)},[w,O,D,E]),A=h||k[0]||null,[j,M]=(0,H.useState)(()=>p?null:f?w.find(e=>!f.includes(e.id))?.id??null:r?null:w[0].id),[N,P]=(0,H.useState)(()=>f&&!p?Object.fromEntries(f.map(e=>[e,!0])):{}),[F,re]=(0,H.useState)(()=>!p||!O.length),[L,ie]=(0,H.useState)(()=>!!g&&!p),[ae,se]=(0,H.useState)(!1),[ce,le]=(0,H.useState)(!1),[ue,de]=(0,H.useState)(null),[fe,R]=(0,H.useState)(i===`ask-agent`?`ask-agent`:null),[me,he]=(0,H.useState)(!1),ge=(0,H.useRef)(N),ve=(0,H.useRef)(0),ye=(0,H.useRef)(null),[be,xe]=(0,H.useState)(null),[Se,Ce]=(0,H.useState)(null),we=(0,H.useCallback)(e=>e===E&&D||!!N[e],[D,N,E]),Te=(0,H.useCallback)(()=>{let e=ye.current,{openRowGradient:t,aiGlowOpen:n}=Pc(e,j);xe(t),Ce(n)},[j]);(0,H.useEffect)(()=>{ge.current=N},[N]),(0,H.useEffect)(()=>()=>window.clearTimeout(ve.current),[]),(0,H.useEffect)(()=>{if(!ue)return;let e=window.setTimeout(()=>de(null),So);return()=>window.clearTimeout(e)},[ue]),(0,H.useEffect)(()=>{if(!D||!t)return;P(e=>({...e,[E]:!0}));let e=h||w.find(e=>e.id!==E)?.id||null;e&&M(e)},[D,t,E,h,w]),(0,H.useEffect)(()=>{if(!p||!O.length){re(!0);return}if(re(!1),Go()){P(Object.fromEntries(O.map(e=>[e,!0]))),A&&M(A),re(!0);return}let e=[];return O.forEach((t,n)=>{e.push(window.setTimeout(()=>{de(t),P(e=>({...e,[t]:!0}))},280+n*420))}),e.push(window.setTimeout(()=>{A&&M(A),re(!0)},280+O.length*420+260)),()=>e.forEach(e=>window.clearTimeout(e))},[p,O,A]),(0,H.useEffect)(()=>{if(!g||!F){ie(!1);return}if(Go()){ie(!0);return}let e=window.setTimeout(()=>ie(!0),180);return()=>window.clearTimeout(e)},[g,F]),(0,H.useEffect)(()=>{L&&ac(g)&&(se(!1),le(!1))},[L,g]);let Ee=(0,H.useCallback)(()=>{se(!0)},[]),De=(0,H.useCallback)(()=>{le(!0)},[]),z=L&&ac(g)&&!ae,Oe=j?we(j):!1,ke=e=>{Ee(),e===A?le(!1):De(),M(t=>t===e?null:e)},Ae=(e,t)=>{t.stopPropagation(),Ee(),e!==A&&De(),N[e]?(window.clearTimeout(ve.current),de(null),P(t=>({...t,[e]:!1})),M(e)):(de(e),P(t=>({...t,[e]:!0})),window.clearTimeout(ve.current),ve.current=window.setTimeout(()=>{let t=ge.current,n=w.findIndex(t=>t.id===e),r=[...w.slice(n+1),...w.slice(0,n)].find(e=>!t[e.id]);r&&M(r.id)},Co))},B=w.reduce((e,t)=>e+ +!!we(t.id),0),je=B===T,[Me,Ne]=(0,H.useState)(!1),[Pe,V]=(0,H.useState)(!1),[Fe,Ie]=(0,H.useState)(!1),Le=(0,H.useRef)(!1);(0,H.useEffect)(()=>{je&&!Le.current&&(Le.current=!0,u?u():Ne(!0))},[je,u]);let Re=(0,H.useCallback)(()=>{Ne(!1),V(!0)},[]),ze=(0,H.useCallback)(()=>{Ne(!1),Ie(!0)},[]),Be=(0,H.useCallback)(()=>{V(!1),Ne(!0)},[]),Ve=(0,H.useCallback)(()=>{V(!1),Ie(!0)},[]);(0,H.useLayoutEffect)(()=>{Te();let e=ye.current;if(!e)return;let t=j?e.querySelector(`[data-v7-accordion-item][data-task-id="${j}"]`):null,n=new ResizeObserver(Te);return n.observe(e),t&&n.observe(t),window.addEventListener(`resize`,Te),()=>{n.disconnect(),window.removeEventListener(`resize`,Te)}},[j,Te,D,t,ue,N]);let He=(0,H.useCallback)(async()=>{try{await navigator.clipboard.writeText(te)}catch{let e=document.createElement(`textarea`);e.value=te,e.setAttribute(`readonly`,``),e.style.position=`fixed`,e.style.opacity=`0`,document.body.appendChild(e),e.select(),document.execCommand(`copy`),document.body.removeChild(e)}he(!0)},[te]),Ue=(0,H.useCallback)(()=>he(!1),[]),We=(0,H.useCallback)(e=>(...t)=>{Ee(),e?.(...t)},[Ee]),Ge=(e,t=!1,{agentReady:n=!1}={})=>(!x&&e.id===`ai-agent`?Cc(t,{agentReady:n,viewLabel:_}):t&&e.actionsDone?.length?e.actionsDone:e.actions).map(t=>{let n=t;return e.id===`ai-agent`||t.label===`Test AI Agent`||t.label===`Test your AI agent`||t.label===`Ask your AI agent questions`?n={...t,onClick:v||(()=>R(`ask-agent`))}:e.id===`sample-ticket`||t.label===`Reply to sample ticket`?n={...t,onClick:()=>R(`example-ticket`)}:e.id===`knowledge`&&t.label===`Add knowledge`?n={...t,onClick:()=>R(`add`)}:e.id===`knowledge`&&(t.label===`Review knowledge`||t.label===`Preview Help Center`||t.label===`Preview help center`||t.label===`Edit knowledge`)?n={...t,onClick:()=>R(`articles`)}:e.id===`copilot`&&t.label===`See a ticket`?n={...t,onClick:()=>R(`example-ticket`)}:e.id===`ticket`&&(t.label===`Connect external email`||t.label===`Connect email`||t.label===`Configure email`||t.label===`Connect your email`)?n={...t,onClick:()=>R(`connect-email`)}:e.id===`ticket`&&t.variant===`share-email`?n={...t,sublabel:t.sublabel||te,onClick:He}:e.id===`team`&&(t.label===`Invite team`||t.label===`Invite team members`)&&(n={...t,onClick:()=>R(`invite-team`)}),n.onClick?{...n,onClick:We(n.onClick)}:n}),Ke=(e,t)=>{let n=k.includes(e.id)&&!t,r=ac(g)&&e.id===A&&n&&!ce,i=L&&!!g&&n&&(!ac(g)||r),a=g===`spotlight`||g===`spotlight-strong`,o=g===`almost-done`||g===`callout-strong`,s=String(g||``).endsWith(`-strong`),c=L&&t&&(a||g===`pulse-strong`||g===`callout-strong`),l=null,u=`blue`;i&&a?(l=e.id===A?`Next up`:`Up next`,u=`blue`):i&&o?(l=s?`Do this next`:`Recommended`,u=`teal`):i&&g===`pulse-strong`&&(l=`Needs you`,u=`blue`);let d=z&&!r,f=L&&r&&j===e.id&&!t;return{highlight:i,highlightVariant:i?g:null,dimmed:c,dimmedStrong:c&&s,washed:d,badgeLabel:l,badgeTone:u,pulseAction:f&&(g===`pulse`||g===`card-breathe`),maskAction:f&&g===`mask`,showChanges:S,changeLabels:C}},qe=(e,t)=>x?t&&e.descriptionDone?e.descriptionDone:e.description:Tc(e,t),Je=e=>{let r=e.id===E;if(r&&ne)return(0,U.jsx)(uc,{taskId:e.id,open:j===e.id,done:!1,wiping:!1,title:e.title,description:qe(e,!1),actions:Ge(e,!1,{agentReady:!0}),actionsLayout:e.layout,onToggle:()=>ke(e.id),onToggleDone:t=>Ae(e.id,t)},e.id);if(r&&D)return(0,U.jsx)(uc,{taskId:e.id,ref:n,hidden:!t,open:j===e.id,done:!0,wiping:!1,title:e.title,description:qe(e,!0),actions:Ge(e,!0),actionsLayout:e.layout,onToggle:()=>ke(e.id),onToggleDone:t=>Ae(e.id,t),...Ke(e,!0)},e.id);let i=!ne&&j===e.id,a=we(e.id);return(0,U.jsx)(uc,{taskId:e.id,open:i,done:a,wiping:ue===e.id,title:e.title,description:qe(e,a),actions:Ge(e,a),actionsLayout:e.layout,onToggle:()=>ke(e.id),onToggleDone:t=>Ae(e.id,t),...Ke(e,a)},e.id)},Ye=ne&&j===`ai-agent`,Xe=Ye?`ai-agent`:j,Ze=Ye||!ne&&!!j,Qe=Ye?!1:Xe?we(Xe):!1;return Fe?(0,U.jsx)(vl,{}):(0,U.jsxs)(Ko,{"aria-labelledby":`launchpad-heading`,children:[(0,U.jsx)(Do,{}),(0,U.jsx)(Uc,{compact:a,washed:z,...z?ic(S,C,`soft-wash`):{}}),o,!a&&(0,U.jsx)(Wc,{}),(0,U.jsxs)(`section`,{"aria-labelledby":`essentials-heading`,children:[(0,U.jsxs)(as,{$washed:z,...z?ic(S,C,`soft-wash`):{},children:[(0,U.jsxs)(os,{children:[(0,U.jsx)(pe,{id:`essentials-heading`,tag:`h2`,style:{margin:0,color:Z.defaultFg},children:c??s}),(0,U.jsx)(I,{style:{margin:0,color:Z.descFg},children:l||(L&&(g===`almost-done`||g===`callout-strong`)?k.length===1?`One essential left — finish it to unlock the full trial experience.`:`${k.length} essentials left — keep going to unlock the full trial experience.`:`Follow the path from your first AI answer to your whole team resolving faster.`)})]}),(0,U.jsxs)(ss,{children:[(0,U.jsx)(us,{children:L&&(g===`almost-done`||g===`callout-strong`)&&k.length>0&&B<T?`${B} of ${T} · ${k.length} left`:`${B} of ${T} completed`}),(0,U.jsx)(cs,{role:`meter`,"aria-label":`Trial essentials completed`,"aria-valuemin":0,"aria-valuemax":T,"aria-valuenow":B,children:(0,U.jsx)(ls,{style:{width:`${B/T*100}%`}})})]})]}),L&&(g===`almost-done`||g===`callout-strong`)&&k.length>0&&B<T&&(0,U.jsxs)(vs,{role:`status`,$strong:g===`callout-strong`,$tone:`teal`,children:[(0,U.jsx)(ys,{"aria-hidden":`true`,$tone:`teal`,children:(0,U.jsx)(_e,{})}),(0,U.jsxs)(bs,{children:[(0,U.jsx)(I,{isBold:!0,style:{margin:0,color:Z.defaultFg},children:`You're almost there`}),(0,U.jsx)(oe,{style:{margin:0,color:Z.descFg},children:k.length===1?`Finish the last essential — most trialists skip it, but it unlocks the full product experience.`:`You've completed 1 of ${T}. These remaining essentials are the ones that drive adoption — pick one to continue.`})]})]}),(0,U.jsxs)(ds,{children:[(0,U.jsxs)(fs,{ref:ye,children:[(0,U.jsx)(Fc,{aiGlowOpen:Se,openRowDone:Oe}),be&&ue===j&&(0,U.jsx)(ms,{$top:be.top,$height:be.height,$done:!1,$wiping:!0,"aria-hidden":`true`}),(0,U.jsx)(ps,{"data-v7-accordion":!0,children:w.map(e=>Je(e))})]}),(0,U.jsx)(Ic,{taskId:Xe,active:Ze,done:Qe})]})]}),fe===`articles`&&(0,U.jsx)(Rr,{variant:`knowledge`,includeCrawlerFirst:!0,articles:ee?.articles,onClose:()=>R(null),onResolved:()=>R(null)}),fe===`add`&&(0,U.jsx)(Ri,{onClose:()=>R(null)}),fe===`ask-agent`&&(0,U.jsx)(ri,{profile:d,onClose:()=>R(null)}),fe===`example-ticket`&&(0,U.jsx)(fn,{ticket:ee?.ticket,onClose:()=>R(null)}),fe===`connect-email`&&(0,U.jsx)(fi,{onClose:()=>R(null)}),fe===`invite-team`&&(0,U.jsx)(xi,{onClose:()=>R(null)}),Me&&!Pe&&(0,U.jsx)(Ya,{onSeePlans:Re,onKeepExploring:ze,onClose:()=>Ne(!1)}),Pe&&(0,U.jsx)(_o,{brand:d?.brand,onNotNow:Ve,onClose:Be}),me&&(0,rt.createPortal)((0,U.jsx)(nc,{onDismiss:Ue}),document.body)]})}var Bc=()=>Object.fromEntries(Ec.map(e=>[e.id,!0]));function Vc(){let[e,t]=(0,H.useState)(null),[n,r]=(0,H.useState)(Bc),[i,a]=(0,H.useState)(null),[o,s]=(0,H.useState)(null),[c,l]=(0,H.useState)(!1),u=(0,H.useRef)(null),[d,f]=(0,H.useState)(null),[p,m]=(0,H.useState)(null),h=(0,H.useCallback)(()=>{let t=u.current,{openRowGradient:n,aiGlowOpen:r}=Pc(t,e);f(n),m(r)},[e]),g=e?!!n[e]:!1;(0,H.useEffect)(()=>{if(!i)return;let e=window.setTimeout(()=>a(null),So);return()=>window.clearTimeout(e)},[i]),(0,H.useLayoutEffect)(()=>{h();let t=u.current;if(!t)return;let n=e?t.querySelector(`[data-v7-accordion-item][data-task-id="${e}"]`):null,r=new ResizeObserver(h);return r.observe(t),n&&r.observe(n),window.addEventListener(`resize`,h),()=>{r.disconnect(),window.removeEventListener(`resize`,h)}},[e,h,i,n]);let _=e=>{t(t=>t===e?null:e)},v=(e,i)=>{i.stopPropagation(),n[e]?(a(null),r(t=>({...t,[e]:!1})),t(e)):(a(e),r(t=>({...t,[e]:!0})))},y=(0,H.useCallback)(async()=>{try{await navigator.clipboard.writeText(Sc)}catch{let e=document.createElement(`textarea`);e.value=Sc,e.setAttribute(`readonly`,``),e.style.position=`fixed`,e.style.opacity=`0`,document.body.appendChild(e),e.select(),document.execCommand(`copy`),document.body.removeChild(e)}l(!0)},[]),b=(0,H.useCallback)(()=>l(!1),[]),x=(e,t=!1)=>(e.id===`ai-agent`?Cc(t):e.actions).map(t=>e.id===`ai-agent`&&(t.label===`Create an AI agent`||t.label===`Check out your agent`||t.label===`Ask AI agent customer questions`)?{...t,onClick:()=>s(`ask-agent`)}:e.id===`knowledge`&&t.label===`Add knowledge`?{...t,onClick:()=>s(`add`)}:e.id===`knowledge`&&t.label===`Review knowledge`?{...t,onClick:()=>s(`articles`)}:e.id===`copilot`&&t.label===`See a ticket`?{...t,onClick:()=>s(`example-ticket`)}:e.id===`ticket`&&t.label===`Connect external email`?{...t,onClick:()=>s(`connect-email`)}:e.id===`ticket`&&t.variant===`share-email`?{...t,onClick:y}:e.id===`team`&&t.label===`Invite team`?{...t,onClick:()=>s(`invite-team`)}:t);return(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(Do,{}),(0,U.jsxs)(ds,{children:[(0,U.jsxs)(fs,{ref:u,children:[(0,U.jsx)(Fc,{aiGlowOpen:p,openRowDone:g}),d&&i===e&&(0,U.jsx)(ms,{$top:d.top,$height:d.height,$done:!1,$wiping:!0,"aria-hidden":`true`}),(0,U.jsx)(ps,{"data-v7-accordion":!0,children:Ec.map(t=>{let r=!!n[t.id];return(0,U.jsx)(uc,{taskId:t.id,open:e===t.id,done:r,wiping:i===t.id,title:t.title,description:Tc(t,r),actions:x(t,r),actionsLayout:t.layout,onToggle:()=>_(t.id),onToggleDone:e=>v(t.id,e)},t.id)})})]}),(0,U.jsx)(Ic,{taskId:e,active:!!e,done:e?!!n[e]:!1})]}),o===`articles`&&(0,U.jsx)(Rr,{variant:`knowledge`,includeCrawlerFirst:!0,onClose:()=>s(null),onResolved:()=>s(null)}),o===`add`&&(0,U.jsx)(Ri,{onClose:()=>s(null)}),o===`ask-agent`&&(0,U.jsx)(ri,{onClose:()=>s(null)}),o===`example-ticket`&&(0,U.jsx)(fn,{onClose:()=>s(null)}),o===`connect-email`&&(0,U.jsx)(fi,{onClose:()=>s(null)}),o===`invite-team`&&(0,U.jsx)(xi,{onClose:()=>s(null)}),c&&(0,rt.createPortal)((0,U.jsx)(nc,{onDismiss:b}),document.body)]})}var Hc=Ko;function Uc({compact:e=!1,washed:t=!1,...n}={}){return(0,U.jsxs)(qo,{$compact:e,$washed:t,...n,children:[(0,U.jsx)(oe,{style:{margin:0,color:Z.eyebrowFg},children:`Launchpad`}),(0,U.jsx)(le,{id:`launchpad-heading`,tag:`h1`,style:{margin:0,fontSize:`clamp(22px, 5vw, 26px)`,lineHeight:`1.25`,color:Z.defaultFg},children:`Unlock the full potential of Zendesk`})]})}function Wc(){return(0,U.jsxs)(Jo,{children:[(0,U.jsxs)(Yo,{children:[(0,U.jsx)(pe,{tag:`h2`,style:{margin:0,color:Z.defaultFg},children:`Get help from admin copilot`}),(0,U.jsx)(Xo,{"aria-hidden":`true`})]}),(0,U.jsx)(Zo,{children:yc.map(e=>(0,U.jsx)(`li`,{children:(0,U.jsx)(es,{children:e})},e))})]})}var Gc=d,$={defaultFg:`#2f3941`,descFg:`#68737d`,eyebrowFg:`#646864`,cardBorder:`#dcdcda`,linkFg:`#406cc4`,emphasis:`#2f3130`,placeholderFg:`#eae9e8`,visualBorder:`#d8dcde`,green100:`#f0f3e3`},Kc=1800,qc=110,Jc=`cubic-bezier(0.16, 1, 0.3, 1)`,Yc=392,Xc=i`
+`;function vc(e,t){return e&&t?Z.green100:Z.blue200}var yc=[`What can copilot do?`,`Help me get started`],bc={"ai-agent":I,knowledge:me,copilot:oe,default:Fe},xc={"ai-agent":z,knowledge:ie,copilot:le},Sc=`support@joescoffee.zendesk.com`;function Cc(e,{agentReady:t=!1,viewLabel:n=null}={}){return n?[{label:n,icon:V,variant:`primary`}]:e?[{label:`Ask AI agent customer questions`,icon:V,variant:`primary`}]:t?[{label:`Check out your agent`,icon:V,variant:`primary`}]:[{label:`Create an AI agent`,icon:V,variant:`primary`}]}function wc(e){return e?`Ask your AI agent a few questions and see how it handles them.`:`Deliver instant, 24/7 answers to common requests. Get started in a few clicks—no training or scripting needed.`}function Tc(e,t=!1){return e.id===`ai-agent`?wc(t):e.description}var Ec=[{id:`ai-agent`,title:`Let AI take the easy ones`,description:`Deliver instant, 24/7 answers to common requests. Get started in a few clicks—no training or scripting needed.`,actions:[{label:`Create an AI agent`,icon:V,variant:`primary`}]},{id:`knowledge`,title:`Power your AI agent`,description:`The more content you add, the more your AI agent can answer.`,actions:[{label:`Review knowledge`,icon:Ne,variant:`primary`},{label:`Add knowledge`,variant:`basic`}]},{id:`ticket`,title:`Try a real ticket`,description:`Connect your email, or start with one we made for you.`,layout:`headed-columns`,actions:[{heading:`Already have one`,label:`Connect email`,icon:Ae,variant:`primary`},{heading:`Need one now`,label:`Copy address`,sublabel:Sc,variant:`share-email`}]},{id:`team`,title:`Bring in your team`,description:`Invite your teammates to jump in and try it for themselves.`,actions:[{label:`Invite team`,icon:je,variant:`primary`}]}];function Dc(e){if(!e?.length)return Ec;let t=[...Ec];return e.forEach(({after:e,task:n})=>{let r=t.findIndex(t=>t.id===e);t.splice(r===-1?t.length:r+1,0,n)}),t}function Oc(e){return e?Ec.findIndex(t=>t.id===e):-1}function kc(e){return e===`knowledge`}function Ac(e){return e===`copilot`}var jc=`idle`;function Mc(e,t){return e&&t?t:jc}function Nc(e){return e===jc?Ie:bc[e]||bc.default}function Pc(e,t){if(!e)return{openRowGradient:null,aiGlowOpen:null};let n=e.getBoundingClientRect(),r=null,i=null;if(t){let a=e.querySelector(`[data-v7-accordion-item][data-task-id="${t}"]`);if(a){let e=a.getBoundingClientRect(),t=e.top-n.top,o=e.height;r={top:t,height:o},i={top:t,height:o}}}return{openRowGradient:r,aiGlowOpen:i}}function Fc({aiGlowOpen:e,openRowDone:t}){return e?(0,U.jsx)(xs,{$top:e.top,$height:e.height,"aria-hidden":`true`,children:(0,U.jsx)(`img`,{src:t?Le:Re,alt:``})}):null}function Ic({taskId:e,active:t,done:n,forceDirection:r,fixedSide:i=!1,revealMs:a,washed:o=!1}){let s=Mc(t,e),c=(0,H.useRef)(s),l=(0,H.useRef)(!0),u=a??xo,d=typeof a==`number`,[f,p]=(0,H.useState)(!1),[m,h]=(0,H.useState)({outgoingVisualKey:null,incomingVisualKey:s,direction:1,animateEnter:d});(0,H.useEffect)(()=>{p(!0)},[]),(0,H.useLayoutEffect)(()=>{if(l.current){l.current=!1,c.current=s;return}let e=c.current;if(e===s)return;let t=Oc(e===jc?null:e),n=Oc(s===jc?null:s),i=1;r===1||r===-1?i=r:t<0&&n>=0?i=1:n<0&&t>=0?i=-1:n>t?i=1:n<t&&(i=-1),h({outgoingVisualKey:e||null,incomingVisualKey:s,direction:i,animateEnter:e===jc});let a=window.setTimeout(()=>{h({outgoingVisualKey:null,incomingVisualKey:s,direction:1,animateEnter:!1}),c.current=s},u);return()=>window.clearTimeout(a)},[s,r,u]);let g=vc(t,n),_=m.incomingVisualKey??s,v=_===jc,y=kc(_),b=Ac(_),x=d?jo:m.direction>0?No:Po,S=d?Mo:m.direction>0?Fo:Io;return(0,U.jsxs)(mc,{$fixedSide:i,$washed:o,"aria-label":`Task preview`,children:[(0,U.jsx)(hc,{$color:g,$animate:f}),(0,U.jsxs)(gc,{children:[m.outgoingVisualKey&&(0,U.jsx)(_c,{$layered:!0,$idleVisual:m.outgoingVisualKey===jc,$copilotVisual:Ac(m.outgoingVisualKey),$knowledgeVisual:kc(m.outgoingVisualKey),$animation:S,$duration:d?u:void 0,src:Nc(m.outgoingVisualKey),alt:``}),_&&(0,U.jsx)(_c,{$layered:!!m.outgoingVisualKey,$idleVisual:v,$copilotVisual:b,$knowledgeVisual:y,$animation:m.outgoingVisualKey||m.animateEnter?x:void 0,$duration:d?u:void 0,src:Nc(_),alt:v?``:xc[_]??``})]})]})}function Lc(){let e=Ec[0];return(0,U.jsx)(ps,{children:(0,U.jsx)(uc,{taskId:e.id,open:!1,done:!0,wiping:!1,title:e.title,description:Tc(e,!0),actions:[],onToggle:()=>{},onToggleDone:()=>{}})})}function Rc({task:e}){return e?(0,U.jsx)(ps,{children:(0,U.jsx)(uc,{taskId:e.id,open:!1,done:!0,wiping:!1,title:e.title,description:e.descriptionDone||e.description||Tc(e,!0),actions:[],onToggle:()=>{},onToggleDone:()=>{}})}):null}function zc({dropInKey:e=0,topSectionReady:t=!0,firstSlotRef:n,welcomeActive:r=!1,initialModal:i=null,hideCopilot:a=!1,afterHeader:o=null,essentialsSectionTitle:s=`Set up your trial essentials`,essentialsHeading:c,essentialsSubcopy:l=null,onAllDone:u=null,profile:d=null,initialDone:f=null,animateInitialDone:p=!1,dropInTaskId:m=null,highlightTaskId:h=null,highlightVariant:g=null,agentViewLabel:_=null,onViewAgent:v=null,extraTasks:y=null,taskList:b=null,useAuthoredTasks:x=!1,showChanges:S=!1,changeLabels:C=null}){let w=(0,H.useMemo)(()=>b?.length?b:Dc(y),[b,y]),T=w.length,E=m||w[0]?.id||`ai-agent`,ee=d?.launchpad,te=ee?.supportEmail||Sc,D=e>(0,H.useRef)(e).current,O=r&&!D&&!f,k=(0,H.useMemo)(()=>f?.length?f:[],[f]),A=(0,H.useMemo)(()=>{let e=new Set(k);return D&&e.add(E),w.filter(t=>!e.has(t.id)).map(e=>e.id)},[w,k,D,E]),j=h||A[0]||null,[M,N]=(0,H.useState)(()=>p?null:f?w.find(e=>!f.includes(e.id))?.id??null:r?null:w[0].id),[P,F]=(0,H.useState)(()=>f&&!p?Object.fromEntries(f.map(e=>[e,!0])):{}),[I,ne]=(0,H.useState)(()=>!p||!k.length),[R,re]=(0,H.useState)(()=>!!g&&!p),[ie,oe]=(0,H.useState)(!1),[se,ce]=(0,H.useState)(!1),[le,ue]=(0,H.useState)(null),[de,z]=(0,H.useState)(i===`ask-agent`?`ask-agent`:null),[pe,me]=(0,H.useState)(null),he=(0,H.useRef)(P),_e=(0,H.useRef)(0),ve=(0,H.useRef)(null),[ye,be]=(0,H.useState)(null),[xe,Se]=(0,H.useState)(null),Ce=(0,H.useCallback)(e=>e===E&&D||!!P[e],[D,P,E]),we=(0,H.useCallback)(()=>{let e=ve.current,{openRowGradient:t,aiGlowOpen:n}=Pc(e,M);be(t),Se(n)},[M]);(0,H.useEffect)(()=>{he.current=P},[P]),(0,H.useEffect)(()=>()=>window.clearTimeout(_e.current),[]),(0,H.useEffect)(()=>{if(!le)return;let e=window.setTimeout(()=>ue(null),So);return()=>window.clearTimeout(e)},[le]),(0,H.useEffect)(()=>{if(!D||!t)return;F(e=>({...e,[E]:!0}));let e=h||w.find(e=>e.id!==E)?.id||null;e&&N(e)},[D,t,E,h,w]),(0,H.useEffect)(()=>{if(!p||!k.length){ne(!0);return}if(ne(!1),Go()){F(Object.fromEntries(k.map(e=>[e,!0]))),j&&N(j),ne(!0);return}let e=[];return k.forEach((t,n)=>{e.push(window.setTimeout(()=>{ue(t),F(e=>({...e,[t]:!0}))},280+n*420))}),e.push(window.setTimeout(()=>{j&&N(j),ne(!0)},280+k.length*420+260)),()=>e.forEach(e=>window.clearTimeout(e))},[p,k,j]),(0,H.useEffect)(()=>{if(!g||!I){re(!1);return}if(Go()){re(!0);return}let e=window.setTimeout(()=>re(!0),180);return()=>window.clearTimeout(e)},[g,I]),(0,H.useEffect)(()=>{R&&ac(g)&&(oe(!1),ce(!1))},[R,g]);let Te=(0,H.useCallback)(()=>{oe(!0)},[]),Ee=(0,H.useCallback)(()=>{ce(!0)},[]),B=R&&ac(g)&&!ie,De=M?Ce(M):!1,Oe=e=>{Te(),e===j?ce(!1):Ee(),N(t=>t===e?null:e)},ke=(e,t)=>{t.stopPropagation(),Te(),e!==j&&Ee(),P[e]?(window.clearTimeout(_e.current),ue(null),F(t=>({...t,[e]:!1})),N(e)):(ue(e),F(t=>({...t,[e]:!0})),window.clearTimeout(_e.current),_e.current=window.setTimeout(()=>{let t=he.current,n=w.findIndex(t=>t.id===e),r=[...w.slice(n+1),...w.slice(0,n)].find(e=>!t[e.id]);r&&N(r.id)},Co))},Ae=w.reduce((e,t)=>e+ +!!Ce(t.id),0),je=Ae===T,[Me,Ne]=(0,H.useState)(!1),[Pe,V]=(0,H.useState)(!1),[Fe,Ie]=(0,H.useState)(!1),Le=(0,H.useRef)(!1);(0,H.useEffect)(()=>{je&&!Le.current&&(Le.current=!0,u?u():Ne(!0))},[je,u]);let Re=(0,H.useCallback)(()=>{Ne(!1),V(!0)},[]),ze=(0,H.useCallback)(()=>{Ne(!1),Ie(!0)},[]),Be=(0,H.useCallback)(()=>{V(!1),Ne(!0)},[]),Ve=(0,H.useCallback)(()=>{V(!1),Ie(!0)},[]);(0,H.useLayoutEffect)(()=>{we();let e=ve.current;if(!e)return;let t=M?e.querySelector(`[data-v7-accordion-item][data-task-id="${M}"]`):null,n=new ResizeObserver(we);return n.observe(e),t&&n.observe(t),window.addEventListener(`resize`,we),()=>{n.disconnect(),window.removeEventListener(`resize`,we)}},[M,we,D,t,le,P]);let He=(0,H.useCallback)(async(e,t)=>{try{await navigator.clipboard.writeText(e)}catch{let t=document.createElement(`textarea`);t.value=e,t.setAttribute(`readonly`,``),t.style.position=`fixed`,t.style.opacity=`0`,document.body.appendChild(t),t.select(),document.execCommand(`copy`),document.body.removeChild(t)}me(t)},[]),Ue=(0,H.useCallback)(()=>{He(te,{title:`Copied email to clipboard`,body:`Send an email to see how your support is shaping up`})},[He,te]),We=(0,H.useCallback)(()=>me(null),[]),Ge=(0,H.useCallback)(e=>(...t)=>{Te(),e?.(...t)},[Te]),Ke=(e,t=!1,{agentReady:n=!1}={})=>(!x&&e.id===`ai-agent`?Cc(t,{agentReady:n,viewLabel:_}):t&&e.actionsDone?.length?e.actionsDone:e.actions).map(t=>{let n=t;if(t.channel||t.copyValue){let e=t.copyValue;n={...t,onClick:e?()=>He(e,t.copyKind===`email`?{title:`Copied email to clipboard`,body:`Send a test from an external email to see your AI agent reply.`}:{title:`Copied URL to clipboard`,body:`Open the link to see your AI agent on a sample website.`}):void 0}}else t.label===`Test AI Agent`||t.label===`Test your AI agent`||t.label===`Ask your AI agent questions`||!x&&e.id===`ai-agent`?n={...t,onClick:v||(()=>z(`ask-agent`))}:e.id===`sample-ticket`||t.label===`Reply to sample ticket`?n={...t,onClick:()=>z(`example-ticket`)}:e.id===`knowledge`&&t.label===`Add knowledge`?n={...t,onClick:()=>z(`add`)}:e.id===`knowledge`&&(t.label===`Review knowledge`||t.label===`Preview Help Center`||t.label===`Preview help center`||t.label===`Edit knowledge`)?n={...t,onClick:()=>z(`articles`)}:e.id===`copilot`&&t.label===`See a ticket`?n={...t,onClick:()=>z(`example-ticket`)}:e.id===`ticket`&&(t.label===`Connect external email`||t.label===`Connect email`||t.label===`Configure email`||t.label===`Connect your email`)?n={...t,onClick:()=>z(`connect-email`)}:e.id===`ticket`&&t.variant===`share-email`?n={...t,sublabel:t.sublabel||te,onClick:Ue}:e.id===`team`&&(t.label===`Invite team`||t.label===`Invite team members`)&&(n={...t,onClick:()=>z(`invite-team`)});return n.onClick?{...n,onClick:Ge(n.onClick)}:n}),qe=(e,t)=>{let n=A.includes(e.id)&&!t,r=ac(g)&&e.id===j&&n&&!se,i=R&&!!g&&n&&(!ac(g)||r),a=g===`spotlight`||g===`spotlight-strong`,o=g===`almost-done`||g===`callout-strong`,s=String(g||``).endsWith(`-strong`),c=R&&t&&(a||g===`pulse-strong`||g===`callout-strong`),l=null,u=`blue`;i&&a?(l=e.id===j?`Next up`:`Up next`,u=`blue`):i&&o?(l=s?`Do this next`:`Recommended`,u=`teal`):i&&g===`pulse-strong`&&(l=`Needs you`,u=`blue`);let d=B&&!r,f=R&&r&&M===e.id&&!t;return{highlight:i,highlightVariant:i?g:null,dimmed:c,dimmedStrong:c&&s,washed:d,badgeLabel:l,badgeTone:u,pulseAction:f&&(g===`pulse`||g===`card-breathe`),maskAction:f&&g===`mask`,showChanges:S,changeLabels:C}},Je=(e,t)=>x?t&&e.descriptionDone?e.descriptionDone:e.description:Tc(e,t),Ye=e=>{let r=e.id===E;if(r&&O)return(0,U.jsx)(uc,{taskId:e.id,open:M===e.id,done:!1,wiping:!1,title:e.title,description:Je(e,!1),actions:Ke(e,!1,{agentReady:!0}),actionsLayout:e.layout,onToggle:()=>Oe(e.id),onToggleDone:t=>ke(e.id,t)},e.id);if(r&&D)return(0,U.jsx)(uc,{taskId:e.id,ref:n,hidden:!t,open:M===e.id,done:!0,wiping:!1,title:e.title,description:Je(e,!0),actions:Ke(e,!0),actionsLayout:e.layout,onToggle:()=>Oe(e.id),onToggleDone:t=>ke(e.id,t),...qe(e,!0)},e.id);let i=!O&&M===e.id,a=Ce(e.id);return(0,U.jsx)(uc,{taskId:e.id,open:i,done:a,wiping:le===e.id,title:e.title,description:Je(e,a),actions:Ke(e,a),actionsLayout:e.layout,onToggle:()=>Oe(e.id),onToggleDone:t=>ke(e.id,t),...qe(e,a)},e.id)},Xe=O&&M===`ai-agent`,W=Xe?`ai-agent`:M,Ze=Xe||!O&&!!M,G=Xe?!1:W?Ce(W):!1;return Fe?(0,U.jsx)(vl,{}):(0,U.jsxs)(Ko,{"aria-labelledby":`launchpad-heading`,children:[(0,U.jsx)(Do,{}),(0,U.jsx)(Uc,{compact:a,washed:B,...B?ic(S,C,`soft-wash`):{}}),o,!a&&(0,U.jsx)(Wc,{}),(0,U.jsxs)(`section`,{"aria-labelledby":`essentials-heading`,children:[(0,U.jsxs)(as,{$washed:B,...B?ic(S,C,`soft-wash`):{},children:[(0,U.jsxs)(os,{children:[(0,U.jsx)(fe,{id:`essentials-heading`,tag:`h2`,style:{margin:0,color:Z.defaultFg},children:c??s}),(0,U.jsx)(L,{style:{margin:0,color:Z.descFg},children:l||(R&&(g===`almost-done`||g===`callout-strong`)?A.length===1?`One essential left — finish it to unlock the full trial experience.`:`${A.length} essentials left — keep going to unlock the full trial experience.`:`Follow the path from your first AI answer to your whole team resolving faster.`)})]}),(0,U.jsxs)(ss,{children:[(0,U.jsx)(us,{children:R&&(g===`almost-done`||g===`callout-strong`)&&A.length>0&&Ae<T?`${Ae} of ${T} · ${A.length} left`:`${Ae} of ${T} completed`}),(0,U.jsx)(cs,{role:`meter`,"aria-label":`Trial essentials completed`,"aria-valuemin":0,"aria-valuemax":T,"aria-valuenow":Ae,children:(0,U.jsx)(ls,{style:{width:`${Ae/T*100}%`}})})]})]}),R&&(g===`almost-done`||g===`callout-strong`)&&A.length>0&&Ae<T&&(0,U.jsxs)(vs,{role:`status`,$strong:g===`callout-strong`,$tone:`teal`,children:[(0,U.jsx)(ys,{"aria-hidden":`true`,$tone:`teal`,children:(0,U.jsx)(ge,{})}),(0,U.jsxs)(bs,{children:[(0,U.jsx)(L,{isBold:!0,style:{margin:0,color:Z.defaultFg},children:`You're almost there`}),(0,U.jsx)(ae,{style:{margin:0,color:Z.descFg},children:A.length===1?`Finish the last essential — most trialists skip it, but it unlocks the full product experience.`:`You've completed 1 of ${T}. These remaining essentials are the ones that drive adoption — pick one to continue.`})]})]}),(0,U.jsxs)(ds,{children:[(0,U.jsxs)(fs,{ref:ve,children:[(0,U.jsx)(Fc,{aiGlowOpen:xe,openRowDone:De}),ye&&le===M&&(0,U.jsx)(ms,{$top:ye.top,$height:ye.height,$done:!1,$wiping:!0,"aria-hidden":`true`}),(0,U.jsx)(ps,{"data-v7-accordion":!0,children:w.map(e=>Ye(e))})]}),(0,U.jsx)(Ic,{taskId:W,active:Ze,done:G})]})]}),de===`articles`&&(0,U.jsx)(Rr,{variant:`knowledge`,includeCrawlerFirst:!0,articles:ee?.articles,onClose:()=>z(null),onResolved:()=>z(null)}),de===`add`&&(0,U.jsx)(Ri,{onClose:()=>z(null)}),de===`ask-agent`&&(0,U.jsx)(ri,{profile:d,onClose:()=>z(null)}),de===`example-ticket`&&(0,U.jsx)(un,{ticket:ee?.ticket,onClose:()=>z(null)}),de===`connect-email`&&(0,U.jsx)(fi,{onClose:()=>z(null)}),de===`invite-team`&&(0,U.jsx)(xi,{onClose:()=>z(null)}),Me&&!Pe&&(0,U.jsx)(Ya,{onSeePlans:Re,onKeepExploring:ze,onClose:()=>Ne(!1)}),Pe&&(0,U.jsx)(_o,{brand:d?.brand,onNotNow:Ve,onClose:Be}),pe&&(0,tt.createPortal)((0,U.jsx)(nc,{onDismiss:We,title:pe.title,body:pe.body}),document.body)]})}var Bc=()=>Object.fromEntries(Ec.map(e=>[e.id,!0]));function Vc(){let[e,t]=(0,H.useState)(null),[n,r]=(0,H.useState)(Bc),[i,a]=(0,H.useState)(null),[o,s]=(0,H.useState)(null),[c,l]=(0,H.useState)(!1),u=(0,H.useRef)(null),[d,f]=(0,H.useState)(null),[p,m]=(0,H.useState)(null),h=(0,H.useCallback)(()=>{let t=u.current,{openRowGradient:n,aiGlowOpen:r}=Pc(t,e);f(n),m(r)},[e]),g=e?!!n[e]:!1;(0,H.useEffect)(()=>{if(!i)return;let e=window.setTimeout(()=>a(null),So);return()=>window.clearTimeout(e)},[i]),(0,H.useLayoutEffect)(()=>{h();let t=u.current;if(!t)return;let n=e?t.querySelector(`[data-v7-accordion-item][data-task-id="${e}"]`):null,r=new ResizeObserver(h);return r.observe(t),n&&r.observe(n),window.addEventListener(`resize`,h),()=>{r.disconnect(),window.removeEventListener(`resize`,h)}},[e,h,i,n]);let _=e=>{t(t=>t===e?null:e)},v=(e,i)=>{i.stopPropagation(),n[e]?(a(null),r(t=>({...t,[e]:!1})),t(e)):(a(e),r(t=>({...t,[e]:!0})))},y=(0,H.useCallback)(async()=>{try{await navigator.clipboard.writeText(Sc)}catch{let e=document.createElement(`textarea`);e.value=Sc,e.setAttribute(`readonly`,``),e.style.position=`fixed`,e.style.opacity=`0`,document.body.appendChild(e),e.select(),document.execCommand(`copy`),document.body.removeChild(e)}l(!0)},[]),b=(0,H.useCallback)(()=>l(!1),[]),x=(e,t=!1)=>(e.id===`ai-agent`?Cc(t):e.actions).map(t=>e.id===`ai-agent`&&(t.label===`Create an AI agent`||t.label===`Check out your agent`||t.label===`Ask AI agent customer questions`)?{...t,onClick:()=>s(`ask-agent`)}:e.id===`knowledge`&&t.label===`Add knowledge`?{...t,onClick:()=>s(`add`)}:e.id===`knowledge`&&t.label===`Review knowledge`?{...t,onClick:()=>s(`articles`)}:e.id===`copilot`&&t.label===`See a ticket`?{...t,onClick:()=>s(`example-ticket`)}:e.id===`ticket`&&t.label===`Connect external email`?{...t,onClick:()=>s(`connect-email`)}:e.id===`ticket`&&t.variant===`share-email`?{...t,onClick:y}:e.id===`team`&&t.label===`Invite team`?{...t,onClick:()=>s(`invite-team`)}:t);return(0,U.jsxs)(U.Fragment,{children:[(0,U.jsx)(Do,{}),(0,U.jsxs)(ds,{children:[(0,U.jsxs)(fs,{ref:u,children:[(0,U.jsx)(Fc,{aiGlowOpen:p,openRowDone:g}),d&&i===e&&(0,U.jsx)(ms,{$top:d.top,$height:d.height,$done:!1,$wiping:!0,"aria-hidden":`true`}),(0,U.jsx)(ps,{"data-v7-accordion":!0,children:Ec.map(t=>{let r=!!n[t.id];return(0,U.jsx)(uc,{taskId:t.id,open:e===t.id,done:r,wiping:i===t.id,title:t.title,description:Tc(t,r),actions:x(t,r),actionsLayout:t.layout,onToggle:()=>_(t.id),onToggleDone:e=>v(t.id,e)},t.id)})})]}),(0,U.jsx)(Ic,{taskId:e,active:!!e,done:e?!!n[e]:!1})]}),o===`articles`&&(0,U.jsx)(Rr,{variant:`knowledge`,includeCrawlerFirst:!0,onClose:()=>s(null),onResolved:()=>s(null)}),o===`add`&&(0,U.jsx)(Ri,{onClose:()=>s(null)}),o===`ask-agent`&&(0,U.jsx)(ri,{onClose:()=>s(null)}),o===`example-ticket`&&(0,U.jsx)(un,{onClose:()=>s(null)}),o===`connect-email`&&(0,U.jsx)(fi,{onClose:()=>s(null)}),o===`invite-team`&&(0,U.jsx)(xi,{onClose:()=>s(null)}),c&&(0,tt.createPortal)((0,U.jsx)(nc,{onDismiss:b}),document.body)]})}var Hc=Ko;function Uc({compact:e=!1,washed:t=!1,...n}={}){return(0,U.jsxs)(qo,{$compact:e,$washed:t,...n,children:[(0,U.jsx)(ae,{style:{margin:0,color:Z.eyebrowFg},children:`Launchpad`}),(0,U.jsx)(ce,{id:`launchpad-heading`,tag:`h1`,style:{margin:0,fontSize:`clamp(22px, 5vw, 26px)`,lineHeight:`1.25`,color:Z.defaultFg},children:`Unlock the full potential of Zendesk`})]})}function Wc(){return(0,U.jsxs)(Jo,{children:[(0,U.jsxs)(Yo,{children:[(0,U.jsx)(fe,{tag:`h2`,style:{margin:0,color:Z.defaultFg},children:`Get help from admin copilot`}),(0,U.jsx)(Xo,{"aria-hidden":`true`})]}),(0,U.jsx)(Zo,{children:yc.map(e=>(0,U.jsx)(`li`,{children:(0,U.jsx)(es,{children:e})},e))})]})}var Gc=d,$={defaultFg:`#2f3941`,descFg:`#68737d`,eyebrowFg:`#646864`,cardBorder:`#dcdcda`,linkFg:`#406cc4`,emphasis:`#2f3130`,placeholderFg:`#eae9e8`,visualBorder:`#d8dcde`,green100:`#f0f3e3`},Kc=1800,qc=110,Jc=`cubic-bezier(0.16, 1, 0.3, 1)`,Yc=392,Xc=i`
   from {
     opacity: 0;
     transform: translateY(16px);
@@ -3945,7 +3945,7 @@ Response times
   gap: 2px;
   min-width: 0;
   max-width: 690px;
-`,dl=e(oe)`
+`,dl=e(ae)`
   && {
     margin: 0;
     color: ${$.placeholderFg};
@@ -4017,4 +4017,4 @@ Response times
   @media (max-width: 640px) {
     display: none;
   }
-`,ml=[`{More stuff}`,`Trial essentials`];ml[0];var hl=ml[1],gl=[{id:`copilot`,title:`Keep talking to admin copilot`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`workflows`,title:`Personalize workflows`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`channels`,title:`Explore channels`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`help-center`,title:`Customize your help center`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`ai-tools`,title:`More AI tools`,subtitle:`The more content you add, the more your AI agent can answer.`}];function _l(){let[e,t]=(0,H.useState)(ml[0]);return(0,U.jsxs)(Hc,{"aria-label":`Launchpad`,children:[(0,U.jsx)(Zc,{$index:0,children:(0,U.jsx)(Uc,{})}),(0,U.jsxs)(Qc,{children:[(0,U.jsx)(Zc,{$index:1,children:(0,U.jsx)(Wc,{})}),(0,U.jsx)(Zc,{$index:2,children:(0,U.jsxs)($c,{children:[(0,U.jsx)(pe,{tag:`h2`,style:{margin:0,color:$.defaultFg},children:`Team performance`}),(0,U.jsxs)(el,{children:[(0,U.jsx)(tl,{children:(0,U.jsx)(ce,{"aria-hidden":`true`})}),(0,U.jsxs)(nl,{children:[(0,U.jsx)(I,{isBold:!0,style:{margin:0,color:$.emphasis,fontSize:`18px`,lineHeight:`24px`},children:`When you start solving tickets, you’ll see performance metrics here`}),(0,U.jsx)(I,{style:{margin:0,color:$.descFg},children:`Track first-reply time, resolution speed, and one-touch rates to identify bottlenecks and improve team performance.`})]})]})]})}),(0,U.jsx)(Zc,{$index:3,children:(0,U.jsxs)($c,{children:[(0,U.jsx)(rl,{children:(0,U.jsxs)(il,{children:[(0,U.jsx)(pe,{tag:`h2`,style:{margin:0,color:$.defaultFg},children:`Keep exploring`}),(0,U.jsx)(oe,{style:{margin:0,color:$.descFg},children:`Get the most out of your x-day trial`})]})}),(0,U.jsx)(al,{role:`tablist`,children:ml.map(n=>(0,U.jsx)(ol,{type:`button`,role:`tab`,"aria-selected":e===n,$active:e===n,onClick:()=>t(n),children:n},n))}),e===hl?(0,U.jsx)(Vc,{}):(0,U.jsxs)(sl,{children:[(0,U.jsx)(cl,{children:gl.map(e=>(0,U.jsxs)(ll,{children:[(0,U.jsxs)(ul,{children:[(0,U.jsx)(I,{style:{margin:0,color:$.defaultFg},children:e.title}),(0,U.jsx)(dl,{children:e.subtitle})]}),(0,U.jsx)(fl,{type:`button`,"aria-label":`Expand ${e.title}`,children:(0,U.jsx)(re,{"aria-hidden":`true`})})]},e.id))}),(0,U.jsx)(pl,{"aria-hidden":`true`,children:(0,U.jsx)(`img`,{src:Fe,alt:``})})]})]})})]})]})}function vl(){let[e,t]=(0,H.useState)(!1);return(0,H.useEffect)(()=>{let e=window.setTimeout(()=>t(!0),Kc);return()=>window.clearTimeout(e)},[]),e?(0,U.jsx)(_l,{}):(0,U.jsx)(fe,{})}export{Ra as a,zc as i,Rc as n,fn as o,Lc as r,vl as t};
+`,ml=[`{More stuff}`,`Trial essentials`];ml[0];var hl=ml[1],gl=[{id:`copilot`,title:`Keep talking to admin copilot`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`workflows`,title:`Personalize workflows`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`channels`,title:`Explore channels`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`help-center`,title:`Customize your help center`,subtitle:`The more content you add, the more your AI agent can answer.`},{id:`ai-tools`,title:`More AI tools`,subtitle:`The more content you add, the more your AI agent can answer.`}];function _l(){let[e,t]=(0,H.useState)(ml[0]);return(0,U.jsxs)(Hc,{"aria-label":`Launchpad`,children:[(0,U.jsx)(Zc,{$index:0,children:(0,U.jsx)(Uc,{})}),(0,U.jsxs)(Qc,{children:[(0,U.jsx)(Zc,{$index:1,children:(0,U.jsx)(Wc,{})}),(0,U.jsx)(Zc,{$index:2,children:(0,U.jsxs)($c,{children:[(0,U.jsx)(fe,{tag:`h2`,style:{margin:0,color:$.defaultFg},children:`Team performance`}),(0,U.jsxs)(el,{children:[(0,U.jsx)(tl,{children:(0,U.jsx)(se,{"aria-hidden":`true`})}),(0,U.jsxs)(nl,{children:[(0,U.jsx)(L,{isBold:!0,style:{margin:0,color:$.emphasis,fontSize:`18px`,lineHeight:`24px`},children:`When you start solving tickets, you’ll see performance metrics here`}),(0,U.jsx)(L,{style:{margin:0,color:$.descFg},children:`Track first-reply time, resolution speed, and one-touch rates to identify bottlenecks and improve team performance.`})]})]})]})}),(0,U.jsx)(Zc,{$index:3,children:(0,U.jsxs)($c,{children:[(0,U.jsx)(rl,{children:(0,U.jsxs)(il,{children:[(0,U.jsx)(fe,{tag:`h2`,style:{margin:0,color:$.defaultFg},children:`Keep exploring`}),(0,U.jsx)(ae,{style:{margin:0,color:$.descFg},children:`Get the most out of your x-day trial`})]})}),(0,U.jsx)(al,{role:`tablist`,children:ml.map(n=>(0,U.jsx)(ol,{type:`button`,role:`tab`,"aria-selected":e===n,$active:e===n,onClick:()=>t(n),children:n},n))}),e===hl?(0,U.jsx)(Vc,{}):(0,U.jsxs)(sl,{children:[(0,U.jsx)(cl,{children:gl.map(e=>(0,U.jsxs)(ll,{children:[(0,U.jsxs)(ul,{children:[(0,U.jsx)(L,{style:{margin:0,color:$.defaultFg},children:e.title}),(0,U.jsx)(dl,{children:e.subtitle})]}),(0,U.jsx)(fl,{type:`button`,"aria-label":`Expand ${e.title}`,children:(0,U.jsx)(ne,{"aria-hidden":`true`})})]},e.id))}),(0,U.jsx)(pl,{"aria-hidden":`true`,children:(0,U.jsx)(`img`,{src:Fe,alt:``})})]})]})})]})]})}function vl(){let[e,t]=(0,H.useState)(!1);return(0,H.useEffect)(()=>{let e=window.setTimeout(()=>t(!0),Kc);return()=>window.clearTimeout(e)},[]),e?(0,U.jsx)(_l,{}):(0,U.jsx)(de,{})}export{Ra as a,zc as i,Rc as n,un as o,Lc as r,vl as t};
