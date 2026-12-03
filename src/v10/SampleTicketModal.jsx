@@ -11,6 +11,7 @@ import {
 import UserSoloStrokeIcon from '@zendeskgarden/svg-icons/src/16/user-solo-stroke.svg?react';
 import UserSoloFillIcon from '@zendeskgarden/svg-icons/src/16/user-solo-fill.svg?react';
 import ArrowRetweetStrokeIcon from '@zendeskgarden/svg-icons/src/16/arrow-retweet-stroke.svg?react';
+import XIcon from '@zendeskgarden/svg-icons/src/16/x-stroke.svg?react';
 
 const CLOSE_MS = 240;
 const MORPH_MS = 620;
@@ -127,6 +128,34 @@ const MorphFade = styled.div`
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
+  }
+`;
+
+const CloseButton = styled.button`
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #68737d;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(100, 104, 100, 0.1);
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
   }
 `;
 
@@ -658,6 +687,10 @@ export function SampleTicketModal({
           </MorphFade>
         ) : (
           <>
+        <CloseButton type="button" aria-label="Close" onClick={requestClose}>
+          <XIcon aria-hidden="true" />
+        </CloseButton>
+
         {toast ? (
           <ToastStack>
             <Notification type={toast === 'error' ? 'error' : 'success'}>

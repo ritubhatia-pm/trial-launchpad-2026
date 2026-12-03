@@ -15,8 +15,8 @@ import { OnboardingFlow } from '../v12/OnboardingFlow';
 import { AdminCopilotPanel } from '../v12/AdminCopilotPanel';
 import {
   FIGMA_ENGAGEMENT_TASKS,
-  FIGMA_ESSENTIALS_HEADING,
   FIGMA_ESSENTIALS_SUBCOPY,
+  getFigmaEssentialsHeading,
   FIGMA_PRE_COMPLETED,
 } from '../v10/engagement/figmaTasks';
 import { tone } from '../v12/flora';
@@ -341,7 +341,7 @@ export default function App({
               useAuthoredTasks
               highlightTaskId="ai-agent"
               highlightVariant={armHighlights ? highlightVariant : null}
-              essentialsHeading={FIGMA_ESSENTIALS_HEADING}
+              essentialsHeading={getFigmaEssentialsHeading(profile?.brand)}
               essentialsSubcopy={FIGMA_ESSENTIALS_SUBCOPY}
               initialModal={null}
               initialDone={launchpadOnly ? FIGMA_PRE_COMPLETED : null}

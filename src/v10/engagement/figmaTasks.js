@@ -8,9 +8,15 @@ import NewWindowIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg
  * Figma Scratch-pad-2026 — node 1102:132414
  * ("Selected version · Resolve customer questions faster")
  */
-export const FIGMA_ESSENTIALS_HEADING = 'Start resolving customer questions faster';
+export const FIGMA_ESSENTIALS_HEADING = 'See what your trial can do for Swift Finance';
 export const FIGMA_ESSENTIALS_SUBCOPY =
-  'See how your AI agent, knowledge base, and team work together to speed up every request.';
+  'Follow the path from your first AI answer to your whole team resolving faster.';
+
+/** Brand-aware essentials heading (falls back to the Figma default). */
+export function getFigmaEssentialsHeading(brand) {
+  if (!brand) return FIGMA_ESSENTIALS_HEADING;
+  return `See what your trial can do for ${brand}`;
+}
 
 export const FIGMA_ENGAGEMENT_TASKS = [
   {
