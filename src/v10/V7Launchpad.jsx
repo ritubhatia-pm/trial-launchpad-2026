@@ -1135,6 +1135,15 @@ const AccordionActionsAnimated = styled.div`
   box-sizing: border-box;
   animation: ${actionsReveal} ${ACCORDION_MS}ms ${SECTION_EASING} both;
 
+  /* Extra room after a pulsing/masked primary so secondary CTAs clear the ring. */
+  ${({ $pulseRoom, $maskRoom }) =>
+    ($pulseRoom || $maskRoom) &&
+    css`
+      & > [data-accordion-action][data-variant='primary'] {
+        margin-right: 16px;
+      }
+    `}
+
   @media (max-width: 480px) {
     justify-content: center;
     gap: 4px;
@@ -1149,6 +1158,14 @@ const AccordionActionsAnimated = styled.div`
       padding-left: 8px;
       padding-right: 8px;
     }
+
+    ${({ $pulseRoom, $maskRoom }) =>
+      ($pulseRoom || $maskRoom) &&
+      css`
+        & > [data-accordion-action][data-variant='primary'] {
+          margin-right: 8px;
+        }
+      `}
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -2877,24 +2894,17 @@ export function V7Launchpad({
 
     return actions.map((action) => {
       let wired = action;
-      if (action.channel || action.copyValue) {
-        const copyValue = action.copyValue;
+      if (action.channel || action.href) {
         wired = {
           ...action,
-          onClick: copyValue
-            ? () =>
-                copyToClipboard(
-                  copyValue,
-                  action.copyKind === 'email'
-                    ? {
-                        title: 'Copied email to clipboard',
-                        body: 'Send a test from an external email to see your AI agent reply.',
-                      }
-                    : {
-                        title: 'Copied URL to clipboard',
-                        body: 'Open the link to see your AI agent on a sample website.',
-                      },
-                )
+          onClick: action.href
+            ? () => {
+                if (action.href.startsWith('mailto:')) {
+                  window.location.href = action.href;
+                  return;
+                }
+                window.open(action.href, '_blank', 'noopener,noreferrer');
+              }
             : undefined,
         };
       } else if (
