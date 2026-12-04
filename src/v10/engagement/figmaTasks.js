@@ -78,9 +78,9 @@ export const FIGMA_ENGAGEMENT_TASKS = [
   },
   {
     id: 'knowledge',
-    title: 'Add to your knowledge base',
+    title: 'Review your knowledge base',
     description:
-      'Add an article so your customers, AI agent, and team find answers faster.',
+      'Add an article and publish so your customers, AI agent, and team find answers faster.',
     descriptionDone:
       'Your articles are helping your customers, AI agent, and team find answers faster.',
     actions: [
