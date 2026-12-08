@@ -372,10 +372,10 @@ import{a as e,c as t,d as n,i as r,l as i,n as a,r as o,t as s}from"./jsx-runtim
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 32px 40px 64px;
+  padding: 28px 40px 48px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 
   @media (max-width: 768px) {
     padding: 24px 16px 48px;
@@ -431,7 +431,7 @@ import{a as e,c as t,d as n,i as r,l as i,n as a,r as o,t as s}from"./jsx-runtim
 `,nt=e.div`
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 `,rt=e.section`
   border: 1px solid ${O.cardBorder};
   border-radius: 16px;
@@ -446,10 +446,10 @@ import{a as e,c as t,d as n,i as r,l as i,n as a,r as o,t as s}from"./jsx-runtim
 `,it=e.button`
   width: 100%;
   display: grid;
-  grid-template-columns: 40px 1fr auto auto;
-  gap: 14px;
+  grid-template-columns: 36px 1fr auto auto;
+  gap: 12px;
   align-items: center;
-  padding: 18px 20px;
+  padding: 14px 16px;
   border: none;
   background: ${({$open:e})=>e?O.blue100:O.white};
   border-left: 4px solid
@@ -464,8 +464,8 @@ import{a as e,c as t,d as n,i as r,l as i,n as a,r as o,t as s}from"./jsx-runtim
     grid-template-rows: auto auto;
   }
 `,at=e.div`
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -474,8 +474,8 @@ import{a as e,c as t,d as n,i as r,l as i,n as a,r as o,t as s}from"./jsx-runtim
   color: ${({$done:e})=>e?O.successFg:O.defaultFg};
 
   svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
   }
 `,ot=e.div`
   display: flex;
@@ -620,7 +620,7 @@ import{a as e,c as t,d as n,i as r,l as i,n as a,r as o,t as s}from"./jsx-runtim
   font-size: 11px;
   font-weight: 600;
   vertical-align: middle;
-`,xt={[T.TEAM]:C,[T.CHANNELS]:x,[T.ASSETS]:ee,[T.CATALOG]:S,[T.WORKFLOWS]:g,[T.AI]:b,[T.INVITE]:C};function St(e){switch(e){case E.COMPLETE:return`Complete`;case E.IN_PROGRESS:return`In progress`;case E.OPTIONAL:return`Optional`;case E.SKIPPED:return`Skipped`;default:return`Not started`}}function Ct(){return(0,A.jsx)(`svg`,{width:`18`,height:`18`,viewBox:`0 0 18 18`,"aria-hidden":`true`,children:(0,A.jsx)(`circle`,{cx:`9`,cy:`9`,r:`7`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.5`})})}function wt(){let[e,t]=(0,w.useState)(T.TEAM),[n,r]=(0,w.useState)(()=>new Set),[i,a]=(0,w.useState)(()=>new Set),[o,s]=(0,w.useState)(null),[c,l]=(0,w.useState)({staffMethod:null,employeeMethod:null,staffIdp:null,employeeIdp:null,staffIdpConnected:!1,employeeIdpConnected:!1,assetsConnected:!1,assetsSynced:!1,channels:{helpCenter:!1,email:!1,slack:!1,teams:!1},launched:!1}),u=(0,w.useMemo)(()=>ae(n,i,c),[n,i,c]),d=u.total?Math.round(u.done/u.total*100):0,f=(e,t={})=>{l(e=>{let n={...e,channels:{...e.channels}};return t.staffMethod&&(n.staffMethod=t.staffMethod),t.employeeMethod&&(n.employeeMethod=t.employeeMethod),t.staffIdp&&(n.staffIdp=t.staffIdp),t.employeeIdp&&(n.employeeIdp=t.employeeIdp),t.staffIdpConnected&&(n.staffIdpConnected=!0),t.employeeIdpConnected&&(n.employeeIdpConnected=!0),t.assetsConnected&&(n.assetsConnected=!0),t.assetsSynced&&(n.assetsSynced=!0),t.launched&&(n.launched=!0),t.channels&&(n.channels={...n.channels,...t.channels}),n}),t.markSkipped?a(t=>new Set(t).add(e)):t.markComplete!==!1&&r(t=>new Set(t).add(e))};return(0,A.jsxs)(qe,{children:[(0,A.jsxs)(Je,{children:[(0,A.jsx)(Ye,{children:`Employee Service`}),(0,A.jsx)(Xe,{children:`Account onboarding Launchpad`}),(0,A.jsx)(Ze,{children:`Welcome — set up Employee Service so your team can fulfill requests and employees can get help where they work. Collections are ordered recommendations; work independently unless a task shows a real prerequisite.`}),(0,A.jsxs)(Qe,{children:[(0,A.jsxs)(tt,{children:[u.done,` of `,u.total,` required tasks`]}),(0,A.jsx)($e,{"aria-hidden":`true`,children:(0,A.jsx)(et,{$pct:d})}),(0,A.jsxs)(tt,{children:[d,`%`]})]})]}),(0,A.jsx)(nt,{children:ne.map((r,a)=>{let o=re(r,n,i,c),l=e===r.id,u=D(r,c),d=ie(r,n,i,c),f=xt[r.id]||g,m=u.filter(e=>n.has(e.id)||i.has(e.id)).length;return(0,A.jsxs)(rt,{$index:a,children:[(0,A.jsxs)(it,{type:`button`,$open:l,$status:o,"aria-expanded":l,onClick:()=>t(l?null:r.id),children:[(0,A.jsx)(at,{$done:o===E.COMPLETE,children:o===E.COMPLETE?(0,A.jsx)(v,{}):(0,A.jsx)(f,{})}),(0,A.jsxs)(ot,{children:[(0,A.jsxs)(st,{children:[r.order,`. `,r.title]}),(0,A.jsx)(ct,{children:r.outcome})]}),(0,A.jsxs)(lt,{children:[(0,A.jsx)(ut,{$status:o,children:St(o)}),(0,A.jsxs)(dt,{children:[m,`/`,u.length,` · `,r.effort]})]}),(0,A.jsx)(ft,{$open:l,"aria-hidden":`true`,children:(0,A.jsx)(p,{})})]}),(0,A.jsxs)(pt,{$open:l,children:[(0,A.jsx)(Z,{children:r.helper}),d&&(0,A.jsxs)(mt,{children:[(0,A.jsx)(`strong`,{children:`Next:`}),` `,d.title]}),(0,A.jsx)(ht,{children:u.map(e=>{let t=n.has(e.id),a=i.has(e.id);return(0,A.jsxs)(gt,{$done:t||a,children:[(0,A.jsx)(_t,{$done:t||a,children:t||a?(0,A.jsx)(v,{}):Ct()}),(0,A.jsxs)(vt,{children:[(0,A.jsxs)(yt,{children:[e.title,e.optional&&(0,A.jsx)($,{children:`Optional`}),a&&(0,A.jsx)($,{children:`Skipped`}),e.softBlock===`assets`&&!c.assetsConnected&&(0,A.jsx)($,{children:`Needs assets`})]}),(0,A.jsx)(bt,{children:e.helper})]}),!t&&!a?(0,A.jsx)(Q,{type:`button`,onClick:()=>s({flowId:e.flow,taskId:e.id,collectionId:r.id}),children:`Start`}):(0,A.jsx)(Q,{type:`button`,"data-variant":`basic`,onClick:()=>s({flowId:e.flow,taskId:e.id,collectionId:r.id}),children:`Review`})]},e.id)})})]})]},r.id)})}),c.launched&&(0,A.jsx)(Z,{as:`div`,style:{padding:16,borderRadius:12,background:O.green100},children:`Employee Service is marked launched for this prototype session. Reset by refreshing the page.`}),o&&(0,A.jsx)(Ge,{flowId:o.flowId,context:c,onClose:()=>s(null),onCompleteTask:e=>{f(o.taskId,e||{markComplete:!0})}})]})}var Tt={...l,borderRadii:{...l.borderRadii,sm:`4px`,md:`8px`,lg:`16px`}},Et=o`
+`,xt={[T.TEAM]:C,[T.CHANNELS]:x,[T.ASSETS]:ee,[T.CATALOG]:S,[T.WORKFLOWS]:g,[T.AI]:b,[T.INVITE]:C};function St(e){switch(e){case E.COMPLETE:return`Complete`;case E.IN_PROGRESS:return`In progress`;case E.OPTIONAL:return`Optional`;case E.SKIPPED:return`Skipped`;default:return`Not started`}}function Ct(){return(0,A.jsx)(`svg`,{width:`18`,height:`18`,viewBox:`0 0 18 18`,"aria-hidden":`true`,children:(0,A.jsx)(`circle`,{cx:`9`,cy:`9`,r:`7`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.5`})})}function wt(){let[e,t]=(0,w.useState)(null),[n,r]=(0,w.useState)(()=>new Set),[i,a]=(0,w.useState)(()=>new Set),[o,s]=(0,w.useState)(null),[c,l]=(0,w.useState)({staffMethod:null,employeeMethod:null,staffIdp:null,employeeIdp:null,staffIdpConnected:!1,employeeIdpConnected:!1,assetsConnected:!1,assetsSynced:!1,channels:{helpCenter:!1,email:!1,slack:!1,teams:!1},launched:!1}),u=(0,w.useMemo)(()=>ae(n,i,c),[n,i,c]),d=u.total?Math.round(u.done/u.total*100):0,f=(e,t={})=>{l(e=>{let n={...e,channels:{...e.channels}};return t.staffMethod&&(n.staffMethod=t.staffMethod),t.employeeMethod&&(n.employeeMethod=t.employeeMethod),t.staffIdp&&(n.staffIdp=t.staffIdp),t.employeeIdp&&(n.employeeIdp=t.employeeIdp),t.staffIdpConnected&&(n.staffIdpConnected=!0),t.employeeIdpConnected&&(n.employeeIdpConnected=!0),t.assetsConnected&&(n.assetsConnected=!0),t.assetsSynced&&(n.assetsSynced=!0),t.launched&&(n.launched=!0),t.channels&&(n.channels={...n.channels,...t.channels}),n}),t.markSkipped?a(t=>new Set(t).add(e)):t.markComplete!==!1&&r(t=>new Set(t).add(e))};return(0,A.jsxs)(qe,{children:[(0,A.jsxs)(Je,{children:[(0,A.jsx)(Ye,{children:`Employee Service`}),(0,A.jsx)(Xe,{children:`Account onboarding Launchpad`}),(0,A.jsx)(Ze,{children:`Welcome — set up Employee Service so your team can fulfill requests and employees can get help where they work. Collections are ordered recommendations; work independently unless a task shows a real prerequisite.`}),(0,A.jsxs)(Qe,{children:[(0,A.jsxs)(tt,{children:[u.done,` of `,u.total,` required tasks`]}),(0,A.jsx)($e,{"aria-hidden":`true`,children:(0,A.jsx)(et,{$pct:d})}),(0,A.jsxs)(tt,{children:[d,`%`]})]})]}),(0,A.jsx)(nt,{children:ne.map((r,a)=>{let o=re(r,n,i,c),l=e===r.id,u=D(r,c),d=ie(r,n,i,c),f=xt[r.id]||g,m=u.filter(e=>n.has(e.id)||i.has(e.id)).length;return(0,A.jsxs)(rt,{$index:a,children:[(0,A.jsxs)(it,{type:`button`,$open:l,$status:o,"aria-expanded":l,onClick:()=>t(l?null:r.id),children:[(0,A.jsx)(at,{$done:o===E.COMPLETE,children:o===E.COMPLETE?(0,A.jsx)(v,{}):(0,A.jsx)(f,{})}),(0,A.jsxs)(ot,{children:[(0,A.jsxs)(st,{children:[r.order,`. `,r.title]}),(0,A.jsx)(ct,{children:r.outcome})]}),(0,A.jsxs)(lt,{children:[(0,A.jsx)(ut,{$status:o,children:St(o)}),(0,A.jsxs)(dt,{children:[m,`/`,u.length,` · `,r.effort]})]}),(0,A.jsx)(ft,{$open:l,"aria-hidden":`true`,children:(0,A.jsx)(p,{})})]}),(0,A.jsxs)(pt,{$open:l,children:[(0,A.jsx)(Z,{children:r.helper}),d&&(0,A.jsxs)(mt,{children:[(0,A.jsx)(`strong`,{children:`Next:`}),` `,d.title]}),(0,A.jsx)(ht,{children:u.map(e=>{let t=n.has(e.id),a=i.has(e.id);return(0,A.jsxs)(gt,{$done:t||a,children:[(0,A.jsx)(_t,{$done:t||a,children:t||a?(0,A.jsx)(v,{}):Ct()}),(0,A.jsxs)(vt,{children:[(0,A.jsxs)(yt,{children:[e.title,e.optional&&(0,A.jsx)($,{children:`Optional`}),a&&(0,A.jsx)($,{children:`Skipped`}),e.softBlock===`assets`&&!c.assetsConnected&&(0,A.jsx)($,{children:`Needs assets`})]}),(0,A.jsx)(bt,{children:e.helper})]}),!t&&!a?(0,A.jsx)(Q,{type:`button`,onClick:()=>s({flowId:e.flow,taskId:e.id,collectionId:r.id}),children:`Start`}):(0,A.jsx)(Q,{type:`button`,"data-variant":`basic`,onClick:()=>s({flowId:e.flow,taskId:e.id,collectionId:r.id}),children:`Review`})]},e.id)})})]})]},r.id)})}),c.launched&&(0,A.jsx)(Z,{as:`div`,style:{padding:16,borderRadius:12,background:O.green100},children:`Employee Service is marked launched for this prototype session. Reset by refreshing the page.`}),o&&(0,A.jsx)(Ge,{flowId:o.flowId,context:c,onClose:()=>s(null),onCompleteTask:e=>{f(o.taskId,e||{markComplete:!0})}})]})}var Tt={...l,borderRadii:{...l.borderRadii,sm:`4px`,md:`8px`,lg:`16px`}},Et=o`
   html, body, #root {
     margin: 0;
     padding: 0;

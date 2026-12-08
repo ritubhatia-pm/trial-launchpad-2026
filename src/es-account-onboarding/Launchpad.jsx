@@ -30,10 +30,10 @@ const Page = styled.article`
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 32px 40px 64px;
+  padding: 28px 40px 48px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 
   @media (max-width: 768px) {
     padding: 24px 16px 48px;
@@ -107,7 +107,7 @@ const ProgressLabel = styled.span`
 const CollectionList = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 `
 
 const CollectionCard = styled.section`
@@ -126,10 +126,10 @@ const CollectionCard = styled.section`
 const CollectionHeader = styled.button`
   width: 100%;
   display: grid;
-  grid-template-columns: 40px 1fr auto auto;
-  gap: 14px;
+  grid-template-columns: 36px 1fr auto auto;
+  gap: 12px;
   align-items: center;
-  padding: 18px 20px;
+  padding: 14px 16px;
   border: none;
   background: ${({ $open }) => ($open ? flora.blue100 : flora.white)};
   border-left: 4px solid
@@ -151,8 +151,8 @@ const CollectionHeader = styled.button`
 `
 
 const IconBadge = styled.div`
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -161,8 +161,8 @@ const IconBadge = styled.div`
   color: ${({ $done }) => ($done ? flora.successFg : flora.defaultFg)};
 
   svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
   }
 `
 
@@ -389,7 +389,9 @@ function emptyCircle() {
 }
 
 export function Launchpad() {
-  const [openId, setOpenId] = useState(COLLECTION_IDS.TEAM)
+  // Start collapsed so all 7 collection headers are visible on first paint.
+  // Expanding Team management by default pushed collections 4–7 below the fold.
+  const [openId, setOpenId] = useState(null)
   const [completed, setCompleted] = useState(() => new Set())
   const [skipped, setSkipped] = useState(() => new Set())
   const [activeFlow, setActiveFlow] = useState(null)
