@@ -47,6 +47,8 @@ npm run pages:wait -- --path /v13/engagement/
 
 Retail Labs prototype: `/retail-labs/`
 
+ES Account Onboarding (Employee Service Launchpad): `/es-account-onboarding/`
+
 ## Build
 
 ```bash

@@ -1,0 +1,1 @@
+import{d as e,l as t,s as n}from"./jsx-runtime-DnFORT_7.js";import{m as r}from"./StyledBaseIcon-q87OpsiM.js";var i=e(t()),a=({theme:e=r,...t})=>i.createElement(n,Object.assign({theme:e},t));export{a as t};
