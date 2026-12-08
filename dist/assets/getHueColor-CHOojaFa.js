@@ -1,0 +1,1 @@
+import{n as e}from"./StyledBaseIcon-q87OpsiM.js";var t=({theme:t,value:n})=>e(/^[a-z]+\.[a-z]+$/giu.test(n)?{variable:n,theme:t}:{hue:n,theme:t});export{t};

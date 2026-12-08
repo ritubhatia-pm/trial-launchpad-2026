@@ -1,1 +1,0 @@
-var e=new URL(`v5-idle-visual-DFuVdkoC.svg`,import.meta.url).href;export{e as t};

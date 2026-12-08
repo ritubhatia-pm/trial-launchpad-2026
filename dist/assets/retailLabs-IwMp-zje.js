@@ -1,1 +1,0 @@
-import{c as e,f as t,t as n,u as r}from"./jsx-runtime-CVKsFo_p.js";import{t as i}from"./RetailLabsApp-Bn2db9PW.js";import{t as a}from"./PrototypeToolsGate-3rb0__1m.js";var o=t(r(),1),s=e(),c=n();(0,s.createRoot)(document.getElementById(`root`)).render((0,c.jsxs)(o.StrictMode,{children:[(0,c.jsx)(i,{}),(0,c.jsx)(a,{})]}));

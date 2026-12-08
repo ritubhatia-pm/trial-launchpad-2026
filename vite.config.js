@@ -52,6 +52,7 @@ export default defineConfig({
         v01TgRetail: resolve(__dirname, 'v01-tg/retail/index.html'),
         retailLabs: resolve(__dirname, 'retail-labs/index.html'),
         aiSummitLabs: resolve(__dirname, 'ai-summit-labs/index.html'),
+        esAccountOnboarding: resolve(__dirname, 'es-account-onboarding/index.html'),
       },
     },
   },
