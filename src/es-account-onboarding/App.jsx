@@ -127,8 +127,8 @@ export default function App() {
           </MainContent>
         </MainContainer>
 
-        <ProtoChip>
-          ES Account Onboarding · separate from trial v11–v13 · deck polish pending
+        <ProtoChip data-prototype="es-account-onboarding">
+          ES Account Onboarding · 7 collections · not trial Launchpad
         </ProtoChip>
       </PageContainer>
     </ThemeProvider>

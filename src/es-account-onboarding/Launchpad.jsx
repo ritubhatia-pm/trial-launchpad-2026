@@ -440,9 +440,9 @@ export function Launchpad() {
   }
 
   return (
-    <Page>
+    <Page data-launchpad="es-account-onboarding">
       <Header>
-        <Eyebrow>Employee Service</Eyebrow>
+        <Eyebrow>Employee Service · Account onboarding</Eyebrow>
         <Title>Account onboarding Launchpad</Title>
         <Welcome>
           Welcome — set up Employee Service so your team can fulfill requests and employees can
