@@ -40,6 +40,7 @@ import {
   RecommendationModal,
 } from './ReviewModals';
 import { V7PostTrialLaunchpadScreen } from './V7PostTrialLaunchpad';
+import { RecommendedTaskGuidance } from './RecommendedTaskGuidance';
 
 const palette = PALETTE;
 
@@ -1733,6 +1734,7 @@ function renderAccordionAction(
     maskPrimary = false,
     showChanges = false,
     changeLabels = null,
+    guidanceTip = null,
   } = {},
 ) {
   const actionProps = {
@@ -1781,9 +1783,8 @@ function renderAccordionAction(
       ? 'cta-mask'
       : null;
 
-  return (
+  const button = (
     <Btn
-      key={action.label}
       type="button"
       onClick={action.onClick}
       $pulseAttention={pulseAttention}
@@ -1796,6 +1797,21 @@ function renderAccordionAction(
       {EndIcon && <EndIcon aria-hidden="true" />}
     </Btn>
   );
+
+  if (guidanceTip && action.variant === 'primary') {
+    return (
+      <RecommendedTaskGuidance
+        key={action.label}
+        open
+        body={guidanceTip.body}
+        onDismiss={guidanceTip.onDismiss}
+      >
+        {button}
+      </RecommendedTaskGuidance>
+    );
+  }
+
+  return <span key={action.label}>{button}</span>;
 }
 
 function renderHeadedColumnActions(actions) {
@@ -1858,6 +1874,7 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
     washed = false,
     showChanges = false,
     changeLabels = null,
+    guidanceTip = null,
   },
   ref,
 ) {
@@ -2038,6 +2055,7 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
                           maskPrimary: maskAction,
                           showChanges,
                           changeLabels,
+                          guidanceTip,
                         }),
                       )}
                 {actionsLayout !== 'headed-columns' &&
@@ -2564,6 +2582,8 @@ export function V7Launchpad({
   showChanges = false,
   /** Map of change target id → short label for annotation chips. */
   changeLabels = null,
+  /** Force which essentials task is open on mount (e.g. Figma capture `?open=`). */
+  initialSelectedId = null,
 }) {
   const tasks = useMemo(
     () => (taskList?.length ? taskList : withExtraTasks(extraTasks)),
@@ -2591,6 +2611,12 @@ export function V7Launchpad({
     null;
 
   const [selectedId, setSelectedId] = useState(() => {
+    if (
+      initialSelectedId &&
+      tasks.some((task) => task.id === initialSelectedId)
+    ) {
+      return initialSelectedId;
+    }
     if (animateInitialDone) return null;
     if (initialDone) return tasks.find((task) => !initialDone.includes(task.id))?.id ?? null;
     return welcomeActive ? null : tasks[0].id;
@@ -2610,6 +2636,8 @@ export function V7Launchpad({
   const [pulseWashDismissed, setPulseWashDismissed] = useState(false);
   /** CTA/card breathe stops once the user opens a different essentials task. */
   const [pulseEmphasisDismissed, setPulseEmphasisDismissed] = useState(false);
+  /** Recommended-task tip + CTA pulse clear once the user engages or dismisses. */
+  const [guidanceDismissed, setGuidanceDismissed] = useState(false);
   const [wipingId, setWipingId] = useState(null);
   const [activeModal, setActiveModal] = useState(initialModal === 'ask-agent' ? 'ask-agent' : null);
   const [clipboardToast, setClipboardToast] = useState(null);
@@ -2721,6 +2749,7 @@ export function V7Launchpad({
     if (highlightReady && isEngagementFocusVariant(highlightVariant)) {
       setPulseWashDismissed(false);
       setPulseEmphasisDismissed(false);
+      setGuidanceDismissed(false);
     }
   }, [highlightReady, highlightVariant]);
 
@@ -2730,6 +2759,10 @@ export function V7Launchpad({
 
   const dismissPulseEmphasis = useCallback(() => {
     setPulseEmphasisDismissed(true);
+  }, []);
+
+  const dismissGuidance = useCallback(() => {
+    setGuidanceDismissed(true);
   }, []);
 
   const pulseWashActive =
@@ -2742,10 +2775,12 @@ export function V7Launchpad({
   const toggle = (id) => {
     dismissPulseWash();
     if (id === focusTaskId) {
-      // Re-open the focus task → restore CTA/card breathe.
+      // Re-open the focus task → restore CTA/card breathe + guidance tip.
       setPulseEmphasisDismissed(false);
+      setGuidanceDismissed(false);
     } else {
       dismissPulseEmphasis();
+      dismissGuidance();
     }
     setSelectedId((current) => (current === id ? null : id));
   };
@@ -2753,6 +2788,7 @@ export function V7Launchpad({
   const handleMarkDone = (id, event) => {
     event.stopPropagation();
     dismissPulseWash();
+    if (id === focusTaskId) dismissGuidance();
     if (id !== focusTaskId) dismissPulseEmphasis();
 
     if (completedMap[id]) {
@@ -2879,9 +2915,10 @@ export function V7Launchpad({
     (handler) =>
       (...args) => {
         dismissPulseWash();
+        dismissGuidance();
         handler?.(...args);
       },
-    [dismissPulseWash],
+    [dismissPulseWash, dismissGuidance],
   );
 
   const getTaskActions = (task, done = false, { agentReady = false } = {}) => {
@@ -2919,10 +2956,9 @@ export function V7Launchpad({
         };
       } else if (task.id === 'sample-ticket' || action.label === 'Reply to sample ticket') {
         wired = { ...action, onClick: () => setActiveModal('example-ticket') };
-      } else if (
-        task.id === 'knowledge' &&
-        (action.label === 'Add knowledge' || action.label === 'Edit knowledge')
-      ) {
+      } else if (task.id === 'knowledge' && action.label === 'Edit knowledge') {
+        wired = { ...action, onClick: () => setActiveModal('edit-knowledge') };
+      } else if (task.id === 'knowledge' && action.label === 'Add knowledge') {
         wired = { ...action, onClick: () => setActiveModal('add') };
       } else if (
         task.id === 'knowledge' &&
@@ -2959,6 +2995,12 @@ export function V7Launchpad({
         ? { ...wired, onClick: withPulseWashDismiss(wired.onClick) }
         : wired;
     });
+  };
+
+  const authoredDescription = (task, done) => {
+    if (!useAuthoredTasks) return getTaskDescription(task, done);
+    if (done && task.descriptionDone) return task.descriptionDone;
+    return task.description;
   };
 
   const getHighlightProps = (task, isDone) => {
@@ -3000,6 +3042,7 @@ export function V7Launchpad({
     const pulseWash = pulseWashActive && !isEngagementFocus;
     const attentionOpen =
       highlightReady && isEngagementFocus && selectedId === task.id && !isDone;
+    const guidanceActive = attentionOpen && !guidanceDismissed;
 
     return {
       highlight: showHighlight,
@@ -3010,18 +3053,18 @@ export function V7Launchpad({
       badgeLabel,
       badgeTone,
       pulseAction:
-        attentionOpen &&
+        guidanceActive &&
         (highlightVariant === 'pulse' || highlightVariant === 'card-breathe'),
-      maskAction: attentionOpen && highlightVariant === 'mask',
+      maskAction: guidanceActive && highlightVariant === 'mask',
+      guidanceTip: guidanceActive
+        ? {
+            body: authoredDescription(task, false),
+            onDismiss: dismissGuidance,
+          }
+        : null,
       showChanges,
       changeLabels,
     };
-  };
-
-  const authoredDescription = (task, done) => {
-    if (!useAuthoredTasks) return getTaskDescription(task, done);
-    if (done && task.descriptionDone) return task.descriptionDone;
-    return task.description;
   };
 
   const renderTask = (task) => {
@@ -3218,6 +3261,16 @@ export function V7Launchpad({
         />
       )}
 
+      {activeModal === 'edit-knowledge' && (
+        <ReviewArticlesModal
+          variant="edit-knowledge"
+          includeCrawlerFirst
+          articles={brandContent?.articles}
+          onClose={() => setActiveModal(null)}
+          onResolved={() => setActiveModal(null)}
+        />
+      )}
+
       {activeModal === 'add' && (
         <AddKnowledgeModal onClose={() => setActiveModal(null)} />
       )}
@@ -3368,10 +3421,10 @@ export function V7TrialEssentialsAccordion() {
       ) {
         return { ...action, onClick: () => setActiveModal('ask-agent') };
       }
-      if (
-        task.id === 'knowledge' &&
-        (action.label === 'Add knowledge' || action.label === 'Edit knowledge')
-      ) {
+      if (task.id === 'knowledge' && action.label === 'Edit knowledge') {
+        return { ...action, onClick: () => setActiveModal('edit-knowledge') };
+      }
+      if (task.id === 'knowledge' && action.label === 'Add knowledge') {
         return { ...action, onClick: () => setActiveModal('add') };
       }
       if (
@@ -3446,6 +3499,15 @@ export function V7TrialEssentialsAccordion() {
       {activeModal === 'articles' && (
         <ReviewArticlesModal
           variant="knowledge"
+          includeCrawlerFirst
+          onClose={() => setActiveModal(null)}
+          onResolved={() => setActiveModal(null)}
+        />
+      )}
+
+      {activeModal === 'edit-knowledge' && (
+        <ReviewArticlesModal
+          variant="edit-knowledge"
           includeCrawlerFirst
           onClose={() => setActiveModal(null)}
           onResolved={() => setActiveModal(null)}

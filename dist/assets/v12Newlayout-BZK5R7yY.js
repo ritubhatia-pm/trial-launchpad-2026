@@ -1,4 +1,4 @@
-import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx-runtime-CVKsFo_p.js";import{a as l,c as u,o as d,s as f}from"./check-circle-fill-D7KRDj5X.js";import{t as p}from"./PrototypeToolsGate-CDn8Q2vY.js";import{i as ee,n as te,r as m}from"./circle-check-fill-DBS3Zn1m.js";import{t as h}from"./Skeleton-DE7_XoR3.js";import{i as ne}from"./V7PostTrialLaunchpad-Cq4g4tgp.js";import{t as g}from"./Button-COuu9kLn.js";import{n as _,t as v}from"./chevron-horizontal-fill-BD5y-47P.js";import{n as y,t as b}from"./logo-zendesk-fill-D7Ilf-8k.js";import{t as x}from"./ThemeProvider-nY9k8no8.js";import{t as S}from"./Tag-B91DaCWt.js";/* empty css             */import{i as C,t as re}from"./domainProfile-CbvmKlcs.js";import{n as w,r as T,t as E}from"./AdminCopilotPanel-DT1abAl2.js";import{n as D,t as O}from"./flora-Cl-jT5Xg.js";import{n as k,t as A}from"./AgentFloater-DBqAzFGC.js";import{t as j}from"./check-sm-stroke-5l6eM1Kp.js";var ie=t(),M=n(c(),1),ae=n(i(),1),N=s(),oe=`swiftfinance.io`,P=a`
+import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx-runtime-CVKsFo_p.js";import{n as l}from"./Tooltip-BZ7VU2dC.js";import{a as u,c as d,o as ee,s as te}from"./check-circle-fill-D7KRDj5X.js";import{t as f}from"./PrototypeToolsGate-CDn8Q2vY.js";import{i as p,n as m,r as h}from"./circle-check-fill-DBS3Zn1m.js";import{t as g}from"./Skeleton-DE7_XoR3.js";import{i as _}from"./V7PostTrialLaunchpad-DoecXwV6.js";import{t as v}from"./Button-COuu9kLn.js";import{n as y,t as b}from"./chevron-horizontal-fill-BD5y-47P.js";import{n as x,t as S}from"./logo-zendesk-fill-D7Ilf-8k.js";import{t as C}from"./ThemeProvider-nY9k8no8.js";import{t as w}from"./Tag-B91DaCWt.js";/* empty css             */import{i as T,t as E}from"./domainProfile-CbvmKlcs.js";import{n as D,r as ne,t as re}from"./AdminCopilotPanel-DT1abAl2.js";import{n as O,t as k}from"./flora-Cl-jT5Xg.js";import{n as A,t as j}from"./AgentFloater-DBqAzFGC.js";var ie=t(),M=n(c(),1),ae=n(i(),1),N=s(),oe=`swiftfinance.io`,P=a`
   from { opacity: 0; transform: translateY(12px) scale(0.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 `,se=a`
@@ -144,8 +144,8 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   justify-content: center;
   padding: max(24px, env(safe-area-inset-top)) 24px 36px;
   padding-bottom: max(36px, env(safe-area-inset-bottom));
-  background: ${({theme:e})=>O(e,`canvas`)};
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  background: ${({theme:e})=>k(e,`canvas`)};
+  color: ${({theme:e})=>k(e,`titleFg`)};
   position: relative;
   overflow-x: hidden;
   overflow-y: auto;
@@ -184,7 +184,7 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   display: flex;
   align-items: center;
   justify-content: center;
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  color: ${({theme:e})=>k(e,`titleFg`)};
   padding: 0;
   flex-shrink: 0;
   width: 52px;
@@ -195,7 +195,7 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
     height: 52px;
     display: block;
   }
-`,pe=e(_)`
+`,pe=e(y)`
   position: absolute !important;
   z-index: 3;
   top: ${({$modal:e})=>e?`12px`:`16px`};
@@ -264,8 +264,8 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
 `,ve=e.h1`
   margin: 0;
   width: 100%;
-  ${D.h1}
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  ${O.h1}
+  color: ${({theme:e})=>k(e,`titleFg`)};
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -284,8 +284,8 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   }
 `,be=e.p`
   margin: 0;
-  ${D.md}
-  color: ${({theme:e})=>O(e,`bodyFg`)};
+  ${O.md}
+  color: ${({theme:e})=>k(e,`bodyFg`)};
   white-space: nowrap;
   max-width: none;
   overflow: hidden;
@@ -318,8 +318,8 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
 `,Se=e.p`
   margin: 0;
   width: 100%;
-  ${D.md}
-  color: ${({theme:e})=>O(e,`bodyFg`)};
+  ${O.md}
+  color: ${({theme:e})=>k(e,`bodyFg`)};
   text-align: center;
   text-wrap: balance;
   opacity: ${({$show:e})=>+!!e};
@@ -354,8 +354,8 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
 `,we=e.p`
   margin: 0;
   width: 100%;
-  ${D.md}
-  color: ${({theme:e})=>O(e,`bodyFg`)};
+  ${O.md}
+  color: ${({theme:e})=>k(e,`bodyFg`)};
 `,Te=e.div`
   width: 100%;
   display: ${({$show:e})=>e?`flex`:`none`};
@@ -381,8 +381,8 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   text-align: center;
 `,e.h1`
   margin: 0;
-  ${D.h1}
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  ${O.h1}
+  color: ${({theme:e})=>k(e,`titleFg`)};
   text-wrap: balance;
 
   ${({$pair:e})=>e&&r`
@@ -409,8 +409,8 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
 `,e.p`
   margin: 8px auto 0;
   max-width: 100%;
-  ${D.md}
-  color: ${({theme:e})=>O(e,`bodyFg`)};
+  ${O.md}
+  color: ${({theme:e})=>k(e,`bodyFg`)};
   text-wrap: balance;
   /* Keep the line during setup so the columns don't drop when review starts. */
   visibility: ${({$reserve:e})=>e?`hidden`:`visible`};
@@ -470,18 +470,18 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   min-width: 0;
 `,je=e.p`
   margin: 0;
-  ${D.md}
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  ${O.md}
+  color: ${({theme:e})=>k(e,`titleFg`)};
 `,Me=e.h1`
   margin: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  ${D.h1}
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  ${O.h1}
+  color: ${({theme:e})=>k(e,`titleFg`)};
   text-wrap: balance;
 `,Ne=e.span`
-  color: ${({theme:e})=>O(e,`retailAccent`)};
+  color: ${({theme:e})=>k(e,`retailAccent`)};
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 2px;
@@ -489,7 +489,7 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   width: 1px;
   align-self: stretch;
   min-height: 160px;
-  background: ${({theme:e})=>O(e,`border`)};
+  background: ${({theme:e})=>k(e,`border`)};
 
   @media (max-width: 900px) {
     width: 100%;
@@ -513,7 +513,7 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   height: 180px;
   border-radius: 24px;
   overflow: hidden;
-  background: ${({theme:e})=>O(e,`recessed`)};
+  background: ${({theme:e})=>k(e,`recessed`)};
 
   img {
     display: block;
@@ -536,12 +536,12 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   flex: 1;
 `,Re=e.h2`
   margin: 0;
-  ${D.xl}
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  ${O.xl}
+  color: ${({theme:e})=>k(e,`titleFg`)};
 `,ze=e.p`
   margin: 0;
-  ${D.md}
-  color: ${({theme:e})=>O(e,`bodyFg`)};
+  ${O.md}
+  color: ${({theme:e})=>k(e,`bodyFg`)};
   text-wrap: balance;
 `,Be=e.div`
   display: flex;
@@ -561,9 +561,9 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   @media (max-width: 760px) {
     grid-template-columns: minmax(0, 1fr);
   }
-`;var G=e(h)`
+`;var G=e(g)`
   display: block;
-`;function Ve({size:e=16,color:t=`foreground.primary`,label:n=`Loading`,decorative:r=!1}){return(0,N.jsx)(m,{size:`${e}px`,color:t,role:r?void 0:`status`,"aria-label":r?void 0:n,"aria-hidden":r?!0:void 0})}var K={snapshot:2400,identity:4200,industry:7400,about:6e3,knowledge:{start:7200,artifacts:[9e3,10400,11800],done:12600},agent:{start:13200,artifacts:[16200,17400],done:18e3},views:{start:18600,artifacts:[],done:22200},ticket:{start:22800,artifacts:[],done:25800},review:26400},q={...K,skills:{start:18600,artifacts:[19800,20600,21400],done:22e3},views:{start:22600,artifacts:[],done:26200},ticket:{start:26800,artifacts:[],done:29800},review:30400},He=e=>e?q:K,J=2**53-1,Y=a`
+`;function Ve({size:e=16,color:t=`foreground.primary`,label:n=`Loading`,decorative:r=!1}){return(0,N.jsx)(h,{size:`${e}px`,color:t,role:r?void 0:`status`,"aria-label":r?void 0:n,"aria-hidden":r?!0:void 0})}var K={snapshot:2400,identity:4200,industry:7400,about:6e3,knowledge:{start:7200,artifacts:[9e3,10400,11800],done:12600},agent:{start:13200,artifacts:[16200,17400],done:18e3},views:{start:18600,artifacts:[],done:22200},ticket:{start:22800,artifacts:[],done:25800},review:26400},q={...K,skills:{start:18600,artifacts:[19800,20600,21400],done:22e3},views:{start:22600,artifacts:[],done:26200},ticket:{start:26800,artifacts:[],done:29800},review:30400},He=e=>e?q:K,J=2**53-1,Y=a`
   from { transform: translateY(-100%); }
   to { transform: translateY(260%); }
 `,X=a`
@@ -574,9 +574,9 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   width: 100%;
   box-sizing: border-box;
   padding: ${({$modal:e,$hero:t})=>t?`0`:e?`16px`:`24px`};
-  border: ${({theme:e,$hero:t})=>t?`none`:`1px solid ${O(e,`border`)}`};
+  border: ${({theme:e,$hero:t})=>t?`none`:`1px solid ${k(e,`border`)}`};
   border-radius: 12px;
-  background: ${({theme:e})=>O(e,`surface`)};
+  background: ${({theme:e})=>k(e,`surface`)};
   box-shadow: 0 8px 24px rgba(10, 13, 14, 0.06);
   text-align: left;
   margin-top: ${({$flush:e})=>e?`0`:`24px`};
@@ -589,13 +589,13 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
 `,e.div`
   position: absolute;
   inset: 0;
-  background: ${({theme:e})=>O(e,`surface`)};
+  background: ${({theme:e})=>k(e,`surface`)};
 `,e.div`
   position: absolute;
   inset: 0;
   overflow: hidden;
   isolation: isolate;
-  background: ${({theme:e})=>O(e,`surface`)};
+  background: ${({theme:e})=>k(e,`surface`)};
 
   img {
     position: absolute;
@@ -618,9 +618,9 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
     right: 0;
     top: 0;
     height: 32%;
-    background: ${({theme:e})=>`linear-gradient(180deg, transparent 0%, color-mix(in srgb, ${O(e,`success`)} 12%, transparent) 100%)`};
+    background: ${({theme:e})=>`linear-gradient(180deg, transparent 0%, color-mix(in srgb, ${k(e,`success`)} 12%, transparent) 100%)`};
     border-bottom: 1px solid
-      ${({theme:e})=>`color-mix(in srgb, ${O(e,`success`)} 40%, transparent)`};
+      ${({theme:e})=>`color-mix(in srgb, ${k(e,`success`)} 40%, transparent)`};
     filter: blur(0.4px);
     opacity: ${({$scanning:e})=>e?.85:0};
     transition: opacity 0.4s ease;
@@ -638,15 +638,15 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
       display: none;
     }
   }
-`,e(S)`
+`,e(w)`
   position: absolute;
   top: 16px;
   right: 16px;
   z-index: 4;
   display: ${({$show:e})=>e?`inline-flex`:`none`};
   max-width: calc(100% - 24px);
-  background-color: ${({theme:e})=>O(e,`titleFg`)};
-  color: ${({theme:e})=>O(e,`onEmphasis`)};
+  background-color: ${({theme:e})=>k(e,`titleFg`)};
+  color: ${({theme:e})=>k(e,`onEmphasis`)};
   box-shadow: 0 2px 8px rgba(10, 13, 14, 0.16);
   transition: none;
 `;var Z=e.div`
@@ -684,9 +684,9 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  background: ${({theme:e,$accent:t})=>t||O(e,`emphasis`)};
-  color: ${({theme:e})=>O(e,`onEmphasis`)};
-  ${D.lg}
+  background: ${({theme:e,$accent:t})=>t||k(e,`emphasis`)};
+  color: ${({theme:e})=>k(e,`onEmphasis`)};
+  ${O.lg}
   font-weight: 600;
 
   img {
@@ -698,13 +698,13 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   }
 `,Ue=e.h2`
   margin: 16px 0 0;
-  ${D.xxl}
+  ${O.xxl}
   font-weight: 600;
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  color: ${({theme:e})=>k(e,`titleFg`)};
 `;e.p`
   margin: 4px 0 0;
-  ${D.md}
-  color: ${({theme:e})=>O(e,`labelFg`)};
+  ${O.md}
+  color: ${({theme:e})=>k(e,`labelFg`)};
 `,e.div`
   position: absolute;
   z-index: 3;
@@ -744,8 +744,8 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 `,Xe=e.div`
-  --ack: ${({theme:e})=>O(e,`successBorder`)};
-  --sheen: ${({theme:e})=>O(e,`successSoft`)};
+  --ack: ${({theme:e})=>k(e,`successBorder`)};
+  --sheen: ${({theme:e})=>k(e,`successSoft`)};
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
@@ -755,8 +755,8 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   gap: 20px;
   padding: 32px;
   border-radius: ${({theme:e})=>e.borderRadii.xl};
-  background: ${({theme:e})=>O(e,`surface`)};
-  border: 1px solid ${({theme:e})=>O(e,`border`)};
+  background: ${({theme:e})=>k(e,`surface`)};
+  border: 1px solid ${({theme:e})=>k(e,`border`)};
   text-align: left;
   width: 100%;
   min-width: 0;
@@ -803,7 +803,7 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 2px solid ${({theme:e})=>O(e,`success`)};
+    border: 2px solid ${({theme:e})=>k(e,`success`)};
     opacity: 0;
     animation: ${Je} 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
   }
@@ -820,13 +820,13 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  color: ${({theme:e})=>k(e,`titleFg`)};
 
   svg {
     width: 20px;
     height: 20px;
     flex-shrink: 0;
-    color: ${({theme:e,$complete:t})=>O(e,t?`success`:`setup`)};
+    color: ${({theme:e,$complete:t})=>k(e,t?`success`:`setup`)};
   }
 `,e.span`
   display: contents;
@@ -842,7 +842,7 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   }
 `;var Ze=e.span`
   display: inline-flex;
-  color: ${({theme:e})=>O(e,`success`)};
+  color: ${({theme:e})=>k(e,`success`)};
   animation: ${Ke} 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   ${({$confirmDelay:e})=>e!==void 0&&r`
       animation: ${qe} 0.45s cubic-bezier(0.22, 1, 0.36, 1) ${e}ms both;
@@ -854,12 +854,12 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
 `;e.h3`
   margin: 0;
   flex: 1;
-  ${D.md}
+  ${O.md}
   font-weight: 600;
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  color: ${({theme:e})=>k(e,`titleFg`)};
 `,e.span`
-  ${D.sm}
-  color: ${({theme:e})=>O(e,`labelFg`)};
+  ${O.sm}
+  color: ${({theme:e})=>k(e,`labelFg`)};
   font-variant-numeric: tabular-nums;
 `;var Qe=e.ul`
   display: flex;
@@ -875,7 +875,7 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   align-items: start;
   padding: 16px 0;
   background: transparent;
-  border-bottom: 1px solid ${({theme:e})=>O(e,`borderSubtle`)};
+  border-bottom: 1px solid ${({theme:e})=>k(e,`borderSubtle`)};
 
   &:last-child {
     border-bottom: none;
@@ -886,24 +886,24 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   flex-direction: column;
   gap: 2px;
 `,tt=e.span`
-  ${D.md}
-  color: ${({theme:e,$state:t})=>t===`pending`?O(e,`mutedFg`):O(e,`titleFg`)};
+  ${O.md}
+  color: ${({theme:e,$state:t})=>t===`pending`?k(e,`mutedFg`):k(e,`titleFg`)};
   overflow-wrap: anywhere;
 `,nt=a`
   0% { background-position: 180% center; }
   100% { background-position: -180% center; }
 `,rt=e.span`
-  ${D.md}
+  ${O.md}
   display: inline;
   overflow-wrap: anywhere;
   /* Soft sweep: base setup purple with a slight lift, not a bright flash. */
   background-image: linear-gradient(
     90deg,
-    ${({theme:e})=>O(e,`setup`)} 0%,
-    ${({theme:e})=>O(e,`setup`)} 42%,
-    ${({theme:e})=>`color-mix(in srgb, ${O(e,`setup`)} 72%, white)`} 50%,
-    ${({theme:e})=>O(e,`setup`)} 58%,
-    ${({theme:e})=>O(e,`setup`)} 100%
+    ${({theme:e})=>k(e,`setup`)} 0%,
+    ${({theme:e})=>k(e,`setup`)} 42%,
+    ${({theme:e})=>`color-mix(in srgb, ${k(e,`setup`)} 72%, white)`} 50%,
+    ${({theme:e})=>k(e,`setup`)} 58%,
+    ${({theme:e})=>k(e,`setup`)} 100%
   );
   background-size: 280% auto;
   background-clip: text;
@@ -915,8 +915,8 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   @media (prefers-reduced-motion: reduce) {
     animation: none;
     background-image: none;
-    color: ${({theme:e})=>O(e,`setup`)};
-    -webkit-text-fill-color: ${({theme:e})=>O(e,`setup`)};
+    color: ${({theme:e})=>k(e,`setup`)};
+    -webkit-text-fill-color: ${({theme:e})=>k(e,`setup`)};
   }
 `,it=e.a`
   color: inherit;
@@ -924,11 +924,11 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   text-underline-offset: 2px;
 
   &:hover {
-    color: ${({theme:e})=>O(e,`link`)};
+    color: ${({theme:e})=>k(e,`link`)};
   }
 `;e.span`
-  ${D.sm}
-  color: ${({theme:e})=>O(e,`labelFg`)};
+  ${O.sm}
+  color: ${({theme:e})=>k(e,`labelFg`)};
   /* Holds its line while loading so the row doesn't grow when it finishes. */
   visibility: ${({$hidden:e})=>e?`hidden`:`visible`};
   ${({$hidden:e})=>!e&&r`
@@ -944,7 +944,7 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: ${({theme:e})=>O(e,`success`)};
+  color: ${({theme:e})=>k(e,`success`)};
 
   svg {
     width: 20px;
@@ -955,7 +955,7 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   height: 14px;
   box-sizing: border-box;
   border-radius: 50%;
-  border: 1.5px solid ${({theme:e})=>O(e,`border`)};
+  border: 1.5px solid ${({theme:e})=>k(e,`border`)};
 `;e.ul`
   display: grid;
   grid-template-columns: ${({$columns:e})=>e>1?`repeat(${e}, minmax(0, 1fr))`:`minmax(0, 1fr)`};
@@ -978,10 +978,10 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   ${({$block:e})=>e&&r`
       width: 100%;
     `}
-  border: 1px solid ${({theme:e,$pending:t})=>t?`transparent`:O(e,`border`)};
-  background: ${({theme:e,$pending:t})=>t?`transparent`:O(e,`surface`)};
-  ${D.sm}
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  border: 1px solid ${({theme:e,$pending:t})=>t?`transparent`:k(e,`border`)};
+  background: ${({theme:e,$pending:t})=>t?`transparent`:k(e,`surface`)};
+  ${O.sm}
+  color: ${({theme:e})=>k(e,`titleFg`)};
   animation: ${({$pending:e})=>e?`none`:L} 0.4s
     cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: ${({$delay:e=0})=>`${e}ms`};
@@ -1004,12 +1004,12 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   height: auto;
   border-radius: inherit;
 `,e.span`
-  color: ${({theme:e})=>O(e,`labelFg`)};
+  color: ${({theme:e})=>k(e,`labelFg`)};
 `;function st(e,t=!1){let n=e.host||`your website`,r=t?[{id:`skills`,waiting:`Creating starter retail skills`,loading:`Creating starter retail skills`,done:`Retail skills ready for common requests`,linkHost:!1,artifacts:[]}]:[];return[{id:`knowledge`,waiting:`Adding ${n} as a knowledge source`,loading:`Adding ${n} as a knowledge source`,done:`Added ${n} as a knowledge source`,linkHost:!0,artifacts:[]},{id:`agent`,waiting:`Building an AI agent that knows your business`,loading:`Building an AI agent that knows your business`,done:`Built an AI agent that knows your business`,linkHost:!1,artifacts:[]},...r,{id:`views`,waiting:`Giving you relevant views and custom fields`,loading:`Giving you relevant views and custom fields`,done:`Gave you relevant views and custom fields`,linkHost:!1,artifacts:[]},{id:`ticket`,waiting:`Creating a sample ticket`,loading:`Creating a sample ticket`,done:`Created a sample ticket`,linkHost:!1,artifacts:[]}]}function ct(e,t,n,r=K){let i=r[e];if(n>=i.done)return{state:`done`,revealed:t};if(n<i.start)return{state:`pending`,revealed:0};let a=i.artifacts.filter(e=>n>=e).length;return{state:`loading`,revealed:Math.min(a,t)}}function lt(e,t){return t===`done`?e.done:t===`loading`?e.loading:e.waiting}function ut({host:e}){return(0,N.jsxs)(N.Fragment,{children:[`Added`,` `,(0,N.jsx)(it,{href:`https://${e}`,target:`_blank`,rel:`noreferrer`,children:e}),` `,`as a knowledge source`]})}var dt=e.div`
   margin-top: 0;
   width: fit-content;
   max-width: 100%;
-`;function ft({profile:e,t=J,standalone:n=!1,complete:r=!1,retail:i=!1,onContinue:a}){let o=He(i),s=e.host||`your website`,c=st(e,i).map(e=>({...e,...ct(e.id,e.artifacts.length,t,o)}));return(0,N.jsxs)(Xe,{$standalone:n,$complete:r,children:[(0,N.jsx)(Qe,{children:c.map((e,t)=>{let{state:n}=e,i=lt(e,n);return(0,N.jsxs)($e,{$state:n,children:[(0,N.jsx)(at,{children:n===`done`?(0,N.jsx)(Ze,{$confirmDelay:r?180+t*110:void 0,children:(0,N.jsx)(j,{"aria-label":`Done`})},r?`confirmed`:`done`):n===`loading`?(0,N.jsx)(Ve,{size:16,color:`foreground.subtle`,label:e.loading}):(0,N.jsx)(ot,{"aria-hidden":`true`})}),(0,N.jsx)(et,{children:n===`loading`?(0,N.jsx)(rt,{role:`status`,"aria-label":i,children:i}):(0,N.jsx)(tt,{$state:n,children:n===`done`&&e.linkHost?(0,N.jsx)(ut,{host:s}):i})})]},e.id)})}),r&&a?(0,N.jsx)(dt,{children:(0,N.jsx)(De,{$reveal:!0,children:(0,N.jsx)(g,{isPrimary:!0,onClick:a,children:`Test your AI agent`})})}):null]})}var pt=e.div`
+`;function ft({profile:e,t=J,standalone:n=!1,complete:r=!1,retail:i=!1,onContinue:a}){let o=He(i),s=e.host||`your website`,c=st(e,i).map(e=>({...e,...ct(e.id,e.artifacts.length,t,o)}));return(0,N.jsxs)(Xe,{$standalone:n,$complete:r,children:[(0,N.jsx)(Qe,{children:c.map((e,t)=>{let{state:n}=e,i=lt(e,n);return(0,N.jsxs)($e,{$state:n,children:[(0,N.jsx)(at,{children:n===`done`?(0,N.jsx)(Ze,{$confirmDelay:r?180+t*110:void 0,children:(0,N.jsx)(l,{"aria-label":`Done`})},r?`confirmed`:`done`):n===`loading`?(0,N.jsx)(Ve,{size:16,color:`foreground.subtle`,label:e.loading}):(0,N.jsx)(ot,{"aria-hidden":`true`})}),(0,N.jsx)(et,{children:n===`loading`?(0,N.jsx)(rt,{role:`status`,"aria-label":i,children:i}):(0,N.jsx)(tt,{$state:n,children:n===`done`&&e.linkHost?(0,N.jsx)(ut,{host:s}):i})})]},e.id)})}),r&&a?(0,N.jsx)(dt,{children:(0,N.jsx)(De,{$reveal:!0,children:(0,N.jsx)(v,{isPrimary:!0,onClick:a,children:`Test your AI agent`})})}):null]})}var pt=e.div`
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -1027,15 +1027,15 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 8px;
-  ${D.display}
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  ${O.display}
+  color: ${({theme:e})=>k(e,`titleFg`)};
 
   svg {
     width: 20px;
     height: 20px;
     flex-shrink: 0;
     margin-top: 6px;
-    color: ${({theme:e})=>O(e,`setup`)};
+    color: ${({theme:e})=>k(e,`setup`)};
   }
 
   span {
@@ -1044,8 +1044,8 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   }
 `,gt=e.p`
   margin: 0;
-  ${D.md}
-  color: ${({theme:e})=>O(e,`bodyFg`)};
+  ${O.md}
+  color: ${({theme:e})=>k(e,`bodyFg`)};
 `,_t=e.div`
   display: grid;
   grid-template-columns: minmax(0, 659fr) minmax(260px, 333fr);
@@ -1073,17 +1073,17 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   min-width: 0;
 `,xt=e.p`
   margin: 0;
-  ${D.lg}
-  color: ${({theme:e})=>O(e,`titleFg`)};
+  ${O.lg}
+  color: ${({theme:e})=>k(e,`titleFg`)};
 `,St=e.p`
   margin: 0;
-  ${D.md}
-  color: ${({theme:e})=>O(e,`bodyFg`)};
+  ${O.md}
+  color: ${({theme:e})=>k(e,`bodyFg`)};
 `,Ct=e.div`
   width: 100%;
   border-radius: 8px;
   overflow: hidden;
-  background: ${({theme:e})=>O(e,`recessed`)};
+  background: ${({theme:e})=>k(e,`recessed`)};
   /* Figma intro animation: 309 × ~235 visible in 333 × 336 stage. */
   aspect-ratio: 309 / 235;
   max-height: min(280px, 36vh);
@@ -1095,14 +1095,14 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
     object-fit: cover;
     object-position: center top;
   }
-`;function wt({profile:e,logoSrc:t,brandTheme:n,crawlSrc:r,t:i}){let a=i>=K.identity,o=i>=K.snapshot,s=e.host||``;return(0,N.jsxs)(vt,{children:[(0,N.jsxs)(yt,{children:[(0,N.jsx)(Q,{$accent:n?.accent,$logoScale:n?.logoScale??1,"aria-hidden":`true`,children:a&&t?(0,N.jsx)(`img`,{src:t,alt:``}):a?e.logoInitial:(0,N.jsx)(G,{style:{position:`absolute`,inset:0,height:`auto`,borderRadius:12}})}),(0,N.jsx)(bt,{children:a?(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(xt,{children:e.brand}),s?(0,N.jsx)(St,{children:s}):null]}):(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(G,{style:{height:18,width:140,marginBottom:6}}),(0,N.jsx)(G,{style:{height:14,width:110}})]})})]}),(0,N.jsx)(Ct,{children:o&&r?(0,N.jsx)(`img`,{src:r,alt:`${s||`Website`} homepage`}):(0,N.jsx)(G,{style:{width:`100%`,height:`100%`,borderRadius:0}})})]})}function $(e){return String(e).trim().replace(/^https?:\/\//i,``).replace(/^www\./i,``).split(`/`)[0]}function Tt({firstName:e,id:t}){let n=[`Welcome`,`to`,`your`],r=e?[`trial,`,e]:[`trial`],i=420,a=e=>e.map((t,n)=>{let r=i;return i+=70,(0,N.jsxs)(ye,{$delay:r,children:[t,n<e.length-1?`\xA0`:``]},`${t}-${n}`)});return(0,N.jsxs)(ve,{id:t,children:[(0,N.jsx)(W,{children:a(n)}),(0,N.jsx)(W,{children:a(r)})]})}function Et({onComplete:e,presentation:t=`fullscreen`,flow:n=`default`,suggestedWebsiteUrl:r}){let i=n===`retail`,a=typeof window<`u`?T(window.location.search)?.onboarding:null,o=!!a,s=r===void 0?i?re:oe:r,c=t===`modal`,l=!!(s&&$(s)),[u,d]=(0,M.useState)(a?.step||`welcome`),[f,p]=(0,M.useState)(o?!!a?.showSubline:!1),[h,ne]=(0,M.useState)(!o||!!a?.showWebsite),[_,x]=(0,M.useState)(l?$(s):oe),[S,E]=(0,M.useState)(o&&i&&a?.step===`review`?!0:null),[D,O]=(0,M.useState)(typeof a?.buildMs==`number`?a.buildMs:0),[k,A]=(0,M.useState)(!1),j=(0,M.useRef)(0),[ie,P]=(0,M.useState)(!0),se=(0,M.useRef)(o||!!a?.showWebsite),F=(0,M.useMemo)(()=>{let e=$(_);if(e){let t=C(e);return i?{...t,isRetail:!0,industry:`Retail`}:t}return{...C(`example.com`),brand:``,userName:`there`,host:``,isRetail:i}},[_,i]),[I,L]=(0,M.useState)(F.description),R=F.userName===`there`?null:F.userName,z=!!S,B=He(z),V=F.brandTheme,ce=V?.useAssets?V.cover:null,le=V?.useAssets?V.logo:null;(0,M.useEffect)(()=>{o||u===`welcome`&&(se.current=!0,p(!1),ne(!0))},[u,o]),(0,M.useEffect)(()=>{if(o||k||u!==`generating`)return;if(typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches){O(J);let e=window.setTimeout(()=>d(`review`),600);return()=>window.clearTimeout(e)}let e=performance.now()-j.current;O(j.current);let t=window.setInterval(()=>{let n=performance.now()-e;O(n),n>=B.review&&(window.clearInterval(t),d(`review`))},100);return()=>window.clearInterval(t)},[u,o,k,B]);let H=(e=0)=>{j.current=e,A(!1),O(e),P(e===0),d(`generating`)},ve=()=>{u===`review`?(A(!0),O(J),d(`generating`)):(u===`generating`||u===`industry-confirm`)&&(A(!1),O(0),E(null),d(`welcome`))},W=()=>{let e=$(_);e&&(x(e),L(C(e).description),E(null),F.isRetail?(O(0),P(!0),d(`industry-confirm`)):H())},ye=()=>{E(!0),H()},De=()=>{E(!1),H()},G=()=>{e?.({...F,description:I,retailAccepted:S,flow:S?`retail`:`default`})},Ve=()=>{e?.({...F,description:I,retailAccepted:null,flow:i?`retail`:`default`,skippedSetup:!0})},K=u===`welcome`,q=u===`industry-confirm`,Y=u===`generating`||u===`review`,X=u===`review`?J:D,Z=`v12-nl-site`,Q=(0,N.jsxs)(fe,{$modal:c,$anchorTop:Y&&!c,role:c?`dialog`:void 0,"aria-modal":c?!0:void 0,"aria-labelledby":c?`v12-nl-onboarding-title`:void 0,children:[(0,N.jsx)(ue,{$modal:c,$swell:u===`review`}),u===`welcome`?null:(0,N.jsx)(pe,{$modal:c,onClick:ve,"aria-label":`Back`,size:`small`,children:(0,N.jsx)(v,{})}),!K&&!Y&&!q?(0,N.jsx)(U,{$modal:c,children:(0,N.jsx)(b,{role:`img`,"aria-label":`Zendesk`})}):null,(0,N.jsxs)(me,{$welcome:K,$modal:c,$personalize:!c&&Y,$wide:q,children:[u===`welcome`&&(0,N.jsx)(he,{$modal:c,children:(0,N.jsxs)(ge,{$modal:c,children:[(0,N.jsx)(U,{$modal:c,children:(0,N.jsx)(b,{role:`img`,"aria-label":`Zendesk`})}),(0,N.jsxs)(_e,{children:[(0,N.jsx)(Tt,{id:`v12-nl-onboarding-title`,firstName:R}),h?(0,N.jsx)(Se,{$show:!0,children:`Just add your website and we’ll customize your Trial with an Agent, knowledge, and tickets that are personal to your business.`}):null,f&&!h?(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(be,{children:l&&F.brand?`We\u2019ll customize your trial for ${F.brand}.`:`We’ll customize your trial with an agent and knowledge.`}),(0,N.jsx)(xe,{"aria-hidden":`true`,children:(0,N.jsx)(m,{size:`22px`})})]}):null]}),(0,N.jsxs)(Ce,{$show:h,children:[(0,N.jsxs)(y,{children:[(0,N.jsx)(y.Label,{htmlFor:Z,children:`Your website`}),(0,N.jsx)(ee,{id:Z,value:_,onChange:e=>x(e.target.value),placeholder:`swiftfinance.io`,autoFocus:h,onKeyDown:e=>{e.key===`Enter`&&$(_)&&W()}})]}),l?(0,N.jsx)(we,{children:`This site came from your account details, but you can edit if needed.`}):null]}),(0,N.jsxs)(Te,{$show:h,children:[(0,N.jsx)(g,{isPrimary:!0,isStretched:!0,disabled:!$(_),onClick:W,children:`Continue`}),(0,N.jsx)(Ee,{children:(0,N.jsx)(g,{isBasic:!0,onClick:Ve,children:`I don’t have a website`})})]})]})}),u===`industry-confirm`&&(0,N.jsxs)(Oe,{children:[(0,N.jsx)(U,{children:(0,N.jsx)(b,{role:`img`,"aria-label":`Zendesk`})}),(0,N.jsxs)(ke,{children:[(0,N.jsxs)(Ae,{children:[(0,N.jsx)(je,{children:`Based on your website`}),(0,N.jsxs)(Me,{id:`v12-nl-onboarding-title`,children:[(0,N.jsx)(`span`,{children:`Your business`}),(0,N.jsxs)(`span`,{children:[`is in `,(0,N.jsx)(Ne,{children:`retail`}),`.`]})]})]}),(0,N.jsx)(Pe,{"aria-hidden":`true`}),(0,N.jsxs)(Fe,{children:[(0,N.jsx)(Ie,{children:(0,N.jsx)(`img`,{src:w,alt:``,width:209,height:180})}),(0,N.jsxs)(Le,{children:[(0,N.jsx)(Re,{children:`Does that sound right?`}),(0,N.jsx)(ze,{children:`If so, Zendesk can automate returns, order tracking, and other common requests.`}),(0,N.jsxs)(Be,{children:[(0,N.jsx)(g,{isPrimary:!0,onClick:ye,children:`Yes, set up for retail`}),(0,N.jsx)(g,{isBasic:!0,onClick:De,children:`No, skip retail setup`})]})]})]})]})]}),(u===`generating`||u===`review`)&&(0,N.jsxs)(pt,{children:[(0,N.jsx)(U,{children:(0,N.jsx)(b,{role:`img`,"aria-label":`Zendesk`})}),(0,N.jsxs)(mt,{children:[(0,N.jsxs)(ht,{id:`v12-nl-onboarding-title`,children:[(0,N.jsx)(te,{"aria-hidden":`true`}),(0,N.jsx)(`span`,{children:u===`review`?F.brand?`Your trial is ready for ${F.brand}`:`Your trial is ready`:`Customizing your trial`})]}),(0,N.jsx)(gt,{children:u===`review`?S?`We’ll use it next for retail skills, knowledge, and your AI agent.`:`See how Zendesk delivers faster resolutions and better outcomes.`:`This takes about a minute. Everything comes from your website.`})]}),(0,N.jsxs)(_t,{children:[(0,N.jsx)(ft,{profile:F,t:X,standalone:!0,complete:u===`review`,retail:z,onContinue:u===`review`?G:void 0}),(0,N.jsx)(wt,{profile:F,logoSrc:le,brandTheme:V,crawlSrc:ce,t:X})]})]})]},u===`generating`||u===`review`?`build`:u)]});return c?(0,ae.createPortal)((0,N.jsx)(de,{children:Q}),document.body):Q}var Dt=o`
+`;function wt({profile:e,logoSrc:t,brandTheme:n,crawlSrc:r,t:i}){let a=i>=K.identity,o=i>=K.snapshot,s=e.host||``;return(0,N.jsxs)(vt,{children:[(0,N.jsxs)(yt,{children:[(0,N.jsx)(Q,{$accent:n?.accent,$logoScale:n?.logoScale??1,"aria-hidden":`true`,children:a&&t?(0,N.jsx)(`img`,{src:t,alt:``}):a?e.logoInitial:(0,N.jsx)(G,{style:{position:`absolute`,inset:0,height:`auto`,borderRadius:12}})}),(0,N.jsx)(bt,{children:a?(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(xt,{children:e.brand}),s?(0,N.jsx)(St,{children:s}):null]}):(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(G,{style:{height:18,width:140,marginBottom:6}}),(0,N.jsx)(G,{style:{height:14,width:110}})]})})]}),(0,N.jsx)(Ct,{children:o&&r?(0,N.jsx)(`img`,{src:r,alt:`${s||`Website`} homepage`}):(0,N.jsx)(G,{style:{width:`100%`,height:`100%`,borderRadius:0}})})]})}function $(e){return String(e).trim().replace(/^https?:\/\//i,``).replace(/^www\./i,``).split(`/`)[0]}function Tt({firstName:e,id:t}){let n=[`Welcome`,`to`,`your`],r=e?[`trial,`,e]:[`trial`],i=420,a=e=>e.map((t,n)=>{let r=i;return i+=70,(0,N.jsxs)(ye,{$delay:r,children:[t,n<e.length-1?`\xA0`:``]},`${t}-${n}`)});return(0,N.jsxs)(ve,{id:t,children:[(0,N.jsx)(W,{children:a(n)}),(0,N.jsx)(W,{children:a(r)})]})}function Et({onComplete:e,presentation:t=`fullscreen`,flow:n=`default`,suggestedWebsiteUrl:r}){let i=n===`retail`,a=typeof window<`u`?ne(window.location.search)?.onboarding:null,o=!!a,s=r===void 0?i?E:oe:r,c=t===`modal`,l=!!(s&&$(s)),[u,d]=(0,M.useState)(a?.step||`welcome`),[ee,te]=(0,M.useState)(o?!!a?.showSubline:!1),[f,g]=(0,M.useState)(!o||!!a?.showWebsite),[_,y]=(0,M.useState)(l?$(s):oe),[C,w]=(0,M.useState)(o&&i&&a?.step===`review`?!0:null),[re,O]=(0,M.useState)(typeof a?.buildMs==`number`?a.buildMs:0),[k,A]=(0,M.useState)(!1),j=(0,M.useRef)(0),[ie,P]=(0,M.useState)(!0),se=(0,M.useRef)(o||!!a?.showWebsite),F=(0,M.useMemo)(()=>{let e=$(_);if(e){let t=T(e);return i?{...t,isRetail:!0,industry:`Retail`}:t}return{...T(`example.com`),brand:``,userName:`there`,host:``,isRetail:i}},[_,i]),[I,L]=(0,M.useState)(F.description),R=F.userName===`there`?null:F.userName,z=!!C,B=He(z),V=F.brandTheme,ce=V?.useAssets?V.cover:null,le=V?.useAssets?V.logo:null;(0,M.useEffect)(()=>{o||u===`welcome`&&(se.current=!0,te(!1),g(!0))},[u,o]),(0,M.useEffect)(()=>{if(o||k||u!==`generating`)return;if(typeof window<`u`&&window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches){O(J);let e=window.setTimeout(()=>d(`review`),600);return()=>window.clearTimeout(e)}let e=performance.now()-j.current;O(j.current);let t=window.setInterval(()=>{let n=performance.now()-e;O(n),n>=B.review&&(window.clearInterval(t),d(`review`))},100);return()=>window.clearInterval(t)},[u,o,k,B]);let H=(e=0)=>{j.current=e,A(!1),O(e),P(e===0),d(`generating`)},ve=()=>{u===`review`?(A(!0),O(J),d(`generating`)):(u===`generating`||u===`industry-confirm`)&&(A(!1),O(0),w(null),d(`welcome`))},W=()=>{let e=$(_);e&&(y(e),L(T(e).description),w(null),F.isRetail?(O(0),P(!0),d(`industry-confirm`)):H())},ye=()=>{w(!0),H()},De=()=>{w(!1),H()},G=()=>{e?.({...F,description:I,retailAccepted:C,flow:C?`retail`:`default`})},Ve=()=>{e?.({...F,description:I,retailAccepted:null,flow:i?`retail`:`default`,skippedSetup:!0})},K=u===`welcome`,q=u===`industry-confirm`,Y=u===`generating`||u===`review`,X=u===`review`?J:re,Z=`v12-nl-site`,Q=(0,N.jsxs)(fe,{$modal:c,$anchorTop:Y&&!c,role:c?`dialog`:void 0,"aria-modal":c?!0:void 0,"aria-labelledby":c?`v12-nl-onboarding-title`:void 0,children:[(0,N.jsx)(ue,{$modal:c,$swell:u===`review`}),u===`welcome`?null:(0,N.jsx)(pe,{$modal:c,onClick:ve,"aria-label":`Back`,size:`small`,children:(0,N.jsx)(b,{})}),!K&&!Y&&!q?(0,N.jsx)(U,{$modal:c,children:(0,N.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}):null,(0,N.jsxs)(me,{$welcome:K,$modal:c,$personalize:!c&&Y,$wide:q,children:[u===`welcome`&&(0,N.jsx)(he,{$modal:c,children:(0,N.jsxs)(ge,{$modal:c,children:[(0,N.jsx)(U,{$modal:c,children:(0,N.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,N.jsxs)(_e,{children:[(0,N.jsx)(Tt,{id:`v12-nl-onboarding-title`,firstName:R}),f?(0,N.jsx)(Se,{$show:!0,children:`Just add your website and we’ll customize your Trial with an Agent, knowledge, and tickets that are personal to your business.`}):null,ee&&!f?(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(be,{children:l&&F.brand?`We\u2019ll customize your trial for ${F.brand}.`:`We’ll customize your trial with an agent and knowledge.`}),(0,N.jsx)(xe,{"aria-hidden":`true`,children:(0,N.jsx)(h,{size:`22px`})})]}):null]}),(0,N.jsxs)(Ce,{$show:f,children:[(0,N.jsxs)(x,{children:[(0,N.jsx)(x.Label,{htmlFor:Z,children:`Your website`}),(0,N.jsx)(p,{id:Z,value:_,onChange:e=>y(e.target.value),placeholder:`swiftfinance.io`,autoFocus:f,onKeyDown:e=>{e.key===`Enter`&&$(_)&&W()}})]}),l?(0,N.jsx)(we,{children:`This site came from your account details, but you can edit if needed.`}):null]}),(0,N.jsxs)(Te,{$show:f,children:[(0,N.jsx)(v,{isPrimary:!0,isStretched:!0,disabled:!$(_),onClick:W,children:`Continue`}),(0,N.jsx)(Ee,{children:(0,N.jsx)(v,{isBasic:!0,onClick:Ve,children:`I don’t have a website`})})]})]})}),u===`industry-confirm`&&(0,N.jsxs)(Oe,{children:[(0,N.jsx)(U,{children:(0,N.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,N.jsxs)(ke,{children:[(0,N.jsxs)(Ae,{children:[(0,N.jsx)(je,{children:`Based on your website`}),(0,N.jsxs)(Me,{id:`v12-nl-onboarding-title`,children:[(0,N.jsx)(`span`,{children:`Your business`}),(0,N.jsxs)(`span`,{children:[`is in `,(0,N.jsx)(Ne,{children:`retail`}),`.`]})]})]}),(0,N.jsx)(Pe,{"aria-hidden":`true`}),(0,N.jsxs)(Fe,{children:[(0,N.jsx)(Ie,{children:(0,N.jsx)(`img`,{src:D,alt:``,width:209,height:180})}),(0,N.jsxs)(Le,{children:[(0,N.jsx)(Re,{children:`Does that sound right?`}),(0,N.jsx)(ze,{children:`If so, Zendesk can automate returns, order tracking, and other common requests.`}),(0,N.jsxs)(Be,{children:[(0,N.jsx)(v,{isPrimary:!0,onClick:ye,children:`Yes, set up for retail`}),(0,N.jsx)(v,{isBasic:!0,onClick:De,children:`No, skip retail setup`})]})]})]})]})]}),(u===`generating`||u===`review`)&&(0,N.jsxs)(pt,{children:[(0,N.jsx)(U,{children:(0,N.jsx)(S,{role:`img`,"aria-label":`Zendesk`})}),(0,N.jsxs)(mt,{children:[(0,N.jsxs)(ht,{id:`v12-nl-onboarding-title`,children:[(0,N.jsx)(m,{"aria-hidden":`true`}),(0,N.jsx)(`span`,{children:u===`review`?F.brand?`Your trial is ready for ${F.brand}`:`Your trial is ready`:`Customizing your trial`})]}),(0,N.jsx)(gt,{children:u===`review`?C?`We’ll use it next for retail skills, knowledge, and your AI agent.`:`See how Zendesk delivers faster resolutions and better outcomes.`:`This takes about a minute. Everything comes from your website.`})]}),(0,N.jsxs)(_t,{children:[(0,N.jsx)(ft,{profile:F,t:X,standalone:!0,complete:u===`review`,retail:z,onContinue:u===`review`?G:void 0}),(0,N.jsx)(wt,{profile:F,logoSrc:le,brandTheme:V,crawlSrc:ce,t:X})]})]})]},u===`generating`||u===`review`?`build`:u)]});return c?(0,ae.createPortal)((0,N.jsx)(de,{children:Q}),document.body):Q}var Dt=o`
   html, body, #root {
     margin: 0;
     padding: 0;
     width: 100%;
     min-height: 100%;
     height: 100%;
-    background: ${({theme:e})=>O(e,`canvas`)};
+    background: ${({theme:e})=>k(e,`canvas`)};
   }
 
   #root {
@@ -1118,7 +1118,7 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   height: 100dvh;
   width: 100%;
   overflow: hidden;
-  background: ${({theme:e})=>O(e,`canvas`)};
+  background: ${({theme:e})=>k(e,`canvas`)};
 `,kt=e.header`
   flex-shrink: 0;
 `,At=e.div`
@@ -1137,18 +1137,18 @@ import{a as e,c as t,f as n,i as r,l as i,n as a,r as o,t as s,u as c}from"./jsx
   min-width: 0;
   min-height: 0;
   margin-top: 4px;
-  background: ${({theme:e})=>O(e,`canvas`)};
+  background: ${({theme:e})=>k(e,`canvas`)};
   box-shadow: 0 0 4px rgba(10, 13, 14, 0.16);
   border-radius: 8px 0 0 0;
   overflow: auto;
 
   /* Shared V7 launchpad shell defaults to white; keep the page fill as bg-subtle. */
   & > article {
-    background: ${({theme:e})=>O(e,`canvas`)};
+    background: ${({theme:e})=>k(e,`canvas`)};
   }
 
   @media (max-width: 768px) {
     margin-top: 0;
     border-radius: 0;
   }
-`,Nt=[];function Pt({flow:e=`default`}){let t=typeof window<`u`?T(window.location.search):null,n=t?.stage===`launchpad`,[r,i]=(0,M.useState)(n?`launchpad`:`onboarding`),[a,o]=(0,M.useState)(()=>n?C(e===`retail`?re:`swiftfinance.io`):null),[s,c]=(0,M.useState)(!!t?.launchpad?.showAgentDock),[p,ee]=(0,M.useState)(n?!!(t?.launchpad?.showFloater??!0):!1),[te,m]=(0,M.useState)(0),[h,g]=(0,M.useState)(`admin-center`),[_,v]=(0,M.useState)(!1),[y,b]=(0,M.useState)(!0),[S,w]=(0,M.useState)(!1),D=e=>{o(e),i(`launchpad`),ee(!0),w(!0),c(!0)},O=()=>{c(!1),w(!1)},j=()=>c(!0);return r===`onboarding`?(0,N.jsxs)(x,{children:[(0,N.jsx)(Dt,{}),(0,N.jsx)(Et,{flow:e,onComplete:D})]}):(0,N.jsxs)(x,{children:[(0,N.jsx)(Dt,{}),(0,N.jsxs)(Ot,{children:[(0,N.jsx)(kt,{children:(0,N.jsx)(u,{currentProduct:h,onProductChange:e=>{g(e),m(0),v(!1)}})}),(0,N.jsxs)(At,{children:[(0,N.jsxs)(jt,{"aria-label":`Admin Center`,children:[(0,N.jsx)(l,{currentProduct:h,activeNavItem:te,setActiveNavItem:m,isSubnavExpanded:_,setIsSubnavExpanded:v}),h===`knowledge`&&_&&(0,N.jsx)(d,{}),h===`ai-agents`&&_&&(0,N.jsx)(f,{})]}),(0,N.jsx)(Mt,{id:`launchpad-main`,tabIndex:-1,children:(0,N.jsx)(ne,{topSectionReady:!0,hideCopilot:!0,profile:a,initialDone:Nt,agentViewLabel:`View AI agent`,onViewAgent:j,welcomeActive:s,essentialsHeading:a?.brand?`See what your trial can do for ${a.brand}.`:`See what your trial can do.`})}),y?(0,N.jsx)(E,{onClose:()=>b(!1)}):null]}),p&&a?(0,N.jsx)(A,{hidden:s,onClick:j,clearCopilot:y}):null,s&&a?(0,N.jsx)(k,{profile:a,entrance:S,onClose:O,onDone:O}):null]})]})}(0,ie.createRoot)(document.getElementById(`root`)).render((0,N.jsxs)(M.StrictMode,{children:[(0,N.jsx)(Pt,{}),(0,N.jsx)(p,{})]}));
+`,Nt=[];function Pt({flow:e=`default`}){let t=typeof window<`u`?ne(window.location.search):null,n=t?.stage===`launchpad`,[r,i]=(0,M.useState)(n?`launchpad`:`onboarding`),[a,o]=(0,M.useState)(()=>n?T(e===`retail`?E:`swiftfinance.io`):null),[s,c]=(0,M.useState)(!!t?.launchpad?.showAgentDock),[l,f]=(0,M.useState)(n?!!(t?.launchpad?.showFloater??!0):!1),[p,m]=(0,M.useState)(0),[h,g]=(0,M.useState)(`admin-center`),[v,y]=(0,M.useState)(!1),[b,x]=(0,M.useState)(!0),[S,w]=(0,M.useState)(!1),D=e=>{o(e),i(`launchpad`),f(!0),w(!0),c(!0)},O=()=>{c(!1),w(!1)},k=()=>c(!0);return r===`onboarding`?(0,N.jsxs)(C,{children:[(0,N.jsx)(Dt,{}),(0,N.jsx)(Et,{flow:e,onComplete:D})]}):(0,N.jsxs)(C,{children:[(0,N.jsx)(Dt,{}),(0,N.jsxs)(Ot,{children:[(0,N.jsx)(kt,{children:(0,N.jsx)(d,{currentProduct:h,onProductChange:e=>{g(e),m(0),y(!1)}})}),(0,N.jsxs)(At,{children:[(0,N.jsxs)(jt,{"aria-label":`Admin Center`,children:[(0,N.jsx)(u,{currentProduct:h,activeNavItem:p,setActiveNavItem:m,isSubnavExpanded:v,setIsSubnavExpanded:y}),h===`knowledge`&&v&&(0,N.jsx)(ee,{}),h===`ai-agents`&&v&&(0,N.jsx)(te,{})]}),(0,N.jsx)(Mt,{id:`launchpad-main`,tabIndex:-1,children:(0,N.jsx)(_,{topSectionReady:!0,hideCopilot:!0,profile:a,initialDone:Nt,agentViewLabel:`View AI agent`,onViewAgent:k,welcomeActive:s,essentialsHeading:a?.brand?`See what your trial can do for ${a.brand}.`:`See what your trial can do.`})}),b?(0,N.jsx)(re,{onClose:()=>x(!1)}):null]}),l&&a?(0,N.jsx)(j,{hidden:s,onClick:k,clearCopilot:b}):null,s&&a?(0,N.jsx)(A,{profile:a,entrance:S,onClose:O,onDone:O}):null]})]})}(0,ie.createRoot)(document.getElementById(`root`)).render((0,N.jsxs)(M.StrictMode,{children:[(0,N.jsx)(Pt,{}),(0,N.jsx)(f,{})]}));

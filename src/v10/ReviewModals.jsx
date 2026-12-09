@@ -12,9 +12,15 @@ import CheckCircleIcon from '@zendeskgarden/svg-icons/src/16/check-circle-fill.s
 import CheckCircleStrokeIcon from '@zendeskgarden/svg-icons/src/16/check-circle-stroke.svg?react';
 import InfoStrokeIcon from '@zendeskgarden/svg-icons/src/16/info-stroke.svg?react';
 import CheckIcon from '@zendeskgarden/svg-icons/src/16/check-lg-stroke.svg?react';
+import CheckSmIcon from '@zendeskgarden/svg-icons/src/16/check-sm-stroke.svg?react';
 import NewWindowIcon from '@zendeskgarden/svg-icons/src/16/new-window-stroke.svg?react';
 import ChevronDownIcon from '@zendeskgarden/svg-icons/src/16/chevron-down-stroke.svg?react';
 import ZendeskIcon from '@zendeskgarden/svg-icons/src/16/zendesk-stroke.svg?react';
+import BoldIcon from '@zendeskgarden/svg-icons/src/16/bold-stroke.svg?react';
+import ItalicIcon from '@zendeskgarden/svg-icons/src/16/italic-stroke.svg?react';
+import UnderlineIcon from '@zendeskgarden/svg-icons/src/16/underline-stroke.svg?react';
+import ListBulletIcon from '@zendeskgarden/svg-icons/src/16/list-bullet-stroke.svg?react';
+import ListNumberIcon from '@zendeskgarden/svg-icons/src/16/list-number-stroke.svg?react';
 /* Real conversation-style bot tiles exported from Figma 1072:138265 (each a dark
    24px tile with a distinct face). Saved locally so they don't expire. */
 import professionalBot from '../assets/persona-professional.png';
@@ -51,15 +57,22 @@ const tokens = {
   subtleBorder: '#eae9e8', // border/🌸 subtle
   headerBg: '#f7f7f7', // 🌸 grey/100
   azureBg: '#d9ecfc', // azure/200
+  tagPrimaryBg: '#e4eaf6', // 🌸 tag/bg/primary
   greyIconBg: '#e9ebed', // grey/200
+  grey100: '#f7f7f7', // 🌸 grey/100
+  grey200: '#eae9e8', // 🌸 grey/200
   titleFg: '#2f3941', // grey/800
   bodyFg: '#68737d', // fg/subtle
   primaryFg: '#406cc4', // fg/🌸 primary
   emphasisFg: '#2f3130', // button emphasis
+  emphasisBorder: '#8b8e89', // border/🌸 emphasis
+  defaultBorder: '#dcdcda', // border/🌸 default
+  inputBorder: '#b7b7b3', // border/🌸 *input
   buttonBorder: '#999b97', // button border default
   dangerFg: '#c63f46', // fg/🌸 danger
   successBg: '#4b7d04', // bg/🌸 success emphasis
   accentEmphasis: '#8d59b1', // tag accent emphasis
+  tagEmphasisBg: '#646864', // 🌸 tag/bg/emphasis
   successGreen: '#038153', // check circle green
   statusFg: '#293239',
   blueBg: '#f3f6fb', // 🌸 blue/100 (ask agent modal surface)
@@ -773,9 +786,9 @@ const ArticlesTwoPane = styled.div`
 const ArticlesLeft = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: ${({ $editKnowledge }) => ($editKnowledge ? '20px' : '32px')};
   flex-shrink: 0;
-  width: 450px;
+  width: ${({ $editKnowledge }) => ($editKnowledge ? '392px' : '450px')};
   padding: 40px;
   overflow-y: auto;
 
@@ -809,7 +822,7 @@ const AccentTag = styled.span`
   height: 20px;
   padding: 2px 8px;
   border-radius: 99px;
-  background: ${tokens.accentEmphasis};
+  background: ${({ $emphasis }) => ($emphasis ? tokens.tagEmphasisBg : tokens.accentEmphasis)};
   color: ${palette.white};
   font-size: 12px;
   line-height: 16px;
@@ -822,20 +835,115 @@ const TileList = styled.div`
   gap: 8px;
 `;
 
+const ArticlesSectionLabel = styled.p`
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.154px;
+  color: ${tokens.emphasisFg};
+`;
+
+const CrawlerStatusTile = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 12px 12px 20px;
+  border: 1px solid ${tokens.subtleBorder};
+  border-radius: 8px;
+  background: ${palette.white};
+`;
+
+const CrawlStatusRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: ${tokens.emphasisFg};
+
+  svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+`;
+
+const EditorToolbar = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 4px 12px;
+  border-bottom: 1px solid ${tokens.defaultBorder};
+  background: ${palette.white};
+`;
+
+const ToolbarGroup = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 4px;
+`;
+
+const ToolbarDivider = styled.span`
+  width: 1px;
+  height: 32px;
+  background: ${tokens.subtleBorder};
+  flex-shrink: 0;
+`;
+
+const ToolbarIconButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: ${tokens.emphasisFg};
+  cursor: default;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+`;
+
+const EditorCardHeader = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 12px 20px;
+  background: ${tokens.grey100};
+  border-bottom: 1px solid ${tokens.defaultBorder};
+`;
+
 const Tile = styled.button`
   display: flex;
   align-items: center;
-  gap: ${({ $compactGap }) => ($compactGap ? '8px' : '12px')};
+  gap: ${({ $compactGap, $editKnowledge }) =>
+    $compactGap ? '8px' : $editKnowledge ? '16px' : '12px'};
   width: 100%;
-  max-width: ${({ $wide }) => ($wide ? 'none' : '370px')};
+  max-width: ${({ $wide, $editKnowledge }) => ($wide || $editKnowledge ? 'none' : '370px')};
   padding: 12px 12px 12px 20px;
-  border: ${({ $selected }) =>
-    $selected ? `2px solid ${tokens.primaryFg}` : `1px solid ${tokens.subtleBorder}`};
-  border-radius: ${({ $selected, $accordion }) =>
-    $selected && $accordion ? '8px 8px 0 0' : '8px'};
+  border: ${({ $selected, $editKnowledge }) => {
+    if ($editKnowledge) {
+      return $selected
+        ? `1px solid ${tokens.emphasisBorder}`
+        : `1px solid ${tokens.defaultBorder}`;
+    }
+    return $selected ? `2px solid ${tokens.primaryFg}` : `1px solid ${tokens.subtleBorder}`;
+  }};
+  border-radius: ${({ $selected, $accordion, $editKnowledge }) => {
+    if ($editKnowledge) return '12px';
+    return $selected && $accordion ? '8px 8px 0 0' : '8px';
+  }};
   border-bottom-width: ${({ $selected, $accordion }) =>
     $selected && $accordion ? '0' : undefined};
-  background: ${palette.white};
+  background: ${({ $selected, $editKnowledge }) =>
+    $editKnowledge && $selected ? tokens.grey100 : palette.white};
   cursor: pointer;
   text-align: left;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -1047,6 +1155,16 @@ const SuccessPill = styled(SmallPill)`
   }
 `;
 
+const EmphasisPublishPill = styled(SmallPill)`
+  border: none;
+  background: ${tokens.emphasisFg};
+  color: ${palette.white};
+
+  &:hover {
+    opacity: 0.9;
+  }
+`;
+
 /* Editable title/body fields for the Edit state. */
 const TitleInput = styled.input`
   flex: 1 1 0;
@@ -1066,6 +1184,15 @@ const TitleInput = styled.input`
   &:focus {
     outline: none;
     box-shadow: 0 0 0 2px rgba(31, 115, 183, 0.25);
+  }
+`;
+
+const EditTitleInput = styled(TitleInput)`
+  border-color: ${tokens.inputBorder};
+  padding: 10px 12px;
+
+  &:focus {
+    border-color: ${tokens.inputFocusBorder};
   }
 `;
 
@@ -1375,25 +1502,35 @@ const CRAWLER_ARTICLE = {
 function buildInitialArticles(includeCrawlerFirst, variant, source = INITIAL_ARTICLES) {
   const articles = source.map((article) => ({ ...article, type: 'article' }));
   if (!includeCrawlerFirst) return articles;
-  const crawler =
-    variant === 'knowledge'
-      ? { ...CRAWLER_ARTICLE, published: true }
-      : { ...CRAWLER_ARTICLE };
+  const crawlerCompleted = variant === 'knowledge' || variant === 'edit-knowledge';
+  const crawler = crawlerCompleted
+    ? { ...CRAWLER_ARTICLE, published: true }
+    : { ...CRAWLER_ARTICLE };
   return [crawler, ...articles];
 }
 
 function getDefaultSelectedId(includeCrawlerFirst, variant) {
-  if (variant === 'knowledge') return 'a1';
+  if (variant === 'knowledge' || variant === 'edit-knowledge') return 'a1';
   return includeCrawlerFirst ? CRAWLER_ARTICLE.id : 'a1';
 }
 
 function getArticleStatusLabel(article, variant) {
-  if (article.type === 'crawler' && variant === 'knowledge') return 'Crawl completed';
+  if (
+    article.type === 'crawler' &&
+    (variant === 'knowledge' || variant === 'edit-knowledge')
+  ) {
+    return 'Crawl completed';
+  }
   return article.published ? 'Published' : 'Draft';
 }
 
 function isArticleStatusComplete(article, variant) {
-  if (article.type === 'crawler' && variant === 'knowledge') return true;
+  if (
+    article.type === 'crawler' &&
+    (variant === 'knowledge' || variant === 'edit-knowledge')
+  ) {
+    return true;
+  }
   return article.published;
 }
 
@@ -1484,6 +1621,7 @@ export function ReviewArticlesModal({
   };
 
   const isKnowledgeVariant = variant === 'knowledge';
+  const isEditKnowledgeVariant = variant === 'edit-knowledge';
 
   // Keep the open article framed in the sheet: the previous article's bar sits
   // just under the close button, the next article's bar sits at the bottom,
@@ -1563,30 +1701,55 @@ export function ReviewArticlesModal({
       behavior: selectionChanged && !reduceMotion ? 'smooth' : 'auto',
     });
   }, [isKnowledgeVariant, selectedId, frameEpoch]);
-  const articleFileIcon = isKnowledgeVariant ? FileGenericIcon : FileDocumentIcon;
+  const articleFileIcon =
+    isKnowledgeVariant || isEditKnowledgeVariant ? FileGenericIcon : FileDocumentIcon;
   const ArticleFileIcon = articleFileIcon;
   const accordionItems = isKnowledgeVariant
     ? articles.filter((article) => article.type !== 'crawler')
     : articles;
+  const editKnowledgeArticles = isEditKnowledgeVariant
+    ? articles.filter((article) => article.type !== 'crawler')
+    : articles;
+  const crawlerArticle = articles.find((article) => article.type === 'crawler');
   const renderArticleTile = (article, { accordion = false } = {}) => (
     <Tile
       key={article.id}
       type="button"
       $selected={article.id === selectedId}
       $compactGap={isKnowledgeVariant}
+      $editKnowledge={isEditKnowledgeVariant}
       $wide={accordion}
       $accordion={accordion}
+      aria-current={isEditKnowledgeVariant && article.id === selectedId ? 'true' : undefined}
       aria-expanded={accordion ? article.id === selectedId : undefined}
       onClick={() => goToArticle(article.id)}
     >
-      <IconBadge $bg={article.type === 'crawler' ? tokens.azureBg : tokens.greyIconBg}>
+      <IconBadge
+        $bg={
+          article.type === 'crawler'
+            ? tokens.tagPrimaryBg
+            : isEditKnowledgeVariant && article.id === selectedId
+              ? tokens.grey200
+              : isEditKnowledgeVariant
+                ? tokens.grey100
+                : tokens.greyIconBg
+        }
+      >
         {article.type === 'crawler' ? <GlobeIcon /> : <ArticleFileIcon />}
       </IconBadge>
       <TileContent>
         <TileTitle>{article.title}</TileTitle>
         <StatusRow>
           <StatusDot $published={isArticleStatusComplete(article, variant)} />
-          <StatusLabel>{getArticleStatusLabel(article, variant)}</StatusLabel>
+          <StatusLabel
+            style={
+              isEditKnowledgeVariant
+                ? { fontSize: 14, lineHeight: '20px', letterSpacing: '-0.154px' }
+                : undefined
+            }
+          >
+            {getArticleStatusLabel(article, variant)}
+          </StatusLabel>
         </StatusRow>
       </TileContent>
       {accordion && (
@@ -1599,7 +1762,7 @@ export function ReviewArticlesModal({
 
   return (
     <ModalShell
-      width={isKnowledgeVariant ? 640 : 1024}
+      width={isKnowledgeVariant ? 640 : isEditKnowledgeVariant ? 980 : 1024}
       fill={isKnowledgeVariant}
       onClose={onClose}
       onComplete={() => onResolved?.(summaryRef.current)}
@@ -1671,28 +1834,57 @@ export function ReviewArticlesModal({
         </KnowledgeColumn>
       ) : (
       <ArticlesTwoPane>
-        <ArticlesLeft>
+        <ArticlesLeft $editKnowledge={isEditKnowledgeVariant}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <ModalTitle id="review-articles-title">
-              {isKnowledgeVariant ? 'Review knowledge' : 'Review articles'}
+              {isEditKnowledgeVariant
+                ? 'Edit and review knowledge articles'
+                : 'Review articles'}
             </ModalTitle>
             <ModalSubtext>
-              {isKnowledgeVariant
+              {isEditKnowledgeVariant
                 ? 'Review the content AI generated from your website, and publish drafts to help your AI agent answer more.'
                 : 'We used AI and info from your website to get you started with articles.'}
             </ModalSubtext>
           </div>
 
-          <TileList>{articles.map((article) => renderArticleTile(article))}</TileList>
+          {isEditKnowledgeVariant ? (
+            <TileList>
+              {crawlerArticle ? (
+                <CrawlerStatusTile>
+                  <IconBadge $bg={tokens.tagPrimaryBg}>
+                    <GlobeIcon />
+                  </IconBadge>
+                  <TileContent>
+                    <TileTitle>{crawlerArticle.title}</TileTitle>
+                    <CrawlStatusRow>
+                      <CheckSmIcon aria-hidden="true" />
+                      <StatusLabel>Crawl completed</StatusLabel>
+                    </CrawlStatusRow>
+                  </TileContent>
+                </CrawlerStatusTile>
+              ) : null}
+              <ArticlesSectionLabel>Articles to review</ArticlesSectionLabel>
+              {editKnowledgeArticles.map((article) => renderArticleTile(article))}
+            </TileList>
+          ) : (
+            <TileList>{articles.map((article) => renderArticleTile(article))}</TileList>
+          )}
         </ArticlesLeft>
 
         <ArticlesRight>
-          <AccentTag>
-            {selected?.type === 'crawler' ? 'Crawler content' : 'Article content'}
+          <AccentTag $emphasis={isEditKnowledgeVariant}>
+            {isEditKnowledgeVariant
+              ? selected?.published
+                ? 'Published'
+                : 'Draft'
+              : selected?.type === 'crawler'
+                ? 'Crawler content'
+                : 'Article content'}
           </AccentTag>
 
           <ArticleContentCard>
-            {!selected ? (
+            {!selected || (isEditKnowledgeVariant && selected.type === 'crawler') ? (
               <EmptyPreview>All articles reviewed.</EmptyPreview>
             ) : (
             <PreviewSlide key={selectedId} $direction={direction}>
@@ -1717,13 +1909,68 @@ export function ReviewArticlesModal({
                     </FooterRightGroup>
                   </CardFooter>
                 </>
+              ) : isEditKnowledgeVariant ? (
+                <>
+                  <EditorCardHeader>
+                    <IconBadge $bg={tokens.grey200} $size={40} $icon={16}>
+                      <ArticleFileIcon />
+                    </IconBadge>
+                    <EditTitleInput
+                      aria-label="Article title"
+                      value={selected.title}
+                      onChange={(e) => updateSelected({ title: e.target.value })}
+                    />
+                  </EditorCardHeader>
+
+                  <EditorToolbar aria-label="Formatting" role="toolbar">
+                    <ToolbarGroup>
+                      <ToolbarIconButton type="button" aria-label="Bold" tabIndex={-1}>
+                        <BoldIcon />
+                      </ToolbarIconButton>
+                      <ToolbarIconButton type="button" aria-label="Italic" tabIndex={-1}>
+                        <ItalicIcon />
+                      </ToolbarIconButton>
+                      <ToolbarIconButton type="button" aria-label="Underline" tabIndex={-1}>
+                        <UnderlineIcon />
+                      </ToolbarIconButton>
+                    </ToolbarGroup>
+                    <ToolbarDivider aria-hidden="true" />
+                    <ToolbarGroup>
+                      <ToolbarIconButton type="button" aria-label="Bulleted list" tabIndex={-1}>
+                        <ListBulletIcon />
+                      </ToolbarIconButton>
+                      <ToolbarIconButton type="button" aria-label="Numbered list" tabIndex={-1}>
+                        <ListNumberIcon />
+                      </ToolbarIconButton>
+                    </ToolbarGroup>
+                  </EditorToolbar>
+
+                  <ArticleScrollBody>
+                    <BodyTextarea
+                      aria-label="Article body"
+                      value={selected.body}
+                      onChange={(e) => updateSelected({ body: e.target.value })}
+                    />
+                  </ArticleScrollBody>
+
+                  <CardFooter>
+                    <DangerPill type="button" onClick={handleDelete}>
+                      Archive
+                    </DangerPill>
+                    <FooterRightGroup>
+                      <EmphasisPublishPill type="button" onClick={handlePublish}>
+                        Publish
+                      </EmphasisPublishPill>
+                    </FooterRightGroup>
+                  </CardFooter>
+                </>
               ) : (
                 <>
               <CardHeaderRow>
                 <IconBadge $bg={tokens.azureBg} $size={40} $icon={16}>
                   <ArticleFileIcon />
                 </IconBadge>
-                {!isKnowledgeVariant && editing ? (
+                {editing ? (
                   <TitleInput
                     aria-label="Article title"
                     value={selected.title}
@@ -1735,7 +1982,7 @@ export function ReviewArticlesModal({
               </CardHeaderRow>
 
               <ArticleScrollBody>
-                {!isKnowledgeVariant && editing ? (
+                {editing ? (
                   <BodyTextarea
                     aria-label="Article body"
                     value={selected.body}
@@ -1750,14 +1997,12 @@ export function ReviewArticlesModal({
 
               <CardFooter>
                 <DangerPill type="button" onClick={handleDelete}>
-                  {isKnowledgeVariant ? 'Archive' : 'Delete'}
+                  Delete
                 </DangerPill>
                 <FooterRightGroup>
-                  {!isKnowledgeVariant && (
-                    <LinkPill type="button" onClick={() => setEditing((v) => !v)}>
-                      {editing ? 'Done' : 'Edit'}
-                    </LinkPill>
-                  )}
+                  <LinkPill type="button" onClick={() => setEditing((v) => !v)}>
+                    {editing ? 'Done' : 'Edit'}
+                  </LinkPill>
                   <SuccessPill type="button" onClick={handlePublish}>
                     Publish
                   </SuccessPill>
@@ -1772,7 +2017,7 @@ export function ReviewArticlesModal({
               <ToastNotice
                 key={`${toast}-${selectedId}`}
                 variant={toast}
-                removedLabel={isKnowledgeVariant ? 'Article archived' : 'Article deleted'}
+                removedLabel={isEditKnowledgeVariant ? 'Article archived' : 'Article deleted'}
                 onDismiss={dismissToast}
               />
             )}
@@ -1781,6 +2026,7 @@ export function ReviewArticlesModal({
       </ArticlesTwoPane>
       )}
 
+      {!isEditKnowledgeVariant ? (
       <ModalFooter $singleRow={isKnowledgeVariant}>
         {isKnowledgeVariant ? (
           <>
@@ -1811,6 +2057,7 @@ export function ReviewArticlesModal({
           </>
         )}
       </ModalFooter>
+      ) : null}
         </>
         );
       }}

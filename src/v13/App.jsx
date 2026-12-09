@@ -35,6 +35,16 @@ function readShowChangesFromUrl() {
   }
 }
 
+function readOpenTaskFromUrl() {
+  try {
+    const open = new URLSearchParams(window.location.search).get('open');
+    if (!open) return null;
+    return FIGMA_ENGAGEMENT_TASKS.some((task) => task.id === open) ? open : null;
+  } catch {
+    return null;
+  }
+}
+
 function writeShowChangesToUrl(next) {
   try {
     const url = new URL(window.location.href);
@@ -157,6 +167,7 @@ export default function App({
   changes = [],
 }) {
   const launchpadOnly = mode === 'launchpad';
+  const openTaskId = useMemo(() => readOpenTaskFromUrl(), []);
   const [stage, setStage] = useState(launchpadOnly ? 'launchpad' : 'onboarding');
   const [profile, setProfile] = useState(null);
   const [showSampleTicket, setShowSampleTicket] = useState(false);
@@ -339,12 +350,23 @@ export default function App({
               profile={profile}
               taskList={FIGMA_ENGAGEMENT_TASKS}
               useAuthoredTasks
-              highlightTaskId="ai-agent"
-              highlightVariant={armHighlights ? highlightVariant : null}
+              highlightTaskId={openTaskId || 'ai-agent'}
+              highlightVariant={
+                armHighlights && (!openTaskId || openTaskId === 'ai-agent')
+                  ? highlightVariant
+                  : null
+              }
               essentialsHeading={getFigmaEssentialsHeading(profile?.brand)}
               essentialsSubcopy={FIGMA_ESSENTIALS_SUBCOPY}
               initialModal={null}
-              initialDone={launchpadOnly ? FIGMA_PRE_COMPLETED : null}
+              initialDone={
+                launchpadOnly
+                  ? openTaskId === SAMPLE_TICKET_ID
+                    ? []
+                    : FIGMA_PRE_COMPLETED
+                  : null
+              }
+              initialSelectedId={openTaskId}
               showChanges={showChanges}
               changeLabels={changeLabels}
             />

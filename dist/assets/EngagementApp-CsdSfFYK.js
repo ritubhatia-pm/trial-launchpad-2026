@@ -1,4 +1,4 @@
-import{a as e,f as t,r as n,t as r,u as i}from"./jsx-runtime-CVKsFo_p.js";import{m as a}from"./StyledBaseIcon-Bn8rLrjh.js";import{t as o}from"./ThemeProvider-CzaWgnEj.js";import{a as s,c,o as l,s as u}from"./check-circle-fill-D7KRDj5X.js";import{i as d}from"./V7PostTrialLaunchpad-Cq4g4tgp.js";import{r as f,t as p}from"./figmaTasks-BVzzoaQ0.js";var m=t(i(),1),h=r(),g={...a,borderRadii:{...a.borderRadii,sm:`4px`,md:`8px`,lg:`16px`}},_=n`
+import{a as e,f as t,r as n,t as r,u as i}from"./jsx-runtime-CVKsFo_p.js";import{m as a}from"./StyledBaseIcon-Bn8rLrjh.js";import{t as o}from"./ThemeProvider-CzaWgnEj.js";import{a as s,c,o as l,s as u}from"./check-circle-fill-D7KRDj5X.js";import{i as d}from"./V7PostTrialLaunchpad-DoecXwV6.js";import{r as f,t as p}from"./figmaTasks-BVzzoaQ0.js";var m=t(i(),1),h=r(),g={...a,borderRadii:{...a.borderRadii,sm:`4px`,md:`8px`,lg:`16px`}},_=n`
   html, body, #root {
     margin: 0;
     padding: 0;
