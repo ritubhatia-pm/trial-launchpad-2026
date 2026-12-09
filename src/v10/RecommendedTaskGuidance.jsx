@@ -37,7 +37,8 @@ const DismissButton = styled.button`
   }
 
   &:hover {
-    background: rgba(47, 57, 65, 0.08);
+    background: ${({ $dark }) =>
+      $dark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(47, 57, 65, 0.08)'};
   }
 
   &:focus-visible {
@@ -53,7 +54,8 @@ const TriggerWrap = styled.span`
 
 /**
  * Persistent, dismissible guidance tip for the recommended Launchpad task.
- * Reuses Garden Tooltip; body copy should be the task’s existing purpose text.
+ * Flora/Garden Tooltip only — `type` light|dark, `size` small|medium|large|extra-large.
+ * Body copy should be the task’s existing purpose text.
  */
 export function RecommendedTaskGuidance({
   open,
@@ -61,9 +63,13 @@ export function RecommendedTaskGuidance({
   onDismiss,
   children,
   placement = 'top-start',
+  type = 'light',
+  size = 'large',
+  title = 'Next up',
 }) {
   const titleId = useId();
   const bodyId = useId();
+  const isDark = type === 'dark';
 
   useEffect(() => {
     if (!open) return undefined;
@@ -83,8 +89,8 @@ export function RecommendedTaskGuidance({
 
   return (
     <Tooltip
-      type="light"
-      size="large"
+      type={type}
+      size={size}
       hasArrow
       delayMS={0}
       placement={placement}
@@ -94,10 +100,15 @@ export function RecommendedTaskGuidance({
       content={
         <TipLayout>
           <TipCopy>
-            <Tooltip.Title id={titleId}>Next up</Tooltip.Title>
+            {title ? <Tooltip.Title id={titleId}>{title}</Tooltip.Title> : null}
             <Tooltip.Paragraph id={bodyId}>{body}</Tooltip.Paragraph>
           </TipCopy>
-          <DismissButton type="button" aria-label="Dismiss guidance" onClick={onDismiss}>
+          <DismissButton
+            type="button"
+            $dark={isDark}
+            aria-label="Dismiss guidance"
+            onClick={onDismiss}
+          >
             <XIcon aria-hidden="true" />
           </DismissButton>
         </TipLayout>

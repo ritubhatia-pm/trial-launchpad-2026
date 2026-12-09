@@ -107,17 +107,61 @@ const WashBar = styled.div`
 /**
  * Tiny CSS preview of each engagement treatment for the hub.
  */
+const TipChip = styled.div`
+  position: absolute;
+  left: 14%;
+  bottom: 42%;
+  z-index: 3;
+  max-width: 54%;
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-size: 7px;
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: 0 1px 3px rgba(10, 13, 14, 0.12);
+
+  ${({ $dark }) =>
+    $dark
+      ? `
+    background: #2f3941;
+    color: #fff;
+  `
+      : `
+    background: #fff;
+    color: #2f3941;
+    border: 1px solid #d8dcde;
+  `}
+
+  ${({ $compact }) =>
+    $compact &&
+    `
+    padding: 3px 5px;
+    font-size: 6px;
+  `}
+`;
+
 export function OptionThumb({ kind }) {
-  const staticFocus = kind === 'cta-breathe' || kind === 'cta-mask';
+  const staticFocus = kind === 'cta-breathe' || kind === 'cta-mask' || String(kind).startsWith('tip-');
   const cardBreathe = kind === 'card-breathe';
-  const ctaBreathe = kind === 'cta-breathe' || kind === 'card-breathe';
+  const ctaBreathe =
+    kind === 'cta-breathe' || kind === 'card-breathe' || String(kind).startsWith('tip-');
   const showMask = kind === 'cta-mask';
+  const showWash = kind === 'cta-mask' || kind === 'card-breathe';
+  const showTip = String(kind).startsWith('tip-') || kind === 'cta-breathe';
+  const tipDark = kind === 'tip-dark';
+  const tipCompact = kind === 'tip-compact';
+  const tipBody = kind === 'tip-body';
 
   return (
     <Frame aria-hidden="true">
-      <WashBar />
+      {showWash ? <WashBar /> : null}
       <MiniCard $staticFocus={staticFocus} $breathe={cardBreathe}>
         {showMask ? <MaskVeil /> : null}
+        {showTip ? (
+          <TipChip $dark={tipDark} $compact={tipCompact}>
+            {tipBody ? 'Ask a customer question…' : 'Next up'}
+          </TipChip>
+        ) : null}
         <MiniBtn $breathe={ctaBreathe} />
       </MiniCard>
     </Frame>

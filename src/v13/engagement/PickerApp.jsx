@@ -168,12 +168,36 @@ export default function PickerApp() {
         </Section>
 
         <Section>
-          <SectionTitle>Attention treatments</SectionTitle>
+          <SectionTitle>A1 · Tip + pulse</SectionTitle>
           <SectionLead>
-            Explorations that highlight unfinished essentials after the sample ticket.
+            Flora Tooltip type/size/title variations with CTA pulse — no soft wash.
           </SectionLead>
           <List>
-            {ENGAGEMENT_VARIANTS.map((variant) => (
+            {ENGAGEMENT_VARIANTS.filter((variant) => variant.id.startsWith('a1')).map((variant) => (
+              <Option key={variant.id}>
+                <OptionThumb kind={variant.thumb} />
+                <OptionHeader>
+                  <Badge>{variant.badge}</Badge>
+                  <OptionTitle>{variant.title}</OptionTitle>
+                </OptionHeader>
+                <Actions>
+                  <ActionLink href={variant.launchpadHref} $primary>
+                    See only launchpad enhancement
+                  </ActionLink>
+                  <ActionLink href={variant.flowHref}>See full flow</ActionLink>
+                </Actions>
+              </Option>
+            ))}
+          </List>
+        </Section>
+
+        <Section>
+          <SectionTitle>Other attention treatments</SectionTitle>
+          <SectionLead>
+            Mask and card-breathe explorations (separate from the tip series).
+          </SectionLead>
+          <List>
+            {ENGAGEMENT_VARIANTS.filter((variant) => !variant.id.startsWith('a1')).map((variant) => (
               <Option key={variant.id}>
                 <OptionThumb kind={variant.thumb} />
                 <OptionHeader>

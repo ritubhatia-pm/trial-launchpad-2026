@@ -165,6 +165,8 @@ export default function App({
   mode = 'flow',
   backHref = '../',
   changes = [],
+  /** Flora Tooltip appearance for recommended-task guidance (A1 tip explorations). */
+  guidanceAppearance = null,
 }) {
   const launchpadOnly = mode === 'launchpad';
   const openTaskId = useMemo(() => readOpenTaskFromUrl(), []);
@@ -356,6 +358,7 @@ export default function App({
                   ? highlightVariant
                   : null
               }
+              guidanceAppearance={guidanceAppearance}
               essentialsHeading={getFigmaEssentialsHeading(profile?.brand)}
               essentialsSubcopy={FIGMA_ESSENTIALS_SUBCOPY}
               initialModal={null}

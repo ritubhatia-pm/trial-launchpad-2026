@@ -13,8 +13,9 @@ createRoot(document.getElementById('root')).render(
     <App
       mode="flow"
       highlightVariant={variant.highlightVariant}
+      guidanceAppearance={variant.guidanceAppearance}
       label="A1 · Full flow"
-      summary="Sample ticket → drop-in → CTA breathe on Ask AI."
+      summary="Sample ticket → drop-in → tip + CTA pulse on Ask AI."
       backHref="../../"
       changes={variant.changes}
     />

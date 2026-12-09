@@ -1805,6 +1805,9 @@ function renderAccordionAction(
         open
         body={guidanceTip.body}
         onDismiss={guidanceTip.onDismiss}
+        type={guidanceTip.type}
+        size={guidanceTip.size}
+        title={guidanceTip.title}
       >
         {button}
       </RecommendedTaskGuidance>
@@ -2568,6 +2571,11 @@ export function V7Launchpad({
   highlightTaskId = null,
   /** Engagement treatment: spotlight | almost-done | pulse */
   highlightVariant = null,
+  /**
+   * Flora Tooltip appearance for recommended-task guidance.
+   * `{ type: 'light'|'dark', size: 'small'|'medium'|'large'|'extra-large', title?: string|null }`
+   */
+  guidanceAppearance = null,
   /** Label for the AI agent action once the agent exists, e.g. "View AI agent". */
   agentViewLabel = null,
   /** Opens the host's own agent chat instead of the built-in modal. */
@@ -2765,9 +2773,10 @@ export function V7Launchpad({
     setGuidanceDismissed(true);
   }, []);
 
+  // Soft wash only for mask (B2). Tooltip + CTA pulse explorations skip wash.
   const pulseWashActive =
     highlightReady &&
-    isEngagementFocusVariant(highlightVariant) &&
+    highlightVariant === 'mask' &&
     !pulseWashDismissed;
 
   const openRowDone = selectedId ? isTaskDone(selectedId) : false;
@@ -3060,6 +3069,12 @@ export function V7Launchpad({
         ? {
             body: authoredDescription(task, false),
             onDismiss: dismissGuidance,
+            type: guidanceAppearance?.type ?? 'light',
+            size: guidanceAppearance?.size ?? 'large',
+            title:
+              guidanceAppearance && 'title' in guidanceAppearance
+                ? guidanceAppearance.title
+                : 'Next up',
           }
         : null,
       showChanges,

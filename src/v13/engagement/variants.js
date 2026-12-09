@@ -44,41 +44,78 @@ export const CONTENT_BASELINE = {
  * “Highlight changes” can outline the improved surfaces.
  * `thumb` picks the CSS thumbnail style on the hub.
  */
+/** Shared A1 tip+pulse change notes (soft wash removed — tip carries attention). */
+const A1_TIP_PULSE_CHANGES = [
+  {
+    id: 'cta-breathe',
+    title: 'CTA breathe',
+    detail: 'Slow pulse ring on “Test your AI agent”.',
+    target: 'cta-breathe',
+  },
+  {
+    id: 'guidance-tip',
+    title: 'Guidance tip',
+    detail: 'Dismissible Flora Tooltip on the recommended CTA.',
+    target: 'cta-breathe',
+  },
+  {
+    id: 'focus-card',
+    title: 'Focus card',
+    detail: 'Ask AI card gets a static blue tint (no card-level breathe).',
+    target: 'focus-card',
+  },
+  {
+    id: 'dismiss-restore',
+    title: 'Dismiss & restore',
+    detail: 'Tip + pulse stop when you engage or dismiss; restore when you reopen Ask AI.',
+    target: null,
+  },
+];
+
 export const ENGAGEMENT_VARIANTS = [
   {
     id: 'a1',
     badge: 'Option A1',
-    title: 'CTA breathe on Ask AI',
+    title: 'Tip + pulse · Light (titled)',
     highlightVariant: 'pulse',
+    guidanceAppearance: { type: 'light', size: 'large', title: 'Next up' },
     thumb: 'cta-breathe',
     launchpadHref: './a1/',
     flowHref: './a1/flow/',
-    changes: [
-      {
-        id: 'cta-breathe',
-        title: 'CTA breathe',
-        detail: 'Slow pulse ring on “Test your AI agent”.',
-        target: 'cta-breathe',
-      },
-      {
-        id: 'soft-wash',
-        title: 'Soft wash',
-        detail: 'Page header, section header, and non-focus tasks dim while Ask AI is emphasized.',
-        target: 'soft-wash',
-      },
-      {
-        id: 'focus-card',
-        title: 'Focus card',
-        detail: 'Ask AI card gets a static blue tint (no card-level breathe).',
-        target: 'focus-card',
-      },
-      {
-        id: 'dismiss-restore',
-        title: 'Dismiss & restore',
-        detail: 'Breathe stops when you open another task; returns when you reopen Ask AI.',
-        target: null,
-      },
-    ],
+    changes: A1_TIP_PULSE_CHANGES,
+  },
+  {
+    id: 'a1-dark',
+    badge: 'Option A1 · Dark',
+    title: 'Tip + pulse · Dark (titled)',
+    highlightVariant: 'pulse',
+    guidanceAppearance: { type: 'dark', size: 'large', title: 'Next up' },
+    thumb: 'tip-dark',
+    launchpadHref: './a1-dark/',
+    flowHref: './a1-dark/flow/',
+    changes: A1_TIP_PULSE_CHANGES,
+  },
+  {
+    id: 'a1-compact',
+    badge: 'Option A1 · Compact',
+    title: 'Tip + pulse · Light (medium)',
+    highlightVariant: 'pulse',
+    guidanceAppearance: { type: 'light', size: 'medium', title: 'Next up' },
+    thumb: 'tip-compact',
+    launchpadHref: './a1-compact/',
+    flowHref: './a1-compact/flow/',
+    changes: A1_TIP_PULSE_CHANGES,
+  },
+  {
+    id: 'a1-body',
+    badge: 'Option A1 · Body',
+    title: 'Tip + pulse · Light (body only)',
+    highlightVariant: 'pulse',
+    guidanceAppearance: { type: 'light', size: 'large', title: null },
+    thumb: 'tip-body',
+    launchpadHref: './a1-body/',
+    flowHref: './a1-body/flow/',
+    changes: A1_TIP_PULSE_CHANGES,
   },
   {
     id: 'b2',
@@ -135,12 +172,6 @@ export const ENGAGEMENT_VARIANTS = [
         title: 'CTA breathe',
         detail: 'Slow pulse ring on “Test your AI agent”.',
         target: 'cta-breathe',
-      },
-      {
-        id: 'soft-wash',
-        title: 'Soft wash',
-        detail: 'Page header, section header, and non-focus tasks dim while Ask AI is emphasized.',
-        target: 'soft-wash',
       },
       {
         id: 'dismiss-restore',

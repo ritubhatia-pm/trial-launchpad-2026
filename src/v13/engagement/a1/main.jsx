@@ -13,8 +13,9 @@ createRoot(document.getElementById('root')).render(
     <App
       mode="launchpad"
       highlightVariant={variant.highlightVariant}
+      guidanceAppearance={variant.guidanceAppearance}
       label="A1 · Launchpad"
-      summary="CTA breathe on Ask AI — launchpad-only review."
+      summary="Tip + CTA pulse on Ask AI — no soft wash."
       backHref="../"
       changes={variant.changes}
     />
