@@ -1,1 +1,0 @@
-import{s as e}from"./StyledBaseIcon-q87OpsiM.js";function t(t,n){let[r,i]=e(t.toString()),[a,o]=e(n.toString());if(i&&i!==`px`)throw Error(`Unexpected \`height\` with '${i}' units.`);if(o&&o!==`px`)throw Error(`Unexpected \`fontSize\` with '${o}' units.`);return r/a}export{t};

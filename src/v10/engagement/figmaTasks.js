@@ -84,20 +84,20 @@ export const FIGMA_ENGAGEMENT_TASKS = [
     descriptionDone:
       'Your articles are helping your customers, AI agent, and team find answers faster.',
     actions: [
+      { label: 'Edit knowledge', variant: 'primary' },
       {
         label: 'Preview knowledge center',
         iconEnd: NewWindowIcon,
-        variant: 'primary',
+        variant: 'basic',
       },
-      { label: 'Edit knowledge', variant: 'basic' },
     ],
     actionsDone: [
+      { label: 'Edit knowledge', variant: 'primary' },
       {
         label: 'Preview help center',
         iconEnd: NewWindowIcon,
-        variant: 'primary',
+        variant: 'basic',
       },
-      { label: 'Edit knowledge', variant: 'basic' },
     ],
   },
   {

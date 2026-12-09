@@ -1,1 +1,0 @@
-import{d as e,l as t,t as n}from"./jsx-runtime-DnFORT_7.js";import{t as r}from"./src-CNyK9DRa.js";import{t as i}from"./PrototypeToolsGate-D1NxwRvH.js";import{t as a}from"./App-ChT1LRsL.js";var o=e(t(),1),s=r(),c=n();(0,s.createRoot)(document.getElementById(`root`)).render((0,c.jsxs)(o.StrictMode,{children:[(0,c.jsx)(a,{flow:`retail`}),(0,c.jsx)(i,{})]}));
