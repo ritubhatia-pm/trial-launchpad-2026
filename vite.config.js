@@ -37,6 +37,8 @@ const htmlInputs = {
   v13B: resolve(__dirname, 'v13/b/index.html'),
   v13C: resolve(__dirname, 'v13/c/index.html'),
   v13Engagement: resolve(__dirname, 'v13/engagement/index.html'),
+  v13EngagementContent: resolve(__dirname, 'v13/engagement/content/index.html'),
+  v13EngagementContentFlow: resolve(__dirname, 'v13/engagement/content/flow/index.html'),
   v13EngagementA1: resolve(__dirname, 'v13/engagement/a1/index.html'),
   v13EngagementA1Flow: resolve(__dirname, 'v13/engagement/a1/flow/index.html'),
   v13EngagementB2: resolve(__dirname, 'v13/engagement/b2/index.html'),

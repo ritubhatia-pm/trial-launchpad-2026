@@ -1,5 +1,5 @@
 import styled, { createGlobalStyle } from 'styled-components';
-import { ENGAGEMENT_VARIANTS } from './variants';
+import { CONTENT_BASELINE, ENGAGEMENT_VARIANTS } from './variants';
 import { OptionThumb } from './OptionThumb';
 
 const RootFill = createGlobalStyle`
@@ -34,6 +34,24 @@ const Lead = styled.p`
   line-height: 1.5;
 `;
 
+const Section = styled.section`
+  margin-bottom: 36px;
+`;
+
+const SectionTitle = styled.h2`
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2f3941;
+`;
+
+const SectionLead = styled.p`
+  margin: 0 0 14px;
+  color: #68737d;
+  font-size: 13px;
+  line-height: 1.45;
+`;
+
 const List = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -47,6 +65,11 @@ const Option = styled.div`
   padding: 14px;
   display: flex;
   flex-direction: column;
+`;
+
+const BaselineCard = styled(Option)`
+  grid-column: 1 / -1;
+  max-width: 420px;
 `;
 
 const OptionHeader = styled.div`
@@ -119,25 +142,54 @@ export default function PickerApp() {
       <Page>
         <Title>Engagement options</Title>
         <Lead>
-          A few ways to draw attention to unfinished essentials after the sample ticket.
+          Latest Launchpad content, plus a few ways to draw attention to unfinished essentials.
         </Lead>
-        <List>
-          {ENGAGEMENT_VARIANTS.map((variant) => (
-            <Option key={variant.id}>
-              <OptionThumb kind={variant.thumb} />
+
+        <Section>
+          <SectionTitle>Content baseline</SectionTitle>
+          <SectionLead>
+            Same task copy, arrangement, and Edit knowledge — without soft wash, CTA pulse, or
+            tooltip.
+          </SectionLead>
+          <List>
+            <BaselineCard>
               <OptionHeader>
-                <Badge>{variant.badge}</Badge>
-                <OptionTitle>{variant.title}</OptionTitle>
+                <Badge>{CONTENT_BASELINE.badge}</Badge>
+                <OptionTitle>{CONTENT_BASELINE.title}</OptionTitle>
               </OptionHeader>
               <Actions>
-                <ActionLink href={variant.launchpadHref} $primary>
-                  See only launchpad enhancement
+                <ActionLink href={CONTENT_BASELINE.launchpadHref} $primary>
+                  See launchpad
                 </ActionLink>
-                <ActionLink href={variant.flowHref}>See full flow</ActionLink>
+                <ActionLink href={CONTENT_BASELINE.flowHref}>See full flow</ActionLink>
               </Actions>
-            </Option>
-          ))}
-        </List>
+            </BaselineCard>
+          </List>
+        </Section>
+
+        <Section>
+          <SectionTitle>Attention treatments</SectionTitle>
+          <SectionLead>
+            Explorations that highlight unfinished essentials after the sample ticket.
+          </SectionLead>
+          <List>
+            {ENGAGEMENT_VARIANTS.map((variant) => (
+              <Option key={variant.id}>
+                <OptionThumb kind={variant.thumb} />
+                <OptionHeader>
+                  <Badge>{variant.badge}</Badge>
+                  <OptionTitle>{variant.title}</OptionTitle>
+                </OptionHeader>
+                <Actions>
+                  <ActionLink href={variant.launchpadHref} $primary>
+                    See only launchpad enhancement
+                  </ActionLink>
+                  <ActionLink href={variant.flowHref}>See full flow</ActionLink>
+                </Actions>
+              </Option>
+            ))}
+          </List>
+        </Section>
       </Page>
     </>
   );

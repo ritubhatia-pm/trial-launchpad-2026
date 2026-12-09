@@ -1,4 +1,42 @@
 /**
+ * Latest RTLP content (copy, task order, Edit knowledge) with no engagement
+ * attention treatments — no soft wash, CTA pulse, or recommended-task tooltip.
+ */
+export const CONTENT_BASELINE = {
+  id: 'content',
+  badge: 'Content',
+  title: 'Latest Launchpad content (no highlights)',
+  label: 'RTLP content · Launchpad',
+  summary:
+    'Latest task copy, arrangement, and Edit knowledge — without wash, pulse, or tooltip.',
+  flowSummary:
+    'Full trial flow with latest Launchpad content — without wash, pulse, or tooltip.',
+  highlightVariant: null,
+  launchpadHref: './content/',
+  flowHref: './content/flow/',
+  changes: [
+    {
+      id: 'knowledge-cta-order',
+      title: 'Knowledge CTAs',
+      detail: 'Edit knowledge first, Preview second.',
+      target: null,
+    },
+    {
+      id: 'edit-knowledge-modal',
+      title: 'Edit knowledge',
+      detail: 'Opens the edit-and-review articles modal.',
+      target: null,
+    },
+    {
+      id: 'task-copy',
+      title: 'Task copy & order',
+      detail: 'Authored Figma engagement tasks and essentials framing.',
+      target: null,
+    },
+  ],
+};
+
+/**
  * Engagement explorations registry.
  * Naming: A1, B2, C3… — add entries only when Suhail describes the next variant.
  *

@@ -27,6 +27,7 @@ Private GitHub Pages (Zendesk GitHub SSO required). Logged-out browsers show a G
 | Version | Path | Notes |
 | --- | --- | --- |
 | **V13 engagement** | [`/v13/engagement/`](./v13/engagement/) | Explorations hub (A1, …) — Launchpad + full flow |
+| **V13 content baseline** | [`/v13/engagement/content/`](./v13/engagement/content/) | Latest RTLP copy/layout without wash, pulse, or tooltip |
 | **V13** | [`/v13/`](./v13/) | Full journey → sample ticket modal → stronger launchpad highlights |
 | **V13 A** | [`/v13/a/`](./v13/a/) | Spotlight strong |
 | **V13 B** | [`/v13/b/`](./v13/b/) | Callout strong |
