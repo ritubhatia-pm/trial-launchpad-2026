@@ -3,30 +3,29 @@
  * Keep V7Launchpad + RecommendedTaskGuidance + GuidanceImplPanel in sync via this file.
  */
 export const GUIDANCE_MOTION = {
-  /** Flora Tooltip (Code Connect) */
+  /** Flora TooltipDialog (Code Connect · Figma 175:4886) */
   tooltip: {
+    component: 'TooltipDialog',
     importFrom: '@zendesk-ui/react-components',
-    type: 'dark',
-    size: 'large',
     placement: 'bottom-start',
     hasArrow: true,
-    maxWidthPx: 270,
+    widthPx: 366,
     paddingPx: 20,
     radiusPx: 16,
     shadow: '0 16px 24px 0 rgba(12, 12, 13, 0.16)',
-    bg: '#2f3130',
-    fg: '#ffffff',
+    bg: '#ffffff',
+    fg: '#2f3130',
     title: 'Try a customer question',
     body: 'See how your AI agent answers in a few seconds.',
-    figmaNode: 'Trial Launchpad Enhancement · 149:7738',
+    figmaNode: 'Trial Launchpad Enhancement · 175:4886',
   },
 
   /** Sequence after Launchpad / Ask AI card is ready */
   sequence: {
     /** Settle page, then start CTA pulse */
-    pulseDelayMs: 1000,
-    /** Let ~⅓ of a pulse cycle land before the tip */
-    tipAfterPulseMs: 700,
+    pulseDelayMs: 500,
+    /** Brief pulse beat before the tip */
+    tipAfterPulseMs: 350,
     /** Tip + pulse clear together if the user never engages */
     autoDismissMs: 8000,
   },

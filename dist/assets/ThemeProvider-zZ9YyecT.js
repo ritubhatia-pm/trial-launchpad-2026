@@ -1,0 +1,1 @@
+import{f as e,o as t,u as n}from"./jsx-runtime-CVKsFo_p.js";import{n as r,t as i}from"./theme-DHezNoeW.js";var a=e(n()),o=({theme:e=r,...n})=>{let o=typeof e==`function`?t=>e(t??i):e;return a.createElement(t,{theme:o,...n})};export{o as t};

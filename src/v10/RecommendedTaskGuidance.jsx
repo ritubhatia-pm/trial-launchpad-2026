@@ -1,7 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styled, { createGlobalStyle } from 'styled-components';
-import { Tooltip, PALETTE } from '@zendesk-ui/react-components';
-import XIcon from '@zendeskgarden/svg-icons/src/16/x-stroke.svg?react';
+import { TooltipDialog } from '@zendesk-ui/react-components';
 import {
   GUIDANCE_MOTION,
   GUIDANCE_TIP_ENTER_MS,
@@ -12,8 +11,8 @@ const tipEnter = GUIDANCE_MOTION.tipEnter;
 const tipVisual = GUIDANCE_MOTION.tooltip;
 
 /**
- * Flora Code Connect Tooltip visual + enter motion.
- * Animate the tip node only — never the Floating UI wrapper (that owns placement transform).
+ * Flora Code Connect TooltipDialog (Figma 175:4886) + enter motion.
+ * Animate the dialog node only — never the Floating UI wrapper transform.
  */
 const FloraGuidanceTipStyles = createGlobalStyle`
   @keyframes guidance-tip-in {
@@ -27,68 +26,30 @@ const FloraGuidanceTipStyles = createGlobalStyle`
     }
   }
 
-  [data-guidance-tip='true'][data-garden-id='tooltip.tooltip'] {
+  /* Transparent backdrop so the pulsing CTA stays clickable. */
+  [data-guidance-tip-backdrop='true'] {
+    background: transparent !important;
+    pointer-events: none !important;
+  }
+
+  [data-guidance-tip='true'][data-garden-id='modals.tooltip_dialog'] {
+    width: ${tipVisual.widthPx}px !important;
+    max-width: min(${tipVisual.widthPx}px, calc(100vw - 32px)) !important;
     border-radius: ${tipVisual.radiusPx}px !important;
     box-shadow: ${tipVisual.shadow} !important;
-    max-width: ${tipVisual.maxWidthPx}px !important;
-    /* Garden default margin:8px shifts bottom-start tip right — keep only vertical gap. */
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    pointer-events: auto;
     opacity: 0;
   }
 
-  [data-guidance-tip='true'][data-guidance-tip-ready='true'][data-garden-id='tooltip.tooltip'] {
+  [data-guidance-tip='true'][data-guidance-tip-ready='true'][data-garden-id='modals.tooltip_dialog'] {
     animation: guidance-tip-in ${GUIDANCE_TIP_ENTER_MS}ms ${tipEnter.easing} both;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-guidance-tip='true'][data-garden-id='tooltip.tooltip'] {
+    [data-guidance-tip='true'][data-garden-id='modals.tooltip_dialog'] {
       opacity: 1;
       animation: none;
     }
-  }
-`;
-
-const TipLayout = styled.div`
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  max-width: ${tipVisual.maxWidthPx}px;
-`;
-
-const TipCopy = styled.div`
-  flex: 1;
-  min-width: 0;
-`;
-
-const DismissButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  margin: -4px -6px -4px 0;
-  padding: 0;
-  border: none;
-  border-radius: 4px;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-
-  svg {
-    width: 12px;
-    height: 12px;
-  }
-
-  &:hover {
-    background: ${({ $dark }) =>
-      $dark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(47, 57, 65, 0.08)'};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${PALETTE.blue[600]};
-    outline-offset: 1px;
   }
 `;
 
@@ -100,7 +61,7 @@ const TriggerWrap = styled.span`
 
 /**
  * Persistent, dismissible Launchpad guidance tip.
- * Flora Tooltip via `@zendesk-ui/react-components` (Code Connect).
+ * Flora TooltipDialog via `@zendesk-ui/react-components` (Code Connect · 175:4886).
  */
 export function RecommendedTaskGuidance({
   open,
@@ -108,21 +69,16 @@ export function RecommendedTaskGuidance({
   onDismiss,
   children,
   placement = tipVisual.placement,
-  type = tipVisual.type,
-  size = tipVisual.size,
   title = tipVisual.title,
 }) {
-  const titleId = useId();
-  const bodyId = useId();
-  const isDark = type === 'dark';
-  const rootRef = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const triggerRef = useRef(null);
+  const [referenceElement, setReferenceElement] = useState(null);
   const [ready, setReady] = useState(false);
 
-  // 1) Mount trigger + tip after open; 2) settle Floating UI; 3) run enter animation.
+  // 1) Attach reference after open; 2) settle Floating UI; 3) run enter animation.
   useEffect(() => {
     if (!open || !body) {
-      setVisible(false);
+      setReferenceElement(null);
       setReady(false);
       return undefined;
     }
@@ -131,7 +87,7 @@ export function RecommendedTaskGuidance({
     let frame2 = 0;
     const frame1 = window.requestAnimationFrame(() => {
       frame2 = window.requestAnimationFrame(() => {
-        setVisible(true);
+        setReferenceElement(triggerRef.current);
         settleTimer = window.setTimeout(() => setReady(true), GUIDANCE_TIP_ENTER_SETTLE_MS);
       });
     });
@@ -140,42 +96,30 @@ export function RecommendedTaskGuidance({
       window.cancelAnimationFrame(frame1);
       window.cancelAnimationFrame(frame2);
       window.clearTimeout(settleTimer);
-      setVisible(false);
+      setReferenceElement(null);
       setReady(false);
     };
   }, [open, body]);
 
   useEffect(() => {
-    if (!visible) return undefined;
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        event.stopPropagation();
-        onDismiss?.();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [visible, onDismiss]);
-
-  useEffect(() => {
-    if (!visible) return undefined;
+    if (!referenceElement) return undefined;
 
     const onPointerDown = (event) => {
       const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
-      const inTrigger = rootRef.current?.contains(event.target);
+      const inTrigger = triggerRef.current?.contains(event.target);
       const inTip = path.some(
         (node) =>
           node instanceof Element &&
-          (node.getAttribute?.('data-garden-id') === 'tooltip.tooltip' ||
-            node.closest?.('[data-garden-id="tooltip.tooltip"]')),
+          (node.getAttribute?.('data-garden-id') === 'modals.tooltip_dialog' ||
+            node.closest?.('[data-garden-id="modals.tooltip_dialog"]')),
       );
       if (inTrigger || inTip) return;
-      onDismiss?.();
+      onDismiss?.(event);
     };
 
     document.addEventListener('pointerdown', onPointerDown, true);
     return () => document.removeEventListener('pointerdown', onPointerDown, true);
-  }, [visible, onDismiss]);
+  }, [referenceElement, onDismiss]);
 
   if (!open || !body) {
     return children;
@@ -184,37 +128,27 @@ export function RecommendedTaskGuidance({
   return (
     <>
       <FloraGuidanceTipStyles />
-      <Tooltip
-        type={type}
-        size={size}
-        hasArrow
-        delayMS={0}
-        placement={placement}
-        fallbackPlacements={['bottom', 'top-start', 'top', 'start-top']}
-        zIndex={1400}
-        isVisible={visible}
-        appendToNode={typeof document !== 'undefined' ? document.body : undefined}
-        data-guidance-tip="true"
-        data-guidance-tip-ready={ready ? 'true' : 'false'}
-        content={
-          <TipLayout>
-            <TipCopy>
-              {title ? <Tooltip.Title id={titleId}>{title}</Tooltip.Title> : null}
-              <Tooltip.Paragraph id={bodyId}>{body}</Tooltip.Paragraph>
-            </TipCopy>
-            <DismissButton
-              type="button"
-              $dark={isDark}
-              aria-label="Dismiss guidance"
-              onClick={onDismiss}
-            >
-              <XIcon aria-hidden="true" />
-            </DismissButton>
-          </TipLayout>
-        }
-      >
-        <TriggerWrap ref={rootRef}>{children}</TriggerWrap>
-      </Tooltip>
+      <TriggerWrap ref={triggerRef}>{children}</TriggerWrap>
+      {referenceElement ? (
+        <TooltipDialog
+          referenceElement={referenceElement}
+          placement={placement}
+          fallbackPlacements={['bottom', 'top-start', 'top', 'start-top']}
+          hasArrow
+          focusOnMount={false}
+          restoreFocus={false}
+          zIndex={1400}
+          appendToNode={typeof document !== 'undefined' ? document.body : undefined}
+          onClose={(event) => onDismiss?.(event)}
+          backdropProps={{ 'data-guidance-tip-backdrop': 'true' }}
+          data-guidance-tip="true"
+          data-guidance-tip-ready={ready ? 'true' : 'false'}
+        >
+          {title ? <TooltipDialog.Title>{title}</TooltipDialog.Title> : null}
+          <TooltipDialog.Body>{body}</TooltipDialog.Body>
+          <TooltipDialog.Close aria-label="Dismiss guidance" />
+        </TooltipDialog>
+      ) : null}
     </>
   );
 }

@@ -56,7 +56,7 @@ const A1_TIP_PULSE_CHANGES = [
     id: 'guidance-tip',
     title: 'Guidance tip',
     detail:
-      'Dark titled tip after pulse starts; dismiss on outside click, CTA engage, or ~8s auto.',
+      'Flora TooltipDialog after pulse starts; dismiss on outside click, CTA engage, or ~8s auto.',
     target: 'cta-breathe',
   },
   {
@@ -74,13 +74,10 @@ const A1_TIP_PULSE_CHANGES = [
 ];
 
 /**
- * Flora dark titled Tooltip (headline + body) for A1 tip+pulse.
- * Large size shows Tooltip.Title; medium hides it.
+ * Flora TooltipDialog (headline + body) for A1 tip+pulse.
+ * Code Connect — Trial Launchpad Enhancement 175:4886
  */
-/** Flora Code Connect — Trial Launchpad Enhancement 149:7738 */
-const FLORA_DARK_TITLED = {
-  type: 'dark',
-  size: 'large',
+const FLORA_TOOLTIP_DIALOG = {
   title: 'Try a customer question',
   body: 'See how your AI agent answers in a few seconds.',
   placement: 'bottom-start',
@@ -90,10 +87,10 @@ export const ENGAGEMENT_VARIANTS = [
   {
     id: 'a1',
     badge: 'Option A1',
-    title: 'Tip + pulse · Flora dark (titled)',
+    title: 'Tip + pulse · Flora TooltipDialog',
     highlightVariant: 'pulse',
-    guidanceAppearance: FLORA_DARK_TITLED,
-    thumb: 'tip-dark',
+    guidanceAppearance: FLORA_TOOLTIP_DIALOG,
+    thumb: 'tip-light',
     launchpadHref: './a1/',
     flowHref: './a1/flow/',
     changes: A1_TIP_PULSE_CHANGES,
@@ -101,10 +98,10 @@ export const ENGAGEMENT_VARIANTS = [
   {
     id: 'a1-dark',
     badge: 'Option A1 · Dark',
-    title: 'Tip + pulse · Flora dark (titled)',
+    title: 'Tip + pulse · Flora TooltipDialog',
     highlightVariant: 'pulse',
-    guidanceAppearance: FLORA_DARK_TITLED,
-    thumb: 'tip-dark',
+    guidanceAppearance: FLORA_TOOLTIP_DIALOG,
+    thumb: 'tip-light',
     launchpadHref: './a1-dark/',
     flowHref: './a1-dark/flow/',
     changes: A1_TIP_PULSE_CHANGES,

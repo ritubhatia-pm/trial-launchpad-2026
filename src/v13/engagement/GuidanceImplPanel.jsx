@@ -168,31 +168,28 @@ export function GuidanceImplPanel({ defaultOpen = true }) {
           </Section>
 
           <Section>
-            <SectionTitle>Flora Tooltip (Code Connect)</SectionTitle>
-            <Pre>{`import { Tooltip } from "${m.tooltip.importFrom}";
+            <SectionTitle>Flora TooltipDialog (Code Connect)</SectionTitle>
+            <Pre>{`import { TooltipDialog } from "${m.tooltip.importFrom}";
 
-<Tooltip
-  type="${m.tooltip.type}"
-  size="${m.tooltip.size}"
+<TooltipDialog
+  referenceElement={ctaRef.current}
   placement="${m.tooltip.placement}"
   hasArrow
-  content={
-    <>
-      <Tooltip.Title>${m.tooltip.title}</Tooltip.Title>
-      <Tooltip.Paragraph>${m.tooltip.body}</Tooltip.Paragraph>
-    </>
-  }
+  focusOnMount={false}
+  onClose={dismiss}
 >
-  {/* primary CTA: Test your AI agent */}
-</Tooltip>`}</Pre>
+  <TooltipDialog.Title>${m.tooltip.title}</TooltipDialog.Title>
+  <TooltipDialog.Body>${m.tooltip.body}</TooltipDialog.Body>
+  <TooltipDialog.Close aria-label="Dismiss guidance" />
+</TooltipDialog>`}</Pre>
             <List>
               <Item>
                 Figma: {m.tooltip.figmaNode}
               </Item>
               <Item>
                 Visual: bg <Code>{m.tooltip.bg}</Code>, radius <Code>{m.tooltip.radiusPx}px</Code>,
-                pad <Code>{m.tooltip.paddingPx}px</Code>, max-width{' '}
-                <Code>{m.tooltip.maxWidthPx}px</Code>
+                pad <Code>{m.tooltip.paddingPx}px</Code>, width{' '}
+                <Code>{m.tooltip.widthPx}px</Code>
               </Item>
               <Item>
                 Shadow: <Code>{m.tooltip.shadow}</Code>

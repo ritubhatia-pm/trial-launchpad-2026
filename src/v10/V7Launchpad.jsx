@@ -1827,8 +1827,6 @@ function renderAccordionAction(
         open
         body={guidanceTip.body}
         onDismiss={guidanceTip.onDismiss}
-        type={guidanceTip.type}
-        size={guidanceTip.size}
         title={guidanceTip.title}
         placement={guidanceTip.placement}
       >
@@ -3148,12 +3146,10 @@ export function V7Launchpad({
           ? {
               body: guidanceAppearance?.body ?? authoredDescription(task, false),
               onDismiss: dismissGuidance,
-              type: guidanceAppearance?.type ?? 'light',
-              size: guidanceAppearance?.size ?? 'large',
               title:
                 guidanceAppearance && 'title' in guidanceAppearance
                   ? guidanceAppearance.title
-                  : 'Next up',
+                  : GUIDANCE_MOTION.tooltip.title,
               placement: guidanceAppearance?.placement ?? 'bottom-start',
             }
           : null,
