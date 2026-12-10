@@ -4,7 +4,7 @@ import { GUIDANCE_MOTION } from './guidanceMotion';
 
 const Shell = styled.aside`
   position: fixed;
-  left: 16px;
+  right: 16px;
   bottom: 16px;
   z-index: 1500;
   width: min(380px, calc(100vw - 32px));

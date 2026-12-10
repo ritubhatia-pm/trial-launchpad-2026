@@ -65,7 +65,7 @@ import{a as e,f as t,r as n,t as r,u as i}from"./jsx-runtime-CVKsFo_p.js";import
   }
 `;function fe({changes:e=[],showChanges:t,onToggle:n,backHref:r=`../`}){return e.length?(0,d.jsxs)(p,{children:[(0,d.jsxs)(m,{children:[(0,d.jsx)(`input`,{type:`checkbox`,checked:t,onChange:e=>n(e.target.checked)}),`Highlight changes`]}),(0,d.jsx)(h,{href:r,children:`Back`})]}):(0,d.jsx)(p,{children:(0,d.jsx)(h,{href:r,children:`Back`})})}var g=e.aside`
   position: fixed;
-  left: 16px;
+  right: 16px;
   bottom: 16px;
   z-index: 1500;
   width: min(380px, calc(100vw - 32px));
