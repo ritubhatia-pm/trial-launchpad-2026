@@ -14,8 +14,8 @@ createRoot(document.getElementById('root')).render(
       mode="flow"
       highlightVariant={variant.highlightVariant}
       guidanceAppearance={variant.guidanceAppearance}
-      label="A1 · Full flow"
-      summary="Sample ticket → drop-in → tip + CTA pulse on Ask AI."
+      label={`${variant.badge} · Full flow`}
+      summary={`${variant.title} — sample ticket → drop-in → tip + CTA pulse.`}
       backHref="../../"
       changes={variant.changes}
     />

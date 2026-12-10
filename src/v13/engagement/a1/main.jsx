@@ -14,8 +14,8 @@ createRoot(document.getElementById('root')).render(
       mode="launchpad"
       highlightVariant={variant.highlightVariant}
       guidanceAppearance={variant.guidanceAppearance}
-      label="A1 · Launchpad"
-      summary="Tip + CTA pulse on Ask AI — no soft wash."
+      label={`${variant.badge} · Launchpad`}
+      summary={variant.title}
       backHref="../"
       changes={variant.changes}
     />
