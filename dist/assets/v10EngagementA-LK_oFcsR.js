@@ -1,1 +1,0 @@
-import{c as e,f as t,t as n,u as r}from"./jsx-runtime-CVKsFo_p.js";import{t as i}from"./EngagementApp-WETq1mIq.js";var a=t(r(),1),o=e(),s=n();(0,o.createRoot)(document.getElementById(`root`)).render((0,s.jsx)(a.StrictMode,{children:(0,s.jsx)(i,{variant:`spotlight`,label:`Variant A · Spotlight`,summary:`Only the first card is done; the other four stay spotlighted.`})}));

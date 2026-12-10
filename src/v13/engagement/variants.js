@@ -80,8 +80,8 @@ const A1_TIP_PULSE_CHANGES = [
 const FLORA_DARK_TITLED = {
   type: 'dark',
   size: 'large',
-  title: 'See your AI agent work',
-  body: 'Ask a customer question and get an answer right away.',
+  title: 'Try a customer question',
+  body: 'See how your AI agent answers in a few seconds.',
   placement: 'top-start',
 };
 

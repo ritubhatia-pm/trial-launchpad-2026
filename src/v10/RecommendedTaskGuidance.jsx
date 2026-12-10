@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Tooltip } from '@zendeskgarden/react-tooltips';
 import { PALETTE } from '@zendeskgarden/react-theming';
@@ -47,15 +47,23 @@ const DismissButton = styled.button`
   }
 `;
 
+/**
+ * Must forward a DOM ref — Garden Tooltip / Floating UI anchors to this node.
+ * Keep display:inline-flex so the box matches the CTA.
+ */
 const TriggerWrap = styled.span`
   display: inline-flex;
   max-width: 100%;
+  vertical-align: top;
 `;
 
 /**
  * Persistent, dismissible guidance tip for the recommended Launchpad task.
- * Flora/Garden Tooltip — matches Core `type` light|dark and `size` small|medium|large|extra-large.
- * Dismisses on Escape, X, or pointer outside the tip + trigger (CTA engage handles its own dismiss).
+ * Flora/Garden Tooltip — `type` light|dark, `size` small|medium|large|extra-large.
+ *
+ * Note: Garden's controlled `isVisible` can mount before the trigger ref exists,
+ * which leaves Floating UI at transform:none (tip stuck at viewport 0,0). We delay
+ * visibility one frame so the trigger is measured first.
  */
 export function RecommendedTaskGuidance({
   open,
@@ -72,9 +80,27 @@ export function RecommendedTaskGuidance({
   const isDark = type === 'dark';
   const isCompact = size === 'small' || size === 'medium';
   const rootRef = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  // Attach trigger first, then show tip so Floating UI gets a real reference box.
+  useEffect(() => {
+    if (!open || !body) {
+      setVisible(false);
+      return undefined;
+    }
+    let frame2 = 0;
+    const frame1 = window.requestAnimationFrame(() => {
+      frame2 = window.requestAnimationFrame(() => setVisible(true));
+    });
+    return () => {
+      window.cancelAnimationFrame(frame1);
+      window.cancelAnimationFrame(frame2);
+      setVisible(false);
+    };
+  }, [open, body]);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!visible) return undefined;
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.stopPropagation();
@@ -83,10 +109,10 @@ export function RecommendedTaskGuidance({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, onDismiss]);
+  }, [visible, onDismiss]);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!visible) return undefined;
 
     const onPointerDown = (event) => {
       const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
@@ -103,7 +129,7 @@ export function RecommendedTaskGuidance({
 
     document.addEventListener('pointerdown', onPointerDown, true);
     return () => document.removeEventListener('pointerdown', onPointerDown, true);
-  }, [open, onDismiss]);
+  }, [visible, onDismiss]);
 
   if (!open || !body) {
     return children;
@@ -116,8 +142,9 @@ export function RecommendedTaskGuidance({
       hasArrow
       delayMS={0}
       placement={placement}
+      fallbackPlacements={['top', 'bottom-start', 'bottom', 'right-start']}
       zIndex={1400}
-      isVisible
+      isVisible={visible}
       appendToNode={typeof document !== 'undefined' ? document.body : undefined}
       content={
         <TipLayout $compact={isCompact}>
