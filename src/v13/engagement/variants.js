@@ -77,12 +77,13 @@ const A1_TIP_PULSE_CHANGES = [
  * Flora dark titled Tooltip (headline + body) for A1 tip+pulse.
  * Large size shows Tooltip.Title; medium hides it.
  */
+/** Flora Code Connect — Trial Launchpad Enhancement 149:7738 */
 const FLORA_DARK_TITLED = {
   type: 'dark',
   size: 'large',
   title: 'Try a customer question',
   body: 'See how your AI agent answers in a few seconds.',
-  placement: 'top-start',
+  placement: 'bottom-start',
 };
 
 export const ENGAGEMENT_VARIANTS = [

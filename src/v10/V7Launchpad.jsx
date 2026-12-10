@@ -3134,7 +3134,7 @@ export function V7Launchpad({
                 guidanceAppearance && 'title' in guidanceAppearance
                   ? guidanceAppearance.title
                   : 'Next up',
-              placement: guidanceAppearance?.placement ?? 'top-start',
+              placement: guidanceAppearance?.placement ?? 'bottom-start',
             }
           : null,
       showChanges,

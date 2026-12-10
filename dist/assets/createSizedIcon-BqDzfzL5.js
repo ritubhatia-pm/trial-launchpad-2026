@@ -1,1 +1,0 @@
-var e=(e,t=!1)=>t?e.iconSizes.md:e.space.md;export{e as t};

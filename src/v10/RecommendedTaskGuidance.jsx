@@ -1,14 +1,27 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import styled from 'styled-components';
-import { Tooltip } from '@zendeskgarden/react-tooltips';
-import { PALETTE } from '@zendeskgarden/react-theming';
+import styled, { createGlobalStyle } from 'styled-components';
+import { Tooltip } from '@zendesk-ui/react-components';
+import { PALETTE } from '@zendesk-ui/react-components';
 import XIcon from '@zendeskgarden/svg-icons/src/16/x-stroke.svg?react';
+
+/**
+ * Flora Code Connect maps to `@zendesk-ui/react-components` Tooltip.
+ * Large + dark still uses Garden’s md radius / smaller shadow — nudge to Figma
+ * Trial Launchpad Enhancement (149:7738): radius 16, menu medium shadow.
+ */
+const FloraGuidanceTipStyles = createGlobalStyle`
+  [data-guidance-tip='true'][data-garden-id='tooltip.tooltip'] {
+    border-radius: 16px !important;
+    box-shadow: 0 16px 24px 0 rgba(12, 12, 13, 0.16) !important;
+    max-width: 270px !important;
+  }
+`;
 
 const TipLayout = styled.div`
   display: flex;
   align-items: flex-start;
-  gap: ${({ $compact }) => ($compact ? '4px' : '8px')};
-  max-width: ${({ $compact }) => ($compact ? 'none' : '280px')};
+  gap: 8px;
+  max-width: 270px;
 `;
 
 const TipCopy = styled.div`
@@ -21,9 +34,9 @@ const DismissButton = styled.button`
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: ${({ $compact }) => ($compact ? '20px' : '28px')};
-  height: ${({ $compact }) => ($compact ? '20px' : '28px')};
-  margin: ${({ $compact }) => ($compact ? '-2px -4px -2px 0' : '-4px -6px -4px 0')};
+  width: 28px;
+  height: 28px;
+  margin: -4px -6px -4px 0;
   padding: 0;
   border: none;
   border-radius: 4px;
@@ -32,8 +45,8 @@ const DismissButton = styled.button`
   cursor: pointer;
 
   svg {
-    width: ${({ $compact }) => ($compact ? '10px' : '12px')};
-    height: ${({ $compact }) => ($compact ? '10px' : '12px')};
+    width: 12px;
+    height: 12px;
   }
 
   &:hover {
@@ -48,8 +61,7 @@ const DismissButton = styled.button`
 `;
 
 /**
- * Must forward a DOM ref — Garden Tooltip / Floating UI anchors to this node.
- * Keep display:inline-flex so the box matches the CTA.
+ * Must forward a DOM ref — Floating UI anchors to this node.
  */
 const TriggerWrap = styled.span`
   display: inline-flex;
@@ -58,31 +70,26 @@ const TriggerWrap = styled.span`
 `;
 
 /**
- * Persistent, dismissible guidance tip for the recommended Launchpad task.
- * Flora/Garden Tooltip — `type` light|dark, `size` small|medium|large|extra-large.
- *
- * Note: Garden's controlled `isVisible` can mount before the trigger ref exists,
- * which leaves Floating UI at transform:none (tip stuck at viewport 0,0). We delay
- * visibility one frame so the trigger is measured first.
+ * Persistent, dismissible Launchpad guidance tip.
+ * Flora Tooltip via `@zendesk-ui/react-components` (Code Connect) — not a direct
+ * Garden import. Delayed `isVisible` avoids the controlled-ref Floating UI race.
  */
 export function RecommendedTaskGuidance({
   open,
   body,
   onDismiss,
   children,
-  placement = 'top-start',
-  type = 'light',
+  placement = 'bottom-start',
+  type = 'dark',
   size = 'large',
-  title = 'Next up',
+  title = 'Try a customer question',
 }) {
   const titleId = useId();
   const bodyId = useId();
   const isDark = type === 'dark';
-  const isCompact = size === 'small' || size === 'medium';
   const rootRef = useRef(null);
   const [visible, setVisible] = useState(false);
 
-  // Attach trigger first, then show tip so Floating UI gets a real reference box.
   useEffect(() => {
     if (!open || !body) {
       setVisible(false);
@@ -136,35 +143,38 @@ export function RecommendedTaskGuidance({
   }
 
   return (
-    <Tooltip
-      type={type}
-      size={size}
-      hasArrow
-      delayMS={0}
-      placement={placement}
-      fallbackPlacements={['top', 'bottom-start', 'bottom', 'right-start']}
-      zIndex={1400}
-      isVisible={visible}
-      appendToNode={typeof document !== 'undefined' ? document.body : undefined}
-      content={
-        <TipLayout $compact={isCompact}>
-          <TipCopy>
-            {title ? <Tooltip.Title id={titleId}>{title}</Tooltip.Title> : null}
-            <Tooltip.Paragraph id={bodyId}>{body}</Tooltip.Paragraph>
-          </TipCopy>
-          <DismissButton
-            type="button"
-            $dark={isDark}
-            $compact={isCompact}
-            aria-label="Dismiss guidance"
-            onClick={onDismiss}
-          >
-            <XIcon aria-hidden="true" />
-          </DismissButton>
-        </TipLayout>
-      }
-    >
-      <TriggerWrap ref={rootRef}>{children}</TriggerWrap>
-    </Tooltip>
+    <>
+      <FloraGuidanceTipStyles />
+      <Tooltip
+        type={type}
+        size={size}
+        hasArrow
+        delayMS={0}
+        placement={placement}
+        fallbackPlacements={['bottom', 'top-start', 'top', 'start-top']}
+        zIndex={1400}
+        isVisible={visible}
+        appendToNode={typeof document !== 'undefined' ? document.body : undefined}
+        data-guidance-tip="true"
+        content={
+          <TipLayout>
+            <TipCopy>
+              {title ? <Tooltip.Title id={titleId}>{title}</Tooltip.Title> : null}
+              <Tooltip.Paragraph id={bodyId}>{body}</Tooltip.Paragraph>
+            </TipCopy>
+            <DismissButton
+              type="button"
+              $dark={isDark}
+              aria-label="Dismiss guidance"
+              onClick={onDismiss}
+            >
+              <XIcon aria-hidden="true" />
+            </DismissButton>
+          </TipLayout>
+        }
+      >
+        <TriggerWrap ref={rootRef}>{children}</TriggerWrap>
+      </Tooltip>
+    </>
   );
 }
