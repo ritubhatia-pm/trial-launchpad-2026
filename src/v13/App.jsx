@@ -289,7 +289,7 @@ export default function App({
 
   const chip = (
     <>
-      {showGuidanceSpec ? <GuidanceImplPanel defaultOpen={false} /> : null}
+      {showGuidanceSpec ? <GuidanceImplPanel defaultOpen /> : null}
       <VariantChip>
         <ChangesTogglePanel
           changes={changes}

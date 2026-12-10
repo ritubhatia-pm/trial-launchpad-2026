@@ -7,8 +7,8 @@ const Shell = styled.aside`
   left: 16px;
   bottom: 16px;
   z-index: 1500;
-  width: min(360px, calc(100vw - 32px));
-  max-height: min(70vh, 560px);
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(78vh, 640px);
   display: flex;
   flex-direction: column;
   border-radius: 12px;
@@ -124,9 +124,10 @@ const Pre = styled.pre`
 `;
 
 const m = GUIDANCE_MOTION;
+const tipAtMs = m.sequence.pulseDelayMs + m.sequence.tipAfterPulseMs;
 
 /**
- * On-screen engineering handoff for tip + pulse — keep visible on A1 while reviewing.
+ * On-screen engineering handoff for tip + pulse — keep visible on A1 while sharing.
  */
 export function GuidanceImplPanel({ defaultOpen = true }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -144,31 +145,54 @@ export function GuidanceImplPanel({ defaultOpen = true }) {
       {open ? (
         <Body>
           <Section>
+            <SectionTitle>Component</SectionTitle>
+            <List>
+              <Item>
+                Use Flora <Code>{m.tooltip.component}</Code> from{' '}
+                <Code>{m.tooltip.importFrom}</Code> — not hover <Code>Tooltip</Code>
+              </Item>
+              <Item>Figma: {m.tooltip.figmaNode}</Item>
+              <Item>
+                Anchor to primary CTA (<Code>Test your AI agent</Code>) with{' '}
+                <Code>referenceElement</Code>
+              </Item>
+              <Item>
+                Placement <Code>{m.tooltip.placement}</Code> · left-align tip with CTA (no
+                horizontal margin offset)
+              </Item>
+              <Item>
+                <Code>focusOnMount={'{false}'}</Code> · transparent backdrop so CTA stays
+                clickable
+              </Item>
+            </List>
+          </Section>
+
+          <Section>
             <SectionTitle>Sequence</SectionTitle>
             <List>
               <Item>
                 t = <Code>0</Code> — Ask AI card open / Launchpad ready
               </Item>
               <Item>
-                t = <Code>{m.sequence.pulseDelayMs}ms</Code> — start CTA pulse
+                t = <Code>{m.sequence.pulseDelayMs}ms</Code> — start CTA dual-ring pulse
               </Item>
               <Item>
-                t = <Code>{m.sequence.pulseDelayMs + m.sequence.tipAfterPulseMs}ms</Code> — show
-                Flora tip (<Code>+{m.sequence.tipAfterPulseMs}ms</Code> after pulse)
+                t = <Code>{tipAtMs}ms</Code> — show TooltipDialog (
+                <Code>+{m.sequence.tipAfterPulseMs}ms</Code> after pulse)
               </Item>
               <Item>
-                Tip settle <Code>{m.tipEnter.settleMs}ms</Code>, then enter anim{' '}
+                Tip settle <Code>{m.tipEnter.settleMs}ms</Code>, then enter{' '}
                 <Code>{m.tipEnter.durationMs}ms</Code>
               </Item>
               <Item>
-                t = tip show + <Code>{m.sequence.autoDismissMs}ms</Code> — auto-dismiss tip +
-                pulse together (if still open)
+                Auto-dismiss tip + pulse together after{' '}
+                <Code>{m.sequence.autoDismissMs}ms</Code> from tip show (if still open)
               </Item>
             </List>
           </Section>
 
           <Section>
-            <SectionTitle>Flora TooltipDialog (Code Connect)</SectionTitle>
+            <SectionTitle>Snippet</SectionTitle>
             <Pre>{`import { TooltipDialog } from "${m.tooltip.importFrom}";
 
 <TooltipDialog
@@ -176,6 +200,7 @@ export function GuidanceImplPanel({ defaultOpen = true }) {
   placement="${m.tooltip.placement}"
   hasArrow
   focusOnMount={false}
+  restoreFocus={false}
   onClose={dismiss}
 >
   <TooltipDialog.Title>${m.tooltip.title}</TooltipDialog.Title>
@@ -184,52 +209,12 @@ export function GuidanceImplPanel({ defaultOpen = true }) {
 </TooltipDialog>`}</Pre>
             <List>
               <Item>
-                Figma: {m.tooltip.figmaNode}
-              </Item>
-              <Item>
-                Visual: bg <Code>{m.tooltip.bg}</Code>, radius <Code>{m.tooltip.radiusPx}px</Code>,
-                pad <Code>{m.tooltip.paddingPx}px</Code>, width{' '}
-                <Code>{m.tooltip.widthPx}px</Code>
+                Visual: bg <Code>{m.tooltip.bg}</Code>, fg <Code>{m.tooltip.fg}</Code>, radius{' '}
+                <Code>{m.tooltip.radiusPx}px</Code>, pad <Code>{m.tooltip.paddingPx}px</Code>,
+                width <Code>{m.tooltip.widthPx}px</Code>
               </Item>
               <Item>
                 Shadow: <Code>{m.tooltip.shadow}</Code>
-              </Item>
-            </List>
-          </Section>
-
-          <Section>
-            <SectionTitle>Tip enter motion</SectionTitle>
-            <List>
-              <Item>
-                Wait <Code>{m.tipEnter.settleMs}ms</Code> after mount so Floating UI can place the
-                tip (avoids jump)
-              </Item>
-              <Item>
-                Then animate opacity {m.tipEnter.fromOpacity}→1 and translateY{' '}
-                <Code>{m.tipEnter.fromTranslateYPx}px</Code>→0
-              </Item>
-              <Item>
-                Duration <Code>{m.tipEnter.durationMs}ms</Code>, easing{' '}
-                <Code>{m.tipEnter.easing}</Code>
-              </Item>
-              <Item>Do not scale the tip — it fights the Flora nubbin</Item>
-              <Item>Animate the tip node only, never the Floating UI wrapper transform</Item>
-            </List>
-          </Section>
-
-          <Section>
-            <SectionTitle>Open card layout (Figma)</SectionTitle>
-            <List>
-              <Item>
-                {m.openCard.figmaNode} · pad <Code>{m.openCard.padding}</Code> · gap{' '}
-                <Code>{m.openCard.sectionGapPx}px</Code>
-              </Item>
-              <Item>
-                Actions / Mark as done indent <Code>{m.openCard.actionsIndentPx}px</Code> · CTA
-                gap <Code>{m.openCard.actionsGapPx}px</Code>
-              </Item>
-              <Item>
-                Fill <Code>{m.openCard.fill}</Code> (blue/100)
               </Item>
             </List>
           </Section>
@@ -245,7 +230,45 @@ export function GuidanceImplPanel({ defaultOpen = true }) {
                 Dual ring peak <Code>{m.pulse.ringPeakPx}px</Code> /{' '}
                 <Code>{m.pulse.glowPeakPx}px</Code> — no button scale
               </Item>
-              <Item>Stop with tip on dismiss / engage / auto</Item>
+              <Item>Keep overflow visible on open card so the top ring is not clipped</Item>
+              <Item>Card itself stays still — no scale / padding jump when pulse arms</Item>
+            </List>
+          </Section>
+
+          <Section>
+            <SectionTitle>Open card layout</SectionTitle>
+            <List>
+              <Item>
+                {m.openCard.figmaNode} · pad <Code>{m.openCard.padding}</Code> · gap{' '}
+                <Code>{m.openCard.sectionGapPx}px</Code>
+              </Item>
+              <Item>
+                Actions / Mark as done indent <Code>{m.openCard.actionsIndentPx}px</Code> · CTA
+                gap <Code>{m.openCard.actionsGapPx}px</Code>
+              </Item>
+              <Item>
+                Fill <Code>{m.openCard.fill}</Code> (blue/100)
+              </Item>
+              <Item>
+                CTA labels single-line (<Code>white-space: nowrap</Code>,{' '}
+                <Code>flex-shrink: 0</Code>)
+              </Item>
+            </List>
+          </Section>
+
+          <Section>
+            <SectionTitle>Tip enter motion</SectionTitle>
+            <List>
+              <Item>
+                After mount, wait <Code>{m.tipEnter.settleMs}ms</Code> for Floating UI placement
+              </Item>
+              <Item>
+                Opacity {m.tipEnter.fromOpacity}→1 · translateY{' '}
+                <Code>{m.tipEnter.fromTranslateYPx}px</Code>→0 ·{' '}
+                <Code>{m.tipEnter.durationMs}ms</Code>
+              </Item>
+              <Item>Do not scale the dialog — it fights the Flora nubbin</Item>
+              <Item>Animate the dialog node only, never the Floating UI wrapper</Item>
             </List>
           </Section>
 
@@ -266,7 +289,7 @@ export function GuidanceImplPanel({ defaultOpen = true }) {
           </Section>
 
           <Section>
-            <SectionTitle>Source of truth in this repo</SectionTitle>
+            <SectionTitle>Source of truth</SectionTitle>
             <List>
               <Item>
                 <Code>src/v13/engagement/guidanceMotion.js</Code>

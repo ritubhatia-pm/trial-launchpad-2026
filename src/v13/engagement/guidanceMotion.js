@@ -71,18 +71,18 @@ export const GUIDANCE_MOTION = {
     figmaNode: 'Trial Launchpad Enhancement · 162:4588',
   },
 
-  dismiss: [
-    'Pointer outside tip + CTA',
-    'Escape',
-    'Tip dismiss (X)',
-    'Primary CTA click / engage',
-    `Auto after ${8000}ms from tip show`,
-  ],
-
   a11y: {
     reducedMotion: 'Skip delays; show tip immediately; no pulse / tip enter animation',
   },
 };
+
+GUIDANCE_MOTION.dismiss = [
+  'Pointer outside tip + CTA',
+  'Escape',
+  'Tip dismiss (X)',
+  'Primary CTA click / engage',
+  `Auto after ${GUIDANCE_MOTION.sequence.autoDismissMs}ms from tip show`,
+];
 
 export const GUIDANCE_PULSE_DELAY_MS = GUIDANCE_MOTION.sequence.pulseDelayMs;
 export const GUIDANCE_TIP_AFTER_PULSE_MS = GUIDANCE_MOTION.sequence.tipAfterPulseMs;
