@@ -175,7 +175,8 @@ export default function PickerApp() {
         <Section>
           <SectionTitle>A1 · Tip + pulse</SectionTitle>
           <SectionLead>
-            Flora Tooltip type/size/title variations with CTA pulse — no soft wash.
+            Chosen direction: Flora dark titled tip + CTA pulse — pulse after 1s, tip after pulse,
+            then both auto-dismiss (~8s) or on outside click / CTA. No soft wash.
           </SectionLead>
           <List>
             {ENGAGEMENT_VARIANTS.filter((variant) => variant.id.startsWith('a1')).map((variant) => (

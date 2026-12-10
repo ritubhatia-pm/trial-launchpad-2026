@@ -55,7 +55,8 @@ const A1_TIP_PULSE_CHANGES = [
   {
     id: 'guidance-tip',
     title: 'Guidance tip',
-    detail: 'Dismissible Flora Tooltip on the recommended CTA.',
+    detail:
+      'Dark titled tip after pulse starts; dismiss on outside click, CTA engage, or ~8s auto.',
     target: 'cta-breathe',
   },
   {
@@ -72,14 +73,26 @@ const A1_TIP_PULSE_CHANGES = [
   },
 ];
 
+/**
+ * Flora dark titled Tooltip (headline + body) for A1 tip+pulse.
+ * Large size shows Tooltip.Title; medium hides it.
+ */
+const FLORA_DARK_TITLED = {
+  type: 'dark',
+  size: 'large',
+  title: 'See your AI agent work',
+  body: 'Ask a customer question and get an answer right away.',
+  placement: 'top-start',
+};
+
 export const ENGAGEMENT_VARIANTS = [
   {
     id: 'a1',
     badge: 'Option A1',
-    title: 'Tip + pulse · Light (titled)',
+    title: 'Tip + pulse · Flora dark (titled)',
     highlightVariant: 'pulse',
-    guidanceAppearance: { type: 'light', size: 'large', title: 'Next up' },
-    thumb: 'cta-breathe',
+    guidanceAppearance: FLORA_DARK_TITLED,
+    thumb: 'tip-dark',
     launchpadHref: './a1/',
     flowHref: './a1/flow/',
     changes: A1_TIP_PULSE_CHANGES,
@@ -87,9 +100,9 @@ export const ENGAGEMENT_VARIANTS = [
   {
     id: 'a1-dark',
     badge: 'Option A1 · Dark',
-    title: 'Tip + pulse · Dark (titled)',
+    title: 'Tip + pulse · Flora dark (titled)',
     highlightVariant: 'pulse',
-    guidanceAppearance: { type: 'dark', size: 'large', title: 'Next up' },
+    guidanceAppearance: FLORA_DARK_TITLED,
     thumb: 'tip-dark',
     launchpadHref: './a1-dark/',
     flowHref: './a1-dark/flow/',
@@ -98,7 +111,7 @@ export const ENGAGEMENT_VARIANTS = [
   {
     id: 'a1-compact',
     badge: 'Option A1 · Compact',
-    title: 'Tip + pulse · Light (medium)',
+    title: 'Tip + pulse · Light (medium titled)',
     highlightVariant: 'pulse',
     guidanceAppearance: { type: 'light', size: 'medium', title: 'Next up' },
     thumb: 'tip-compact',

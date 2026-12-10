@@ -76,6 +76,16 @@ const DONE_WIPE_EASING = 'cubic-bezier(0.33, 0, 0.2, 1)';
 const ACCORDION_MS = 360;
 const DONE_WIPE_MS = 720;
 const MARK_DONE_ADVANCE_MS = 1000;
+/** Wait for Launchpad to settle before drawing attention to the CTA. */
+const GUIDANCE_PULSE_DELAY_MS = 1000;
+/** Let one pulse beat land before the tip appears (~1/3 of the 2.2s breathe cycle). */
+const GUIDANCE_TIP_AFTER_PULSE_MS = 700;
+/**
+ * Tip + pulse auto-dismiss together after the tip has been readable.
+ * ~8s covers a short title+body read (~3s) plus a beat to act (~5s), about 3–4
+ * pulse cycles — long enough to notice, short enough to stop nagging.
+ */
+const GUIDANCE_AUTO_DISMISS_MS = 8000;
 const GLOW_SIZE = 216;
 
 // Task list / visual split — Figma 1027:86457 (flush grouped card, 392px visual pane).
@@ -1808,6 +1818,7 @@ function renderAccordionAction(
         type={guidanceTip.type}
         size={guidanceTip.size}
         title={guidanceTip.title}
+        placement={guidanceTip.placement}
       >
         {button}
       </RecommendedTaskGuidance>
@@ -2646,6 +2657,10 @@ export function V7Launchpad({
   const [pulseEmphasisDismissed, setPulseEmphasisDismissed] = useState(false);
   /** Recommended-task tip + CTA pulse clear once the user engages or dismisses. */
   const [guidanceDismissed, setGuidanceDismissed] = useState(false);
+  /** Staged reveal: pulse first, then tip (see GUIDANCE_* timing constants). */
+  const [guidancePulseReady, setGuidancePulseReady] = useState(false);
+  const [guidanceTipReady, setGuidanceTipReady] = useState(false);
+  const [guidanceSequenceId, setGuidanceSequenceId] = useState(0);
   const [wipingId, setWipingId] = useState(null);
   const [activeModal, setActiveModal] = useState(initialModal === 'ask-agent' ? 'ask-agent' : null);
   const [clipboardToast, setClipboardToast] = useState(null);
@@ -2758,8 +2773,41 @@ export function V7Launchpad({
       setPulseWashDismissed(false);
       setPulseEmphasisDismissed(false);
       setGuidanceDismissed(false);
+      setGuidanceSequenceId((id) => id + 1);
     }
   }, [highlightReady, highlightVariant]);
+
+  // Staged tip+pulse: delay → pulse → tip → joint auto-dismiss.
+  useEffect(() => {
+    if (!highlightReady || !isEngagementFocusVariant(highlightVariant) || guidanceDismissed) {
+      if (guidanceDismissed) {
+        setGuidancePulseReady(false);
+        setGuidanceTipReady(false);
+      }
+      return undefined;
+    }
+
+    setGuidancePulseReady(false);
+    setGuidanceTipReady(false);
+
+    if (prefersReducedMotion()) {
+      setGuidancePulseReady(true);
+      setGuidanceTipReady(true);
+      return undefined;
+    }
+
+    const timers = [];
+    timers.push(
+      window.setTimeout(() => setGuidancePulseReady(true), GUIDANCE_PULSE_DELAY_MS),
+    );
+    timers.push(
+      window.setTimeout(
+        () => setGuidanceTipReady(true),
+        GUIDANCE_PULSE_DELAY_MS + GUIDANCE_TIP_AFTER_PULSE_MS,
+      ),
+    );
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [highlightReady, highlightVariant, guidanceSequenceId, guidanceDismissed]);
 
   const dismissPulseWash = useCallback(() => {
     setPulseWashDismissed(true);
@@ -2771,7 +2819,15 @@ export function V7Launchpad({
 
   const dismissGuidance = useCallback(() => {
     setGuidanceDismissed(true);
+    setGuidancePulseReady(false);
+    setGuidanceTipReady(false);
   }, []);
+
+  useEffect(() => {
+    if (!guidanceTipReady || guidanceDismissed || prefersReducedMotion()) return undefined;
+    const timer = window.setTimeout(() => dismissGuidance(), GUIDANCE_AUTO_DISMISS_MS);
+    return () => window.clearTimeout(timer);
+  }, [guidanceTipReady, guidanceDismissed, dismissGuidance]);
 
   // Soft wash only for mask (B2). Tooltip + CTA pulse explorations skip wash.
   const pulseWashActive =
@@ -2784,9 +2840,10 @@ export function V7Launchpad({
   const toggle = (id) => {
     dismissPulseWash();
     if (id === focusTaskId) {
-      // Re-open the focus task → restore CTA/card breathe + guidance tip.
+      // Re-open the focus task → replay staged pulse → tip sequence.
       setPulseEmphasisDismissed(false);
       setGuidanceDismissed(false);
+      setGuidanceSequenceId((seq) => seq + 1);
     } else {
       dismissPulseEmphasis();
       dismissGuidance();
@@ -3063,20 +3120,23 @@ export function V7Launchpad({
       badgeTone,
       pulseAction:
         guidanceActive &&
+        guidancePulseReady &&
         (highlightVariant === 'pulse' || highlightVariant === 'card-breathe'),
-      maskAction: guidanceActive && highlightVariant === 'mask',
-      guidanceTip: guidanceActive
-        ? {
-            body: authoredDescription(task, false),
-            onDismiss: dismissGuidance,
-            type: guidanceAppearance?.type ?? 'light',
-            size: guidanceAppearance?.size ?? 'large',
-            title:
-              guidanceAppearance && 'title' in guidanceAppearance
-                ? guidanceAppearance.title
-                : 'Next up',
-          }
-        : null,
+      maskAction: guidanceActive && guidancePulseReady && highlightVariant === 'mask',
+      guidanceTip:
+        guidanceActive && guidanceTipReady
+          ? {
+              body: guidanceAppearance?.body ?? authoredDescription(task, false),
+              onDismiss: dismissGuidance,
+              type: guidanceAppearance?.type ?? 'light',
+              size: guidanceAppearance?.size ?? 'large',
+              title:
+                guidanceAppearance && 'title' in guidanceAppearance
+                  ? guidanceAppearance.title
+                  : 'Next up',
+              placement: guidanceAppearance?.placement ?? 'top-start',
+            }
+          : null,
       showChanges,
       changeLabels,
     };
