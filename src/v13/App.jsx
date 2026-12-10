@@ -24,6 +24,7 @@ import {
   ChangeAnnotationStyles,
   ChangesTogglePanel,
 } from './engagement/ChangeAnnotations';
+import { GuidanceImplPanel } from './engagement/GuidanceImplPanel';
 
 const SAMPLE_TICKET_ID = 'sample-ticket';
 
@@ -167,6 +168,8 @@ export default function App({
   changes = [],
   /** Flora Tooltip appearance for recommended-task guidance (A1 tip explorations). */
   guidanceAppearance = null,
+  /** Show on-screen tip+pulse engineering handoff panel. */
+  showGuidanceSpec = false,
 }) {
   const launchpadOnly = mode === 'launchpad';
   const openTaskId = useMemo(() => readOpenTaskFromUrl(), []);
@@ -192,7 +195,8 @@ export default function App({
   const [activeNavItem, setActiveNavItem] = useState(0);
   const [currentProduct, setCurrentProduct] = useState('admin-center');
   const [isSubnavExpanded, setIsSubnavExpanded] = useState(false);
-  const [copilotOpen, setCopilotOpen] = useState(true);
+  /* Figma 149:7737 layout frame has no Admin Copilot pane. */
+  const [copilotOpen, setCopilotOpen] = useState(!showGuidanceSpec);
 
   const [dropInKey, setDropInKey] = useState(0);
   const [flight, setFlight] = useState(null);
@@ -284,14 +288,17 @@ export default function App({
   }, []);
 
   const chip = (
-    <VariantChip>
-      <ChangesTogglePanel
-        changes={changes}
-        showChanges={showChanges}
-        onToggle={handleShowChangesToggle}
-        backHref={backHref}
-      />
-    </VariantChip>
+    <>
+      {showGuidanceSpec ? <GuidanceImplPanel defaultOpen={false} /> : null}
+      <VariantChip>
+        <ChangesTogglePanel
+          changes={changes}
+          showChanges={showChanges}
+          onToggle={handleShowChangesToggle}
+          backHref={backHref}
+        />
+      </VariantChip>
+    </>
   );
 
   if (stage === 'onboarding') {

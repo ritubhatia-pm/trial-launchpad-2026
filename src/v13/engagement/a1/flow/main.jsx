@@ -18,6 +18,7 @@ createRoot(document.getElementById('root')).render(
       summary={`${variant.title} — sample ticket → drop-in → tip + CTA pulse.`}
       backHref="../../"
       changes={variant.changes}
+      showGuidanceSpec
     />
     <PrototypeTools />
   </StrictMode>,

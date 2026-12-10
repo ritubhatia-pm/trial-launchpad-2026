@@ -18,6 +18,7 @@ createRoot(document.getElementById('root')).render(
       summary={variant.title}
       backHref="../"
       changes={variant.changes}
+      showGuidanceSpec
     />
     <PrototypeTools />
   </StrictMode>,

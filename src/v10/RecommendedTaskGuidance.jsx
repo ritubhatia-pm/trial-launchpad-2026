@@ -1,19 +1,51 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import styled, { createGlobalStyle } from 'styled-components';
-import { Tooltip } from '@zendesk-ui/react-components';
-import { PALETTE } from '@zendesk-ui/react-components';
+import { Tooltip, PALETTE } from '@zendesk-ui/react-components';
 import XIcon from '@zendeskgarden/svg-icons/src/16/x-stroke.svg?react';
+import {
+  GUIDANCE_MOTION,
+  GUIDANCE_TIP_ENTER_MS,
+  GUIDANCE_TIP_ENTER_SETTLE_MS,
+} from '../v13/engagement/guidanceMotion';
+
+const tipEnter = GUIDANCE_MOTION.tipEnter;
+const tipVisual = GUIDANCE_MOTION.tooltip;
 
 /**
- * Flora Code Connect maps to `@zendesk-ui/react-components` Tooltip.
- * Large + dark still uses Garden’s md radius / smaller shadow — nudge to Figma
- * Trial Launchpad Enhancement (149:7738): radius 16, menu medium shadow.
+ * Flora Code Connect Tooltip visual + enter motion.
+ * Animate the tip node only — never the Floating UI wrapper (that owns placement transform).
  */
 const FloraGuidanceTipStyles = createGlobalStyle`
+  @keyframes guidance-tip-in {
+    from {
+      opacity: ${tipEnter.fromOpacity};
+      transform: translate3d(0, ${tipEnter.fromTranslateYPx}px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
   [data-guidance-tip='true'][data-garden-id='tooltip.tooltip'] {
-    border-radius: 16px !important;
-    box-shadow: 0 16px 24px 0 rgba(12, 12, 13, 0.16) !important;
-    max-width: 270px !important;
+    border-radius: ${tipVisual.radiusPx}px !important;
+    box-shadow: ${tipVisual.shadow} !important;
+    max-width: ${tipVisual.maxWidthPx}px !important;
+    /* Garden default margin:8px shifts bottom-start tip right — keep only vertical gap. */
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    opacity: 0;
+  }
+
+  [data-guidance-tip='true'][data-guidance-tip-ready='true'][data-garden-id='tooltip.tooltip'] {
+    animation: guidance-tip-in ${GUIDANCE_TIP_ENTER_MS}ms ${tipEnter.easing} both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-guidance-tip='true'][data-garden-id='tooltip.tooltip'] {
+      opacity: 1;
+      animation: none;
+    }
   }
 `;
 
@@ -21,7 +53,7 @@ const TipLayout = styled.div`
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  max-width: 270px;
+  max-width: ${tipVisual.maxWidthPx}px;
 `;
 
 const TipCopy = styled.div`
@@ -60,49 +92,56 @@ const DismissButton = styled.button`
   }
 `;
 
-/**
- * Must forward a DOM ref — Floating UI anchors to this node.
- */
 const TriggerWrap = styled.span`
   display: inline-flex;
-  max-width: 100%;
-  vertical-align: top;
+  flex-shrink: 0;
+  vertical-align: middle;
 `;
 
 /**
  * Persistent, dismissible Launchpad guidance tip.
- * Flora Tooltip via `@zendesk-ui/react-components` (Code Connect) — not a direct
- * Garden import. Delayed `isVisible` avoids the controlled-ref Floating UI race.
+ * Flora Tooltip via `@zendesk-ui/react-components` (Code Connect).
  */
 export function RecommendedTaskGuidance({
   open,
   body,
   onDismiss,
   children,
-  placement = 'bottom-start',
-  type = 'dark',
-  size = 'large',
-  title = 'Try a customer question',
+  placement = tipVisual.placement,
+  type = tipVisual.type,
+  size = tipVisual.size,
+  title = tipVisual.title,
 }) {
   const titleId = useId();
   const bodyId = useId();
   const isDark = type === 'dark';
   const rootRef = useRef(null);
   const [visible, setVisible] = useState(false);
+  const [ready, setReady] = useState(false);
 
+  // 1) Mount trigger + tip after open; 2) settle Floating UI; 3) run enter animation.
   useEffect(() => {
     if (!open || !body) {
       setVisible(false);
+      setReady(false);
       return undefined;
     }
+
+    let settleTimer = 0;
     let frame2 = 0;
     const frame1 = window.requestAnimationFrame(() => {
-      frame2 = window.requestAnimationFrame(() => setVisible(true));
+      frame2 = window.requestAnimationFrame(() => {
+        setVisible(true);
+        settleTimer = window.setTimeout(() => setReady(true), GUIDANCE_TIP_ENTER_SETTLE_MS);
+      });
     });
+
     return () => {
       window.cancelAnimationFrame(frame1);
       window.cancelAnimationFrame(frame2);
+      window.clearTimeout(settleTimer);
       setVisible(false);
+      setReady(false);
     };
   }, [open, body]);
 
@@ -156,6 +195,7 @@ export function RecommendedTaskGuidance({
         isVisible={visible}
         appendToNode={typeof document !== 'undefined' ? document.body : undefined}
         data-guidance-tip="true"
+        data-guidance-tip-ready={ready ? 'true' : 'false'}
         content={
           <TipLayout>
             <TipCopy>

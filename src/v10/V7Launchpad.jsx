@@ -41,6 +41,13 @@ import {
 } from './ReviewModals';
 import { V7PostTrialLaunchpadScreen } from './V7PostTrialLaunchpad';
 import { RecommendedTaskGuidance } from './RecommendedTaskGuidance';
+import {
+  GUIDANCE_AUTO_DISMISS_MS,
+  GUIDANCE_MOTION,
+  GUIDANCE_PULSE_CYCLE_MS,
+  GUIDANCE_PULSE_DELAY_MS,
+  GUIDANCE_TIP_AFTER_PULSE_MS,
+} from '../v13/engagement/guidanceMotion';
 
 const palette = PALETTE;
 
@@ -76,16 +83,6 @@ const DONE_WIPE_EASING = 'cubic-bezier(0.33, 0, 0.2, 1)';
 const ACCORDION_MS = 360;
 const DONE_WIPE_MS = 720;
 const MARK_DONE_ADVANCE_MS = 1000;
-/** Wait for Launchpad to settle before drawing attention to the CTA. */
-const GUIDANCE_PULSE_DELAY_MS = 1000;
-/** Let one pulse beat land before the tip appears (~1/3 of the 2.2s breathe cycle). */
-const GUIDANCE_TIP_AFTER_PULSE_MS = 700;
-/**
- * Tip + pulse auto-dismiss together after the tip has been readable.
- * ~8s covers a short title+body read (~3s) plus a beat to act (~5s), about 3–4
- * pulse cycles — long enough to notice, short enough to stop nagging.
- */
-const GUIDANCE_AUTO_DISMISS_MS = 8000;
 const GLOW_SIZE = 216;
 
 // Task list / visual split — Figma 1027:86457 (flush grouped card, 392px visual pane).
@@ -240,20 +237,19 @@ const checkPopIn = keyframes`
   }
 `;
 
-/* Stronger attention ring on the next primary CTA. */
+/* Soft attention ring on the next primary CTA — values from guidanceMotion.js */
+/* Figma 149:7754 — dual soft rings; button size stays fixed. */
 const ctaAttentionPulse = keyframes`
   0%,
   100% {
     box-shadow:
-      0 0 0 0 rgba(47, 57, 65, 0.42),
-      0 0 0 0 rgba(64, 108, 196, 0.28);
-    transform: scale(1);
+      0 0 0 ${GUIDANCE_MOTION.pulse.ringRestPx}px ${GUIDANCE_MOTION.pulse.ringRestColor},
+      0 0 0 ${GUIDANCE_MOTION.pulse.glowRestPx}px ${GUIDANCE_MOTION.pulse.glowRestColor};
   }
   50% {
     box-shadow:
-      0 0 0 7px rgba(47, 57, 65, 0.14),
-      0 0 0 14px rgba(64, 108, 196, 0);
-    transform: scale(1.035);
+      0 0 0 ${GUIDANCE_MOTION.pulse.ringPeakPx}px ${GUIDANCE_MOTION.pulse.ringPeakColor},
+      0 0 0 ${GUIDANCE_MOTION.pulse.glowPeakPx}px ${GUIDANCE_MOTION.pulse.glowPeakColor};
   }
 `;
 
@@ -765,7 +761,8 @@ const AccordionItem = styled.li`
   gap: ${({ $open }) => ($open ? '32px' : '0')};
   position: relative;
   overflow: visible;
-  padding: ${({ $open }) => ($open ? '24px 20px 32px' : '20px')};
+  /* Open card: Figma 162:4588 — pt24 pb40 px20 */
+  padding: ${({ $open }) => ($open ? GUIDANCE_MOTION.openCard.padding : '20px')};
   min-height: ${({ $open }) => ($open ? 'auto' : 'auto')};
   box-sizing: border-box;
   justify-content: ${({ $open }) => ($open ? 'flex-start' : 'center')};
@@ -880,18 +877,23 @@ const AccordionItem = styled.li`
       animation: ${highlightRevealIn} 0.5s ${SECTION_EASING} both;
     `}
 
-  ${({ $highlight, $highlightVariant }) =>
+  ${({ $highlight, $highlightVariant, $open }) =>
     $highlight &&
     ($highlightVariant === 'pulse' || $highlightVariant === 'mask') &&
     css`
       z-index: 4;
-      border-radius: 10px;
-      background-color: #eef3fb;
-      box-shadow:
-        0 0 0 1px rgba(105, 140, 211, 0.28),
-        0 10px 24px rgba(64, 108, 196, 0.12);
-      /* Card stays still — attention lives on the primary CTA treatment. */
-      animation: ${highlightRevealIn} 0.35s ${SECTION_EASING} both;
+      /* Open Ask AI (Figma 162:4588): blue/100 only — CTA owns the pulse, not the card. */
+      border-radius: ${$open ? '0' : '10px'};
+      background-color: ${$open ? flora.blue100 : '#eef3fb'};
+      box-shadow: ${$open
+        ? 'none'
+        : `0 0 0 1px rgba(105, 140, 211, 0.28),
+        0 10px 24px rgba(64, 108, 196, 0.12)`};
+      /* No card scale/reveal — open recommended task stays still. */
+      ${!$open &&
+      css`
+        animation: ${highlightRevealIn} 0.35s ${SECTION_EASING} both;
+      `}
     `}
 
   ${({ $highlight, $highlightVariant }) =>
@@ -1094,7 +1096,8 @@ const MarkAsDoneFooter = styled.div`
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  padding-left: 10px;
+  /* Align under title text — status 40 + gap 12 (Figma 162:4597 pl-52) */
+  padding-left: ${GUIDANCE_MOTION.openCard.actionsIndentPx}px;
   box-sizing: border-box;
   animation: ${actionsReveal} ${ACCORDION_MS}ms ${SECTION_EASING} both;
 
@@ -1110,6 +1113,8 @@ const MarkAsDoneFooter = styled.div`
 const AccordionExpand = styled.div`
   display: grid;
   grid-template-rows: ${({ $open }) => ($open ? '1fr' : '0fr')};
+  /* Open: don't clip CTA ring. Closed: keep collapse clip. */
+  overflow: ${({ $open }) => ($open ? 'visible' : 'hidden')};
   transition: grid-template-rows ${ACCORDION_MS}ms ${SECTION_EASING};
 
   @media (prefers-reduced-motion: reduce) {
@@ -1118,15 +1123,16 @@ const AccordionExpand = styled.div`
 `;
 
 const AccordionExpandInner = styled.div`
-  overflow: ${({ $maskRoom }) => ($maskRoom ? 'visible' : 'hidden')};
-  min-height: 0;
+  /* Open cards must stay overflow:visible — min-height:0 + grid can coerce to auto/clip. */
+  overflow: ${({ $open }) => ($open ? 'visible' : 'hidden')};
+  min-height: ${({ $open }) => ($open ? 'auto' : '0')};
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 32px;
-  /* Extra room so CTA pulse rings / mask edges aren't clipped. */
-  padding-top: ${({ $pulseRoom, $maskRoom }) => ($pulseRoom || $maskRoom ? '16px' : '0')};
-  margin-top: ${({ $pulseRoom, $maskRoom }) => ($pulseRoom || $maskRoom ? '-8px' : '0')};
+  gap: ${GUIDANCE_MOTION.openCard.sectionGapPx}px;
+  /* Soft dual-ring pulse (~4.4px) needs a little vertical clearance only for mask. */
+  padding-top: ${({ $maskRoom }) => ($maskRoom ? '16px' : '0')};
+  margin-top: ${({ $maskRoom }) => ($maskRoom ? '-8px' : '0')};
 
   @media (max-width: 480px) {
     gap: 16px;
@@ -1138,22 +1144,13 @@ const AccordionActionsAnimated = styled.div`
   align-items: center;
   justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: ${GUIDANCE_MOTION.openCard.actionsGapPx}px;
   width: 100%;
   margin: 0;
-  padding: ${({ $pulseRoom, $maskRoom }) =>
-    $pulseRoom || $maskRoom ? '4px 16px 6px 10px' : '0 0 0 10px'};
+  /* Body indent under title — Figma 162:4596 pl-52. Keep padding stable when pulse arms. */
+  padding: 0 0 0 ${GUIDANCE_MOTION.openCard.actionsIndentPx}px;
   box-sizing: border-box;
   animation: ${actionsReveal} ${ACCORDION_MS}ms ${SECTION_EASING} both;
-
-  /* Extra room after a pulsing/masked primary so secondary CTAs clear the ring. */
-  ${({ $pulseRoom, $maskRoom }) =>
-    ($pulseRoom || $maskRoom) &&
-    css`
-      & > [data-accordion-action][data-variant='primary'] {
-        margin-right: 16px;
-      }
-    `}
 
   @media (max-width: 480px) {
     justify-content: center;
@@ -1169,14 +1166,6 @@ const AccordionActionsAnimated = styled.div`
       padding-left: 8px;
       padding-right: 8px;
     }
-
-    ${({ $pulseRoom, $maskRoom }) =>
-      ($pulseRoom || $maskRoom) &&
-      css`
-        & > [data-accordion-action][data-variant='primary'] {
-          margin-right: 8px;
-        }
-      `}
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1320,6 +1309,8 @@ const PillButton = styled.button`
   font-weight: 600;
   line-height: 20px;
   letter-spacing: -0.154px;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 
@@ -1334,9 +1325,21 @@ const PillButton = styled.button`
   }
 `;
 
+/* Gives the dual-ring box-shadow space to paint without shifting CTA layout. */
+const PulseRingRoom = styled.span`
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 6px;
+  margin: -6px;
+  line-height: 0;
+  vertical-align: middle;
+`;
+
 const PrimaryButton = styled(PillButton)`
+  /* Match PillButton / secondary vertical padding so labels share one baseline. */
   height: 40px;
-  padding: 10px 16px;
+  padding: 0 20px;
   background: ${flora.emphasis};
   color: ${palette.white};
 
@@ -1345,12 +1348,14 @@ const PrimaryButton = styled(PillButton)`
     css`
       position: relative;
       z-index: 1;
-      animation: ${ctaAttentionPulse} 2.2s ease-in-out infinite;
+      animation: ${ctaAttentionPulse} ${GUIDANCE_PULSE_CYCLE_MS}ms
+        ${GUIDANCE_MOTION.pulse.easing} infinite;
 
       @media (prefers-reduced-motion: reduce) {
         animation: none;
-        transform: none;
-        box-shadow: 0 0 0 4px rgba(47, 57, 65, 0.2);
+        box-shadow:
+          0 0 0 ${GUIDANCE_MOTION.pulse.ringPeakPx}px ${GUIDANCE_MOTION.pulse.ringPeakColor},
+          0 0 0 ${GUIDANCE_MOTION.pulse.glowPeakPx}px ${GUIDANCE_MOTION.pulse.glowPeakColor};
       }
     `}
 
@@ -1808,6 +1813,13 @@ function renderAccordionAction(
     </Btn>
   );
 
+  /* Padding creates paint room for the dual-ring; negative margin keeps layout stable. */
+  const ringRoomButton = pulseAttention ? (
+    <PulseRingRoom key={action.label}>{button}</PulseRingRoom>
+  ) : (
+    button
+  );
+
   if (guidanceTip && action.variant === 'primary') {
     return (
       <RecommendedTaskGuidance
@@ -1820,12 +1832,16 @@ function renderAccordionAction(
         title={guidanceTip.title}
         placement={guidanceTip.placement}
       >
-        {button}
+        {ringRoomButton}
       </RecommendedTaskGuidance>
     );
   }
 
-  return <span key={action.label}>{button}</span>;
+  return pulseAttention ? (
+    ringRoomButton
+  ) : (
+    <span key={action.label}>{button}</span>
+  );
 }
 
 function renderHeadedColumnActions(actions) {
@@ -2055,7 +2071,11 @@ const TrialAccordionItem = forwardRef(function TrialAccordionItem(
       </AccordionHeaderRow>
 
       <AccordionExpand $open={open}>
-        <AccordionExpandInner $pulseRoom={pulseAction} $maskRoom={maskAction}>
+        <AccordionExpandInner
+          $open={open}
+          $pulseRoom={pulseAction}
+          $maskRoom={maskAction}
+        >
           {open && actions.length > 0 && (
             <CtaMaskHighlight active={maskAction}>
               <AccordionActionsAnimated $pulseRoom={pulseAction} $maskRoom={maskAction}>
