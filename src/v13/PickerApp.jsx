@@ -1,18 +1,23 @@
 import styled, { createGlobalStyle } from 'styled-components';
 
+/* Undo index.css body { height:100vh; overflow:hidden } so this picker can scroll. */
 const RootFill = createGlobalStyle`
   html, body, #root {
     margin: 0;
     padding: 0;
     width: 100%;
     min-height: 100%;
-    height: 100%;
+    height: auto !important;
+    overflow: auto !important;
+    overflow-x: hidden !important;
     background: #f8f9f9;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 `;
 
 const Page = styled.main`
+  position: relative;
+  z-index: 0;
   max-width: 780px;
   margin: 0 auto;
   padding: 48px 24px 64px;

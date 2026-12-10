@@ -112,11 +112,15 @@ import{a as e,c as t,f as n,i as r,n as i,r as a,t as o,u as s}from"./jsx-runtim
     padding: 0;
     width: 100%;
     min-height: 100%;
-    height: 100%;
+    height: auto !important;
+    overflow: auto !important;
+    overflow-x: hidden !important;
     background: #f8f9f9;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 `,T=e.main`
+  position: relative;
+  z-index: 0;
   max-width: 720px;
   margin: 0 auto;
   padding: 56px 24px 72px;

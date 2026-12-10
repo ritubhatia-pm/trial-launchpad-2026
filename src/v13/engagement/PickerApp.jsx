@@ -2,19 +2,24 @@ import styled, { createGlobalStyle } from 'styled-components';
 import { CONTENT_BASELINE, ENGAGEMENT_VARIANTS } from './variants';
 import { OptionThumb } from './OptionThumb';
 
+/* Hub is a long scrolling page — undo index.css body { height:100vh; overflow:hidden }. */
 const RootFill = createGlobalStyle`
   html, body, #root {
     margin: 0;
     padding: 0;
     width: 100%;
     min-height: 100%;
-    height: 100%;
+    height: auto !important;
+    overflow: auto !important;
+    overflow-x: hidden !important;
     background: #f8f9f9;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 `;
 
 const Page = styled.main`
+  position: relative;
+  z-index: 0;
   max-width: 720px;
   margin: 0 auto;
   padding: 56px 24px 72px;

@@ -4,11 +4,15 @@ import{a as e,c as t,f as n,r,t as i,u as a}from"./jsx-runtime-CVKsFo_p.js";/* e
     padding: 0;
     width: 100%;
     min-height: 100%;
-    height: 100%;
+    height: auto !important;
+    overflow: auto !important;
+    overflow-x: hidden !important;
     background: #f8f9f9;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 `,u=e.main`
+  position: relative;
+  z-index: 0;
   max-width: 780px;
   margin: 0 auto;
   padding: 48px 24px 64px;
