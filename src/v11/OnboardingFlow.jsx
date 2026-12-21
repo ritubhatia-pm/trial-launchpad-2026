@@ -25,6 +25,8 @@ import {
   RETAIL_SKILLS,
 } from './domainProfile';
 import { getStoryboardFrameFromSearch } from './storyboardFrames';
+import { getTrialGoal, TRIAL_GOALS } from './trialGoals';
+import { BrandSidePreview } from '../v12/BrandSidePreview';
 import { tone, type } from './flora';
 
 /** Demo signup may prefill a URL; empty = ask, don’t pretend we found one. */
@@ -128,7 +130,7 @@ const Page = styled.div`
   background: ${({ theme }) => tone(theme, 'canvas')};
   color: ${({ theme }) => tone(theme, 'titleFg')};
   position: relative;
-  overflow: hidden;
+  overflow: ${({ $scroll }) => ($scroll ? 'auto' : 'hidden')};
   font-family: ${({ theme }) => theme?.fonts?.system || 'system-ui, sans-serif'};
 
   /* The setup card grows as rows complete; pin it so the title doesn't drift. */
@@ -316,13 +318,43 @@ const BackButton = styled(IconButton)`
   left: ${({ $modal }) => ($modal ? '12px' : '24px')};
 `;
 
+const VariationBar = styled.div`
+  position: fixed;
+  z-index: 6;
+  top: 14px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+`;
+
+const VariationChoice = styled.button`
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid ${({ theme }) => tone(theme, 'border')};
+  border-radius: ${({ theme }) => theme.borderRadii.full};
+  background: ${({ theme, $on }) =>
+    $on ? tone(theme, 'titleFg') : tone(theme, 'surface')};
+  ${type.sm}
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: ${({ theme, $on }) => ($on ? tone(theme, 'surface') : tone(theme, 'titleFg'))};
+  cursor: pointer;
+`;
+
+function readHelpLayout() {
+  if (typeof window === 'undefined') return 'same';
+  return new URLSearchParams(window.location.search).get('helpLayout') === 'separate'
+    ? 'separate'
+    : 'same';
+}
+
 const Stage = styled.div`
   position: relative;
   z-index: 1;
   width: 100%;
-  /* Welcome: 640px so longer first names don’t wrap the title. Setup/review: 960. */
+  /* Welcome column matches the reference: intro, field, and Continue share one width. */
   max-width: ${({ $modal, $wide, $welcome }) =>
-    $modal ? '420px' : $wide ? '960px' : $welcome ? '640px' : '480px'};
+    $modal ? '420px' : $wide ? '960px' : $welcome ? '520px' : '480px'};
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -359,8 +391,8 @@ const TeaserBlock = styled.div`
   z-index: 2;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: ${({ $left }) => ($left ? 'stretch' : 'center')};
+  text-align: ${({ $left }) => ($left ? 'left' : 'center')};
   box-sizing: border-box;
   padding: ${({ $modal }) => ($modal ? '0' : '0 16px')};
   width: 100%;
@@ -387,22 +419,16 @@ const TitleCluster = styled.div`
 
 const TeaserTitle = styled.h1`
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   ${type.h1}
   color: ${({ theme }) => tone(theme, 'titleFg')};
   text-wrap: balance;
 
   @media (max-width: 380px) {
     text-wrap: balance;
-  }
-`;
-
-const TitleWord = styled.span`
-  display: inline-block;
-  animation: ${welcomeLift} 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: ${({ $delay }) => `${$delay}ms`};
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
   }
 `;
 
@@ -447,79 +473,227 @@ const TeaserSpinnerSlot = styled.div`
   }
 `;
 
-/** Supporting line under the static title. */
-const LeadLine = styled.p`
-  margin: ${({ $show }) => ($show ? '8px 0 0' : '0')};
-  max-width: 100%;
-  font-size: 14px;
-  line-height: 20px;
-  letter-spacing: -0.154px;
-  color: ${({ theme }) => tone(theme, 'bodyFg')};
+const Chat = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
   text-align: center;
-  text-wrap: balance;
-  opacity: ${({ $show }) => ($show ? 1 : 0)};
-  max-height: ${({ $show }) => ($show ? '6em' : '0')};
-  overflow: hidden;
-  transform: translateY(${({ $show }) => ($show ? '0' : '6px')});
-  ${({ $show }) =>
-    $show &&
-    css`
-      animation: ${welcomeLift} 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.68s both;
-    `}
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    opacity: ${({ $show }) => ($show ? 1 : 0)};
-    transform: none;
-    max-height: ${({ $show }) => ($show ? '6em' : '0')};
-  }
 `;
 
-const WebsiteEnter = styled.div`
+const WelcomeCopy = styled.p`
+  margin: 16px 0 0;
+  width: 100%;
+  ${type.md}
+  text-align: center;
+  color: ${({ theme }) => tone(theme, 'bodyFg')};
+`;
+
+const WebsiteForm = styled.form`
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0;
-  /* Section break: title cluster → field (Flora 8×3) */
-  margin-top: ${({ $show }) => ($show ? '24px' : '0')};
-  pointer-events: ${({ $show }) => ($show ? 'auto' : 'none')};
+  gap: 16px;
+  margin-top: 28px;
+  text-align: left;
 
-  > * {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  ${({ $show }) =>
-    $show &&
-    css`
-      > * {
-        animation: ${welcomeLift} 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
-      }
-
-      > *:nth-child(1) {
-        animation-delay: 0.8s;
-      }
-      > *:nth-child(2) {
-        animation-delay: 0.96s;
-      }
-    `}
-
-  @media (prefers-reduced-motion: reduce) {
-    > * {
-      opacity: ${({ $show }) => ($show ? 1 : 0)};
-      transform: none;
-      animation: none !important;
-    }
+  label {
+    justify-content: flex-start;
+    text-align: left;
+    width: 100%;
   }
 `;
 
-/** Groups confirm + alternate so they share one decision zone. */
-const DecisionBlock = styled.div`
+const Insight = styled.div`
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  margin-top: ${({ theme }) => theme.space.sm};
+  gap: 16px;
+  text-align: left;
+`;
+
+const InsightLead = styled.p`
+  margin: 8px 0 0;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+`;
+
+const InsightList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 0 18px;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, 'bodyFg')};
+`;
+
+const InsightPoint = styled.li`
+  margin: 0;
+  padding: 0;
+
+  strong {
+    font-weight: ${({ theme }) => theme.fontWeights.semibold};
+    color: ${({ theme }) => tone(theme, 'titleFg')};
+  }
+`;
+
+const InsightTitle = styled.h1`
+  margin: 0;
+  text-align: left;
+  ${type.h1}
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+`;
+
+const InsightAsk = styled.p`
+  margin: 8px 0 0;
+  ${type.md}
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  text-align: left;
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+`;
+
+const Followups = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+`;
+
+const ExploreOption = styled.button`
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid ${({ theme }) => tone(theme, 'border')};
+  border-radius: ${({ theme }) => theme.borderRadii.md};
+  background: ${({ theme, $selected }) =>
+    $selected ? tone(theme, 'emphasis') : tone(theme, 'surface')};
+  ${type.md}
+  text-align: left;
+  cursor: pointer;
+  color: ${({ theme, $selected }) =>
+    $selected ? tone(theme, 'onEmphasis') : tone(theme, 'bodyFg')};
+
+  strong {
+    font-weight: ${({ theme }) => theme.fontWeights.semibold};
+    color: ${({ theme, $selected }) =>
+      $selected ? tone(theme, 'onEmphasis') : tone(theme, 'titleFg')};
+  }
+
+  &:hover {
+    border-color: ${({ theme }) => tone(theme, 'link')};
+  }
+`;
+
+const COLLEGE_DOOR_OPTIONS = [
+  {
+    id: 'ai-support',
+    title: 'Answer common questions instantly:',
+    body: 'Give educators 24/7 answers about test setup, printable PDFs, reports, and white-labeled materials using your existing content.',
+  },
+  {
+    id: 'help-centre',
+    title: 'Build a self-service Help Centre:',
+    body: 'Make helpful guides and answers easy to find.',
+  },
+  {
+    id: 'conversations',
+    title: 'Manage support conversations in one place:',
+    body: 'Give your team the context to respond and follow up, so nothing gets missed.',
+  },
+];
+
+const CtaRow = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+`;
+
+const SkipAction = styled.button`
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  ${type.md}
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => tone(theme, 'link')};
+    outline-offset: 4px;
+  }
+`;
+
+const AssistantText = styled.p`
+  margin: 0;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+  text-wrap: pretty;
+
+  strong {
+    font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  }
+`;
+
+const AssistantHint = styled.p`
+  margin: 4px 0 0;
+  ${type.sm}
+  color: ${({ theme }) => tone(theme, 'bodyFg')};
+`;
+
+const ChoiceRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+`;
+
+const Choice = styled.button`
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: ${({ theme }) => theme.borderRadii.full};
+  background: ${({ theme, $selected }) =>
+    $selected ? tone(theme, 'emphasis') : tone(theme, 'recessed')};
+  ${type.md}
+  color: ${({ theme, $selected }) =>
+    $selected ? tone(theme, 'onEmphasis') : tone(theme, 'titleFg')};
+  cursor: pointer;
+  text-align: left;
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px ${({ theme }) => tone(theme, 'border')};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => tone(theme, 'link')};
+    outline-offset: 2px;
+  }
+`;
+
+const ReplyBubble = styled.p`
+  align-self: center;
+  max-width: 85%;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 16px 16px 4px 16px;
+  background: ${({ theme }) => tone(theme, 'recessed')};
+  ${type.md}
+  color: ${({ theme }) => tone(theme, 'titleFg')};
 `;
 
 /** Open stack — no card chrome around the generating/review beat. */
@@ -683,6 +857,16 @@ const RETAIL_BUILD_TIMELINE = {
 };
 
 const buildTimelineFor = (retail) => (retail ? RETAIL_BUILD_TIMELINE : BUILD_TIMELINE);
+
+/** Help Centre setup: read the site, then write articles, then the agent and a ticket. */
+const HELP_CENTRE_TIMELINE = {
+  crawl: { start: 200, artifacts: [700, 1200, 1700], done: 2100 },
+  knowledge: { start: 2400, artifacts: [3000, 3600, 4200], done: 4600 },
+  agent: { start: 5000, artifacts: [], done: 6400 },
+  ticket: { start: 6800, artifacts: [], done: 8200 },
+  review: 8800,
+  brand: { wash: 400, logo: 1000, identity: 1600, blurb: 2400, tags: 3200 },
+};
 
 const BUILD_DONE_MS = Number.MAX_SAFE_INTEGER;
 
@@ -1470,6 +1654,610 @@ function PersonalizationPanel({
   );
 }
 
+const SameScreenColumn = styled.div`
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+`;
+
+const SetupBoard = styled.div`
+  display: grid;
+  grid-template-columns: ${({ $single }) =>
+    $single ? 'minmax(0, 1fr)' : 'minmax(0, 1.08fr) minmax(0, 0.92fr)'};
+  gap: 16px;
+  width: 100%;
+  align-items: stretch;
+  text-align: left;
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+`;
+
+const SetupList = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: ${({ theme }) => tone(theme, 'surface')};
+  border: 1px solid ${({ theme }) => tone(theme, 'border')};
+  border-radius: ${({ theme }) => theme.borderRadii.lg};
+  overflow: hidden;
+`;
+
+const SetupRow = styled.div`
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-top: 1px solid ${({ theme }) => tone(theme, 'border')};
+
+  &:first-child {
+    border-top: 0;
+  }
+`;
+
+const SetupMark = styled.span`
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  color: ${({ theme }) => tone(theme, 'success')};
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+`;
+
+const SetupPending = styled.span`
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid ${({ theme }) => tone(theme, 'border')};
+`;
+
+const SetupCopy = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+`;
+
+const SetupTitle = styled.p`
+  margin: 0;
+  ${type.md}
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: ${({ theme, $pending }) =>
+    tone(theme, $pending ? 'bodyFg' : 'titleFg')};
+`;
+
+const PageLinks = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+`;
+
+const PageLink = styled.a`
+  ${type.sm}
+  color: ${({ theme }) => tone(theme, 'link')};
+  text-decoration: underline;
+  text-underline-offset: 2px;
+`;
+
+const ArticleChips = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+`;
+
+const ArticleChip = styled.span`
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: ${({ theme }) => theme.borderRadii.full};
+  background: ${({ theme }) => tone(theme, 'recessed')};
+  ${type.sm}
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+`;
+
+const TryTicket = styled.button`
+  margin: 28px auto 0;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: ${({ theme }) => theme.borderRadii.full};
+  background: ${({ theme }) => tone(theme, 'titleFg')};
+  ${type.md}
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: ${({ theme }) => tone(theme, 'surface')};
+  cursor: pointer;
+`;
+
+function helpCentreItems(profile) {
+  const host = profile.host || 'your website';
+  const pages = (profile.pages || [`https://${host}`]).slice(0, 3).map((url) => {
+    const raw = String(url);
+    return {
+      text: raw.replace(/^https?:\/\//, '').replace(/\/$/, ''),
+      href: /^https?:\/\//i.test(raw) ? raw : `https://${raw}`,
+    };
+  });
+  const articles = (profile.articles || []).slice(0, 3);
+  return [
+    {
+      id: 'crawl',
+      waiting: `Reading pages from ${host}`,
+      loading: `Reading pages from ${host}`,
+      done: `Read pages from ${host}`,
+      pages,
+    },
+    {
+      id: 'knowledge',
+      waiting: 'Writing knowledge base articles',
+      loading: 'Writing knowledge base articles',
+      done: 'Wrote knowledge base articles',
+      articles,
+      more: (profile.articles || []).length > 3,
+    },
+    {
+      id: 'agent',
+      waiting: 'Building an AI agent that knows your business',
+      loading: 'Building an AI agent that knows your business',
+      done: 'Built an AI agent that knows your business',
+    },
+    {
+      id: 'ticket',
+      waiting: 'Creating a sample ticket',
+      loading: 'Creating a sample ticket',
+      done: 'Created a sample ticket',
+    },
+  ];
+}
+
+function HelpCentreSetup({
+  profile,
+  description,
+  logoSrc,
+  brandTheme,
+  t,
+  complete,
+  onTry,
+  checklistOnly = false,
+}) {
+  const items = helpCentreItems(profile).map((item) => ({
+    ...item,
+    ...itemProgress(
+      item.id,
+      (item.pages || item.articles || []).length,
+      t,
+      HELP_CENTRE_TIMELINE,
+    ),
+  }));
+  const sideProfile = {
+    ...profile,
+    description: description || profile.description,
+    tags: ['Fintech / Construction Lending', 'Finance', 'Financial institutions'],
+  };
+
+  return (
+    <>
+      <SetupBoard $single={checklistOnly}>
+        <SetupList>
+          {items.map((item) => {
+            const label =
+              item.state === 'done'
+                ? item.done
+                : item.state === 'loading'
+                  ? item.loading
+                  : item.waiting;
+            return (
+              <SetupRow key={item.id}>
+                <SetupMark>
+                  {item.state === 'done' ? (
+                    <CircleCheckIcon aria-label="Done" />
+                  ) : item.state === 'loading' ? (
+                    <StatusSpinner size={16} label={item.loading} />
+                  ) : (
+                    <SetupPending aria-hidden="true" />
+                  )}
+                </SetupMark>
+                <SetupCopy>
+                  <SetupTitle $pending={item.state === 'pending'}>{label}</SetupTitle>
+                  {item.pages && item.state !== 'pending' ? (
+                    <PageLinks>
+                      {item.pages.map((page, index) =>
+                        index < item.revealed ? (
+                          <li key={page.href}>
+                            <PageLink
+                              href={page.href}
+                              onClick={(event) => event.preventDefault()}
+                            >
+                              {page.text}
+                            </PageLink>
+                          </li>
+                        ) : null,
+                      )}
+                    </PageLinks>
+                  ) : null}
+                  {item.articles && item.state !== 'pending' ? (
+                    <ArticleChips>
+                      {item.articles.map((article, index) =>
+                        index < item.revealed ? (
+                          <ArticleChip key={article.title}>{article.title}</ArticleChip>
+                        ) : null,
+                      )}
+                      {item.more && item.revealed >= item.articles.length ? (
+                        <ArticleChip>and more</ArticleChip>
+                      ) : null}
+                    </ArticleChips>
+                  ) : null}
+                </SetupCopy>
+              </SetupRow>
+            );
+          })}
+        </SetupList>
+        {checklistOnly ? null : (
+          <BrandSidePreview
+            profile={sideProfile}
+            logoSrc={logoSrc}
+            faviconSrc={logoSrc}
+            brandTheme={brandTheme}
+            variant="wash-tags"
+            reveal={{
+              wash: t >= HELP_CENTRE_TIMELINE.brand.wash,
+              logo: t >= HELP_CENTRE_TIMELINE.brand.logo,
+              identity: t >= HELP_CENTRE_TIMELINE.brand.identity,
+              blurb: t >= HELP_CENTRE_TIMELINE.brand.blurb,
+              tags: t >= HELP_CENTRE_TIMELINE.brand.tags,
+            }}
+          />
+        )}
+      </SetupBoard>
+      {complete && !checklistOnly ? (
+        <TryTicket type="button" onClick={onTry}>
+          Preview my Help Centre
+        </TryTicket>
+      ) : null}
+    </>
+  );
+}
+
+const HELP_CENTRE_DRAFTS = [
+  {
+    title: 'How draw requests work',
+    category: 'Draw requests',
+    overview:
+      'When you fund a project with Swift Finance, a draw request moves completed work into a payment. This article covers how to start a request, what to attach, and what happens after you submit.',
+    body: `When you fund a project with Swift Finance, a draw request moves completed work into a payment.
+
+Steps
+• Open the loan and select New draw request.
+• Add the amount for each budget line and attach invoices or lien waivers.
+• Submit. Your lender is notified and an inspection is requested automatically.
+
+Good to know
+• You can save a draft and finish it later.
+• You'll get an email at each step: inspection, review, and approval.`,
+  },
+  {
+    title: 'Lender dashboard overview',
+    category: 'Lender tools',
+    overview:
+      'The lender dashboard brings loans, draw requests, and inspections into one place. This article covers what you can review and how to follow a request through approval.',
+    body: `The lender dashboard is where Swift Finance brings loans, draw requests, and inspections together.
+
+What you can do
+• See which draws are waiting on an inspection or a review.
+• Open a loan to check the budget, documents, and people on it.
+• Approve a draw once the inspection report is in.
+
+Most reviews finish within one business day of the inspection report.`,
+  },
+  {
+    title: 'Inspection scheduling FAQ',
+    category: 'Inspections',
+    overview:
+      'Every draw request needs a site inspection before a lender can approve it. This article covers how inspections are booked and where to see the report.',
+    body: `Every draw request needs a site inspection before your lender can approve it.
+
+How it works
+• Swift Finance requests an inspection as soon as you submit a draw.
+• The inspector contacts the site contact on the loan to pick a time.
+• Most inspections happen within 2–3 business days.
+
+After the visit, the report is uploaded to the draw. You can see the status any time under Inspections.`,
+  },
+];
+
+const DraftThread = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+`;
+
+const ArticleShell = styled.div`
+  position: relative;
+  padding: 28px 8px 8px;
+  border-radius: ${({ theme }) => theme.borderRadii.lg};
+  background: ${({ theme }) => tone(theme, 'setupSoft')};
+`;
+
+const ArticleKind = styled.span`
+  position: absolute;
+  top: 6px;
+  left: 16px;
+  ${type.sm}
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: ${({ theme }) => tone(theme, 'setupMuted')};
+`;
+
+const ArticleCard = styled.article`
+  padding: 16px 16px 14px;
+  border-radius: ${({ theme }) => theme.borderRadii.md};
+  background: ${({ theme }) => tone(theme, 'surface')};
+  border: 1px solid ${({ theme }) => tone(theme, 'border')};
+`;
+
+const ArticleTitle = styled.p`
+  margin: 0;
+  ${type.md}
+  font-size: ${({ theme }) => theme.fontSizes.lg};
+  line-height: ${({ theme }) => theme.lineHeights.lg};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+`;
+
+const ArticleCategory = styled.p`
+  margin: 4px 0 14px;
+  ${type.sm}
+  color: ${({ theme }) => tone(theme, 'bodyFg')};
+`;
+
+const ArticleHeading = styled.p`
+  margin: 0 0 4px;
+  ${type.md}
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+`;
+
+const ArticleBody = styled.p`
+  margin: 0;
+  ${type.md}
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+  white-space: pre-wrap;
+
+  ${({ $clipped }) =>
+    $clipped
+      ? css`
+          max-height: 5.6em;
+          overflow: hidden;
+          -webkit-mask-image: linear-gradient(#000 40%, transparent);
+          mask-image: linear-gradient(#000 40%, transparent);
+        `
+      : null}
+`;
+
+const FullPreview = styled.button`
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  ${type.md}
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: ${({ theme }) => tone(theme, 'link')};
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
+const ReactionRow = styled.div`
+  display: flex;
+  gap: 14px;
+  color: ${({ theme }) => tone(theme, 'bodyFg')};
+`;
+
+const ReactionButton = styled.button`
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: ${({ theme, $on }) => tone(theme, $on ? 'titleFg' : 'bodyFg')};
+  cursor: pointer;
+`;
+
+const NextPills = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+`;
+
+function ThumbIcon({ down = false }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none">
+      <path
+        d="M6.2 8.4V16H4.4A1.4 1.4 0 0 1 3 14.6v-4.8A1.4 1.4 0 0 1 4.4 8.4H6.2Zm1.2 7.6h6.1a1.6 1.6 0 0 0 1.56-1.26l1.05-4.2A1.4 1.4 0 0 0 14.75 8.8H11.2V5.4A1.4 1.4 0 0 0 9.8 4L7.4 8.4"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+        transform={down ? 'rotate(180 10 10)' : undefined}
+      />
+    </svg>
+  );
+}
+
+function CopyIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none">
+      <rect x="7" y="7" width="8.5" height="8.5" rx="1.4" stroke="currentColor" strokeWidth="1.4" />
+      <path
+        d="M5.2 12.5H4.6A1.6 1.6 0 0 1 3 10.9V4.6A1.6 1.6 0 0 1 4.6 3H11a1.6 1.6 0 0 1 1.6 1.6v.6"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+    </svg>
+  );
+}
+
+function HelpCentreDrafts({
+  turns,
+  brand,
+  host,
+  threadRef,
+  onToggle,
+  onPublish,
+  onExplore,
+  onAnother,
+  onGoLive,
+  onReact,
+}) {
+  const total = HELP_CENTRE_DRAFTS.length;
+  const publishedCount = turns.filter((turn) => turn.kind === 'published').length;
+  const hasOpenDraft = turns.some((turn) => turn.kind === 'draft');
+  const hasGoLive = turns.some((turn) => turn.kind === 'golive');
+  const showFollowups = !hasOpenDraft && publishedCount > 0;
+
+  return (
+    <DraftThread ref={threadRef}>
+      {turns.map((turn) => {
+        if (turn.kind === 'golive') {
+          return (
+            <DraftThread key="golive">
+              <AssistantText>
+                <strong>Go-live checklist</strong>
+              </AssistantText>
+              <AssistantText>
+                Publish any remaining drafts you want customers to see, turn your
+                Help Centre on, and share the link with your team.
+              </AssistantText>
+            </DraftThread>
+          );
+        }
+        const draft = HELP_CENTRE_DRAFTS[turn.index];
+        const number = turn.index + 1;
+        if (turn.kind === 'draft') {
+          return (
+            <DraftThread key={`draft-${turn.index}`}>
+              <AssistantText>
+                Here is article <strong>{number} of {total}</strong> drafted for{' '}
+                <strong>{brand}</strong> on <strong>{host}</strong>. Expand the
+                preview to read the full draft.
+              </AssistantText>
+              <AssistantText>
+                Review the draft below. Approve and publish when it looks right —
+                one publish completes this step. You can still review more drafts
+                after that.
+              </AssistantText>
+              <ArticleShell>
+                <ArticleKind>Article</ArticleKind>
+                <ArticleCard>
+                  <ArticleTitle>{draft.title}</ArticleTitle>
+                  <ArticleCategory>{draft.category}</ArticleCategory>
+                  <ArticleHeading>Overview</ArticleHeading>
+                  <ArticleBody $clipped={!turn.expanded}>
+                    {turn.expanded ? draft.body : draft.overview}
+                  </ArticleBody>
+                  <FullPreview type="button" onClick={() => onToggle(turn.index)}>
+                    {turn.expanded ? 'Show less' : 'View full preview'}
+                  </FullPreview>
+                </ArticleCard>
+              </ArticleShell>
+              <Followups role="group" aria-label="What to do with this draft">
+                <ExploreOption type="button" onClick={() => onPublish(turn.index)}>
+                  <strong>Approve and publish</strong>
+                </ExploreOption>
+                <ExploreOption type="button" onClick={onExplore}>
+                  <strong>Explore my Trial</strong>
+                </ExploreOption>
+              </Followups>
+            </DraftThread>
+          );
+        }
+        const latestPublished =
+          turn.index === publishedCount - 1 && !hasOpenDraft;
+        return (
+          <DraftThread key={`published-${turn.index}`}>
+            <AssistantText>
+              <strong>{draft.title}</strong> is published on your Help center ({number}{' '}
+              of {total}).
+            </AssistantText>
+            {latestPublished && publishedCount === 1 ? (
+              <AssistantText>
+                Preview Help center is complete — one published article is enough.
+                Review another draft, or open the go-live checklist.
+              </AssistantText>
+            ) : null}
+            {latestPublished && publishedCount > 1 && publishedCount < total ? (
+              <AssistantText>
+                {publishedCount} of {total} articles are published. Review another
+                draft, or open the go-live checklist.
+              </AssistantText>
+            ) : null}
+            {latestPublished && publishedCount === total ? (
+              <AssistantText>
+                All {total} drafts are published. Let&rsquo;s explore your Trial more.
+              </AssistantText>
+            ) : null}
+            {latestPublished ? (
+              <ReactionRow>
+                <ReactionButton
+                  type="button"
+                  aria-label="Like this response"
+                  aria-pressed={turn.reaction === 'up'}
+                  $on={turn.reaction === 'up'}
+                  onClick={() => onReact(turn.index, 'up')}
+                >
+                  <ThumbIcon />
+                </ReactionButton>
+                <ReactionButton
+                  type="button"
+                  aria-label="Dislike this response"
+                  aria-pressed={turn.reaction === 'down'}
+                  $on={turn.reaction === 'down'}
+                  onClick={() => onReact(turn.index, 'down')}
+                >
+                  <ThumbIcon down />
+                </ReactionButton>
+                <ReactionButton type="button" aria-label="Copy this response" onClick={() => onReact(turn.index, 'copy')}>
+                  <CopyIcon />
+                </ReactionButton>
+              </ReactionRow>
+            ) : null}
+          </DraftThread>
+        );
+      })}
+      {showFollowups ? (
+        <NextPills>
+          {publishedCount < total ? (
+            <Choice type="button" onClick={onAnother}>
+              Show another article
+            </Choice>
+          ) : null}
+          {hasGoLive ? null : (
+            <Choice type="button" onClick={onGoLive}>
+              Show go-live steps
+            </Choice>
+          )}
+        </NextPills>
+      ) : null}
+    </DraftThread>
+  );
+}
+
 function normalizeUrl(raw) {
   return String(raw)
     .trim()
@@ -1480,19 +2268,10 @@ function normalizeUrl(raw) {
 
 /** Static title — soft word entrance only, no size morph. */
 function WelcomeTitle({ firstName, id }) {
-  const text = firstName
-    ? `Welcome to your trial, ${firstName}`
-    : 'Welcome to your trial';
-  const words = text.split(' ');
-
   return (
     <TeaserTitle id={id}>
-      {words.map((word, i) => (
-        <TitleWord key={`${word}-${i}`} $delay={420 + i * 70}>
-          {word}
-          {i < words.length - 1 ? '\u00A0' : ''}
-        </TitleWord>
-      ))}
+      <span>Welcome to your trial{firstName ? ',' : ''}</span>
+      {firstName ? <span>{firstName}</span> : null}
     </TeaserTitle>
   );
 }
@@ -1534,9 +2313,18 @@ export function OnboardingFlow({
   const [showWebsite, setShowWebsite] = useState(
     freeze ? Boolean(storyboard?.showWebsite) : true,
   );
-  const [websiteUrl, setWebsiteUrl] = useState(
-    hasSuggestedUrl ? normalizeUrl(resolvedSuggestedUrl) : DEMO_SUGGESTED_URL,
-  );
+  const [websiteUrl, setWebsiteUrl] = useState(() => {
+    const host = normalizeUrl(
+      hasSuggestedUrl ? resolvedSuggestedUrl : DEMO_SUGGESTED_URL,
+    );
+    return host ? `https://${host}` : '';
+  });
+  /** null | 'editing' | 'confirmed' | 'no-website' */
+  const [domainChoice, setDomainChoice] = useState(null);
+  const [selectedGoalId, setSelectedGoalId] = useState(null);
+  const [helpLayout, setHelpLayout] = useState(readHelpLayout);
+  const [articleTurns, setArticleTurns] = useState([]);
+  const articleThreadRef = useRef(null);
   const [retailAccepted, setRetailAccepted] = useState(
     freeze && isRetailFlow && storyboard?.step === 'review' ? true : null,
   );
@@ -1575,10 +2363,27 @@ export function OnboardingFlow({
   const [description, setDescription] = useState(profile.description);
   const firstName = profile.userName === 'there' ? null : profile.userName;
   const retailSetup = Boolean(retailAccepted);
-  const timeline = buildTimelineFor(retailSetup);
+  const helpCentreSetup = selectedGoalId === 'help-centre';
+  const helpLayoutSame = helpCentreSetup && helpLayout === 'same';
+  const timeline = helpCentreSetup
+    ? HELP_CENTRE_TIMELINE
+    : buildTimelineFor(retailSetup);
   const brandTheme = profile.brandTheme;
   const crawlSrc = brandTheme?.useAssets ? brandTheme.cover : null;
   const logoSrc = brandTheme?.useAssets ? brandTheme.logo : null;
+
+  useEffect(() => {
+    const onPop = () => setHelpLayout(readHelpLayout());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const chooseHelpLayout = (next) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('helpLayout', next);
+    window.history.replaceState(null, '', url);
+    setHelpLayout(next);
+  };
 
   // Live welcome opens on the title and the website form. Storyboard frames
   // still freeze the earlier title-only and loading beats.
@@ -1622,6 +2427,7 @@ export function OnboardingFlow({
     setHoldBuild(false);
     setBuildMs(fromMs);
     setAllowScan(fromMs === 0);
+    setArticleTurns([]);
     setStep('generating');
   };
 
@@ -1629,7 +2435,13 @@ export function OnboardingFlow({
     if (step === 'review') {
       setHoldBuild(true);
       setBuildMs(BUILD_DONE_MS);
+      setArticleTurns([]);
       setStep('generating');
+      return;
+    }
+    if (step === 'achieve') {
+      setDomainChoice(null);
+      setStep('welcome');
       return;
     }
     if (step === 'generating' || step === 'industry-confirm') {
@@ -1640,19 +2452,41 @@ export function OnboardingFlow({
     }
   };
 
-  const startGenerating = () => {
-    const host = normalizeUrl(websiteUrl);
-    if (!host) return;
-    setWebsiteUrl(host);
-    setDescription(buildDomainProfile(host).description);
+  const startGenerating = (goalId = selectedGoalId) => {
+    const skippedSite = domainChoice === 'no-website';
+    const host = skippedSite ? '' : normalizeUrl(websiteUrl);
+    if (!skippedSite && !host) return;
+    if (host) {
+      setWebsiteUrl(host);
+      setDescription(buildDomainProfile(host).description);
+    }
+    setSelectedGoalId(goalId);
     setRetailAccepted(null);
-    if (profile.isRetail) {
+    if (host && profile.isRetail) {
       setBuildMs(0);
       setAllowScan(true);
       setStep('industry-confirm');
       return;
     }
     beginWorkspaceSetup();
+  };
+
+  const confirmDomain = (choice) => {
+    if (choice === 'confirmed') {
+      const host = normalizeUrl(websiteUrl);
+      if (!host) {
+        setDomainChoice('editing');
+        return;
+      }
+      setWebsiteUrl(`https://${host}`);
+    }
+    setDomainChoice(choice);
+    setStep('achieve');
+  };
+
+  const chooseGoal = (goalId) => {
+    setSelectedGoalId(goalId);
+    startGenerating(goalId);
   };
 
   const confirmRetail = () => {
@@ -1671,10 +2505,72 @@ export function OnboardingFlow({
       description,
       retailAccepted,
       flow: retailAccepted ? 'retail' : 'default',
+      goalId: selectedGoalId,
     });
   };
 
+  const openHelpPreview = () => {
+    setArticleTurns([{ kind: 'draft', index: 0, expanded: false }]);
+  };
+
+  const toggleDraft = (index) => {
+    setArticleTurns((turns) =>
+      turns.map((turn) =>
+        turn.kind === 'draft' && turn.index === index
+          ? { ...turn, expanded: !turn.expanded }
+          : turn,
+      ),
+    );
+  };
+
+  const publishDraft = (index) => {
+    setArticleTurns((turns) =>
+      turns.map((turn) =>
+        turn.kind === 'draft' && turn.index === index
+          ? { kind: 'published', index }
+          : turn,
+      ),
+    );
+  };
+
+  const showAnotherArticle = () => {
+    setArticleTurns((turns) => {
+      const published = turns.filter((turn) => turn.kind === 'published').length;
+      if (published >= HELP_CENTRE_DRAFTS.length) return turns;
+      if (turns.some((turn) => turn.kind === 'draft')) return turns;
+      return [...turns, { kind: 'draft', index: published, expanded: false }];
+    });
+  };
+
+  const showGoLiveSteps = () => {
+    setArticleTurns((turns) =>
+      turns.some((turn) => turn.kind === 'golive')
+        ? turns
+        : [...turns, { kind: 'golive' }],
+    );
+  };
+
+  const reactToDraft = (index, reaction) => {
+    setArticleTurns((turns) =>
+      turns.map((turn) =>
+        turn.kind === 'published' && turn.index === index
+          ? { ...turn, reaction: turn.reaction === reaction ? null : reaction }
+          : turn,
+      ),
+    );
+  };
+
+  useEffect(() => {
+    if (!articleTurns.length) return undefined;
+    articleThreadRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return undefined;
+  }, [articleTurns]);
+
+  const goal = getTrialGoal(selectedGoalId);
+  const domainSettled = domainChoice === 'confirmed' || domainChoice === 'no-website';
+
   const onWelcome = step === 'welcome';
+  const onAchieve = step === 'achieve';
   const onIndustryFork = step === 'industry-confirm';
   const showSetupFeed = step === 'generating' || step === 'review';
   const buildT = step === 'review' ? BUILD_DONE_MS : buildMs;
@@ -1686,13 +2582,16 @@ export function OnboardingFlow({
         ? 'Customizing'
         : step === 'review'
           ? 'Review'
-          : 'Website';
+          : onAchieve
+            ? 'Goal'
+            : 'Website';
   const siteInputId = isModal ? 'v11-1-site' : 'v11-site';
 
   const flowUi = (
     <Page
       $modal={isModal}
-      $anchorTop={showSetupFeed && !isModal}
+      $scroll={(onAchieve || (helpCentreSetup && showSetupFeed)) && !isModal}
+      $anchorTop={(showSetupFeed || onAchieve) && !isModal}
       role={isModal ? 'dialog' : undefined}
       aria-modal={isModal ? true : undefined}
       aria-labelledby={isModal ? 'v11-onboarding-title' : undefined}
@@ -1709,18 +2608,49 @@ export function OnboardingFlow({
           <ChevronLeftIcon />
         </BackButton>
       ) : null}
+      {!isModal ? (
+        <VariationBar role="group" aria-label="Help Centre setup variation">
+          <VariationChoice
+            type="button"
+            $on={helpLayout === 'same'}
+            aria-pressed={helpLayout === 'same'}
+            onClick={() => chooseHelpLayout('same')}
+          >
+            Same screen
+          </VariationChoice>
+          <VariationChoice
+            type="button"
+            $on={helpLayout === 'separate'}
+            aria-pressed={helpLayout === 'separate'}
+            onClick={() => chooseHelpLayout('separate')}
+          >
+            Separate screen
+          </VariationChoice>
+        </VariationBar>
+      ) : null}
       {/* Wordmark on later steps; during welcome it lives inside the centered teaser. */}
-      {!onWelcome ? (
+      {!onWelcome && !onAchieve && !(helpCentreSetup && showSetupFeed) ? (
         <BrandMark $modal={isModal}>
           <ZendeskIcon role="img" aria-label="Zendesk" />
         </BrandMark>
       ) : null}
 
       <Stage
-        $welcome={onWelcome || onIndustryFork}
+        $welcome={
+          onWelcome ||
+          onAchieve ||
+          onIndustryFork ||
+          (helpLayoutSame && showSetupFeed)
+        }
         $modal={isModal}
         $wide={!isModal && showSetupFeed}
-        key={step === 'generating' || step === 'review' ? 'build' : step}
+        key={
+          onAchieve || (helpLayoutSame && showSetupFeed)
+            ? 'conversation'
+            : step === 'generating' || step === 'review'
+              ? 'build'
+              : step
+        }
       >
         {step === 'welcome' && (
           <WelcomeScene $modal={isModal}>
@@ -1728,67 +2658,124 @@ export function OnboardingFlow({
               <BrandMark $modal={isModal}>
                 <ZendeskIcon role="img" aria-label="Zendesk" />
               </BrandMark>
-              <TitleCluster>
-                <WelcomeTitle
-                  id="v11-onboarding-title"
-                  firstName={firstName}
-                />
-                <LeadLine $modal={isModal} $show={showWebsite}>
-                  Just add your website and we&rsquo;ll customize your Trial with an
-                  Agent, knowledge, and tickets that are personal to your business.
-                </LeadLine>
-              </TitleCluster>
-              {showSubline && !showWebsite && (
-                <>
-                  <TeaserSub>
-                    {hasSuggestedUrl && profile.brand
-                      ? `We\u2019ll customize your trial for ${profile.brand}.`
-                      : 'We\u2019ll customize your trial with an agent and knowledge.'}
-                  </TeaserSub>
-                  <TeaserSpinnerSlot aria-hidden="true">
-                    <Spinner size="22px" />
-                  </TeaserSpinnerSlot>
-                </>
-              )}
-
-              <WebsiteEnter $modal={isModal} $show={showWebsite}>
-                <Field>
-                  <Field.Label hidden htmlFor={siteInputId}>
-                    Website
-                  </Field.Label>
-                  <Input
-                    id={siteInputId}
-                    value={websiteUrl}
-                    onChange={(e) => setWebsiteUrl(e.target.value)}
-                    placeholder="www.example.com"
-                    autoFocus={showWebsite}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && normalizeUrl(websiteUrl)) {
-                        startGenerating();
-                      }
-                    }}
+              {!showWebsite ? (
+                <TitleCluster>
+                  <WelcomeTitle
+                    id="v11-onboarding-title"
+                    firstName={firstName}
                   />
-                  {hasSuggestedUrl ? (
-                    <Field.Hint>
-                      This site came from your account details, but you can edit if
-                      needed.
-                    </Field.Hint>
+                  {showSubline ? (
+                    <>
+                      <TeaserSub>
+                        {hasSuggestedUrl && profile.brand
+                          ? `We\u2019ll customize your trial for ${profile.brand}.`
+                          : 'We\u2019ll customize your trial with an agent and knowledge.'}
+                      </TeaserSub>
+                      <TeaserSpinnerSlot aria-hidden="true">
+                        <Spinner size="22px" />
+                      </TeaserSpinnerSlot>
+                    </>
                   ) : null}
-                </Field>
+                </TitleCluster>
+              ) : !domainSettled ? (
+                <TitleCluster>
+                  <WelcomeTitle id="v11-onboarding-title" firstName={firstName} />
+                  <WelcomeCopy>
+                    Add your website to personalize your 14-day free trial, with
+                    every capability included and an AI agent, knowledge articles,
+                    and sample tickets tailored to your business.
+                  </WelcomeCopy>
+                  <WebsiteForm
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      if (normalizeUrl(websiteUrl)) confirmDomain('confirmed');
+                    }}
+                  >
+                    <Field>
+                      <Field.Label htmlFor={siteInputId}>Enter your website</Field.Label>
+                      <Input
+                        id={siteInputId}
+                        value={websiteUrl}
+                        onChange={(e) => setWebsiteUrl(e.target.value)}
+                        placeholder="www.example.com"
+                      />
+                    </Field>
+                    <CtaRow>
+                      <Button
+                        isPrimary
+                        isStretched
+                        type="submit"
+                        disabled={!normalizeUrl(websiteUrl)}
+                      >
+                        Continue
+                      </Button>
+                      <SkipAction type="button" onClick={() => confirmDomain('no-website')}>
+                        Continue without a website
+                      </SkipAction>
+                    </CtaRow>
+                  </WebsiteForm>
+                </TitleCluster>
+              ) : null}
+            </TeaserBlock>
+          </WelcomeScene>
+        )}
 
-                <DecisionBlock $modal={isModal}>
-                  <Actions $modal={isModal}>
-                    <Button
-                      isPrimary
-                      isStretched
-                      disabled={!normalizeUrl(websiteUrl)}
-                      onClick={startGenerating}
-                    >
-                      Continue
-                    </Button>
-                  </Actions>
-                </DecisionBlock>
-              </WebsiteEnter>
+        {step === 'achieve' && (
+          <WelcomeScene $modal={isModal}>
+            <TeaserBlock $modal={isModal} $left>
+              <BrandMark $modal={isModal}>
+                <ZendeskIcon role="img" aria-label="Zendesk" />
+              </BrandMark>
+              <Insight>
+                {domainChoice !== 'no-website' ? (
+                  <>
+                    <InsightTitle id="v11-onboarding-title">
+                      Zendesk for CollegeDoors
+                    </InsightTitle>
+                    <InsightLead>
+                      CollegeDoors supports institutes and educators with test
+                      setup, reporting, and learning materials. Explore how
+                      Zendesk can make that support easier:
+                    </InsightLead>
+                    <Followups role="group" aria-label="Ways to explore Zendesk">
+                      {COLLEGE_DOOR_OPTIONS.map((item) => (
+                        <ExploreOption
+                          key={item.id}
+                          type="button"
+                          $selected={selectedGoalId === item.id}
+                          aria-pressed={selectedGoalId === item.id}
+                          onClick={() => chooseGoal(item.id)}
+                        >
+                          <strong>{item.title}</strong> {item.body}
+                        </ExploreOption>
+                      ))}
+                      <ExploreOption type="button" onClick={(event) => event.preventDefault()}>
+                        <strong>Explore more</strong>
+                      </ExploreOption>
+                    </Followups>
+                  </>
+                ) : (
+                  <>
+                    <InsightTitle id="v11-onboarding-title">
+                      Zendesk
+                    </InsightTitle>
+                    <InsightAsk>What would you like to explore first?</InsightAsk>
+                    <Followups role="group" aria-label="Suggested replies">
+                      {TRIAL_GOALS.map((item) => (
+                        <Choice
+                          key={item.id}
+                          type="button"
+                          $selected={selectedGoalId === item.id}
+                          aria-pressed={selectedGoalId === item.id}
+                          onClick={() => chooseGoal(item.id)}
+                        >
+                          {item.label}
+                        </Choice>
+                      ))}
+                    </Followups>
+                  </>
+                )}
+              </Insight>
             </TeaserBlock>
           </WelcomeScene>
         )}
@@ -1814,16 +2801,112 @@ export function OnboardingFlow({
           </StoryStack>
         )}
 
-        {(step === 'generating' || step === 'review') && (
+        {(step === 'generating' || step === 'review') && helpLayoutSame ? (
+          <WelcomeScene $modal={isModal}>
+            <TeaserBlock $modal={isModal} $left>
+              <BrandMark $modal={isModal}>
+                <ZendeskIcon role="img" aria-label="Zendesk" />
+              </BrandMark>
+              <SameScreenColumn>
+                <InsightTitle id="v11-onboarding-title">
+                  Zendesk for CollegeDoors
+                </InsightTitle>
+                <InsightLead>
+                  CollegeDoors supports institutes and educators with test
+                  setup, reporting, and learning materials. Explore how Zendesk
+                  can make that support easier:
+                </InsightLead>
+                <Followups role="group" aria-label="Ways to explore Zendesk">
+                  {COLLEGE_DOOR_OPTIONS.filter((item) => item.id === selectedGoalId).map(
+                    (item) => (
+                      <ExploreOption
+                        key={item.id}
+                        type="button"
+                        $selected
+                        aria-pressed="true"
+                        onClick={() => chooseGoal(item.id)}
+                      >
+                        <strong>{item.title}</strong> {item.body}
+                      </ExploreOption>
+                    ),
+                  )}
+                </Followups>
+              </SameScreenColumn>
+              <SameScreenColumn>
+                <HelpCentreSetup
+                  profile={profile}
+                  description={description}
+                  logoSrc={logoSrc}
+                  brandTheme={brandTheme}
+                  t={buildT}
+                  complete={step === 'review'}
+                  onTry={finishOnboarding}
+                  checklistOnly
+                />
+                {step === 'review' ? (
+                  <Followups role="group" aria-label="What to do next">
+                    <ExploreOption
+                      type="button"
+                      $selected
+                      aria-pressed="true"
+                      onClick={openHelpPreview}
+                    >
+                      <strong>Preview my Help Centre</strong>
+                    </ExploreOption>
+                    {articleTurns.length ? null : (
+                      <ExploreOption type="button" onClick={finishOnboarding}>
+                        <strong>Explore my trial</strong>
+                      </ExploreOption>
+                    )}
+                  </Followups>
+                ) : null}
+                {articleTurns.length ? (
+                  <HelpCentreDrafts
+                    turns={articleTurns}
+                    brand={profile.brand || 'Swift Finance'}
+                    host={profile.host || 'swiftfinance.io'}
+                    threadRef={articleThreadRef}
+                    onToggle={toggleDraft}
+                    onPublish={publishDraft}
+                    onExplore={finishOnboarding}
+                    onAnother={showAnotherArticle}
+                    onGoLive={showGoLiveSteps}
+                    onReact={reactToDraft}
+                  />
+                ) : null}
+              </SameScreenColumn>
+            </TeaserBlock>
+          </WelcomeScene>
+        ) : null}
+
+        {(step === 'generating' || step === 'review') &&
+        helpCentreSetup &&
+        helpLayout === 'separate' ? (
+          <HelpCentreSetup
+            profile={profile}
+            description={description}
+            logoSrc={logoSrc}
+            brandTheme={brandTheme}
+            t={buildT}
+            complete={step === 'review'}
+            onTry={finishOnboarding}
+          />
+        ) : null}
+
+        {(step === 'generating' || step === 'review') && !helpCentreSetup && (
           <StoryStack $modal={isModal}>
             <StoryTitle id="v11-onboarding-title" $modal={isModal}>
               {step === 'generating'
-                ? profile.brand
-                  ? `Customizing your trial for ${profile.brand}`
-                  : 'Customizing your trial'
-                : profile.brand
-                  ? `Here\u2019s what we know about ${profile.brand}`
-                  : 'Here\u2019s what we know about you'}
+                ? goal
+                  ? `Setting up your trial for ${goal.label}`
+                  : profile.brand
+                    ? `Customizing your trial for ${profile.brand}`
+                    : 'Customizing your trial'
+                : goal
+                  ? goal.readyTitle
+                  : profile.brand
+                    ? `Here\u2019s what we know about ${profile.brand}`
+                    : 'Here\u2019s what we know about you'}
             </StoryTitle>
             {step === 'review' || !isModal ? (
               <StoryBody
@@ -1831,9 +2914,11 @@ export function OnboardingFlow({
                 $reserve={step !== 'review'}
                 aria-hidden={step !== 'review' ? true : undefined}
               >
-                {retailAccepted
-                  ? 'We\u2019ll use it next for retail skills, knowledge, and your AI agent.'
-                  : 'We\u2019ll use it next for knowledge, tickets, and your AI agent.'}
+                {goal
+                  ? goal.readyBody
+                  : retailAccepted
+                    ? 'We\u2019ll use it next for retail skills, knowledge, and your AI agent.'
+                    : 'We\u2019ll use it next for knowledge, tickets, and your AI agent.'}
               </StoryBody>
             ) : null}
 
@@ -1885,7 +2970,7 @@ export function OnboardingFlow({
                 style={{ width: 'min(100%, 448px)', margin: '24px auto 0' }}
               >
                 <Button isPrimary isStretched onClick={finishOnboarding}>
-                  Test your AI agent
+                  {goal?.cta || 'Test your AI agent'}
                 </Button>
               </Actions>
             ) : null}

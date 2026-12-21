@@ -204,7 +204,10 @@ export default function App({ flow = 'default' }) {
             />
           </MainContent>
           {copilotOpen ? (
-            <AdminCopilotPanel onClose={() => setCopilotOpen(false)} />
+            <AdminCopilotPanel
+              goalId={profile?.goalId}
+              onClose={() => setCopilotOpen(false)}
+            />
           ) : null}
         </MainContainer>
 

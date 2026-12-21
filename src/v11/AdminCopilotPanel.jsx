@@ -7,6 +7,7 @@ import MaximizeIcon from '@zendeskgarden/svg-icons/src/16/maximize-stroke.svg?re
 import XIcon from '@zendeskgarden/svg-icons/src/16/x-stroke.svg?react';
 import ArrowLeftIcon from '@zendeskgarden/svg-icons/src/16/arrow-left-stroke.svg?react';
 import { tone, type } from './flora';
+import { getTrialGoal } from './trialGoals';
 
 const STARTERS = ['Help me get started', 'What can you do?', 'Show me examples'];
 
@@ -65,11 +66,32 @@ const Body = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: ${({ $thread }) => ($thread ? 'flex-start' : 'center')};
   gap: 8px;
   min-height: 0;
-  padding: 0 24px;
+  padding: 0 24px 16px;
   overflow-y: auto;
+`;
+
+const Assistant = styled.div`
+  align-self: flex-start;
+  max-width: 92%;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px 16px 16px 16px;
+  background: ${({ theme }) => tone(theme, 'surface')};
+  box-shadow: inset 0 0 0 1px ${({ theme }) => tone(theme, 'border')};
+  ${type.md}
+  color: ${({ theme }) => tone(theme, 'titleFg')};
+`;
+
+const StepList = styled.ol`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
 `;
 
 const Spark = styled.svg`
@@ -210,9 +232,11 @@ function CopilotSparkle() {
   );
 }
 
-export function AdminCopilotPanel({ prompt, onClose }) {
+export function AdminCopilotPanel({ prompt, goalId, onClose }) {
+  const goal = getTrialGoal(goalId);
   const [draft, setDraft] = useState('');
   const [sent, setSent] = useState([]);
+  const [pickedStep, setPickedStep] = useState(null);
   const messages = prompt ? [prompt, ...sent] : sent;
 
   const submit = (event) => {
@@ -221,6 +245,11 @@ export function AdminCopilotPanel({ prompt, onClose }) {
     if (!text) return;
     setSent((prev) => [...prev, text]);
     setDraft('');
+  };
+
+  const pickStep = (step) => {
+    setPickedStep(step);
+    setSent((prev) => (prev[prev.length - 1] === step ? prev : [...prev, step]));
   };
 
   return (
@@ -243,14 +272,49 @@ export function AdminCopilotPanel({ prompt, onClose }) {
         </HeadGroup>
       </Head>
 
-      <Body>
-        <CopilotSparkle />
-        <Hello>How can I help?</Hello>
-        {STARTERS.map((starter) => (
-          <Starter key={starter} type="button" onClick={() => setSent((prev) => [...prev, starter])}>
-            {starter}
-          </Starter>
-        ))}
+      <Body $thread={Boolean(goal)}>
+        {goal ? (
+          <>
+            <Assistant>
+              <strong>{goal.readyTitle}</strong>
+              <br />
+              {goal.readyBody}
+            </Assistant>
+            <Assistant>
+              Because you chose {goal.label.toLowerCase()}, these are the next steps,
+              in that order. Pick one and I&rsquo;ll stay with you on it.
+            </Assistant>
+            <StepList>
+              {goal.steps.map((step, index) => (
+                <li key={step}>
+                  <Starter
+                    type="button"
+                    onClick={() => pickStep(step)}
+                    aria-pressed={pickedStep === step}
+                  >
+                    {index + 1}. {step}
+                  </Starter>
+                </li>
+              ))}
+            </StepList>
+            {pickedStep ? (
+              <Assistant>
+                Let&rsquo;s start there. {pickedStep} It&rsquo;s first in line because it
+                supports {goal.label.toLowerCase()}.
+              </Assistant>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <CopilotSparkle />
+            <Hello>How can I help?</Hello>
+            {STARTERS.map((starter) => (
+              <Starter key={starter} type="button" onClick={() => setSent((prev) => [...prev, starter])}>
+                {starter}
+              </Starter>
+            ))}
+          </>
+        )}
         {messages.map((text, i) => (
           <Sent key={`${text}-${i}`}>{text}</Sent>
         ))}

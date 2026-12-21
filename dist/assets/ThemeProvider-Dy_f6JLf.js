@@ -1,1 +1,0 @@
-import{f as e,o as t,u as n}from"./jsx-runtime-CVKsFo_p.js";import{g as r}from"./StyledBaseIcon-B3qd-eeu.js";var i=e(n()),a=({theme:e=r,...n})=>i.createElement(t,Object.assign({theme:e},n));export{a as t};

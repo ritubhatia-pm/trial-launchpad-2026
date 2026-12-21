@@ -1,0 +1,1 @@
+import{d as e,l as t,s as n}from"./jsx-runtime-DnFORT_7.js";import{n as r,t as i}from"./theme-npvi1f0-.js";var a=e(t()),o=({theme:e=r,...t})=>{let o=typeof e==`function`?t=>e(t??i):e;return a.createElement(n,{theme:o,...t})};export{o as t};

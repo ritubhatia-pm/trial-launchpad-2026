@@ -439,7 +439,13 @@ function buildSwiftFinanceProfile(host) {
     articles: [
       { title: 'How draw requests work', sub: 'Just drafted' },
       { title: 'Lender dashboard overview', sub: 'Just drafted' },
+      { title: 'Inspection scheduling FAQ', sub: 'Just drafted' },
       { title: 'Onboarding developers & borrowers', sub: 'Just drafted' },
+    ],
+    pages: [
+      'https://swiftfinance.io',
+      'https://swiftfinance.io/draw-requests',
+      'https://swiftfinance.io/lenders',
     ],
     setupBeats: SETUP_PHASES,
     ticketSubject: 'Draw #6 still pending inspection',
