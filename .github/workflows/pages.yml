@@ -27,12 +27,16 @@ jobs:
           path: main
 
       - name: Checkout mobile v6.5
+        id: v65
+        continue-on-error: true
         uses: actions/checkout@v4
         with:
           ref: mobile-v6.5
           path: v65
 
       - name: Checkout conversational start
+        id: conv
+        continue-on-error: true
         uses: actions/checkout@v4
         with:
           ref: conversational-start
@@ -42,10 +46,7 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: |
-            main/package-lock.json
-            v65/package-lock.json
-            conv/package-lock.json
+          cache-dependency-path: main/package-lock.json
 
       - name: Build main
         working-directory: main
@@ -53,8 +54,10 @@ jobs:
           # Flora packages live on Zendesk's private registry, which this
           # workflow cannot sign in to. Publish the build committed in dist/.
           test -d dist
+          test -f dist/v11/index.html
 
       - name: Build mobile v6.5
+        if: steps.v65.outcome == 'success'
         working-directory: v65
         env:
           VITE_BASE_PATH: /mobile-v6.5/
@@ -63,6 +66,7 @@ jobs:
           npm run build
 
       - name: Build conversational start
+        if: steps.conv.outcome == 'success'
         working-directory: conv
         env:
           VITE_BASE_PATH: /trial-start/
@@ -77,11 +81,14 @@ jobs:
           # Fail loudly if the committed dist/ is incomplete — empty/missing
           # trees are the usual cause of “published” 404s.
           test -f site/index.html
+          test -d site/v11
+          test -f site/v11/index.html
           test -d site/v13
           test -d site/assets
-          mkdir -p site/mobile-v6.5
-          cp -a v65/dist/. site/mobile-v6.5/
-          cat > site/mobile-v6.5/index.html << 'EOF'
+          if [ -d v65/dist ]; then
+            mkdir -p site/mobile-v6.5
+            cp -a v65/dist/. site/mobile-v6.5/
+            cat > site/mobile-v6.5/index.html << 'EOF'
           <!doctype html>
           <html lang="en">
             <head>
@@ -97,9 +104,13 @@ jobs:
             </body>
           </html>
           EOF
-          mkdir -p site/trial-start
-          cp -a conv/dist/. site/trial-start/
-          cat > site/trial-start/index.html << 'EOF'
+          else
+            echo "mobile-v6.5 branch not present; skipping /mobile-v6.5/"
+          fi
+          if [ -d conv/dist ]; then
+            mkdir -p site/trial-start
+            cp -a conv/dist/. site/trial-start/
+            cat > site/trial-start/index.html << 'EOF'
           <!doctype html>
           <html lang="en">
             <head>
@@ -115,6 +126,9 @@ jobs:
             </body>
           </html>
           EOF
+          else
+            echo "conversational-start branch not present; skipping /trial-start/"
+          fi
 
       - uses: actions/upload-pages-artifact@v3
         with:
